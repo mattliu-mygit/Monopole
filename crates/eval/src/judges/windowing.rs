@@ -45,15 +45,24 @@ fn clamp(value: f64, low: i64, high: i64) -> i64 {
 impl Policy {
     /// The prompt, generation, and safety reserve for a model capacity.
     pub fn capacity_reserve(&self, model_limit: i64) -> i64 {
-        let limit = model_limit as f64;
-        let generation_cap = if model_limit > self.large_model_threshold_tokens {
+        clamp(0.15 * model_limit as f64, 2_000, 6_000)
+            + self.generation_budget(model_limit)
+            + self.safety_reserve(model_limit)
+    }
+
+    /// The structured-generation allowance for a model capacity.
+    pub fn generation_budget(&self, model_limit: i64) -> i64 {
+        let cap = if model_limit > self.large_model_threshold_tokens {
             32_000
         } else {
             4_000
         };
-        clamp(0.15 * limit, 2_000, 6_000)
-            + clamp(0.10 * limit, 1_000, generation_cap)
-            + clamp(0.05 * limit, 1_000, 8_000)
+        clamp(0.10 * model_limit as f64, 1_000, cap)
+    }
+
+    /// The token-estimate safety margin for a model capacity.
+    pub fn safety_reserve(&self, model_limit: i64) -> i64 {
+        clamp(0.05 * model_limit as f64, 1_000, 8_000)
     }
 }
 
@@ -96,7 +105,8 @@ fn text_digest(text: &str) -> String {
     format!("sha256:{}", hex::encode(Sha256::digest(text.as_bytes())))
 }
 
-fn turn_evidence_ids(turn: &TurnSpan) -> Vec<String> {
+/// A turn's evidence IDs: the turn, then its replies, tool calls, and subagents.
+pub fn turn_evidence_ids(turn: &TurnSpan) -> Vec<String> {
     let mut ids = vec![turn.trace_id.clone()];
     ids.extend(turn.chat_spans.iter().map(|c| c.span_id.clone()));
     ids.extend(turn.tool_calls.iter().map(|t| t.span_id.clone()));

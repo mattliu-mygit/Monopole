@@ -93,6 +93,9 @@ records what a stand-in claude/codex/devin CLI (`crates/eval/tests/fixtures/fake
 receives from the confined CLI judge (argv, environment, working folder, stdin,
 prompt/schema/config files, HOME), which `crates/eval/src/judges/cli.rs` must match;
 `scripts/golden_windows.py` records sliding judging's window plans and renderings;
+`scripts/golden_sliding.py` records sliding judging's digest, window, and merge
+prompts, bound schemas, request identities, and response-parser errors, which
+`crates/eval/src/judges/{sliding,contracts}.rs` must match byte for byte;
 `scripts/golden_netrc.py` records Python's netrc parse and set-key's ~/.netrc edit.
 `scripts/shadow_providers.py` runs check-providers, set-key, and sign-in both ways
 against fake CLIs and a local stand-in for W&B Inference and OpenAI, which the

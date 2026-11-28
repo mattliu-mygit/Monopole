@@ -7,7 +7,6 @@
 //! models here unchanged; only the derived views are computed.
 
 use std::path::Path;
-use std::sync::LazyLock;
 
 use monopole_ces::canonical_json::{self, PRINTED, Style};
 use serde_json::{Map, Value, json};
@@ -22,11 +21,6 @@ use crate::text::{float, one_line};
 pub const RUN_VIEW_BYTES: usize = 1_000_000;
 /// The longest text and list each try at fitting keeps, from most to least.
 const SHORTENINGS: [(usize, usize); 4] = [(16_384, 512), (4_096, 128), (1_024, 32), (256, 8)];
-
-static PROTOCOL: LazyLock<Value> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("../data/sliding-protocol.json"))
-        .expect("sliding-protocol.json is JSON")
-});
 
 fn stage_messages(stage: &str) -> String {
     format!(
@@ -317,7 +311,7 @@ fn judging_plan_view(plan: &Value) -> Value {
         "panel_size": items(&plan["reviewers"]).len(),
         "requested_rubrics": plan["rubrics"],
         "input_policy": plan["context_policy"],
-        "protocol": *PROTOCOL,
+        "protocol": monopole_eval::judges::sliding::protocol_manifest(),
         "totals": plan_totals(plan),
         "sessions": sessions,
     })

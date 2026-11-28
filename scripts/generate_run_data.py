@@ -1,8 +1,9 @@
 """Write the data the Rust binary's `run` action needs from the Python models, which stay the
 source until runs are ported: the shape of every model the run view validates through
-(`RunResponse`: field order, defaults, and which fields are floats), and the sliding-window
-protocol manifest each judging plan shows. `tests/plugin/test_run_data.py` fails when the files
-are stale; rerun this then. Temporary: it goes with the Python package at the cutover.
+(`RunResponse`: field order, defaults, and which fields are floats), the sliding-window
+protocol manifest each judging plan shows, and each session rubric's prompt text.
+`tests/plugin/test_run_data.py` fails when the files are stale; rerun this then.
+Temporary: it goes with the Python package at the cutover.
 
     .venv/bin/python scripts/generate_run_data.py
 """
@@ -20,12 +21,15 @@ from pathlib import Path
 from pydantic import BaseModel, RootModel
 from pydantic_core import PydanticUndefined
 
+from weave_agent_signals.catalogs import build_rubric_catalog
+from weave_agent_signals.judges.rubrics import SESSION_RUBRICS
 from weave_agent_signals.judges.sliding import sliding_protocol_contract_manifest
 from weave_agent_signals.routes.models import RunResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 SHAPES = ROOT / "crates" / "monopole" / "data" / "run-shapes.json"
-PROTOCOL = ROOT / "crates" / "monopole" / "data" / "sliding-protocol.json"
+PROTOCOL = ROOT / "crates" / "eval" / "data" / "sliding-protocol.json"
+RUBRICS = ROOT / "crates" / "eval" / "data" / "session-rubrics.json"
 _SEQUENCES = (list, tuple, collections.abc.Sequence)
 _MAPPINGS = (dict, collections.abc.Mapping)
 
@@ -99,11 +103,27 @@ def shapes(root: type[BaseModel]) -> dict:
     return {"root": shape(root), "models": models}
 
 
+def rubrics() -> dict:
+    """Each session rubric's prompt text and its catalog descriptor, which a pinned rubric
+    must still equal."""
+
+    catalog = build_rubric_catalog()
+    return {
+        rubric_id: {
+            "system_prompt": rubric.system_prompt,
+            "criteria_text": rubric.criteria_text,
+            "descriptor": catalog.rubric(rubric_id).model_dump(mode="json"),
+        }
+        for rubric_id, rubric in SESSION_RUBRICS.items()
+    }
+
+
 def files() -> dict[Path, str]:
     return {
         SHAPES: json.dumps(shapes(RunResponse), indent=1, ensure_ascii=False) + "\n",
         PROTOCOL: json.dumps(sliding_protocol_contract_manifest(), indent=1, ensure_ascii=False)
         + "\n",
+        RUBRICS: json.dumps(rubrics(), indent=1, ensure_ascii=False) + "\n",
     }
 
 
