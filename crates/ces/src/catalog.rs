@@ -192,6 +192,26 @@ impl Catalog {
             .collect()
     }
 
+    /// Each scorer's scorer-specific details (`payload.details`), from its details Score among
+    /// a target's Score rows (`recorded`); a later row of one scorer wins.
+    pub fn recorded(&self, rows: &[Value]) -> HashMap<String, Value> {
+        let names = self.by_scorer_id();
+        let mut found = HashMap::new();
+        for row in rows {
+            let Some((name, true)) = row["scorer_id"].as_str().and_then(|id| names.get(id)) else {
+                continue;
+            };
+            if let Some(value) = row.get("value").and_then(Value::as_object) {
+                let details = match value.get("details") {
+                    Some(d) if crate::reads::truthy(d) => d.clone(),
+                    _ => Value::Object(Default::default()),
+                };
+                found.insert(name.clone(), details);
+            }
+        }
+        found
+    }
+
     /// The catalog as the state folder keeps it, so a short-lived action can skip the setup.
     pub fn to_cache(&self) -> Value {
         let scorers: serde_json::Map<String, Value> = self

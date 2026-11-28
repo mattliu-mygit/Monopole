@@ -106,7 +106,10 @@ same IDs. The Rust actions are short-lived processes, so they keep the IDs, and
 every Scorer version name they learn, in the state folder's `ces-catalog.json`,
 keyed by the CES URL, scope, Dataset, and a digest of the scorer specs; an
 action with a kept catalog skips the setup. A read CES answers 400 or 404 with a
-kept catalog drops it and runs once more after a fresh setup.
+kept catalog drops it and runs once more after a fresh setup. The commands that
+write Scores (`score`, `backfill`) set the catalog up fresh every time, as Python
+does, since a stale kept catalog would fail each write rather than the read that
+retries.
 
 A target's Scores and their details go in one create-scores request keyed
 `score-v2:<pass>:<kind>:<target>:<body digest>`. A run's pass is its run ID; a

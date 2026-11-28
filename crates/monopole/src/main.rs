@@ -11,6 +11,7 @@ mod failure;
 mod keys;
 mod providers;
 mod run_view;
+mod scoring;
 mod sessions;
 mod settings;
 mod shapes;
@@ -94,6 +95,28 @@ enum Action {
     },
     /// Each tool's last run
     Tools,
+    /// Score recent turns, as `score` does
+    Score {
+        #[arg(long, default_value_t = 24, value_parser = clap::builder::TypedValueParser::map(clap::builder::PossibleValuesParser::new(["24", "168"]), |s| s.parse::<i64>().unwrap()))]
+        hours: i64,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// Score a date range, as `backfill` does
+    Backfill {
+        #[arg(long, value_name = "YYYY-MM-DD")]
+        start: String,
+        /// The last day included
+        #[arg(long, value_name = "YYYY-MM-DD")]
+        end: Option<String>,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// Check for regressions now, as `monitor` does
+    Monitor {
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
     /// The plugin's settings
     GetSettings,
     /// Check and save changed settings
@@ -268,6 +291,30 @@ fn run(action: Action) -> Result<()> {
         }
         Action::StageKey { item, key } => print_json(&keys::stage_key(&item, &key)?),
         Action::Tools => print_json(&tools::last_runs()),
+        Action::Score { hours, confirm } => {
+            if let Some(found) = scoring::run_tool(scoring::Tool::Score { hours }, &confirm)? {
+                print_json(&found);
+            }
+        }
+        Action::Backfill {
+            start,
+            end,
+            confirm,
+        } => {
+            let tool = scoring::Tool::Backfill { start, end };
+            if let Some(found) = scoring::run_tool(tool, &confirm)? {
+                print_json(&found);
+            }
+        }
+        Action::Monitor { confirm } => {
+            let webhook = settings["alert_webhook"]
+                .as_str()
+                .unwrap_or_default()
+                .to_string();
+            if let Some(found) = scoring::run_tool(scoring::Tool::Monitor { webhook }, &confirm)? {
+                print_json(&found);
+            }
+        }
         Action::GetSettings => print_json(&settings),
         Action::SaveSettings { changes } => print_json(&settings::save(&changes)?),
     }

@@ -502,6 +502,23 @@ pub fn session_view(
     view(trajectory_id, cases, &tree)
 }
 
+/// S's view, and each subagent Trajectory below S as its own view with its own subagents
+/// (`session_tree`), for scoring.
+pub fn session_tree(
+    trajectory_id: &str,
+    cases: &[Value],
+    children: &[(String, Vec<Value>)],
+) -> (SessionView, Vec<SessionView>) {
+    let spans = HashMap::new();
+    let tree = SubagentTree::new(trajectory_id, cases, children, &spans);
+    let session = view(trajectory_id, cases, &tree);
+    let below = children
+        .iter()
+        .map(|(child, child_cases)| view(child, child_cases, &tree))
+        .collect();
+    (session, below)
+}
+
 fn view(trajectory_id: &str, cases: &[Value], tree: &SubagentTree) -> SessionView {
     let mut members: Vec<&Value> = cases.iter().filter(|case| is_turn_case(case)).collect();
     members.sort_by_key(|case| {

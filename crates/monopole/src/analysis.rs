@@ -364,11 +364,9 @@ pub fn insights(kind: &str) -> Result<Value> {
             INSIGHT_KINDS.join(", ")
         )));
     }
-    crate::tools::run("insights", json!({"kind": kind}), true, || {
-        with_ces(|connection| {
-            let (tables, notes) = insight_report(&queries(connection), kind)?;
-            let printed = render(&tables, &notes) + "\n";
-            Ok((printed, Some(json!(tables))))
-        })
+    crate::tools::run("insights", json!({"kind": kind}), true, |out| {
+        let (tables, notes) = with_ces(|connection| insight_report(&queries(connection), kind))?;
+        out.push_str(&(render(&tables, &notes) + "\n"));
+        Ok((0, Some(json!(tables))))
     })
 }

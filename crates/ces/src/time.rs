@@ -184,6 +184,12 @@ impl DateTime {
         }
     }
 
+    /// The instant's UTC date as YYYY-MM-DD (`astimezone(timezone.utc).date().isoformat()`).
+    pub fn utc_date(&self) -> String {
+        let (year, month, day) = civil_from_days(self.micros.div_euclid(86_400_000_000));
+        format!("{year:04}-{month:02}-{day:02}")
+    }
+
     /// The instant now, in UTC.
     pub fn now() -> DateTime {
         let since = std::time::SystemTime::now()

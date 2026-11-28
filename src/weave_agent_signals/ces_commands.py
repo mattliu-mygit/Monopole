@@ -161,6 +161,12 @@ def _write(
     stats.tags += [tag for s in todo for tag in s.tags]
 
 
+def _pass_id() -> str:
+    """The pass a command's Scores are written under: a fresh UUID, or, for tests that compare
+    request bodies across implementations, WEAVE_AGENT_SIGNALS_PASS_ID."""
+    return os.environ.get("WEAVE_AGENT_SIGNALS_PASS_ID") or str(uuid.uuid4())
+
+
 def _score_sessions(client, catalog, session_ids, *, since, until, force, limit=None):
     """Score each session's turns in the window, then the session, its whole-Trajectory Scores,
     and each subagent Trajectory below it.
@@ -168,7 +174,7 @@ def _score_sessions(client, catalog, session_ids, *, since, until, force, limit=
     Without `force`, a Scorer that already has a Score on its target is skipped, except a
     whole-Trajectory Scorer whose Score recorded other turns than the Trajectory has now
     (`scored_turns`): a conversation can stay live, so its Scores follow its new turns."""
-    pass_id, stats = str(uuid.uuid4()), _Stats()
+    pass_id, stats = _pass_id(), _Stats()
     session_ids = list(session_ids)
     # Two reads per session: its own row, and one filtered read for every subagent below it.
     have_sessions = {} if force else client.session_scores(catalog, session_ids, subagents=True)

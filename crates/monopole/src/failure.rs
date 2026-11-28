@@ -17,6 +17,8 @@ pub enum Failure {
     CesStatus(u16, String),
     /// Anything else: exit 1.
     Other(String),
+    /// A Python exception the port reproduces, as `<Type>: <message>`: exit 1.
+    Exception(String),
 }
 
 pub type Result<T> = std::result::Result<T, Failure>;
@@ -24,7 +26,7 @@ pub type Result<T> = std::result::Result<T, Failure>;
 impl Failure {
     pub fn exit_code(&self) -> i32 {
         match self {
-            Failure::Refused(_) | Failure::Other(_) => 1,
+            Failure::Refused(_) | Failure::Other(_) | Failure::Exception(_) => 1,
             Failure::RequestChanged(_) => 13,
             Failure::Configuration(_) => 2,
             Failure::Ces(_) | Failure::CesStatus(..) => 3,
@@ -37,7 +39,7 @@ impl fmt::Display for Failure {
         match self {
             Failure::Refused(text) | Failure::RequestChanged(text) => f.write_str(text),
             Failure::Configuration(text) => write!(f, "Configuration error: {text}"),
-            Failure::Other(text) => write!(f, "Error: {text}"),
+            Failure::Other(text) | Failure::Exception(text) => write!(f, "Error: {text}"),
             Failure::Ces(text) | Failure::CesStatus(_, text) => write!(f, "API error: {text}"),
         }
     }

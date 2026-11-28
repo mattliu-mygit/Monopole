@@ -841,3 +841,100 @@ pub fn subagent_gaps(by_depth: &[(i64, &Stats)]) -> Vec<SubagentGap> {
     }
     gaps
 }
+
+/// Each config's latest agent run time among these Score records, configs in first-seen order
+/// (`config_latest`). CES queries have no time, so this orders configs for config regressions.
+pub fn config_latest(records: &[Value]) -> Vec<(String, DateTime)> {
+    let mut latest: Vec<(String, DateTime)> = Vec::new();
+    for record in records.iter().filter(|r| eligible(r)) {
+        let config = &details(record)["config_version"];
+        let config = if truthy(config) {
+            py_str(config)
+        } else {
+            "unknown".to_string()
+        };
+        let Some(time) = run_time(record).as_str().and_then(DateTime::parse) else {
+            continue;
+        };
+        match latest.iter_mut().find(|(c, _)| *c == config) {
+            Some(entry) if time > entry.1 => entry.1 = time,
+            Some(_) => {}
+            None => latest.push((config, time)),
+        }
+    }
+    latest
+}
+
+pub struct ConfigRegression {
+    pub scorer: String,
+    pub config: String,
+    pub prev_config: String,
+    pub new_mean: f64,
+    pub prev_mean: f64,
+    pub delta: f64,
+    pub difference_ci: Option<(f64, f64)>,
+    pub sample_count: i64,
+    pub prev_sample_count: i64,
+    pub significant: bool,
+}
+
+/// Each Scorer's newest two configs compared, configs ordered by their latest run time; drops
+/// of at least 0.2 only (`config_regressions`).
+pub fn config_regressions(
+    stats: &ConfigStats,
+    latest: &[(String, DateTime)],
+) -> Vec<ConfigRegression> {
+    let time_of = |config: &str| latest.iter().find(|(c, _)| c == config).map(|(_, t)| *t);
+    let mut ordered: Vec<(&String, DateTime)> = stats
+        .by_config
+        .iter()
+        .filter(|(config, _)| *config != "unknown")
+        .filter_map(|(config, _)| time_of(config).map(|t| (config, t)))
+        .collect();
+    ordered.sort_by_key(|(_, t)| *t);
+    let mut scorers: Vec<&String> = ordered
+        .iter()
+        .flat_map(|(config, _)| stats.by_config.get(config).unwrap().iter().map(|(s, _)| s))
+        .collect();
+    scorers.sort();
+    scorers.dedup();
+    let mut found = Vec::new();
+    for scorer in scorers {
+        let having: Vec<&(&String, DateTime)> = ordered
+            .iter()
+            .filter(|(config, _)| stats.by_config.get(config).unwrap().contains(scorer))
+            .collect();
+        if having.len() < 2 {
+            continue;
+        }
+        let (new_cfg, prev_cfg) = (having[having.len() - 1], having[having.len() - 2]);
+        if new_cfg.1 == prev_cfg.1 {
+            continue;
+        }
+        let new = stats.by_config.get(new_cfg.0).unwrap().get(scorer).unwrap();
+        let prev = stats
+            .by_config
+            .get(prev_cfg.0)
+            .unwrap()
+            .get(scorer)
+            .unwrap();
+        let delta = new.mean - prev.mean;
+        if delta > -0.2 {
+            continue;
+        }
+        let ci = difference_ci(new, prev);
+        found.push(ConfigRegression {
+            scorer: scorer.clone(),
+            config: new_cfg.0.clone(),
+            prev_config: prev_cfg.0.clone(),
+            new_mean: round_to(new.mean, 3),
+            prev_mean: round_to(prev.mean, 3),
+            delta: round_to(delta, 3),
+            difference_ci: ci.map(|(lo, hi)| (round_to(lo, 3), round_to(hi, 3))),
+            sample_count: new.count,
+            prev_sample_count: prev.count,
+            significant: ci.is_some_and(|(_, hi)| hi < 0.0),
+        });
+    }
+    found
+}

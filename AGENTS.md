@@ -83,8 +83,12 @@ test -- --ignored`.
 `crates/ces-fake` is a stand-in for CES over HTTP serving a synthetic Dataset
 (`crates/ces-fake/fixtures/dataset.json`, from `scripts/fake_ces_dataset.py`);
 Rust tests run actions against it. `scripts/shadow_ces.py -- <action args>`
-runs a CES-reading action through Python and Rust, each against its own fake,
-and compares output and the request sets, idempotency keys included.
+runs a CES action through Python and Rust, each against its own fake, and
+compares output and the request sets, idempotency keys included; `score` and
+`backfill` write under the fixed pass `WEAVE_AGENT_SIGNALS_PASS_ID` (for tests
+only), so their Score bodies and keys must match. `scripts/golden_scorers.py`
+records every scorer regex on a shared corpus and the Scores of synthetic
+sessions, which the Rust scorers must reproduce.
 
 `check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
 models the actions print; `npm run generate:types` rewrites it.

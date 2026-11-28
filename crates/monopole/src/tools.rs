@@ -54,17 +54,19 @@ fn exception(failure: &Failure) -> String {
         Failure::Ces(text) | Failure::CesStatus(_, text) => format!("CesError: {text}"),
         Failure::Refused(text) | Failure::RequestChanged(text) => format!("Refused: {text}"),
         Failure::Other(text) => format!("Error: {text}"),
+        Failure::Exception(text) => text.clone(),
     }
 }
 
 /// Runs a tool, recording it in tools.json when it starts and ends with what it printed, and
-/// with its tables when it makes them (`plugin/tools.py` `run`). A failure is recorded and
-/// printed as the tool's output, not as the action's.
+/// with its tables when it makes them (`plugin/tools.py` `run`). The command prints into the
+/// buffer it gets and returns its exit code and tables; a failure is recorded and printed as
+/// the tool's output, after what it printed before failing, not as the action's.
 pub fn run(
     tool: &str,
     args: Value,
     makes_tables: bool,
-    command: impl FnOnce() -> Result<(String, Option<Value>)>,
+    command: impl FnOnce(&mut String) -> Result<(i32, Option<Value>)>,
 ) -> Result<Value> {
     if last_runs()["tools"][tool]["state"] == "running" {
         return Err(refused(format!(
@@ -81,14 +83,13 @@ pub fn run(
         "output": null,
     });
     record(tool, &entry)?;
-    let (state, code, mut output, tables) = match command() {
-        Ok((printed, tables)) => ("done", 0, printed, tables),
-        Err(failure) => (
-            "failed",
-            1,
-            format!("\n{}\n", exception(&failure)),
-            makes_tables.then(|| json!([])),
-        ),
+    let mut output = String::new();
+    let (state, code, tables) = match command(&mut output) {
+        Ok((code, tables)) => (if code == 0 { "done" } else { "failed" }, code, tables),
+        Err(failure) => {
+            output.push_str(&format!("\n{}\n", exception(&failure)));
+            ("failed", 1, makes_tables.then(|| json!([])))
+        }
     };
     output = py_strip(&output).to_string();
     if output.chars().count() > OUTPUT_LIMIT {

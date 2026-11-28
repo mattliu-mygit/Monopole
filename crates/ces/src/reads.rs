@@ -12,7 +12,9 @@ use crate::catalog::{
     Catalog, DETAILS_SUFFIX, Names, not_rating, outcome_tags, rubric_of, run_concurrently,
 };
 use crate::client::{CesClient, CesError, Listing, QUERY_SLOTS};
-use crate::sessions::{SessionView, SubagentIndex, SubagentSpan, child_ids, session_view};
+use crate::sessions::{
+    SessionView, SubagentIndex, SubagentSpan, child_ids, session_tree, session_view,
+};
 use crate::time::DateTime;
 
 /// A turn's row is its first Case; subagent turns carry an agent ID and are left out.
@@ -441,6 +443,69 @@ impl Reads<'_> {
         Ok(session_view(trajectory_id, &cases, &children, &spans))
     }
 
+    /// S read in full, and each subagent Trajectory below S as its own view, for scoring
+    /// (`read_session_tree`).
+    pub fn read_session_tree(
+        &self,
+        trajectory_id: &str,
+    ) -> Result<(SessionView, Vec<SessionView>), CesError> {
+        let cases = self.trajectory_cases(trajectory_id)?;
+        let (children, _) = self.descendants(child_ids(&cases), trajectory_id, None)?;
+        Ok(session_tree(trajectory_id, &cases, &children))
+    }
+
+    /// The input of the Case the Trajectory starts from (`root_case_input`). Listing a
+    /// Trajectory's Cases leaves its root out, so this reads the Trajectory, then the Case.
+    pub fn root_case_input(&self, trajectory_id: &str) -> Result<Value, CesError> {
+        let trajectory = self.client.get(&format!("/trajectories/{trajectory_id}"))?;
+        let root = match &trajectory["root_case_id"] {
+            Value::String(id) => id.clone(),
+            other => crate::canonical_json::dumps(other, &crate::canonical_json::PRINTED),
+        };
+        let case = self.client.get(&format!("/cases/{root}"))?;
+        Ok(match case.get("input") {
+            Some(input) if truthy(input) => input.clone(),
+            _ => json!({}),
+        })
+    }
+
+    /// Session Trajectories with a turn that started in the window, newest first
+    /// (`find_sessions`).
+    pub fn find_sessions(
+        &self,
+        since: Option<DateTime>,
+        until: Option<DateTime>,
+        limit: Option<usize>,
+    ) -> Result<Vec<String>, CesError> {
+        let columns = json!({"input": ["session_trajectory_id", "started_at"]});
+        let (found, _) = self.recent_turn_rows(since, until, limit, Some(&columns))?;
+        Ok(found.into_iter().map(|(sid, _)| sid).collect())
+    }
+
+    /// Scores on each turn of one session, keyed by the turn's first Case ID (`turn_scores`).
+    /// Without `details`, only the value Scores, which tell which Scorers scored the turn.
+    pub fn turn_scores(
+        &self,
+        trajectory_id: &str,
+        details: bool,
+    ) -> Result<HashMap<String, Vec<Value>>, CesError> {
+        let mut body = json!({"filter": turns_of(trajectory_id)});
+        if !details {
+            body["columns"] = json!({"score": turn_scorer_columns(self.catalog, |_| false)});
+        }
+        let rows = self.client.rows(
+            &self.search_path(),
+            Listing::Search(&body),
+            None,
+            "rows",
+            true,
+        )?;
+        Ok(rows
+            .iter()
+            .map(|row| (str_of(&row["case_id"]), scores_of(row)))
+            .collect())
+    }
+
     /// The session, or None when CES has no such Trajectory (`session_or_none`).
     pub fn session_or_none(
         &self,
@@ -634,7 +699,7 @@ pub fn turn_targets(turn_rows: &ByTrajectory) -> Vec<(String, Value, Vec<Value>)
         .collect()
 }
 
-fn truthy(value: &Value) -> bool {
+pub fn truthy(value: &Value) -> bool {
     match value {
         Value::Null => false,
         Value::Bool(b) => *b,

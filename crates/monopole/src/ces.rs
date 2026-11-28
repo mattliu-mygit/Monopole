@@ -178,3 +178,13 @@ pub fn with_ces<T>(work: impl Fn(&Connection) -> Result<T>) -> Result<T> {
         }
     }
 }
+
+/// Runs `work` with a CES connection whose catalog was just set up, as Python sets it up on
+/// every call: for the commands that write Scores, where a kept catalog that went stale would
+/// fail each write instead of failing the read that retries.
+pub fn with_fresh_ces<T>(work: impl FnOnce(&Connection) -> Result<T>) -> Result<T> {
+    let connection = connect(&deterministic(), true)?;
+    let found = work(&connection);
+    connection.save_names();
+    found
+}

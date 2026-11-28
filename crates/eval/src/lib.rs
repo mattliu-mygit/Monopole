@@ -4,5 +4,6 @@
 pub mod patterns;
 pub mod queries;
 pub mod render;
+pub mod scorers;
 pub mod stats;
 pub mod tokens;
