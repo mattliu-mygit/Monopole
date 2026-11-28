@@ -5,7 +5,6 @@
 
 mod common;
 
-use std::os::unix::fs::PermissionsExt;
 use std::process::Child;
 use std::time::{Duration, Instant};
 
@@ -21,29 +20,38 @@ struct World {
     plugin: Plugin,
     fake: Fake,
     inference: Inference,
-    reflection: String,
+    registry: String,
+    runtime: String,
 }
 
 impl World {
-    /// The reflection command records its run ID, and on SIGTERM records that too.
     fn new() -> World {
         let plugin = Plugin::bare();
-        let script = plugin.folder.path().join("reflect");
-        let log = plugin.folder.path().join("reflection.log");
+        let files = plugin.folder.path().join("files");
+        std::fs::create_dir_all(&files).unwrap();
+        std::fs::write(files.join("CLAUDE.md"), "Be careful.\n").unwrap();
         std::fs::write(
-            &script,
-            format!(
-                "#!/bin/bash\necho \"started $1\" >> {0}\ntrap 'echo terminated >> {0}; exit 0' TERM\nwhile true; do sleep 0.05; done\n",
-                log.display()
-            ),
+            files.join("targets.json"),
+            r#"{"schema_version": "1", "targets": [{"kind": "file", "id": "claude", "path": "CLAUDE.md"}]}"#,
         )
         .unwrap();
-        std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+        std::fs::write(
+            files.join("runtime.json"),
+            json!({
+                "workspace_root": files, "image": format!("img@sha256:{}", "a".repeat(64)),
+                "image_digest": format!("sha256:{}", "a".repeat(64)), "timeout_seconds": 60,
+                "network_enabled": false,
+                "environment_overrides": {"HOME": "/root", "PWD": "/workspace"},
+            })
+            .to_string(),
+        )
+        .unwrap();
         World {
             plugin,
             fake: Fake::start(serde_json::from_str(DATASET).unwrap()),
             inference: Inference::start(None),
-            reflection: script.display().to_string(),
+            registry: files.join("targets.json").display().to_string(),
+            runtime: files.join("runtime.json").display().to_string(),
         }
     }
 
@@ -54,13 +62,9 @@ impl World {
             ("WEAVE_AGENT_SIGNALS_CES_DATASET_ID", "ds-fake"),
             ("WANDB_API_KEY", "fake-key"),
             ("MONOPOLE_TEST_INFERENCE_BASE", &self.inference.url),
-            ("MONOPOLE_REFLECTION_COMMAND", &self.reflection),
+            ("TARGET_REGISTRY", &self.registry),
+            ("SMOLMACHINES_RUNTIME", &self.runtime),
         ]
-    }
-
-    fn reflection_log(&self) -> String {
-        std::fs::read_to_string(self.plugin.folder.path().join("reflection.log"))
-            .unwrap_or_default()
     }
 
     fn setup(&self, sessions: &[&str], auto_run: bool) -> Value {
@@ -146,7 +150,7 @@ fn stop(mut child: Child) {
 }
 
 #[test]
-fn a_new_run_is_scored_judged_and_handed_to_reflection_by_the_daemon() {
+fn a_new_run_is_scored_judged_and_reflected_by_the_daemon() {
     let world = World::new();
     let run_id = world.create(&["01a3-traj-00"], true);
     assert_eq!(world.status(&run_id), "scoring");
@@ -157,50 +161,69 @@ fn a_new_run_is_scored_judged_and_handed_to_reflection_by_the_daemon() {
     );
 
     let daemon = world.daemon();
-    world.wait_for("reflection to start", || {
-        world
-            .reflection_log()
-            .contains(&format!("started {run_id}"))
+    world.wait_for("the run to complete", || {
+        world.status(&run_id) != "scoring"
+            && world.status(&run_id) != "judging"
+            && world.status(&run_id) != "reflecting"
     });
-    assert_eq!(world.status(&run_id), "reflecting");
-    assert_eq!(world.column(&run_id, "scoring_succeeded"), json!(1));
-    assert_eq!(world.column(&run_id, "judging_succeeded"), json!(1));
+    assert_eq!(
+        world.status(&run_id),
+        "complete",
+        "{}",
+        world.column(&run_id, "error")
+    );
+    for stage in ["scoring", "judging", "reflecting"] {
+        assert_eq!(
+            world.column(&run_id, &format!("{stage}_succeeded")),
+            json!(1)
+        );
+    }
     let judged: Value =
         serde_json::from_str(world.column(&run_id, "judging_result").as_str().unwrap()).unwrap();
     assert_eq!(judged["coverage_complete"], true);
+    // The proposal scored no better than A, so A stays, with no challenge and no review.
+    let reflected: Value =
+        serde_json::from_str(world.column(&run_id, "reflecting_result").as_str().unwrap()).unwrap();
+    assert_eq!(reflected["baseline_won"], true);
+    assert_eq!(reflected["recommended_candidate_id"], Value::Null);
+    assert_eq!(reflected["attempts"][0]["status"], "succeeded");
+    assert_eq!(world.column(&run_id, "reflection_review"), Value::Null);
+    let input: Value =
+        serde_json::from_str(world.column(&run_id, "reflection_input").as_str().unwrap()).unwrap();
+    assert_eq!(input["baseline"]["targets"][0]["content"], "Be careful.\n");
+    assert!(!input["feedback"].as_array().unwrap().is_empty());
+    let progress: Value = serde_json::from_str(
+        world
+            .column(&run_id, "reflecting_progress")
+            .as_str()
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(progress["phase"], "reflection_complete");
+    assert_eq!(
+        (progress["attempted"].clone(), progress["scored"].clone()),
+        (json!(1), json!(1))
+    );
     assert!(world.plugin.state().join("runs-changed").exists());
-
-    // Cancel reaches the reflection process as SIGTERM within a poll or two.
-    let cancelled = world
-        .plugin
-        .run_with(&["cancel", "--item", &run_id], &world.env());
-    assert_eq!(cancelled.json()["status"], "cancelled");
-    let asked = Instant::now();
-    world.wait_for("the reflection process to be stopped", || {
-        world.reflection_log().contains("terminated")
-    });
-    assert!(asked.elapsed() < Duration::from_secs(2));
     stop(daemon);
 }
 
 #[test]
-fn stopping_the_daemon_mid_reflection_leaves_the_run_for_recovery() {
-    let world = World::new();
+fn reflection_without_a_registry_or_runtime_fails_the_run_with_how_to_fix_it() {
+    let mut world = World::new();
+    world.registry = String::new();
     let run_id = world.create(&["01a3-traj-00"], true);
     let daemon = world.daemon();
-    world.wait_for("reflection to start", || {
-        world
-            .reflection_log()
-            .contains(&format!("started {run_id}"))
-    });
-    stop(daemon);
-    assert!(world.reflection_log().contains("terminated"));
-    assert_eq!(
-        world.status(&run_id),
-        "reflecting",
-        "not failed by the shutdown"
+    world.wait_for("the run to fail", || world.status(&run_id) == "failed");
+    let error = world.column(&run_id, "error");
+    assert!(
+        error
+            .as_str()
+            .unwrap()
+            .starts_with("Reflection needs a target registry and a sandbox runtime"),
+        "{error}"
     );
-    assert_eq!(world.column(&run_id, "error"), Value::Null);
+    stop(daemon);
 }
 
 #[test]

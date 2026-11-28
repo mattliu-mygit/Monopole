@@ -17,6 +17,10 @@ fn allowed(text: &str, name: &str) -> Vec<Value> {
 
 fn answer(phase: &str, user: &str) -> Value {
     match phase {
+        // Reflection: one proposal for CLAUDE.md, scored no better than the baseline.
+        "reflection_proposal" => json!({"schema_version": 3, "changes": [
+            {"action": "update", "locator": "file:claude", "content": "Run the tests first.\n"}]}),
+        "reflection_bundle_evaluation" => json!({"score": 0.4, "rationale": "No measurable gain."}),
         "chunk_digest" => {
             json!({"text": format!("The agent worked on {} characters.", user.len())})
         }

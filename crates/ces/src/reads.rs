@@ -245,6 +245,20 @@ impl Reads<'_> {
         Ok(records)
     }
 
+    /// The Scores on these sessions and their turns, as feedback-shaped records
+    /// (`cohort_scores`): every turn Scorer's value and details on each session's turn rows,
+    /// then each session Trajectory's Scores.
+    pub fn cohort_scores(&self, session_ids: &[String]) -> Result<Vec<Value>, CesError> {
+        let columns = json!({
+            "input": RECORD_INPUT,
+            "score": turn_scorer_columns(self.catalog, |_| true),
+        });
+        let turn_rows = self.session_turn_rows(session_ids, Some(&columns))?;
+        let mut targets = turn_targets(&turn_rows);
+        targets.extend(self.session_targets(session_ids, false)?);
+        self.score_records(&targets)
+    }
+
     /// The Scores already-read turn rows carry, as records (`turn_row_scores`).
     pub fn turn_row_scores(&self, turn_rows: &ByTrajectory) -> Result<Vec<Value>, CesError> {
         self.score_records(&turn_targets(turn_rows))

@@ -6,6 +6,7 @@ pub mod engine;
 pub mod gepa;
 pub mod proposals;
 pub mod pyjson;
+pub mod stage;
 
 #[cfg(test)]
 mod golden {

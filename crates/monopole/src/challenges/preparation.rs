@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use regex::Regex;
 
-use super::contracts::{AuthoredTask, SetupMode, TaskMaterial, validate_public_git_url};
+use super::contracts::{AuthoredTask, TaskMaterial, validate_public_git_url};
 use super::process::{excerpt, run};
 use super::workspace::{WorkspaceFile, WorkspaceSnapshot, capture_workspace};
 
@@ -143,20 +143,6 @@ pub fn prepare_task_context(
     WorkspaceSnapshot::new(files.into_values().collect())
 }
 
-/// `prepare_task_workspace`: the one workspace both arms fork from: the seed when agents
-/// bootstrap the material themselves, else the seed with the materials.
-pub fn prepare_task_workspace(
-    seed: &WorkspaceSnapshot,
-    setup_mode: SetupMode,
-    materials: &[TaskMaterial],
-    fetch: Fetcher,
-) -> Result<WorkspaceSnapshot> {
-    match setup_mode {
-        SetupMode::AgentBootstrap => Ok(seed.clone()),
-        SetupMode::PreparedWorkspace => prepare_task_context(seed, materials, fetch),
-    }
-}
-
 /// `validate_task_workspace`: the files the task requires exist in the workspace, and, when
 /// the sandbox image declares its executables, the task requires only those. The error is a
 /// preflight failure (`TaskPreflightError`).
@@ -219,14 +205,9 @@ mod tests {
     #[test]
     fn agent_bootstrap_keeps_the_seed_and_does_not_fetch() {
         let fetch = |_: &TaskMaterial| -> Result<WorkspaceSnapshot> { panic!("fetched") };
-        let found = prepare_task_workspace(
-            &seed(),
-            SetupMode::AgentBootstrap,
-            &[material("task")],
-            &fetch,
-        )
-        .unwrap();
-        assert_eq!(found, seed());
+        // Agent-bootstrap arms fork from the seed itself (runtime::run), and no material means
+        // no fetch.
+        assert_eq!(prepare_task_context(&seed(), &[], &fetch).unwrap(), seed());
     }
 
     #[test]
@@ -236,13 +217,9 @@ mod tests {
             calls.lock().unwrap().push(m.destination.clone());
             WorkspaceSnapshot::new(vec![file("src/parser.py", "code\n")])
         };
-        let found = prepare_task_workspace(
-            &seed(),
-            SetupMode::PreparedWorkspace,
-            &[material("task"), material("other/lib")],
-            &fetch,
-        )
-        .unwrap();
+        let found =
+            prepare_task_context(&seed(), &[material("task"), material("other/lib")], &fetch)
+                .unwrap();
         assert_eq!(
             found.paths(),
             ["README.md", "other/lib/src/parser.py", "task/src/parser.py"]

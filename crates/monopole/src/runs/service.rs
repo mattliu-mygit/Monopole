@@ -1,7 +1,6 @@
 //! Running one claimed stage to its end (`RunService.execute_stage`), and resolving the active
 //! runs an earlier daemon left (`recover_interrupted_runs`) without repeating paid work.
 
-use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 
 use serde_json::Value;
@@ -10,40 +9,6 @@ use super::config::PIPELINE_VERSION;
 use super::stage::{Context, StageError};
 use super::store::{Run, Store, StoreError};
 use super::{judging, scoring};
-
-/// How the reflection stage runs while it is still Python: a command given the run ID.
-pub struct Reflection {
-    pub command: Vec<String>,
-}
-
-impl Reflection {
-    /// TEMPORARY until reflection is ported: `<checkout>/bin/monopole run-reflection --item`,
-    /// which runs the Python reflection stage; MONOPOLE_REFLECTION_COMMAND (tests) replaces the
-    /// command.
-    pub fn from_env() -> Reflection {
-        if let Ok(command) = std::env::var("MONOPOLE_REFLECTION_COMMAND")
-            && !command.is_empty()
-        {
-            return Reflection {
-                command: command.split_whitespace().map(str::to_string).collect(),
-            };
-        }
-        let root = std::env::current_exe()
-            .ok()
-            .and_then(|exe| Some(exe.parent()?.parent()?.to_path_buf()))
-            .unwrap_or_else(|| PathBuf::from("."));
-        Reflection {
-            command: vec![
-                root.join("bin")
-                    .join("monopole")
-                    .to_string_lossy()
-                    .into_owned(),
-                "run-reflection".into(),
-                "--item".into(),
-            ],
-        }
-    }
-}
 
 fn configuration_error(run: &Run) -> Option<String> {
     let config = run.effective_config.as_ref()?;
@@ -171,15 +136,8 @@ pub fn recover(store: &Store, run: &Run) -> Result<Recovered, StoreError> {
 
 /// Runs the stage `stage` of the claimed run `run_id` to its end, then finalizes it (advancing
 /// when the run continues automatically, or always after reflection) or fails it. A cancel ends
-/// it quietly. Reflection runs `reflection` and finalizes itself.
-pub fn execute_stage(
-    store: &Store,
-    run_id: &str,
-    stage: &'static str,
-    cancel: &AtomicBool,
-    reflection: &Reflection,
-    on_child: &dyn Fn(Option<u32>),
-) {
+/// it quietly.
+pub fn execute_stage(store: &Store, run_id: &str, stage: &'static str, cancel: &AtomicBool) {
     let run = match store.get(run_id) {
         Ok(Some(run)) => run,
         Ok(None) => return,
@@ -202,10 +160,6 @@ pub fn execute_stage(
         fail_active(store, run_id, stage, &error);
         return;
     }
-    if stage == "reflecting" {
-        run_reflection(store, run_id, reflection, cancel, on_child);
-        return;
-    }
     let config = run.effective_config.clone().unwrap_or_default();
     let context = Context {
         store,
@@ -217,6 +171,7 @@ pub fn execute_stage(
         let reads = connection.reads();
         Ok(match stage {
             "scoring" => scoring::run(&context, &reads, config["force"].as_bool().unwrap_or(false)),
+            "reflecting" => reflect(&context, &config, &reads),
             _ => {
                 let (entity, project) = crate::ces::inference_project();
                 let make = |judge: &Value| {
@@ -233,7 +188,7 @@ pub fn execute_stage(
     .unwrap_or_else(|failure| Err(StageError::Failed(failure_text(&failure))));
     match outcome {
         Ok(()) => {
-            let advance = run.auto_run;
+            let advance = stage == "reflecting" || run.auto_run;
             if let Err(error) = store.finalize_stage_success(run_id, stage, advance) {
                 fail_active(store, run_id, stage, &error.to_string());
             }
@@ -261,69 +216,82 @@ fn failure_text(failure: &crate::failure::Failure) -> String {
     }
 }
 
-/// TEMPORARY until reflection is ported: the Python reflection stage in its own process,
-/// which writes the run's progress, result, review, and status itself. A cancel reaches it as
-/// SIGTERM (see the daemon). A process that ends with the run still reflecting and unfinalized
-/// fails the run with its last stderr line, unless the daemon stopped it (`cancel` set by a
-/// cancel or a daemon shutdown): a shutdown leaves the run to the next daemon's recovery.
-fn run_reflection(
-    store: &Store,
-    run_id: &str,
-    reflection: &Reflection,
-    cancel: &AtomicBool,
-    on_child: &dyn Fn(Option<u32>),
-) {
-    use std::os::unix::process::CommandExt;
-    let Some((program, args)) = reflection.command.split_first() else {
-        fail_active(store, run_id, "reflecting", "no reflection command");
-        return;
+fn judge_client(
+    judge: &Value,
+) -> Result<Box<dyn monopole_eval::judges::review::ChatClient>, String> {
+    let (entity, project) = crate::ces::inference_project();
+    crate::judge::make_client(judge, &entity, &project).map_err(|f| failure_text(&f))
+}
+
+/// The reflection stage over the settings' target registry and sandbox runtime, CES for the
+/// cohort's feedback, and the Smol sandbox for the paired challenge.
+fn reflect(
+    context: &Context,
+    config: &Value,
+    reads: &monopole_ces::reads::Reads,
+) -> Result<(), StageError> {
+    use crate::challenges::{ces_record, environment, preparation, runtime, smol};
+    let setting = |name: &str| std::env::var(name).ok().filter(|v| !v.is_empty());
+    let (Some(registry), Some(sandbox)) =
+        (setting("TARGET_REGISTRY"), setting("SMOLMACHINES_RUNTIME"))
+    else {
+        return Err(StageError::Failed(
+            "Reflection needs a target registry and a sandbox runtime; set them in Monopole's \
+             settings in Prompting Time"
+                .into(),
+        ));
     };
-    let child = std::process::Command::new(program)
-        .args(args)
-        .arg(run_id)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::piped())
-        .process_group(0)
-        .spawn();
-    let mut child = match child {
-        Ok(child) => child,
-        Err(error) => {
-            fail_active(
-                store,
-                run_id,
-                "reflecting",
-                &format!("Reflection could not start: {error}"),
-            );
-            return;
-        }
-    };
-    on_child(Some(child.id()));
-    let mut stderr = String::new();
-    if let Some(mut pipe) = child.stderr.take() {
-        use std::io::Read;
-        let _ = pipe.read_to_string(&mut stderr);
-    }
-    let status = child.wait();
-    on_child(None);
-    eprint!("{stderr}");
-    if cancel.load(std::sync::atomic::Ordering::SeqCst) {
-        return;
-    }
-    let still_open = matches!(store.get(run_id), Ok(Some(run)) if run.status == "reflecting" && !run.succeeded[2]);
-    if still_open {
-        let last = stderr
-            .lines()
-            .rev()
-            .find(|l| !l.trim().is_empty())
-            .unwrap_or("")
-            .trim()
-            .to_string();
-        let message = if last.is_empty() {
-            format!("Reflection ended without finishing ({status:?})")
-        } else {
-            last
+    let registry = crate::targets::Registry::load(&registry).map_err(StageError::Failed)?;
+    let sandbox = runtime::load(&sandbox).map_err(StageError::Failed)?;
+    let runner = smol::SmolRunner::cli(Some(sandbox.memory_mib));
+    let host_env: std::collections::BTreeMap<String, String> = std::env::vars().collect();
+    let home = crate::state::home();
+    let feedback = |sessions: &[String]| reads.cohort_scores(sessions).map_err(|e| e.to_string());
+    let challenge = |call: &super::reflection::stage::ChallengeCall| {
+        let resolve = |locator: &str| {
+            call.registry
+                .resolve_locator(locator, false)
+                .map_err(|e| match e {
+                    crate::targets::LocatorError::Key(l) => format!("unknown target locator: {l}"),
+                    crate::targets::LocatorError::Value(l) => l,
+                })
         };
-        fail_active(store, run_id, "reflecting", &message);
-    }
+        let sink = ces_record::CesSink {
+            reads: monopole_ces::reads::Reads { ..*reads },
+        };
+        runtime::run(
+            &runtime::Platform {
+                runtime: &sandbox,
+                runner: &runner,
+                version_reader: &environment::read_version,
+                fetch: &preparation::fetch_repository,
+                resolve_revision: &preparation::resolve_repository_head,
+                host_env: &host_env,
+                host_home: &home,
+                sink: Some(&sink),
+            },
+            &runtime::Request {
+                baseline: call.baseline,
+                candidate_id: call.candidate_id,
+                candidate: call.candidate,
+                coaching_text: call.coaching_text,
+                config: call.config,
+                cohort: call.cohort,
+                resolve: &resolve,
+                author_client: call.author_client,
+                judge_clients: call.judge_clients,
+                cancelled: call.cancelled,
+            },
+        )
+    };
+    super::reflection::stage::run(
+        context,
+        config,
+        &super::reflection::stage::Deps {
+            registry: &registry,
+            feedback: &feedback,
+            make_client: &judge_client,
+            challenge: &challenge,
+        },
+    )
 }

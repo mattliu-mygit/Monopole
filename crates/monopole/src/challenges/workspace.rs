@@ -110,11 +110,13 @@ impl WorkspaceSnapshot {
         self.files.iter().map(|f| f.path.as_str()).collect()
     }
 
+    #[cfg(test)]
     pub fn file(&self, path: &str) -> Option<&WorkspaceFile> {
         let path = relative_path(path).ok()?;
         self.files.iter().find(|f| f.path == path)
     }
 
+    #[cfg(test)]
     pub fn read_text(&self, path: &str) -> Option<String> {
         String::from_utf8(self.file(path)?.content.clone()).ok()
     }

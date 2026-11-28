@@ -95,6 +95,7 @@ pub trait Contract: Serialize + DeserializeOwned + Sized {
     fn seal(self) -> Result<Self>;
 
     /// A stored contract: closed (unknown fields refused), its rules and ID checked.
+    #[cfg(test)]
     fn from_value(value: &Value) -> Result<Self> {
         let parsed: Self = serde_json::from_value(value.clone()).map_err(|e| e.to_string())?;
         parsed.seal()
@@ -138,13 +139,6 @@ impl Arm {
         match self {
             Arm::Baseline => "baseline",
             Arm::Candidate => "candidate",
-        }
-    }
-
-    pub fn other(self) -> Arm {
-        match self {
-            Arm::Baseline => Arm::Candidate,
-            Arm::Candidate => Arm::Baseline,
         }
     }
 }
@@ -337,6 +331,7 @@ pub struct TaskMaterial {
 }
 
 impl TaskMaterial {
+    #[cfg(test)]
     pub fn new(url: &str, revision: &str, destination: &str) -> Result<TaskMaterial> {
         TaskMaterial {
             kind: git_repository(),

@@ -2,7 +2,6 @@
 //! an evaluator model authors one fresh task from the evaluation digest, both the baseline A
 //! and B run it in identical Smol sandboxes, and a blinded judge panel decides. Only a complete
 //! challenge that B wins recommends B.
-#![allow(dead_code)]
 
 pub mod contracts;
 pub mod environment;

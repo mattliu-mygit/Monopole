@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from collections.abc import Callable
 from datetime import datetime, timezone
@@ -244,99 +243,6 @@ def run_tool(args: argparse.Namespace, settings: dict[str, Any]) -> None:
         _print_json(tools.run(action, recorded, command))
 
 
-def run_reflection(run_id: str) -> int:
-    """TEMPORARY until reflection is ported to Rust: runs the reflection stage of a run the Rust
-    daemon claimed, in this process, which the daemon starts in its own process group. The stage
-    writes the run's progress, result, review, and status itself, as the Python server's executor
-    did. SIGTERM, the daemon's cancel, sets the stage's cancel event."""
-
-    import signal
-    from pathlib import Path as _Path
-
-    from weave_agent_signals import ces_commands
-    from weave_agent_signals.catalogs import build_model_catalog, build_rubric_catalog
-    from weave_agent_signals.ces_client import CesClient, CesSession, ces_http
-    from weave_agent_signals.judges.inference import chat_client as _chat_client
-    from weave_agent_signals.patterns import coaching_digest
-    from weave_agent_signals.runs.challenges.runtime import (
-        create_challenge_runner,
-        load_sandbox_runtime,
-    )
-    from weave_agent_signals.runs.promotion import TargetPromoter
-    from weave_agent_signals.runs.service import RunService
-    from weave_agent_signals.runs.stages.reflection import (
-        ReflectionDependencies,
-        run_reflection_stage,
-    )
-    from weave_agent_signals.runs.store import RunStatus
-    from weave_agent_signals.runs.targets import load_target_registry
-
-    registry = os.environ.get("TARGET_REGISTRY")
-    runtime = os.environ.get("SMOLMACHINES_RUNTIME")
-    if not registry or not runtime:
-        raise ConfigurationError(
-            "Reflection needs a target registry and a sandbox runtime; set them in Monopole's "
-            "settings in Prompting Time"
-        )
-    entity, project = ces_commands.inference_project(
-        os.environ.get("WANDB_ENTITY"), os.environ.get("WANDB_PROJECT")
-    )
-    catalogs: dict = {}
-
-    def ces_factory() -> CesSession:
-        settings = ces_commands.ces_settings()
-        client = CesClient(settings[0], settings[1], http=ces_http(settings[0]))
-        if settings not in catalogs:
-            catalogs[settings] = client.ensure_catalog(settings[2])
-        return CesSession(client, catalogs[settings])
-
-    def model_client(descriptor):
-        return _chat_client(descriptor.provider, entity=entity, project=project)
-
-    registry_path = _Path(registry).expanduser()
-    dependencies = ReflectionDependencies(
-        store=RunStore(run_db_path()),
-        ces_factory=ces_factory,
-        adapter_factory=lambda: TargetPromoter(load_target_registry(registry_path)),
-        writer_client_factory=model_client,
-        evaluator_client_factory=model_client,
-        coaching_digest=coaching_digest,
-        challenge_runner=create_challenge_runner(
-            load_sandbox_runtime(_Path(runtime).expanduser()), ces_factory=ces_factory
-        ),
-    )
-
-    class _Inline:
-        def submit(self, fn, *args):
-            fn(*args)
-
-    def unused_stage(*_args):
-        raise RuntimeError("the Rust daemon runs scoring and judging")
-
-    service = RunService(
-        store=dependencies.store,
-        build_model_catalog=build_model_catalog,
-        build_rubric_catalog=build_rubric_catalog,
-        discover_cohort=unused_stage,
-        scoring_stage=unused_stage,
-        judging_stage=unused_stage,
-        reflection_stage=lambda run, config, cancel: run_reflection_stage(
-            run, config, cancel, dependencies=dependencies
-        ),
-        executor=_Inline(),
-    )
-
-    def cancel(_signum, _frame):
-        # RunService keeps each running stage's cancel event here.
-        event = service._cancel_events.get(run_id)
-        if event is not None:
-            event.set()
-
-    signal.signal(signal.SIGTERM, cancel)
-    service.execute_stage(run_id, RunStatus.REFLECTING)
-    return 0
-
-
 def add_parser(subs: argparse._SubParsersAction) -> None:
     # Prompting Time blocks only the full --print and --expect spellings, so no plugin parser
     # may accept an abbreviation such as --exp or --pri.
@@ -355,10 +261,6 @@ def add_parser(subs: argparse._SubParsersAction) -> None:
     remove = actions.add_parser("delete", help="Delete runs after Prompting Time's confirmation")
     remove.add_argument("--item", required=True, action="append", metavar="RUN_ID")
     add_confirm_flags(remove)
-    reflect = actions.add_parser(
-        "run-reflection", help="Run a claimed run's reflection stage (the Rust daemon runs this)"
-    )
-    reflect.add_argument("--item", required=True, metavar="RUN_ID")
     actions.add_parser("providers", help="The last provider sign-in check and sign-in")
     actions.add_parser("check-providers", help="Check every provider's sign-in now")
     login = actions.add_parser("sign-in", help="Run a provider CLI's login command")
@@ -439,8 +341,6 @@ def _run(args: argparse.Namespace) -> int:
     elif action == "delete":
         run_ids = distinct_items(args.item)
         delete(run_db_path(), run_ids, print_only=args.print_only, expect=args.expect)
-    elif action == "run-reflection":
-        return run_reflection(args.item)
     elif action == "providers":
         _print_json({**providers.last_check(), "sign_in": signin.current()})
     elif action == "check-providers":

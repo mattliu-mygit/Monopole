@@ -143,6 +143,7 @@ pub struct Run {
     pub reflection_review: Option<Value>,
     pub reflection_review_revision: i64,
     pub stage_claim: Option<String>,
+    pub reflection_input: Option<Value>,
 }
 
 pub fn stage_index(stage: &str) -> Option<usize> {
@@ -230,6 +231,7 @@ fn row_to_run(row: &rusqlite::Row) -> rusqlite::Result<Run> {
         reflection_review: parse(text("reflection_review")?),
         reflection_review_revision: row.get("reflection_review_revision")?,
         stage_claim: text("stage_claim")?,
+        reflection_input: parse(text("reflection_input")?),
     })
 }
 
@@ -661,12 +663,51 @@ impl Store {
                 run.status
             ));
         }
+        if field == "reflecting_result" && run.reflection_review.is_some() {
+            return conflict(format!(
+                "Reflection review conflict for {run_id}: reflection evidence is immutable after review initialization"
+            ));
+        }
         let changed = connection.execute(
             &format!("UPDATE runs SET {field} = ? WHERE run_id = ? AND status = ?"),
             params![encoded, run_id, stage],
         )?;
         if changed != 1 {
             return conflict(format!("Run {run_id} changed while writing {field}"));
+        }
+        Self::row(&connection, run_id)
+    }
+
+    /// Pins the reflection input of a reflecting run once (`pin_reflection_input`): an equal
+    /// pinned input returns the run, a different one is a conflict.
+    pub fn pin_reflection_input(&self, run_id: &str, input: &Value) -> StoreResult<Run> {
+        if !input.is_object() {
+            return invalid("reflection input must be a mapping");
+        }
+        let encoded = dumps(input, &SORTED);
+        let connection = self.lock();
+        let run = Self::row(&connection, run_id)?;
+        if run.status != "reflecting" {
+            return conflict(format!(
+                "Run {run_id} can only pin reflection input while reflecting; current status is {}",
+                run.status
+            ));
+        }
+        if let Some(current) = &run.reflection_input {
+            if same_value(current, input) {
+                return Ok(run);
+            }
+            return conflict(format!("Run {run_id} reflection input is already pinned"));
+        }
+        let changed = connection.execute(
+            "UPDATE runs SET reflection_input = ? \
+             WHERE run_id = ? AND status = 'reflecting' AND reflection_input IS NULL",
+            params![encoded, run_id],
+        )?;
+        if changed != 1 {
+            return conflict(format!(
+                "Run {run_id} changed while pinning reflection input"
+            ));
         }
         Self::row(&connection, run_id)
     }

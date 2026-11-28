@@ -536,12 +536,211 @@ fn behavioral_examples(records: &[&Value]) -> Ordered<Vec<Example>> {
     by_rubric
 }
 
+/// `_evaluation_context_identity`: a complete session judgment's readable configuration.
+fn context_identity(record: &Value) -> Option<String> {
+    if !is_complete_judgment(record) {
+        return None;
+    }
+    let d = details(record);
+    let text = |value: &Value, threshold: bool| -> String {
+        match value {
+            Value::Null => "none".into(),
+            Value::Number(n) if threshold || n.is_f64() => {
+                let f = n.as_f64().unwrap_or(0.0);
+                py_g(f)
+            }
+            Value::String(s) => s.clone(),
+            other => py_str(other),
+        }
+    };
+    let judges = match &d["requested_judge_models"] {
+        Value::Array(list) => list
+            .iter()
+            .map(|m| text(m, false))
+            .collect::<Vec<_>>()
+            .join(" → "),
+        other => text(other, false),
+    };
+    Some(format!(
+        "rubric {}, threshold {}; panel {}; judges {judges}",
+        text(&d["rubric_version"], false),
+        text(&d["rubric_threshold"], true),
+        text(&d["panel_contract_version"], false),
+    ))
+}
+
+/// Python's `f"{value:g}"`.
+fn py_g(value: f64) -> String {
+    if value == 0.0 {
+        return "0".into();
+    }
+    let exponent = value.abs().log10().floor() as i32;
+    if (-4..6).contains(&exponent) {
+        let decimals = (5 - exponent).max(0) as usize;
+        let text = format!("{value:.decimals$}");
+        let text = if text.contains('.') {
+            text.trim_end_matches('0').trim_end_matches('.').to_string()
+        } else {
+            text
+        };
+        return text;
+    }
+    let text = format!("{value:.5e}");
+    let (mantissa, exp) = text.split_once('e').unwrap();
+    let mantissa = if mantissa.contains('.') {
+        mantissa.trim_end_matches('0').trim_end_matches('.')
+    } else {
+        mantissa
+    };
+    let exp: i32 = exp.parse().unwrap();
+    format!(
+        "{mantissa}e{}{:02}",
+        if exp < 0 { '-' } else { '+' },
+        exp.abs()
+    )
+}
+
+/// `_analytics_scorer`: the Scorer, with a judgment's configuration identity.
+fn analytics_scorer(record: &Value) -> Option<String> {
+    if !eligible(record) {
+        return None;
+    }
+    let scorer = scorer_of(record)?;
+    Some(match context_identity(record) {
+        Some(context) => format!("{scorer} [{context}]"),
+        None => scorer.to_string(),
+    })
+}
+
+/// `aggregate_scores`: each analytics Scorer's summary from raw ratings, with tag counts.
+fn aggregate_scores(records: &[&Value]) -> Ordered<ScoreSummary> {
+    let mut by_scorer: Ordered<(Vec<f64>, Ordered<i64>)> = Ordered::default();
+    for record in records.iter().filter(|r| eligible(r)) {
+        let (Some(scorer), Some(value)) = (analytics_scorer(record), rating(record)) else {
+            continue;
+        };
+        let (ratings, counts) = by_scorer.entry_or(&scorer, || (Vec::new(), Ordered::default()));
+        ratings.push(value);
+        for tag in tags(record) {
+            *counts.entry_or(&tag, || 0) += 1;
+        }
+    }
+    Ordered(
+        by_scorer
+            .0
+            .into_iter()
+            .filter(|(_, (ratings, _))| !ratings.is_empty())
+            .map(|(scorer, (ratings, counts))| {
+                let found = summary(&scorer, &ratings_stat(&ratings, None), counts);
+                (scorer, found)
+            })
+            .collect(),
+    )
+}
+
+/// `ab_leaderboard`: summaries per `config_version`, configs in name order.
+fn ab_leaderboard(records: &[&Value]) -> Vec<ABResult> {
+    let mut by_config: Ordered<Vec<&Value>> = Ordered::default();
+    for record in records.iter().filter(|r| eligible(r)) {
+        let config = match &details(record)["config_version"] {
+            Value::String(s) if !s.is_empty() => s.clone(),
+            v if truthy(v) => py_str(v),
+            _ => "unknown".into(),
+        };
+        by_config.entry_or(&config, Vec::new).push(record);
+    }
+    by_config.0.sort_by(|a, b| a.0.cmp(&b.0));
+    by_config
+        .0
+        .into_iter()
+        .map(|(config, found)| {
+            let targets: std::collections::BTreeSet<String> = found
+                .iter()
+                .filter_map(|r| match &r["target_id"] {
+                    Value::Null => None,
+                    Value::String(s) if s.is_empty() => None,
+                    other => Some(other.to_string()),
+                })
+                .collect();
+            ABResult {
+                config_version: config,
+                evaluated_target_count: targets.len() as i64,
+                scores: aggregate_scores(&found),
+            }
+        })
+        .collect()
+}
+
+/// `day_stats`: each analytics Scorer's Stat per UTC day the agent ran.
+fn day_stats(records: &[&Value]) -> Ordered<Vec<(Day, Stat)>> {
+    let binary: Vec<String> = monopole_ces::catalog::deterministic()
+        .into_iter()
+        .filter(|spec| spec.binary)
+        .map(|spec| spec.name)
+        .collect();
+    let mut ratings: Ordered<Vec<(Day, Vec<f64>)>> = Ordered::default();
+    for record in records.iter().filter(|r| eligible(r)) {
+        let (Some(scorer), Some(value)) = (analytics_scorer(record), rating(record)) else {
+            continue;
+        };
+        let Some(time) = run_time(record).as_str().and_then(DateTime::parse) else {
+            continue;
+        };
+        let day = time.micros.div_euclid(86_400_000_000);
+        let days = ratings.entry_or(&scorer, Vec::new);
+        match days.iter_mut().find(|(d, _)| *d == day) {
+            Some((_, found)) => found.push(value),
+            None => days.push((day, vec![value])),
+        }
+    }
+    Ordered(
+        ratings
+            .0
+            .into_iter()
+            .map(|(scorer, days)| {
+                let is_binary = binary.contains(&scorer);
+                let stats = days
+                    .into_iter()
+                    .map(|(day, found)| (day, ratings_stat(&found, Some(is_binary))))
+                    .collect();
+                (scorer, stats)
+            })
+            .collect(),
+    )
+}
+
 /// The coaching digest from query stats and the newest Score records (`coaching_digest` with
 /// stats).
 pub fn coaching_digest(records: &[Value], stats: &ConfigStats) -> String {
     let representative: Vec<&Value> = records.iter().filter(|r| eligible(r)).collect();
     let owned: Vec<Value> = representative.iter().map(|r| (*r).clone()).collect();
-    let mut summaries = stat_summaries(stats, &owned).0;
+    let summaries = stat_summaries(stats, &owned).0;
+    render_digest(
+        &representative,
+        summaries,
+        trends(stats),
+        short_history(stats),
+        stat_leaderboard(stats),
+    )
+}
+
+/// The coaching digest from raw Score records alone (`coaching_digest` without stats), as
+/// reflection needs: every section must describe exactly the records it pinned.
+pub fn record_coaching_digest(records: &[Value]) -> String {
+    let representative: Vec<&Value> = records.iter().filter(|r| eligible(r)).collect();
+    let summaries = aggregate_scores(&representative).0;
+    let regressions = day_trends(&day_stats(&representative));
+    let ab = ab_leaderboard(&representative);
+    render_digest(&representative, summaries, regressions, Vec::new(), ab)
+}
+
+fn render_digest(
+    representative: &[&Value],
+    mut summaries: Vec<(String, ScoreSummary)>,
+    regressions: Vec<Trend>,
+    short: Vec<String>,
+    ab: Vec<ABResult>,
+) -> String {
     if summaries.is_empty() {
         return "No scores found.".into();
     }
@@ -579,7 +778,7 @@ pub fn coaching_digest(records: &[Value], stats: &ConfigStats) -> String {
             lines.push(format!("  Tags: {}", text.join(", ")));
         }
     }
-    let mut examples = behavioral_examples(&representative).0;
+    let mut examples = behavioral_examples(representative).0;
     if !examples.is_empty() {
         examples.sort_by(|a, b| a.0.cmp(&b.0));
         lines.extend(["".into(), "## Behavioral feedback".into(), "".into()]);
@@ -612,8 +811,6 @@ pub fn coaching_digest(records: &[Value], stats: &ConfigStats) -> String {
             }
         }
     }
-    let regressions = trends(stats);
-    let short = short_history(stats);
     if !regressions.is_empty() || !short.is_empty() {
         lines.extend(["".into(), "## Trends".into(), "".into()]);
         for r in &regressions {
@@ -632,7 +829,6 @@ pub fn coaching_digest(records: &[Value], stats: &ConfigStats) -> String {
             lines.push(format!("- **{scorer}**: {}", short_history_text()));
         }
     }
-    let ab = stat_leaderboard(stats);
     if ab.len() > 1 {
         lines.extend(["".into(), "## A/B Comparison".into(), "".into()]);
         for result in &ab {
@@ -937,4 +1133,23 @@ pub fn config_regressions(
         });
     }
     found
+}
+
+#[cfg(test)]
+mod digest_golden {
+    /// The Python-generated corpus (scripts/golden_digest.py): reflection's digest from raw
+    /// records, byte for byte.
+    #[test]
+    fn record_digest_matches_python() {
+        let cases: serde_json::Value =
+            serde_json::from_str(include_str!("../tests/fixtures/digest-golden.json")).unwrap();
+        for (index, case) in cases.as_array().unwrap().iter().enumerate() {
+            let records = case["records"].as_array().unwrap();
+            assert_eq!(
+                super::record_coaching_digest(records),
+                case["digest"].as_str().unwrap(),
+                "case {index}"
+            );
+        }
+    }
 }

@@ -11,7 +11,7 @@
 //!   is finalized, reflection resumes its review initialization, anything else fails, so no paid
 //!   call repeats.
 //! - A run cancelled in the database gets its stage's cancel token within one poll; the judge
-//!   clients stop, and the Python reflection process gets SIGTERM, then SIGKILL after 30 s.
+//!   clients stop at their next call boundary, and sandbox and CLI processes are stopped.
 //! - Every commit by anyone touches `<state>/runs-changed`, which Prompting Time watches.
 //! - SIGUSR1 (set-key) re-executes the daemon once no stage runs, so it reads saved keys and
 //!   settings again; SIGTERM, SIGINT, or SIGHUP cancel in-flight stages and exit.
@@ -19,20 +19,19 @@
 use std::collections::HashMap;
 use std::os::fd::AsRawFd;
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use rusqlite::Connection;
 
-use super::service::{self, Recovered, Reflection};
+use super::service::{self, Recovered};
 use super::store::Store;
 use crate::failure::{Failure, Result, configuration};
 
 const POLL: Duration = Duration::from_millis(250);
 const MAX_STAGES: usize = 3;
-const KILL_AFTER: Duration = Duration::from_secs(30);
 
 static STOP: AtomicBool = AtomicBool::new(false);
 static RESTART: AtomicBool = AtomicBool::new(false);
@@ -148,8 +147,6 @@ fn lock_database(db: &Path) -> Result<std::fs::File> {
 
 struct Flight {
     cancel: Arc<AtomicBool>,
-    child: Arc<Mutex<Option<u32>>>,
-    terminated_at: Option<Instant>,
     handle: JoinHandle<()>,
 }
 
@@ -159,15 +156,9 @@ fn new_instance() -> String {
     format!("{}-{}", std::process::id(), hex::encode(bytes))
 }
 
-fn signal_group(pid: u32, signal: libc::c_int) {
-    // SAFETY: signals the process group the reflection child leads.
-    unsafe { libc::kill(-(pid as i32), signal) };
-}
-
 struct Daemon {
     store: Arc<Store>,
     instance: String,
-    reflection: Arc<Reflection>,
     flights: HashMap<String, Flight>,
 }
 
@@ -203,31 +194,15 @@ impl Daemon {
     fn start(&mut self, run_id: String, stage: &'static str) {
         eprintln!("monopole daemon: {run_id} {stage}");
         let cancel = Arc::new(AtomicBool::new(false));
-        let child = Arc::new(Mutex::new(None));
-        let (store, reflection, token, slot, id) = (
-            self.store.clone(),
-            self.reflection.clone(),
-            cancel.clone(),
-            child.clone(),
-            run_id.clone(),
-        );
+        let (store, token, id) = (self.store.clone(), cancel.clone(), run_id.clone());
         let handle = std::thread::spawn(move || {
-            let on_child = |pid: Option<u32>| *slot.lock().unwrap() = pid;
-            service::execute_stage(&store, &id, stage, &token, &reflection, &on_child);
+            service::execute_stage(&store, &id, stage, &token);
         });
-        self.flights.insert(
-            run_id,
-            Flight {
-                cancel,
-                child,
-                terminated_at: None,
-                handle,
-            },
-        );
+        self.flights.insert(run_id, Flight { cancel, handle });
     }
 
-    /// Sets the cancel token of each in-flight run cancelled in the database, and stops its
-    /// reflection process; drops finished flights.
+    /// Sets the cancel token of each in-flight run cancelled in the database; drops finished
+    /// flights.
     fn propagate_cancels(&mut self, watcher: &Connection) -> usize {
         for (run_id, flight) in &mut self.flights {
             let status: Option<String> = watcher
@@ -238,32 +213,13 @@ impl Daemon {
                 )
                 .ok();
             if status.as_deref() == Some("cancelled") || status.is_none() {
-                cancel(flight);
+                flight.cancel.store(true, Ordering::SeqCst);
             }
-            escalate(flight);
         }
         let before = self.flights.len();
         self.flights
             .retain(|_, flight| !flight.handle.is_finished());
         before - self.flights.len()
-    }
-}
-
-fn cancel(flight: &mut Flight) {
-    flight.cancel.store(true, Ordering::SeqCst);
-    if flight.terminated_at.is_none()
-        && let Some(pid) = *flight.child.lock().unwrap()
-    {
-        signal_group(pid, libc::SIGTERM);
-        flight.terminated_at = Some(Instant::now());
-    }
-}
-
-fn escalate(flight: &Flight) {
-    if let (Some(at), Some(pid)) = (flight.terminated_at, *flight.child.lock().unwrap())
-        && at.elapsed() > KILL_AFTER
-    {
-        signal_group(pid, libc::SIGKILL);
     }
 }
 
@@ -327,7 +283,6 @@ fn serve(db: &Path) -> Result<bool> {
     let mut daemon = Daemon {
         store,
         instance: new_instance(),
-        reflection: Arc::new(Reflection::from_env()),
         flights: HashMap::new(),
     };
     eprintln!(
@@ -339,7 +294,7 @@ fn serve(db: &Path) -> Result<bool> {
     loop {
         if STOP.load(Ordering::SeqCst) {
             for flight in daemon.flights.values_mut() {
-                cancel(flight);
+                flight.cancel.store(true, Ordering::SeqCst);
             }
             let deadline = Instant::now() + Duration::from_secs(5);
             while daemon.flights.values().any(|f| !f.handle.is_finished())
