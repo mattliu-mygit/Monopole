@@ -57,7 +57,7 @@ def _capturing_send():
 def _fake_stats(monkeypatch, stats):
     """Stand in for the run's CES reads, answering AnalysisReads.stats with `stats`."""
     reads = SimpleNamespace(stats=stats)
-    monkeypatch.setattr(cli.ces_commands, "analysis_reads", lambda _args: nullcontext(reads))
+    monkeypatch.setattr(cli.ces_commands, "analysis_reads", lambda *_args: nullcontext(reads))
 
 
 def _args(**over):
@@ -67,6 +67,9 @@ def _args(**over):
         limit=1000,
         alert_webhook=None,
         state_file=None,
+        ces_url=None,
+        ces_scope_ref=None,
+        ces_dataset_id=None,
     )
     base.update(over)
     return argparse.Namespace(**base)

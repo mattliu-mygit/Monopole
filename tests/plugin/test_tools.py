@@ -8,6 +8,7 @@ import logging
 import re
 from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
 import pytest
 
@@ -35,8 +36,8 @@ def _fingerprint(capsys, argv: list[str]) -> str:
 
 
 def test_score_confirms_then_runs_the_score_command_and_records_it(ces, monkeypatch, capsys):
-    def fake_score(args):
-        ces.append(args)
+    def fake_score(**args):
+        ces.append(SimpleNamespace(**args))
         print("Scored 3 turns, 1 sessions, 0 subagents (12 scores). Wrote 12.")
         return 0
 
@@ -58,7 +59,9 @@ def test_score_confirms_then_runs_the_score_command_and_records_it(ces, monkeypa
 
 
 def test_backfill_runs_whole_days_and_refuses_an_end_before_its_start(ces, monkeypatch, capsys):
-    monkeypatch.setattr(ces_commands, "backfill", lambda args: ces.append(args) or 0)
+    monkeypatch.setattr(
+        ces_commands, "backfill", lambda **args: ces.append(SimpleNamespace(**args)) or 0
+    )
     argv = ["plugin", "backfill", "--start", "2026-10-01", "--end", "2026-10-31"]
     fingerprint = _fingerprint(capsys, argv)
 
@@ -75,13 +78,13 @@ def test_backfill_runs_whole_days_and_refuses_an_end_before_its_start(ces, monke
 def test_monitor_posts_to_the_settings_webhook_and_keeps_its_state_in_the_state_folder(
     ces, monkeypatch, capsys
 ):
-    def fake_monitor(args):
-        ces.append(args)
+    def fake_monitor(**args):
+        ces.append(SimpleNamespace(**args))
         logging.getLogger("weave_agent_signals.monitor").warning("ALERT trend down: outcome.test")
         print("1 new significant regression(s) alerted.")
         return 0
 
-    monkeypatch.setattr(cli, "cmd_monitor", fake_monitor)
+    monkeypatch.setattr(cli, "monitor", fake_monitor)
     main(["plugin", "save-settings", json.dumps({"alert_webhook": "https://hooks.example/abc"})])
     capsys.readouterr()
     fingerprint = _fingerprint(capsys, ["plugin", "monitor"])
@@ -94,7 +97,7 @@ def test_monitor_posts_to_the_settings_webhook_and_keeps_its_state_in_the_state_
     assert printed["output"] == (
         "ALERT trend down: outcome.test\n1 new significant regression(s) alerted."
     )
-    assert ces[0].alert_webhook == "https://hooks.example/abc"
+    assert ces[0].webhook == "https://hooks.example/abc"
     assert ces[0].state_file == str(state_dir() / "monitor-state.json")
 
 
@@ -107,8 +110,8 @@ def _reads(found: ces_commands.Insights, seen: list):
             return found
 
     @contextmanager
-    def analysis_reads(args):
-        seen.append(args)
+    def analysis_reads(limit, ces_target=ces_commands.DEFAULT_TARGET):
+        seen.append(limit)
         yield Reads()
 
     return analysis_reads
@@ -125,11 +128,11 @@ def test_insights_only_read_need_no_confirmation_and_record_a_table(ces, monkeyp
     assert main(["plugin", "insights", "--kind", "judges"]) == 0
 
     printed = json.loads(capsys.readouterr().out)
-    args, asked = ces
-    assert args.limit == tools.FEED_LIMIT
+    limit, asked = ces
+    assert limit == tools.FEED_LIMIT
     assert asked == {"subagents": False, "judges": True, "segments": None}
     # The text analyze prints stays, for when there is no table.
-    assert printed["output"].startswith("Judge agreement (sessions both Scorers rated;")
+    assert printed["output"].startswith("Judge agreement\n")
     (table,) = printed["tables"]
     assert table["title"] == "Judge agreement"
     assert table["rows"] == [
@@ -160,7 +163,7 @@ def test_an_insight_with_nothing_to_show_records_no_table(ces, monkeypatch, caps
 
 
 def test_a_failing_tool_is_recorded_as_failed_with_its_error(ces, monkeypatch, capsys):
-    def broken(args):
+    def broken(*args):
         raise RuntimeError("CES answered 503")
 
     monkeypatch.setattr(ces_commands, "analysis_reads", broken)
@@ -189,7 +192,7 @@ def test_a_running_tool_is_not_started_twice_and_a_dead_one_reads_as_stopped(ces
 def test_monitor_asks_again_when_the_webhook_changed_after_the_confirmation(
     ces, monkeypatch, capsys
 ):
-    monkeypatch.setattr(cli, "cmd_monitor", lambda args: ces.append(args) or 0)
+    monkeypatch.setattr(cli, "monitor", lambda **args: ces.append(args) or 0)
     main(["plugin", "save-settings", json.dumps({"alert_webhook": "https://hooks.example/abc"})])
     fingerprint = _fingerprint(capsys, ["plugin", "monitor"])
     main(["plugin", "save-settings", json.dumps({"alert_webhook": "https://other.example/x"})])

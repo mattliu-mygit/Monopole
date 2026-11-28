@@ -1,10 +1,8 @@
 """LLM judge implementations and rubric definitions."""
 
-from weave_agent_signals.judges.digest import JudgeDigest
 from weave_agent_signals.judges.rubrics import SESSION_RUBRICS, Rubric
 
 __all__ = [
-    "JudgeDigest",
     "SESSION_RUBRICS",
     "Rubric",
     "judge_session",

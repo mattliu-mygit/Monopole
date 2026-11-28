@@ -106,7 +106,7 @@ class FakeCes:
 @pytest.fixture
 def fake(monkeypatch):
     client = FakeCes()
-    monkeypatch.setattr(ces_commands, "connect", lambda args: CesSession(client, CATALOG))
+    monkeypatch.setattr(ces_commands, "open_session", lambda *args: CesSession(client, CATALOG))
     monkeypatch.setattr(
         ces_commands,
         "score_turn",
@@ -514,7 +514,7 @@ def test_an_existing_panel_score_is_skipped_unless_forced():
 
 def test_judge_judges_found_sessions_and_writes_finished_scores(monkeypatch, capsys):
     client = FakeJudgeCes()
-    monkeypatch.setattr(ces_commands, "connect", lambda args: CesSession(client, CATALOG))
+    monkeypatch.setattr(ces_commands, "open_session", lambda *args: CesSession(client, CATALOG))
     seen = {}
 
     def judge_sessions(args, sessions, judges, rubrics):
@@ -630,7 +630,7 @@ def test_analyze_connects_and_reads_the_session_scorers_once_per_run(monkeypatch
     queries = ces_commands.ces_queries
     stats = ConfigStats({"v1": {"implicit.completion": Stat(9, 0.5, True)}}, {"v1": 9})
 
-    def connect(args):
+    def connect(*args):
         connections.append(args)
         return CesSession(client, CATALOG)
 
@@ -638,7 +638,7 @@ def test_analyze_connects_and_reads_the_session_scorers_once_per_run(monkeypatch
         selections.append(1)
         return []
 
-    monkeypatch.setattr(ces_commands, "connect", connect)
+    monkeypatch.setattr(ces_commands, "open_session", connect)
     monkeypatch.setattr(queries, "session_scorers", session_scorers)
     monkeypatch.setattr(queries, "config_stats", lambda *_: stats)
     monkeypatch.setattr(queries, "session_success_by_config", lambda *_: {})

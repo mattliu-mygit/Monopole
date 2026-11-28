@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 from contextlib import nullcontext
 from dataclasses import replace
 from datetime import date
@@ -251,7 +252,7 @@ def _no_insights(**_kwargs):
 def _fake_reads(monkeypatch, stats=_no_stats, insights=_no_insights):
     """Stand in for the run's CES reads: `stats` and `insights` answer AnalysisReads' methods."""
     reads = SimpleNamespace(stats=stats, insights=insights)
-    monkeypatch.setattr(cli.ces_commands, "analysis_reads", lambda _args: nullcontext(reads))
+    monkeypatch.setattr(cli.ces_commands, "analysis_reads", lambda *_args: nullcontext(reads))
 
 
 def _analysis(monkeypatch, records, insights=_no_insights):
@@ -352,6 +353,12 @@ def _depths(targets, rates=None):
     }
 
 
+def _rows(out: str) -> list[list[str]]:
+    """Each printed table line as its cells: columns are at least two spaces apart."""
+
+    return [re.split(r"\s{2,}", line.strip()) for line in out.splitlines() if line.strip()]
+
+
 def test_analyze_subagents_reports_counts_and_compares_outcome_rates(monkeypatch, capsys):
     found = {
         # 35 of 50 sessions passed; subagents at depth 1 and 2 pool to 12 of 30.
@@ -367,14 +374,18 @@ def test_analyze_subagents_reports_counts_and_compares_outcome_rates(monkeypatch
 
     out = capsys.readouterr().out
     assert asked == [(True, False, None)]
-    assert (
-        "Config: v1  sessions=60  subagents=35 (0.58 per session; depth 1: 30, depth 2: 5)" in out
-    )
-    assert (
-        f"    {TESTS_PASSED:35s} sessions 70% (n=50) vs subagents 40% (n=30)  -0.30, "
-        "CI -0.49–-0.08  significant"
-    ) in out
-    assert "Config: v2  sessions=5  subagents=0 (0.00 per session)" in out
+    rows = _rows(out)
+    assert ["v1", "60", "35", "0.58"] in rows
+    assert ["v2", "5", "0", "0.00"] in rows
+    assert [
+        "v1",
+        TESTS_PASSED,
+        "70% (n=50)",
+        "40% (n=30)",
+        "-0.30",
+        "-0.49 to -0.08",
+        "yes",
+    ] in rows
 
 
 def test_analyze_summary_shows_success_rate_and_spend_per_success(monkeypatch, capsys):
@@ -414,13 +425,14 @@ def test_analyze_judges_reports_agreement_and_the_gap(monkeypatch, capsys):
 
     assert cli.main(["analyze", "--judges"]) == 0
 
-    out = capsys.readouterr().out
-    assert "judge.verification.panel-abc vs implicit.completion" in out
-    assert (
-        "n=12  agree 75% (CI 47%–91%)  judge mean 0.62 when the reference passes vs 0.38 when "
-        "it fails (+0.25, CI -0.04–+0.54)\n"
-    ) in out
-    assert "no session has both Scores" in out
+    rows = _rows(capsys.readouterr().out)
+    judge = "judge.verification.panel-abc"
+    assert [
+        judge, "implicit.completion", "12", "75% (47%–91%)", "0.62", "0.38",
+        "+0.25 (-0.04 to +0.54)",
+    ] in rows  # fmt: skip
+    # A pair no session rated both ways has no numbers.
+    assert [judge, "judge.verification.panel-new", "0", "—", "—", "—", "—"] in rows
 
 
 def test_analyze_segments_reports_only_segments_with_enough_sessions(monkeypatch, capsys):
@@ -438,8 +450,8 @@ def test_analyze_segments_reports_only_segments_with_enough_sessions(monkeypatch
     assert asked == [(False, False, "git_branch")]
     assert "Segments by git_branch" in out
     # The 3 "tiny" sessions join the rest of v1 but get no line of their own.
-    assert "main  implicit.completion" in out and "80% vs 61%  (n=70 vs 83" in out
-    assert "significant" in out
+    main_row = next(row for row in _rows(out) if row[:3] == ["v1", "main", "implicit.completion"])
+    assert main_row[3:5] == ["80% (n=70)", "61% (n=83)"] and main_row[-1] == "yes"
     assert "tiny" not in out
 
 
@@ -462,7 +474,7 @@ def test_analyze_with_an_insight_and_ab_reads_both(monkeypatch, capsys):
 
     out = capsys.readouterr().out
     assert asked == [False]
-    assert "A/B Leaderboard" in out and "sessions=1" in out
+    assert "A/B Leaderboard" in out and ["v1", "1", "0", "0.00"] in _rows(out)
     assert "# Coaching Digest" not in out
 
 

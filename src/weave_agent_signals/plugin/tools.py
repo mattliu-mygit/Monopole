@@ -14,20 +14,18 @@ the page shows instead of the printed text; score, backfill, and monitor print o
 
 from __future__ import annotations
 
-import argparse
 import io
 import json
 import logging
 import os
+from collections.abc import Callable
 from contextlib import redirect_stdout
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-from weave_agent_signals import ces_commands
-from weave_agent_signals.patterns import agreement, segment_gaps, subagent_gaps
+from weave_agent_signals import ces_commands, insights
 from weave_agent_signals.plugin.confirm import Refused
 from weave_agent_signals.plugin.settings import process_alive, state_dir, write_atomic
-from weave_agent_signals.stats import excludes_zero
 
 TOOLS_FILE = "tools.json"
 MONITOR_STATE_FILE = "monitor-state.json"
@@ -62,10 +60,6 @@ def _record(tool: str, entry: dict[str, Any]) -> None:
     write_atomic(state_dir() / TOOLS_FILE, json.dumps(tools, indent=2) + "\n")
 
 
-def _ces_args(**values: Any) -> argparse.Namespace:
-    return argparse.Namespace(ces_url=None, ces_scope_ref=None, ces_dataset_id=None, **values)
-
-
 def ces_scope() -> dict[str, str]:
     """Where the tools read and write, for confirmations."""
 
@@ -81,8 +75,7 @@ def request(tool: str, args: dict[str, Any], writes: str, **extra: Any) -> str:
 def run(
     tool: str,
     args: dict[str, Any],
-    command,
-    namespace: argparse.Namespace,
+    command: Callable[[], int],
     tables: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run one of the CLI's commands, capturing what it prints and logs, and record it, with
@@ -107,7 +100,7 @@ def run(
     logger.addHandler(handler)
     try:
         with redirect_stdout(captured):
-            code = command(namespace)
+            code = command()
         state = "done" if code == 0 else "failed"
     except Exception as exc:
         captured.write(f"\n{type(exc).__name__}: {exc}\n")
@@ -124,12 +117,12 @@ def run(
     return {"format": 1, "tool": tool, **entry}
 
 
-def score_command(hours: int):
-    def command(namespace: argparse.Namespace) -> int:
-        namespace.since = datetime.now(timezone.utc) - timedelta(hours=hours)
-        return ces_commands.score(namespace)
+def score_command(hours: int) -> Callable[[], int]:
+    def command() -> int:
+        since = datetime.now(timezone.utc) - timedelta(hours=hours)
+        return ces_commands.score(since=since, limit=100, force=False)
 
-    return command, _ces_args(since=None, limit=100, force=False)
+    return command
 
 
 def _day(value: str, name: str) -> datetime:
@@ -145,166 +138,32 @@ def backfill_command(start: str, end: str | None):
     last = _day(end, "--end") + timedelta(days=1) if end else None
     if last is not None and last <= first:
         raise Refused("--end must be on or after --start.")
-    return ces_commands.backfill, _ces_args(start=first, end=last, force=False)
+    return lambda: ces_commands.backfill(start=first, end=last, force=False)
 
 
-def monitor_command(webhook: str | None):
-    from weave_agent_signals.cli import cmd_monitor
+def monitor_command(webhook: str | None) -> Callable[[], int]:
+    from weave_agent_signals import cli
 
-    namespace = _ces_args(
-        limit=FEED_LIMIT,
-        alert_webhook=webhook or None,
-        state_file=str(state_dir() / MONITOR_STATE_FILE),
-    )
-    return cmd_monitor, namespace
-
-
-def _interval(ci: tuple[float, float] | None) -> str:
-    return "—" if ci is None else f"{ci[0]:+.2f} to {ci[1]:+.2f}"
-
-
-def _rate(mean: float, binary: bool) -> str:
-    return f"{mean:.0%}" if binary else f"{mean:.2f}"
-
-
-def insight_tables(found: ces_commands.Insights) -> list[dict[str, Any]]:
-    """The insights as tables of formatted cells, from the same analysis functions `analyze`
-    prints from. An insight with nothing to show has no table; the page shows the text then."""
-
-    tables = []
-    if found.subagents:
-        counts, gaps = [], []
-        for config, depths in sorted(found.subagents.items()):
-            sessions = depths[0].targets if 0 in depths else 0
-            subagents = sum(group.targets for depth, group in depths.items() if depth > 0)
-            per_session = f"{subagents / sessions:.2f}" if sessions else "—"
-            counts.append([config, str(sessions), str(subagents), per_session])
-            for g in subagent_gaps({depth: group.stats for depth, group in depths.items()}):
-                gaps.append(
-                    [
-                        config,
-                        g["scorer"],
-                        f"{_rate(g['session_mean'], g['binary'])} (n={g['session_count']})",
-                        f"{_rate(g['subagent_mean'], g['binary'])} (n={g['subagent_count']})",
-                        f"{g['delta']:+.2f}",
-                        _interval(g["difference_ci"]),
-                        "yes" if g["significant"] else "",
-                    ]
-                )
-        tables.append(
-            {
-                "title": "Sessions and subagents by config",
-                "columns": ["Config", "Sessions", "Subagents", "Per session"],
-                "rows": counts,
-            }
-        )
-        if gaps:
-            tables.append(
-                {
-                    "title": "Outcomes in sessions vs subagents",
-                    "columns": [
-                        "Config",
-                        "Scorer",
-                        "Sessions",
-                        "Subagents",
-                        "Difference",
-                        "95% interval",
-                        "Significant",
-                    ],
-                    "rows": gaps,
-                }
-            )
-    if found.judge_tables:
-        rows = []
-        for item in (agreement(*table) for table in found.judge_tables):
-            agree = when_passes = when_fails = gap = "—"
-            significant = ""
-            if item.count:
-                lo, hi = item.ci
-                agree = f"{item.agree / item.count:.0%} ({lo:.0%}–{hi:.0%})"
-            if item.passing is not None and item.failing is not None:
-                when_passes, when_fails = f"{item.passing.mean:.2f}", f"{item.failing.mean:.2f}"
-                gap = f"{item.passing.mean - item.failing.mean:+.2f} ({_interval(item.gap_ci)})"
-                significant = "yes" if excludes_zero(item.gap_ci) else ""
-            rows.append(
-                [
-                    item.judge,
-                    item.reference,
-                    str(item.count),
-                    agree,
-                    when_passes,
-                    when_fails,
-                    gap,
-                    significant,
-                ]
-            )
-        tables.append(
-            {
-                "title": "Judge agreement",
-                "columns": [
-                    "Judge",
-                    "Reference",
-                    "Sessions",
-                    "Agree (95% interval)",
-                    "Judge mean, reference passes",
-                    "Judge mean, reference fails",
-                    "Gap (95% interval)",
-                    "Significant",
-                ],
-                "rows": rows,
-            }
-        )
-    if found.segments:
-        rows = [
-            [
-                g["config"],
-                "unknown" if g["segment"] is None else str(g["segment"]),
-                g["scorer"],
-                f"{_rate(g['mean'], g['binary'])} (n={g['sample_count']})",
-                f"{_rate(g['rest_mean'], g['binary'])} (n={g['rest_sample_count']})",
-                f"{g['delta']:+.2f}",
-                _interval(g["difference_ci"]),
-                "yes" if g["significant"] else "",
-            ]
-            for g in segment_gaps(found.segments)
-        ]
-        if rows:
-            tables.append(
-                {
-                    "title": "Segments by repo, each against the rest of its config",
-                    "columns": [
-                        "Config",
-                        "Repo",
-                        "Scorer",
-                        "Segment",
-                        "Rest",
-                        "Difference",
-                        "95% interval",
-                        "Significant",
-                    ],
-                    "rows": rows,
-                }
-            )
-    return tables
+    state_file = str(state_dir() / MONITOR_STATE_FILE)
+    return lambda: cli.monitor(limit=FEED_LIMIT, webhook=webhook or None, state_file=state_file)
 
 
 def insights_command(kind: str):
     """One insight, as `analyze` prints it, and a list the command fills with its tables."""
-
-    from weave_agent_signals.cli import print_insights
 
     if kind not in INSIGHT_KINDS:
         raise Refused(f"--kind is one of {', '.join(INSIGHT_KINDS)}.")
     segments = "repo" if kind == "segments" else None
     tables: list[dict[str, Any]] = []
 
-    def command(namespace: argparse.Namespace) -> int:
-        with ces_commands.analysis_reads(namespace) as reads:
+    def command() -> int:
+        with ces_commands.analysis_reads(FEED_LIMIT) as reads:
             found = reads.insights(
                 subagents=kind == "subagents", judges=kind == "judges", segments=segments
             )
-        tables.extend(insight_tables(found))
-        print_insights(found, segments)
+        found_tables, notes = insights.insight_report(found, segments)
+        tables.extend(found_tables)
+        print(insights.render(found_tables, notes))
         return 0
 
-    return command, _ces_args(limit=FEED_LIMIT), tables
+    return command, tables

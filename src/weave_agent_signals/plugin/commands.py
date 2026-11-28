@@ -362,11 +362,11 @@ def run_tool(args: argparse.Namespace, settings: dict[str, Any]) -> None:
 
     action = args.plugin_action
     if action == "insights":
-        command, namespace, tables = tools.insights_command(args.kind)
-        _print_json(tools.run(action, {"kind": args.kind}, command, namespace, tables))
+        command, tables = tools.insights_command(args.kind)
+        _print_json(tools.run(action, {"kind": args.kind}, command, tables))
         return
     if action == "score":
-        command, namespace = tools.score_command(args.hours)
+        command = tools.score_command(args.hours)
         recorded = {"hours": args.hours}
         writes = (
             f"Deterministic Scores for turns from the last {args.hours} hours that lack them, "
@@ -374,13 +374,13 @@ def run_tool(args: argparse.Namespace, settings: dict[str, Any]) -> None:
         )
         extra: dict[str, Any] = {}
     elif action == "backfill":
-        command, namespace = tools.backfill_command(args.start, args.end)
+        command = tools.backfill_command(args.start, args.end)
         recorded = {"start": args.start, "end": args.end}
         writes = "Every Scorer a turn, session, or subagent in the range lacks"
         extra = {}
     else:
         webhook = settings["alert_webhook"]
-        command, namespace = tools.monitor_command(webhook)
+        command = tools.monitor_command(webhook)
         recorded = {}
         writes = "Nothing in CES; new alerts go to the log" + (
             " and are posted to the webhook" if webhook else ""
@@ -388,7 +388,7 @@ def run_tool(args: argparse.Namespace, settings: dict[str, Any]) -> None:
         extra = {"webhook_host": urlparse(webhook).netloc if webhook else None}
     text = tools.request(action, recorded, writes, **extra)
     if confirmed(action, text, print_only=args.print_only, expect=args.expect, what=action):
-        _print_json(tools.run(action, recorded, command, namespace))
+        _print_json(tools.run(action, recorded, command))
 
 
 def serve(args: argparse.Namespace, settings: dict[str, Any]) -> int:

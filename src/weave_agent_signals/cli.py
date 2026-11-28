@@ -13,7 +13,7 @@ from typing import Sequence
 import httpx
 from dotenv import load_dotenv
 
-from weave_agent_signals import alerts, ces_commands
+from weave_agent_signals import alerts, ces_commands, insights
 from weave_agent_signals.catalogs import build_model_catalog, build_rubric_catalog
 from weave_agent_signals.judges.cli_backend import CliJudgeClient
 from weave_agent_signals.judges.inference import InferenceClient
@@ -27,19 +27,14 @@ from weave_agent_signals.models import (
     SessionView,
 )
 from weave_agent_signals.patterns import (
-    MIN_SEGMENT_SESSIONS,
     SHORT_HISTORY,
-    Agreement,
     SessionSuccess,
-    agreement,
     coaching_digest,
     config_latest,
     config_regressions,
     is_evaluation_feedback_eligible,
-    segment_gaps,
     short_history,
     stat_leaderboard,
-    subagent_gaps,
     trends,
 )
 from weave_agent_signals.plugin import commands as plugin_commands
@@ -53,7 +48,6 @@ from weave_agent_signals.runs.promotion import TargetPromoter
 from weave_agent_signals.runs.reflection import run_reflection
 from weave_agent_signals.runs.targets import load_target_registry
 from weave_agent_signals.scorers.session import DIMENSION_FIELDS
-from weave_agent_signals.stats import excludes_zero
 
 log = logging.getLogger("weave_agent_signals")
 
@@ -264,7 +258,7 @@ def _report_judging(judging_plan, pending: list, written: int, errors: int) -> i
 def cmd_analyze(args: argparse.Namespace) -> int:
     insights = args.subagents or args.judges or args.segments
     digest = args.coaching or not (args.ab or args.trends or insights)
-    with ces_commands.analysis_reads(args) as reads:
+    with ces_commands.analysis_reads(args.limit, ces_commands.target(args)) as reads:
         if args.ab or args.trends or digest:
             _print_score_analysis(args, reads, digest)
         if insights:
@@ -278,12 +272,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
 def print_insights(found: ces_commands.Insights, segments_field: str | None) -> None:
     """Print each insight `found` holds, as `analyze --subagents/--judges/--segments` does."""
 
-    if found.subagents is not None:
-        _print_subagents(found.subagents)
-    if found.judge_tables is not None:
-        _print_agreements([agreement(*table) for table in found.judge_tables])
-    if found.segments is not None:
-        _print_segments(segments_field, found.segments)
+    print(insights.render(*insights.insight_report(found, segments_field)))
 
 
 def _print_score_analysis(
@@ -372,99 +361,25 @@ def _print_success(success: dict[str, SessionSuccess]) -> None:
     print()
 
 
-def _print_subagents(by_config: dict[str, dict]) -> None:
-    if not by_config:
-        print("No Trajectories found.")
-        return
-    print(
-        "\nSessions and subagents by config (every Trajectory; outcome rates compare "
-        "subagents with sessions):\n"
-    )
-    for config, depths in sorted(by_config.items()):
-        sessions = depths[0].targets if 0 in depths else 0
-        subagents = sum(group.targets for depth, group in depths.items() if depth > 0)
-        per_session = f"{subagents / sessions:.2f} per session" if sessions else "no sessions"
-        by_depth = ", ".join(
-            f"depth {depth}: {group.targets}"
-            for depth, group in sorted(depths.items())
-            if depth > 0
-        )
-        detail = f"; {by_depth}" if by_depth else ""
-        print(
-            f"  Config: {config}  sessions={sessions}  "
-            f"subagents={subagents} ({per_session}{detail})"
-        )
-        for g in subagent_gaps({depth: group.stats for depth, group in depths.items()}):
-            ci = g["difference_ci"]
-            interval = "no interval" if ci is None else f"CI {ci[0]:+.2f}–{ci[1]:+.2f}"
-            mark = "  significant" if g["significant"] else ""
-            print(
-                f"    {g['scorer']:35s} sessions {g['session_mean']:.0%} "
-                f"(n={g['session_count']}) vs subagents {g['subagent_mean']:.0%} "
-                f"(n={g['subagent_count']})  {g['delta']:+.2f}, {interval}{mark}"
-            )
-
-
-def _print_agreements(agreements: list[Agreement]) -> None:
-    if not agreements:
-        print("No judge panel Scorers found.")
-        return
-    print(
-        "\nJudge agreement (sessions both Scorers rated; a rating at or above its rubric "
-        "threshold passes, as does a true session outcome or implicit.completion):\n"
-    )
-    for item in agreements:
-        print(f"  {item.judge} vs {item.reference}")
-        if not item.count:
-            print("    no session has both Scores")
-            continue
-        lo, hi = item.ci
-        line = f"    n={item.count}  agree {item.agree / item.count:.0%} (CI {lo:.0%}–{hi:.0%})"
-        if item.passing is not None and item.failing is not None:
-            gap = item.passing.mean - item.failing.mean
-            ci = item.gap_ci
-            interval = "no interval" if ci is None else f"CI {ci[0]:+.2f}–{ci[1]:+.2f}"
-            mark = "  significant" if excludes_zero(ci) else ""
-            line += (
-                f"  judge mean {item.passing.mean:.2f} when the reference passes vs "
-                f"{item.failing.mean:.2f} when it fails ({gap:+.2f}, {interval}){mark}"
-            )
-        print(line)
-
-
-def _print_segments(field: str, segments: dict) -> None:
-    if not segments:
-        print("No scored sessions found.")
-        return
-    print(
-        f"\nSegments by {field} (each against the rest of its config's sessions; "
-        f"at least {MIN_SEGMENT_SESSIONS} rated sessions on each side):\n"
-    )
-    if all(value is None for _, value in segments):
-        print(f"  No scored session has a dim.{field} Score yet; `backfill` writes it.")
-        return
-    gaps = segment_gaps(segments)
-    if not gaps:
-        print("  No segment has enough sessions on both sides.")
-    for g in gaps:
-        segment = "unknown" if g["segment"] is None else g["segment"]
-        means = (
-            f"{g['mean']:.0%} vs {g['rest_mean']:.0%}"
-            if g["binary"]
-            else f"{g['mean']:.2f} vs {g['rest_mean']:.2f}"
-        )
-        ci = g["difference_ci"]
-        interval = "no interval" if ci is None else f"CI {ci[0]:+.2f}–{ci[1]:+.2f}"
-        mark = "  significant" if g["significant"] else ""
-        print(
-            f"  Config: {g['config']}  {segment}  {g['scorer']:35s} {means}  "
-            f"(n={g['sample_count']} vs {g['rest_sample_count']}, {g['delta']:+.2f}, "
-            f"{interval}){mark}"
-        )
-
-
 def cmd_monitor(args: argparse.Namespace) -> int:
-    with ces_commands.analysis_reads(args) as reads:
+    return monitor(
+        limit=args.limit,
+        webhook=args.alert_webhook,
+        state_file=args.state_file,
+        ces_target=ces_commands.target(args),
+    )
+
+
+def monitor(
+    *,
+    limit: int,
+    webhook: str | None,
+    state_file: str | None,
+    ces_target: ces_commands.CesTarget = ces_commands.DEFAULT_TARGET,
+) -> int:
+    """Alert on new significant regressions, as `monitor` does; the plugin's tool runs it too."""
+
+    with ces_commands.analysis_reads(limit, ces_target) as reads:
         stats, feedback = reads.stats(feedback=True, trends=True)
 
     if not stats.by_config and not feedback:
@@ -482,7 +397,7 @@ def cmd_monitor(args: argparse.Namespace) -> int:
     found = [alerts.trend_alert(r) for r in sig_trend] + [
         alerts.config_alert(r) for r in sig_config
     ]
-    previously_active = alerts.load_active(args.state_file)
+    previously_active = alerts.load_active(state_file)
     current_keys = {alert.key for alert in found}
     new = [alert for alert in found if alert.key not in previously_active]
 
@@ -490,20 +405,20 @@ def cmd_monitor(args: argparse.Namespace) -> int:
         [r for r in config if not r["significant"]]
     )
     if not new:
-        if args.state_file:
-            alerts.save_active(args.state_file, previously_active & current_keys)
+        if state_file:
+            alerts.save_active(state_file, previously_active & current_keys)
         print(
             f"No new significant regressions "
             f"({len(found)} already alerted, {tentative} tentative/low-confidence)."
         )
         return 0
 
-    delivered = alerts.send(new, webhook=args.alert_webhook)
-    if args.state_file:
+    delivered = alerts.send(new, webhook=webhook)
+    if state_file:
         # Retain ongoing delivered alerts, clear recovered alerts, and do not
         # mark failed deliveries so they retry on the next run.
         active = (previously_active & current_keys) | {alert.key for alert in delivered}
-        alerts.save_active(args.state_file, active)
+        alerts.save_active(state_file, active)
     print(f"{len(delivered)} new significant regression(s) alerted.")
     return 0
 
@@ -904,8 +819,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     handlers = {
-        "score": ces_commands.score,
-        "backfill": ces_commands.backfill,
+        "score": lambda a: ces_commands.score(
+            since=a.since, limit=a.limit, force=a.force, ces_target=ces_commands.target(a)
+        ),
+        "backfill": lambda a: ces_commands.backfill(
+            start=a.start, end=a.end, force=a.force, ces_target=ces_commands.target(a)
+        ),
         "judge": cmd_judge,
         "inspect": ces_commands.inspect,
         "analyze": cmd_analyze,

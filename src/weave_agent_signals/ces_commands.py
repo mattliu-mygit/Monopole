@@ -114,8 +114,19 @@ def open_session(
         raise
 
 
+# The CES URL, scope, and Dataset a command names; None takes ces_settings' usual source.
+CesTarget = tuple[str | None, str | None, str | None]
+DEFAULT_TARGET: CesTarget = (None, None, None)
+
+
+def target(args: argparse.Namespace) -> CesTarget:
+    """The `--ces-*` flags a CLI command was given."""
+
+    return (args.ces_url, args.ces_scope_ref, args.ces_dataset_id)
+
+
 def connect(args: argparse.Namespace) -> CesSession:
-    return open_session(args.ces_url, args.ces_scope_ref, args.ces_dataset_id)
+    return open_session(*target(args))
 
 
 class _Stats:
@@ -239,9 +250,15 @@ def _score_sessions(client, catalog, session_ids, *, since, until, force, limit=
     return stats
 
 
-def score(args: argparse.Namespace) -> int:
-    since = args.since or (datetime.now(timezone.utc) - timedelta(hours=24))
-    with connect(args) as ces:
+def score(
+    *,
+    since: datetime | None,
+    limit: int | None,
+    force: bool,
+    ces_target: CesTarget = DEFAULT_TARGET,
+) -> int:
+    since = since or (datetime.now(timezone.utc) - timedelta(hours=24))
+    with open_session(*ces_target) as ces:
         client, catalog = ces.client, ces.catalog
         session_ids = client.find_sessions(catalog, since=since)
         if not session_ids:
@@ -253,8 +270,8 @@ def score(args: argparse.Namespace) -> int:
             session_ids,
             since=since,
             until=None,
-            force=args.force,
-            limit=args.limit,
+            force=force,
+            limit=limit,
         )
     print(
         f"Scored {stats.turns} turns, {stats.sessions} sessions, {stats.subagents} subagents"
@@ -267,16 +284,20 @@ def score(args: argparse.Namespace) -> int:
     return 1 if stats.errors else 0
 
 
-def backfill(args: argparse.Namespace) -> int:
-    with connect(args) as ces:
+def backfill(
+    *,
+    start: datetime,
+    end: datetime | None,
+    force: bool,
+    ces_target: CesTarget = DEFAULT_TARGET,
+) -> int:
+    with open_session(*ces_target) as ces:
         client, catalog = ces.client, ces.catalog
-        session_ids = client.find_sessions(catalog, since=args.start, until=args.end)
+        session_ids = client.find_sessions(catalog, since=start, until=end)
         if not session_ids:
             print("No turns found in date range.")
             return 0
-        stats = _score_sessions(
-            client, catalog, session_ids, since=args.start, until=args.end, force=args.force
-        )
+        stats = _score_sessions(client, catalog, session_ids, since=start, until=end, force=force)
     commands, classified = stats.bash_commands, stats.bash_classified
     pct = classified / commands * 100 if commands else 0
     print(
@@ -445,6 +466,6 @@ class AnalysisReads:
 
 
 @contextmanager
-def analysis_reads(args: argparse.Namespace) -> Iterator[AnalysisReads]:
-    with connect(args) as ces:
-        yield AnalysisReads(ces, args.limit)
+def analysis_reads(limit: int, ces_target: CesTarget = DEFAULT_TARGET) -> Iterator[AnalysisReads]:
+    with open_session(*ces_target) as ces:
+        yield AnalysisReads(ces, limit)

@@ -6,14 +6,24 @@ import hashlib
 import json
 import re
 from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from datetime import datetime
 
-from weave_agent_signals.judges.digest import JudgeDigest
 from weave_agent_signals.judges.tokens import TokenCounterName, count_tokens
 from weave_agent_signals.models import SessionView, ToolSpan, TurnSpan
 from weave_agent_signals.run_config import JudgingContextPolicy
 
 WINDOW_PLAN_CONTRACT_VERSION = "3"
+
+
+@dataclass(frozen=True)
+class JudgeDigest:
+    """Rendered raw evidence and the evidence IDs it cites."""
+
+    text: str
+    evidence_ids: tuple[str, ...]
+
+
 TOOL_TEXT_LIMIT = 12_000
 _TOOL_TEXT_HEAD_CHARACTERS = 3_500
 _TOOL_TEXT_TAIL_CHARACTERS = 3_500
