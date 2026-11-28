@@ -92,7 +92,12 @@ sessions, which the Rust scorers must reproduce. `scripts/golden_cli_providers.p
 records what a stand-in claude/codex/devin CLI (`crates/eval/tests/fixtures/fake-judge-cli`)
 receives from the confined CLI judge (argv, environment, working folder, stdin,
 prompt/schema/config files, HOME), which `crates/eval/src/judges/cli.rs` must match;
-`scripts/golden_windows.py` records sliding judging's window plans and renderings.
+`scripts/golden_windows.py` records sliding judging's window plans and renderings;
+`scripts/golden_netrc.py` records Python's netrc parse and set-key's ~/.netrc edit.
+`scripts/shadow_providers.py` runs check-providers, set-key, and sign-in both ways
+against fake CLIs and a local stand-in for W&B Inference and OpenAI, which the
+Rust binary reaches through `MONOPOLE_TEST_INFERENCE_BASE` and
+`MONOPOLE_TEST_OPENAI_BASE` (tests only).
 
 `check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
 models the actions print; `npm run generate:types` rewrites it.

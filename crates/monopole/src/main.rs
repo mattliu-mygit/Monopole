@@ -15,6 +15,7 @@ mod scoring;
 mod sessions;
 mod settings;
 mod shapes;
+mod signin;
 mod state;
 mod status;
 mod store;
@@ -86,6 +87,35 @@ enum Action {
     },
     /// The last provider sign-in check and sign-in
     Providers,
+    /// Check every provider's sign-in now
+    CheckProviders,
+    /// Run a provider CLI's login command
+    SignIn {
+        #[arg(long, value_parser = signin::PROVIDERS)]
+        item: String,
+        /// Codex only: sign in with a one-time code entered in any browser
+        #[arg(long)]
+        device_auth: bool,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// Type a pasted code into the waiting sign-in
+    SignInCode {
+        #[arg(long, value_parser = signin::PROVIDERS)]
+        item: String,
+        #[arg(long)]
+        code: String,
+    },
+    /// Stop the waiting sign-in
+    SignInCancel {
+        #[arg(long, value_parser = signin::PROVIDERS)]
+        item: String,
+    },
+    /// Check and save the held W&B or OpenAI API key, else one read from stdin
+    SetKey {
+        #[arg(long, value_parser = keys::KEY_PROVIDERS)]
+        item: String,
+    },
     /// Hold an API key for the set-key that follows
     StageKey {
         #[arg(long, value_parser = keys::KEY_PROVIDERS)]
@@ -130,14 +160,24 @@ fn print_json(value: &Value) {
     println!("{}", dumps(value, &PRINTED));
 }
 
+/// `datetime.now(timezone.utc).isoformat()`: microseconds unless they are zero, and `+00:00`.
+pub fn now_iso() -> String {
+    let now = jiff::Timestamp::now().to_zoned_datetime(jiff::tz::TimeZone::UTC);
+    let format = if now.subsec_nanosecond() / 1000 == 0 {
+        "%Y-%m-%dT%H:%M:%S+00:00"
+    } else {
+        "%Y-%m-%dT%H:%M:%S%.6f+00:00"
+    };
+    now.strftime(format).to_string()
+}
+
 /// Rewrites a file in the state folder, so Prompting Time's watcher tells the page and reads
 /// status again.
 fn notify_runs_changed() -> Result<()> {
-    let stamp = jiff::Timestamp::now()
-        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
-        .strftime("%Y-%m-%dT%H:%M:%S%.6f+00:00")
-        .to_string();
-    state::write_atomic(&state::state_dir().join("runs-changed"), &(stamp + "\n"))
+    state::write_atomic(
+        &state::state_dir().join("runs-changed"),
+        &(now_iso() + "\n"),
+    )
 }
 
 /// The run IDs given as `--item`, each at most once, in the order given.
@@ -230,6 +270,7 @@ fn delete(path: &Path, run_ids: &[String], flags: &confirm::Flags) -> Result<()>
 }
 
 fn run(action: Action) -> Result<()> {
+    keys::apply_saved_keys();
     let settings = settings::load()?;
     let run_db = settings::run_db_path(&settings);
     match action {
@@ -288,6 +329,24 @@ fn run(action: Action) -> Result<()> {
                 map.insert("sign_in".into(), providers::current_sign_in());
             }
             print_json(&check);
+        }
+        Action::CheckProviders => print_json(&providers::check_providers()?),
+        Action::SignIn {
+            item,
+            device_auth,
+            confirm,
+        } => {
+            let text = signin::sign_in_request(&item, device_auth)?;
+            let what = format!("sign in to {}", providers::title(&item));
+            if confirm::confirmed("sign-in", &text, &confirm, &what)? {
+                print_json(&signin::sign_in(&item, device_auth)?);
+            }
+        }
+        Action::SignInCode { item, code } => print_json(&signin::send_code(&item, &code)?),
+        Action::SignInCancel { item } => print_json(&signin::cancel(&item)?),
+        Action::SetKey { item } => {
+            let key = keys::take_key(&item)?;
+            print_json(&keys::set_key(&item, &key, &run_db)?);
         }
         Action::StageKey { item, key } => print_json(&keys::stage_key(&item, &key)?),
         Action::Tools => print_json(&tools::last_runs()),

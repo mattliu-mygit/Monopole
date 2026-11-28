@@ -1,0 +1,748 @@
+{
+ "cases": [
+  {
+   "text": "",
+   "parsed": {
+    "hosts": {},
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "\n\n",
+   "parsed": {
+    "hosts": {},
+    "macros": {}
+   },
+   "with_key": "\n\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "\n\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password p\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login u password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password p",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key",
+   "checked": {
+    "ok": "machine api.wandb.ai login u password new-key"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai\n  login matt\n  password old\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "matt",
+      "",
+      "old"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai\n  login matt\n  password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai\n  login matt\n  password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login matt\nmachine b\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "matt",
+      "",
+      ""
+     ],
+     "b": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login matt password new-key\nmachine b\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login matt password new-key\nmachine b\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login user password new-key",
+   "checked": {
+    "ok": "machine api.wandb.ai login user password new-key"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login u password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai password\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai password new-key\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine api.wandb.ai password",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai password new-key",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine api.wandb.ai account team\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "",
+      "team",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai account team login user password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai account team login user password new-key\n"
+   }
+  },
+  {
+   "text": "machine github.com login octocat password gh\n",
+   "parsed": {
+    "hosts": {
+     "github.com": [
+      "octocat",
+      "",
+      "gh"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine github.com login octocat password gh\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "machine github.com login octocat password gh\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "machine github.com\n  login octocat\n  password gh-token\n\nmachine api.wandb.ai login matt password old-key\n\nmacdef init\nmachine api.wandb.ai inside a macro stays\n\ndefault login anonymous password guest\n",
+   "parsed": {
+    "hosts": {
+     "github.com": [
+      "octocat",
+      "",
+      "gh-token"
+     ],
+     "api.wandb.ai": [
+      "matt",
+      "",
+      "old-key"
+     ],
+     "default": [
+      "anonymous",
+      "",
+      "guest"
+     ]
+    },
+    "macros": {
+     "init": [
+      "machine api.wandb.ai inside a macro stays\n"
+     ]
+    }
+   },
+   "with_key": "machine github.com\n  login octocat\n  password gh-token\n\nmachine api.wandb.ai login matt password new-key\n\nmacdef init\nmachine api.wandb.ai inside a macro stays\n\ndefault login anonymous password guest\n",
+   "checked": {
+    "ok": "machine github.com\n  login octocat\n  password gh-token\n\nmachine api.wandb.ai login matt password new-key\n\nmacdef init\nmachine api.wandb.ai inside a macro stays\n\ndefault login anonymous password guest\n"
+   }
+  },
+  {
+   "text": "# machine api.wandb.ai login old password commented-out\nmachine example.com login machine password api.wandb.ai\nmachine api.wandb.ai\n  # personal key\n  login matt\n  account team\n  password old-key # rotated monthly\nmachine github.com login a password b\n",
+   "parsed": {
+    "hosts": {
+     "example.com": [
+      "machine",
+      "",
+      "api.wandb.ai"
+     ],
+     "api.wandb.ai": [
+      "matt",
+      "team",
+      "old-key"
+     ],
+     "github.com": [
+      "a",
+      "",
+      "b"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "# machine api.wandb.ai login old password commented-out\nmachine example.com login machine password api.wandb.ai\nmachine api.wandb.ai\n  # personal key\n  login matt\n  account team\n  password new-key # rotated monthly\nmachine github.com login a password b\n",
+   "checked": {
+    "ok": "# machine api.wandb.ai login old password commented-out\nmachine example.com login machine password api.wandb.ai\nmachine api.wandb.ai\n  # personal key\n  login matt\n  account team\n  password new-key # rotated monthly\nmachine github.com login a password b\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login first password one\nmachine github.com login a password \"quoted gh token\"\nmachine api.wandb.ai login last password two\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "last",
+      "",
+      "two"
+     ],
+     "github.com": [
+      "a",
+      "",
+      "quoted gh token"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login first password one\nmachine github.com login a password \"quoted gh token\"\nmachine api.wandb.ai login last password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login first password one\nmachine github.com login a password \"quoted gh token\"\nmachine api.wandb.ai login last password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password \"old key\"\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "old key"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key key\"\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password ol\\ d\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "ol d"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key d\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password old\nmachine other login a password \"x machine api.wandb.ai password y\"\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "old"
+     ],
+     "other": [
+      "a",
+      "",
+      "x machine api.wandb.ai password y"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password old\nmachine other login a password \"x machine api.wandb.ai password new-key\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "#foo machine api.wandb.ai login a password old\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "a",
+      "",
+      "old"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "#foo machine api.wandb.ai login a password old\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "# foo machine api.wandb.ai login a password old\nmachine x login y password z\n",
+   "parsed": {
+    "hosts": {
+     "x": [
+      "y",
+      "",
+      "z"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "# foo machine api.wandb.ai login a password old\nmachine x login y password z\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "# foo machine api.wandb.ai login a password old\nmachine x login y password z\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u bogus x\n",
+   "parsed": {
+    "error": [
+     "bad follower token 'bogus'",
+     1
+    ]
+   },
+   "with_key": "machine api.wandb.ai login u bogus x password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (bad follower token 'bogus', line 1). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "bogus\n",
+   "parsed": {
+    "error": [
+     "bad toplevel token 'bogus'",
+     2
+    ]
+   },
+   "with_key": "bogus\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (bad toplevel token 'bogus', line 2). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine\n",
+   "parsed": {
+    "error": [
+     "missing 'machine' name",
+     2
+    ]
+   },
+   "with_key": "machine\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (missing 'machine' name, line 2). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine \"\"\n",
+   "parsed": {
+    "error": [
+     "missing 'machine' name",
+     1
+    ]
+   },
+   "with_key": "machine \"\"\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (missing 'machine' name, line 1). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "default\n",
+   "parsed": {
+    "hosts": {
+     "default": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "default\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "default\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "default login anonymous password guest\n",
+   "parsed": {
+    "hosts": {
+     "default": [
+      "anonymous",
+      "",
+      "guest"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "default login anonymous password guest\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "default login anonymous password guest\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "macdef m\nline one\nline two\n",
+   "parsed": {
+    "error": [
+     "Macro definition missing null line terminator.",
+     2
+    ]
+   },
+   "with_key": "macdef m\nline one\nline two\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (Macro definition missing null line terminator., line 2). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "macdef m\nline one\n\nmachine api.wandb.ai login u password p\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ]
+    },
+    "macros": {
+     "m": [
+      "line one\n"
+     ]
+    }
+   },
+   "with_key": "macdef m\nline one\n\nmachine api.wandb.ai login u password new-key\n",
+   "checked": {
+    "ok": "macdef m\nline one\n\nmachine api.wandb.ai login u password new-key\n"
+   }
+  },
+  {
+   "text": "macdef\n\n",
+   "parsed": {
+    "error": [
+     "Macro definition missing null line terminator.",
+     3
+    ]
+   },
+   "with_key": "macdef\n\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (Macro definition missing null line terminator., line 3). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine a login b password c macdef x\nbody\n\n",
+   "parsed": {
+    "hosts": {
+     "a": [
+      "b",
+      "",
+      "c"
+     ]
+    },
+    "macros": {
+     "x": [
+      "body\n"
+     ]
+    }
+   },
+   "with_key": "machine a login b password c macdef x\nbody\n\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "machine a login b password c macdef x\nbody\n\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login 'q' password \"un\\\"term\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "'q'",
+      "",
+      "un\"term\n"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login 'q' password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login 'q' password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password p\\",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key",
+   "checked": {
+    "ok": "machine api.wandb.ai login u password new-key"
+   }
+  },
+  {
+   "text": "machine\tapi.wandb.ai\rlogin u\r\npassword p\r\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine\tapi.wandb.ai\rlogin u\r\npassword new-key\r\n",
+   "checked": {
+    "ok": "machine\tapi.wandb.ai\rlogin u\r\npassword new-key\r\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password p\nmachine api.wandb.ai login v\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "v",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password p\nmachine api.wandb.ai login v password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login u password p\nmachine api.wandb.ai login v password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai user u password p\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai user u password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai user u password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password p #c\n# whole line\n  #x y\nmachine b login c\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p"
+     ],
+     "b": [
+      "c",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key #c\n# whole line\n  #x y\nmachine b login c\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login u password new-key #c\n# whole line\n  #x y\nmachine b login c\n"
+   }
+  },
+  {
+   "text": "machine a login b\n#\nmachine api.wandb.ai\n",
+   "parsed": {
+    "hosts": {
+     "a": [
+      "b",
+      "",
+      ""
+     ],
+     "api.wandb.ai": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine a login b\n#\nmachine api.wandb.ai login user password new-key\n",
+   "checked": {
+    "ok": "machine a login b\n#\nmachine api.wandb.ai login user password new-key\n"
+   }
+  },
+  {
+   "text": "machine a login b password c\n\n\n#t\n bad\n",
+   "parsed": {
+    "error": [
+     "bad follower token 'bad'",
+     6
+    ]
+   },
+   "with_key": "machine a login b password c\n\n\n#t\n bad\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (bad follower token 'bad', line 6). Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login ü password ñ\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "ü",
+      "",
+      "ñ"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login ü password new-key\n",
+   "checked": {
+    "ok": "machine api.wandb.ai login ü password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login u password p\u001cq\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "u",
+      "",
+      "p\u001cq"
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login u password new-key\u001cq\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "machine 'x' login it's password \"\"\n",
+   "parsed": {
+    "hosts": {
+     "'x'": [
+      "it's",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine 'x' login it's password \"\"\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "ok": "machine 'x' login it's password \"\"\nmachine api.wandb.ai\n  login user\n  password new-key\n"
+   }
+  },
+  {
+   "text": "machine api.wandb.ai login\n",
+   "parsed": {
+    "hosts": {
+     "api.wandb.ai": [
+      "",
+      "",
+      ""
+     ]
+    },
+    "macros": {}
+   },
+   "with_key": "machine api.wandb.ai login password new-key\n",
+   "checked": {
+    "refused": "Monopole can't edit this ~/.netrc safely. Edit ~/.netrc by hand; nothing saved."
+   }
+  },
+  {
+   "text": "login u\n",
+   "parsed": {
+    "error": [
+     "bad toplevel token 'login'",
+     1
+    ]
+   },
+   "with_key": "login u\nmachine api.wandb.ai\n  login user\n  password new-key\n",
+   "checked": {
+    "refused": "~/.netrc doesn't parse (bad toplevel token 'login', line 1). Edit ~/.netrc by hand; nothing saved."
+   }
+  }
+ ]
+}

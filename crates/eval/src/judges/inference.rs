@@ -33,6 +33,23 @@ impl Message {
     }
 }
 
+/// CoreWeave Serverless Inference, which takes bearer W&B auth and `OpenAI-Project`.
+pub const INFERENCE_BASE: &str = "https://api.inference.wandb.ai/v1";
+pub const OPENAI_BASE: &str = "https://api.openai.com/v1";
+pub const DEFAULT_ENTITY: &str = "weave-team";
+pub const DEFAULT_PROJECT: &str = "agent-sessions";
+
+/// `INFERENCE_BASE`, or a local stand-in that black-box tests name in
+/// `MONOPOLE_TEST_INFERENCE_BASE`, so no test reaches the real service.
+pub fn inference_base() -> String {
+    std::env::var("MONOPOLE_TEST_INFERENCE_BASE").unwrap_or_else(|_| INFERENCE_BASE.into())
+}
+
+/// `OPENAI_BASE`, or the stand-in named in `MONOPOLE_TEST_OPENAI_BASE`.
+pub fn openai_base() -> String {
+    std::env::var("MONOPOLE_TEST_OPENAI_BASE").unwrap_or_else(|_| OPENAI_BASE.into())
+}
+
 const OUTPUT_CONTRACT_MARKER: &str = "REQUIRED_JSON_SCHEMA:";
 /// `json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`.
 const CONTRACT: Style = Style {

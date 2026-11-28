@@ -34,6 +34,34 @@ fn adapter_state() -> Value {
     read_json(&expand_user(&path)).unwrap_or(Value::Null)
 }
 
+/// The W&B entity and project judge inference runs under (`inference_project`): WANDB_ENTITY
+/// and WANDB_PROJECT, then the adapter's project, which the key can always use, then
+/// weave-team/agent-sessions.
+pub fn inference_project() -> (String, String) {
+    let state = adapter_state();
+    let project = match &state["project"] {
+        Value::Null => String::new(),
+        Value::String(text) => text.clone(),
+        other => other.to_string(),
+    };
+    let (adapter_entity, adapter_project) = project.split_once('/').unwrap_or((&project, ""));
+    let pick = |name: &str, adapter: &str, default: &str| {
+        env(name).unwrap_or_else(|| if adapter.is_empty() { default } else { adapter }.to_string())
+    };
+    (
+        pick(
+            "WANDB_ENTITY",
+            adapter_entity,
+            monopole_eval::judges::inference::DEFAULT_ENTITY,
+        ),
+        pick(
+            "WANDB_PROJECT",
+            adapter_project,
+            monopole_eval::judges::inference::DEFAULT_PROJECT,
+        ),
+    )
+}
+
 /// The CES URL, scope, and Dataset: env vars, then the adapter's state.
 pub fn ces_settings() -> Result<(String, String, String)> {
     let state = adapter_state();

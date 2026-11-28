@@ -337,7 +337,8 @@ pub fn quote(value: &str) -> String {
         .collect()
 }
 
-/// `WANDB_API_KEY`, else the password of `~/.netrc`'s `api.wandb.ai` entry, as `auth.py` reads it.
+/// `WANDB_API_KEY`, else the password of `~/.netrc`'s `api.wandb.ai` entry (or its `default`
+/// entry), as `auth.py` reads it with Python's netrc module; a file that doesn't parse gives none.
 pub fn api_key() -> Option<String> {
     if let Ok(key) = std::env::var("WANDB_API_KEY")
         && !key.is_empty()
@@ -346,31 +347,8 @@ pub fn api_key() -> Option<String> {
     }
     let home = std::env::var("HOME").ok()?;
     let text = std::fs::read_to_string(format!("{home}/.netrc")).ok()?;
-    netrc_password(&text, "api.wandb.ai")
-}
-
-/// The `password` of `machine`'s entry in netrc text. Handles entries on one line or several;
-/// a `default` entry or macros never name W&B, so they are skipped.
-pub fn netrc_password(text: &str, machine: &str) -> Option<String> {
-    let mut words = text.split_whitespace();
-    let mut current: Option<&str> = None;
-    while let Some(word) = words.next() {
-        match word {
-            "machine" => current = words.next(),
-            "default" => current = None,
-            "password" => {
-                let password = words.next()?;
-                if current == Some(machine) {
-                    return Some(password.to_string());
-                }
-            }
-            "login" | "account" => {
-                words.next();
-            }
-            _ => {}
-        }
-    }
-    None
+    let parsed = crate::netrc::parse(&text).ok()?;
+    crate::netrc::authenticators(&parsed, "api.wandb.ai").map(|host| host.2.clone())
 }
 
 #[cfg(test)]
@@ -386,13 +364,12 @@ mod tests {
     #[test]
     fn netrc_finds_the_wandb_password_on_one_line_or_several() {
         let text = "machine github.com login x password gh\nmachine api.wandb.ai\n  login user\n  password secret\n";
+        let parsed = crate::netrc::parse(text).unwrap();
         assert_eq!(
-            netrc_password(text, "api.wandb.ai").as_deref(),
+            crate::netrc::authenticators(&parsed, "api.wandb.ai").map(|h| h.2.as_str()),
             Some("secret")
         );
-        assert_eq!(
-            netrc_password("machine other password p", "api.wandb.ai"),
-            None
-        );
+        let other = crate::netrc::parse("machine other password p").unwrap();
+        assert_eq!(crate::netrc::authenticators(&other, "api.wandb.ai"), None);
     }
 }
