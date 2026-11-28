@@ -8,13 +8,17 @@ over in two calls that keep it out of the process list for all but a moment:
 2. `set-key --item wandb|openai` takes that file, deleting it at once, checks the key with
    `GET /v1/models`, which spends nothing, and saves it only when the provider accepts it.
 
-A held key older than five minutes, left by a hand-off the page abandoned, is deleted by the next
-`set-key` or `status` and never used. From a terminal, `set-key` with nothing staged reads the key
-from stdin instead. Nothing prints or logs the key. A real fix needs Prompting Time to pass a
-secret on stdin.
+A held key older than five minutes, left by a hand-off the page abandoned, is never used; the next
+`stage-key`, `set-key`, or `status` call deletes it, so it stays on disk until one runs. From a
+terminal, `set-key` with nothing staged reads the key from stdin instead. Nothing prints or logs
+the key. A real fix needs Prompting Time to pass a secret on stdin.
 
 - W&B goes where Monopole already reads it: the `api.wandb.ai` entry of `~/.netrc`. Only that
   entry's password changes; the file is rewritten whole through a temporary file with mode 600.
+  Python's netrc module, which Monopole and wandb read the file with, reads the old and new text,
+  and nothing is saved unless the new text parses and differs from the old only in that password
+  (and a login "user" where the entry had none). A file this edit can't handle, such as one with
+  quoted values, is left for the user to edit by hand.
   `WANDB_API_KEY`, when set, still wins over the file.
 - OpenAI goes to `<state folder>/openai-key` (mode 600). Every plugin action, including the start
   command's server, exports it as OPENAI_API_KEY, over `.env` and the environment. Saving it
@@ -24,9 +28,11 @@ secret on stdin.
 from __future__ import annotations
 
 import getpass
+import netrc
 import os
 import re
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
@@ -43,15 +49,16 @@ KEY_PROVIDERS = ("wandb", "openai")
 NETRC_MACHINE = "api.wandb.ai"
 OPENAI_KEY_FILE = "openai-key"
 CHECK_TIMEOUT_SECONDS = 10
-# A held key older than this belongs to a hand-off the page abandoned; the next `set-key` or
-# `status` deletes it.
+# A held key older than this belongs to a hand-off the page abandoned; it is never used, and the
+# next `stage-key`, `set-key`, or `status` deletes it.
 STAGED_KEY_MAX_AGE_SECONDS = 300
 
-# How Python's netrc module, which Monopole and wandb read ~/.netrc with, reads the file: tokens
-# split on whitespace; `machine`, `default`, and `macdef` start an entry only in keyword position,
-# never as the value of `login` (or `user`), `account`, or `password`; a `#` in keyword position
-# comments out the rest of its line; and a macro's body runs from the line after its name to the
-# next blank line.
+# Roughly how Python's netrc module, which Monopole and wandb read ~/.netrc with, reads the file;
+# it also reads quoted and escaped tokens, which this does not, and _checked_netrc refuses an edit
+# that went wrong because of that. Tokens split on whitespace; `machine`, `default`, and `macdef`
+# start an entry only in keyword position, never as the value of `login` (or `user`), `account`,
+# or `password`; a `#` in keyword position comments out the rest of its line; and a macro's body
+# runs from the line after its name to the next blank line.
 _TOKEN = re.compile(r"\S+")
 _VALUE_KEYWORDS = frozenset({"login", "user", "account", "password"})
 
@@ -73,6 +80,7 @@ def stage_key(provider: str, key: str) -> dict[str, Any]:
     """Hold the key, unchecked, for the `set-key` call that follows, replacing any key held
     before."""
 
+    discard_stale_staged_keys()
     # mkstemp, under write_atomic, creates the file with mode 600.
     write_atomic(_staged_path(provider), read_key(key) + "\n")
     return {"format": 1, "staged": provider}
@@ -189,10 +197,43 @@ def netrc_with_key(text: str, machine: str, password: str) -> str:
     return f"{text[:end]}{login} password {password}{text[end:]}"
 
 
+def _parsed_netrc(text: str) -> netrc.netrc:
+    """`text` as Python's netrc module reads it; it reads only files, so this writes one, mode
+    600, in a private temporary folder that is deleted at once."""
+
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "netrc"
+        path.touch(mode=0o600)
+        path.write_text(text, encoding="utf-8")
+        return netrc.netrc(str(path))
+
+
+def _checked_netrc(text: str, machine: str, password: str) -> str:
+    """`netrc_with_key(text, machine, password)`, refused unless Python's netrc module reads the
+    old and new text, and the new text gives `machine` `password`, keeps its login (or "user"
+    where it had none) and account, and keeps every other entry and macro."""
+
+    refusal = "Edit ~/.netrc by hand; nothing saved."
+    try:
+        old = _parsed_netrc(text)
+    except netrc.NetrcParseError as exc:
+        raise Refused(f"~/.netrc doesn't parse ({exc.msg}, line {exc.lineno}). {refusal}") from exc
+    new_text = netrc_with_key(text, machine, password)
+    try:
+        new = _parsed_netrc(new_text)
+    except netrc.NetrcParseError as exc:
+        raise Refused(f"Monopole can't edit this ~/.netrc safely. {refusal}") from exc
+    login, account, _ = old.hosts.get(machine, ("", "", ""))
+    expected = {**old.hosts, machine: (login or "user", account, password)}
+    if new.hosts != expected or new.macros != old.macros:
+        raise Refused(f"Monopole can't edit this ~/.netrc safely. {refusal}")
+    return new_text
+
+
 def _save_wandb(key: str) -> str:
     path = Path(os.path.realpath(Path.home() / ".netrc"))
     text = path.read_text(encoding="utf-8") if path.exists() else ""
-    write_atomic(path, netrc_with_key(text, NETRC_MACHINE, key))
+    write_atomic(path, _checked_netrc(text, NETRC_MACHINE, key))
     os.chmod(path, 0o600)
     return f"Saved in the {NETRC_MACHINE} entry of ~/.netrc."
 

@@ -199,3 +199,61 @@ def test_set_key_and_status_delete_a_held_key_the_page_abandoned(
     assert main(["plugin", "stage-key", "--item", "openai", "--key", "sk-fresh"]) == 0
     assert main(["plugin", "status"]) == 0
     assert [path.name for path in state_dir().glob("staged-*-key")] == ["staged-openai-key"]
+
+
+def test_a_wandb_key_goes_in_the_last_of_several_entries_which_netrc_reads(home, answers):
+    text = (
+        "machine api.wandb.ai login first password one\n"
+        'machine github.com login a password "quoted gh token"\n'
+        "machine api.wandb.ai login last password two\n"
+    )
+    (home / ".netrc").write_text(text)
+
+    keys.set_key("wandb", "new-key")
+
+    assert (home / ".netrc").read_text() == text.replace("password two", "password new-key")
+    parsed = netrc.netrc(str(home / ".netrc"))
+    assert parsed.authenticators("api.wandb.ai") == ("last", "", "new-key")
+    assert parsed.authenticators("github.com") == ("a", "", "quoted gh token")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # Python's netrc reads a quoted value as one token; splitting on spaces would leave
+        # `key"` behind and an unreadable file.
+        'machine api.wandb.ai login u password "old key"\n',
+        # An escaped space, likewise.
+        "machine api.wandb.ai login u password ol\\ d\n",
+        # The real entry comes first; the later `machine api.wandb.ai` is inside another host's
+        # quoted password, which would be the one changed.
+        "machine api.wandb.ai login u password old\n"
+        'machine other login a password "x machine api.wandb.ai password y"\n',
+        # Python skips only the `#foo` token, so the entry is real; skipping the line would
+        # append a second entry with login "user".
+        "#foo machine api.wandb.ai login a password old\n",
+        # A file Python's netrc can't read at all.
+        "machine api.wandb.ai login u bogus x\n",
+    ],
+)
+def test_a_wandb_key_is_refused_when_the_edit_would_change_more_than_the_password(
+    home, answers, text, capsys
+):
+    (home / ".netrc").write_text(text)
+    assert main(["plugin", "stage-key", "--item", "wandb", "--key", "new-key"]) == 0
+
+    assert main(["plugin", "set-key", "--item", "wandb"]) == 1
+
+    err = capsys.readouterr().err
+    assert "Edit ~/.netrc by hand; nothing saved." in err and "new-key" not in err
+    assert (home / ".netrc").read_text() == text
+
+
+def test_stage_key_also_deletes_a_held_key_the_page_abandoned(home):
+    assert main(["plugin", "stage-key", "--item", "openai", "--key", "sk-old"]) == 0
+    old = time.time() - keys.STAGED_KEY_MAX_AGE_SECONDS - 1
+    os.utime(state_dir() / "staged-openai-key", (old, old))
+
+    assert main(["plugin", "stage-key", "--item", "wandb", "--key", "w-new"]) == 0
+
+    assert [path.name for path in state_dir().glob("staged-*-key")] == ["staged-wandb-key"]
