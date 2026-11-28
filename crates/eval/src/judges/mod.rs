@@ -2,3 +2,4 @@
 
 pub mod cli;
 pub mod inference;
+pub mod windowing;
