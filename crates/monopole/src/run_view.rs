@@ -80,7 +80,7 @@ fn object(value: Value) -> Map<String, Value> {
 }
 
 /// One run's card plus its stages, rubric ratings, and models (`run_detail`).
-fn run_detail(
+pub fn run_detail(
     connection: &rusqlite::Connection,
     card: Map<String, Value>,
     run_id: &str,

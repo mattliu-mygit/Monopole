@@ -147,7 +147,7 @@ fn record_time() -> String {
     }
 }
 
-fn model_family(model_id: &str) -> &'static str {
+pub fn model_family(model_id: &str) -> &'static str {
     const PREFIXES: [(&str, &str); 18] = [
         ("claude", "anthropic"),
         ("gpt-oss", "openai"),

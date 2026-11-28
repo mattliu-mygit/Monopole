@@ -12,6 +12,7 @@ mod judge;
 mod keys;
 mod providers;
 mod run_view;
+mod runs;
 mod scoring;
 mod sessions;
 mod settings;
@@ -61,6 +62,35 @@ enum Action {
         #[command(flatten)]
         confirm: confirm::Flags,
     },
+    /// Start a new run per old run, with its sessions and settings
+    Rerun {
+        #[arg(long = "item", required = true, value_name = "RUN_ID")]
+        items: Vec<String>,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// Start the stage each run waits for
+    Continue {
+        #[arg(long = "item", required = true, value_name = "RUN_ID")]
+        items: Vec<String>,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// Start a new run from New run's settings
+    CreateRun {
+        /// {"selection", "config", "auto_run"} as one JSON argument
+        setup: String,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// Cancel runs; the daemon stops their stages
+    Cancel {
+        #[arg(long = "item", required = true, value_name = "RUN_ID")]
+        items: Vec<String>,
+    },
+    /// Execute run stages until stopped (Prompting Time's start command, through
+    /// bin/monopole-run)
+    Daemon,
     /// The models and rubrics a new run can choose
     Catalog,
     /// Sessions a new run can choose
@@ -198,7 +228,7 @@ pub fn now_iso() -> String {
 
 /// Rewrites a file in the state folder, so Prompting Time's watcher tells the page and reads
 /// status again.
-fn notify_runs_changed() -> Result<()> {
+pub fn notify_runs_changed() -> Result<()> {
     state::write_atomic(
         &state::state_dir().join("runs-changed"),
         &(now_iso() + "\n"),
@@ -218,7 +248,7 @@ fn distinct_items(items: &[String]) -> Result<&[String]> {
 }
 
 /// The request's name in messages: "delete run-1", or "delete 3 runs".
-fn what(action: &str, run_ids: &[String]) -> String {
+pub fn what(action: &str, run_ids: &[String]) -> String {
     if run_ids.len() == 1 {
         format!("{action} {}", run_ids[0])
     } else {
@@ -297,6 +327,7 @@ fn delete(path: &Path, run_ids: &[String], flags: &confirm::Flags) -> Result<()>
 fn run(action: Action) -> Result<()> {
     keys::apply_saved_keys();
     let settings = settings::load()?;
+    settings::apply(&settings);
     let run_db = settings::run_db_path(&settings);
     match action {
         Action::Status => {
@@ -326,6 +357,31 @@ fn run(action: Action) -> Result<()> {
         }
         Action::Delete { items, confirm } => {
             delete(&run_db, distinct_items(&items)?, &confirm)?;
+        }
+        Action::Rerun { items, confirm } => {
+            if let Some(found) = runs::actions::rerun(&run_db, distinct_items(&items)?, &confirm)? {
+                print_json(&found);
+            }
+        }
+        Action::Continue { items, confirm } => {
+            let items = distinct_items(&items)?;
+            if let Some(found) = runs::actions::continue_runs(&run_db, items, &confirm)? {
+                print_json(&found);
+            }
+        }
+        Action::CreateRun { setup, confirm } => {
+            if let Some(found) = runs::actions::create_run(&run_db, &setup, &confirm)? {
+                print_json(&found);
+            }
+        }
+        Action::Cancel { items } => {
+            print_json(&runs::actions::cancel(&run_db, distinct_items(&items)?)?);
+        }
+        Action::Daemon => {
+            let code = runs::daemon::run(&run_db)?;
+            if code != 0 {
+                return Err(Failure::Silent(code));
+            }
         }
         Action::Catalog => {
             print_json(&catalog::catalog(

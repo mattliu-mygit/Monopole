@@ -135,3 +135,30 @@ pub fn run_db_path(settings: &Value) -> PathBuf {
         _ => home().join(".weave-agent-signals").join("runs.db"),
     }
 }
+
+/// Sets the environment variable of each setting that is not blank (`apply_settings`), so CES
+/// reads, the stages, and the Python processes the daemon starts see them.
+pub fn apply(settings: &Value) {
+    let paths = [
+        ("run_db", "WEAVE_AGENT_SIGNALS_RUN_DB"),
+        ("target_registry", "TARGET_REGISTRY"),
+        ("sandbox_runtime", "SMOLMACHINES_RUNTIME"),
+    ];
+    for (key, variable) in paths {
+        if let Some(value) = settings[key].as_str().filter(|v| !v.is_empty()) {
+            // SAFETY: called once at startup, before the action starts any thread.
+            unsafe { std::env::set_var(variable, expand_user(value)) };
+        }
+    }
+    let ces = [
+        ("url", "WEAVE_AGENT_SIGNALS_CES_URL"),
+        ("scope_ref", "WEAVE_AGENT_SIGNALS_CES_SCOPE_REF"),
+        ("dataset_id", "WEAVE_AGENT_SIGNALS_CES_DATASET_ID"),
+    ];
+    for (key, variable) in ces {
+        if let Some(value) = settings["ces"][key].as_str().filter(|v| !v.is_empty()) {
+            // SAFETY: as above.
+            unsafe { std::env::set_var(variable, value) };
+        }
+    }
+}

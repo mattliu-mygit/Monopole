@@ -443,6 +443,29 @@ impl Reads<'_> {
         Ok(session_view(trajectory_id, &cases, &children, &spans))
     }
 
+    /// S's Cases as turns, with each subagent S launched named but not read, so it has no type
+    /// or tool calls (`read_session(subagents=False)`); None when CES has no such Trajectory.
+    pub fn session_turns_or_none(
+        &self,
+        trajectory_id: &str,
+    ) -> Result<Option<SessionView>, CesError> {
+        let cases = match self.trajectory_cases(trajectory_id) {
+            Ok(cases) => cases,
+            Err(error) if error.status() == Some(404) => return Ok(None),
+            Err(error) => return Err(error),
+        };
+        let children: ByTrajectory = child_ids(&cases)
+            .into_iter()
+            .map(|child| (child, Vec::new()))
+            .collect();
+        Ok(Some(session_view(
+            trajectory_id,
+            &cases,
+            &children,
+            &HashMap::new(),
+        )))
+    }
+
     /// S read in full, and each subagent Trajectory below S as its own view, for scoring
     /// (`read_session_tree`).
     pub fn read_session_tree(

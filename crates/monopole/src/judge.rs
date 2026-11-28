@@ -157,7 +157,7 @@ fn inference_project(entity: Option<&str>, project: Option<&str>) -> (String, St
 }
 
 /// One chat client for a judge (`_make_model_client`): a confined local CLI, or HTTP inference.
-fn make_client(judge: &Value, entity: &str, project: &str) -> Result<Box<dyn ChatClient>> {
+pub fn make_client(judge: &Value, entity: &str, project: &str) -> Result<Box<dyn ChatClient>> {
     let provider = judge["provider"].as_str().unwrap_or_default();
     if let Some(local) = Provider::parse(provider) {
         return Ok(Box::new(CliJudge::new(local)));
