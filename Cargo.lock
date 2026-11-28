@@ -705,6 +705,7 @@ dependencies = [
  "sha2",
  "tempfile",
  "tiktoken-rs",
+ "ureq",
 ]
 
 [[package]]
