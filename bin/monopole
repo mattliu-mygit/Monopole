@@ -11,7 +11,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-ported=" status runs delete providers tools get-settings save-settings stage-key "
+ported=" status runs delete catalog providers tools get-settings save-settings stage-key "
 native="$root/libexec/monopole"
 if [[ $# -gt 0 && "$ported" == *" $1 "* && -x "$native" ]]; then
   exec "$native" "$@"

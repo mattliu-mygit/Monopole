@@ -3,6 +3,7 @@
 //! Each action prints what its Python version printed, as `json.dumps(..., ensure_ascii=False)`.
 
 mod cards;
+mod catalog;
 mod confirm;
 mod failure;
 mod keys;
@@ -46,6 +47,8 @@ enum Action {
         #[command(flatten)]
         confirm: confirm::Flags,
     },
+    /// The models and rubrics a new run can choose
+    Catalog,
     /// The last provider sign-in check and sign-in
     Providers,
     /// Hold an API key for the set-key that follows
@@ -186,6 +189,11 @@ fn run(action: Action) -> Result<()> {
         }
         Action::Delete { items, confirm } => {
             delete(&run_db, distinct_items(&items)?, &confirm)?;
+        }
+        Action::Catalog => {
+            print_json(&catalog::catalog(
+                &std::env::var("PATH").unwrap_or_default(),
+            ));
         }
         Action::Providers => {
             let mut check = providers::last_check();

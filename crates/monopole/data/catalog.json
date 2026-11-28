@@ -1,0 +1,717 @@
+{
+  "model_schema_version": "6",
+  "rubric_schema_version": "1",
+  "judging_context": {
+    "contract_version": "4",
+    "large_model_threshold_tokens": 200000,
+    "digest_max_tokens": 1000,
+    "finding_max_tokens": 10000,
+    "overlap_turns": 1,
+    "max_chunks": 40
+  },
+  "models": [
+    {
+      "id": "claude:claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "provider": "claude",
+      "provider_model": "claude-sonnet-5",
+      "family": "anthropic",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1000000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "devin:claude-opus-5-5-medium",
+      "label": "Claude Opus 5.5 (via Devin)",
+      "provider": "devin",
+      "provider_model": "claude-opus-5-5-medium",
+      "family": "anthropic",
+      "supported_roles": [
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1000000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "devin:claude-fable-5-1-medium",
+      "label": "Claude Fable 5.1 (via Devin)",
+      "provider": "devin",
+      "provider_model": "claude-fable-5-1-medium",
+      "family": "anthropic",
+      "supported_roles": [
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1000000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "codex:gpt-5.6-sol",
+      "label": "GPT-5.6 Sol",
+      "provider": "codex",
+      "provider_model": "gpt-5.6-sol",
+      "family": "openai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 272000,
+      "token_counter": "o200k_base",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "codex:gpt-5.6-terra",
+      "label": "GPT-5.6 Terra",
+      "provider": "codex",
+      "provider_model": "gpt-5.6-terra",
+      "family": "openai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 272000,
+      "token_counter": "o200k_base",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "codex:gpt-5.6-luna",
+      "label": "GPT-5.6 Luna",
+      "provider": "codex",
+      "provider_model": "gpt-5.6-luna",
+      "family": "openai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 272000,
+      "token_counter": "o200k_base",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "codex:gpt-5.4-mini",
+      "label": "GPT-5.4 Mini",
+      "provider": "codex",
+      "provider_model": "gpt-5.4-mini",
+      "family": "openai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 272000,
+      "token_counter": "o200k_base",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "claude:claude-haiku-4-5",
+      "label": "Claude Haiku 4.5",
+      "provider": "claude",
+      "provider_model": "claude-haiku-4-5",
+      "family": "anthropic",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 200000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:MiniMax-M3",
+      "label": "MiniMax M3",
+      "provider": "wandb",
+      "provider_model": "MiniMaxAI/MiniMax-M3",
+      "family": "minimax",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:Qwen3.6-35B-A3B",
+      "label": "Qwen3.6 35B A3B",
+      "provider": "wandb",
+      "provider_model": "Qwen/Qwen3.6-35B-A3B",
+      "family": "qwen",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": 8000,
+      "whole_budget_tokens": 8000,
+      "merge_budget_tokens": 16000
+    },
+    {
+      "id": "wandb:Qwen3.8-27B",
+      "label": "Qwen3.8 27B",
+      "provider": "wandb",
+      "provider_model": "Qwen/Qwen3.8-27B",
+      "family": "qwen",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    },
+    {
+      "id": "wandb:DeepSeek-V3.1",
+      "label": "DeepSeek V3.1",
+      "provider": "wandb",
+      "provider_model": "deepseek-ai/DeepSeek-V3.1",
+      "family": "deepseek",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 161000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:DeepSeek-V4-Flash-0731",
+      "label": "DeepSeek V4 Flash 0731",
+      "provider": "wandb",
+      "provider_model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "family": "deepseek",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:DeepSeek-V4-Pro-0813",
+      "label": "DeepSeek V4 Pro 0813",
+      "provider": "wandb",
+      "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+      "family": "deepseek",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 96000,
+      "whole_budget_tokens": 96000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:DeepSeek-V4.1-Flash",
+      "label": "DeepSeek V4.1 Flash",
+      "provider": "wandb",
+      "provider_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "family": "deepseek",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:DeepSeek-V4.1-Flash-1017",
+      "label": "DeepSeek V4.1 Flash 1017",
+      "provider": "wandb",
+      "provider_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "family": "deepseek",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1000000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:gemma-4-26B-A4B-it",
+      "label": "Gemma 4 26B A4B",
+      "provider": "wandb",
+      "provider_model": "google/gemma-4-26B-A4B-it",
+      "family": "google",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": 8000,
+      "whole_budget_tokens": 8000,
+      "merge_budget_tokens": 16000
+    },
+    {
+      "id": "wandb:gemma-4-31B-it",
+      "label": "Gemma 4 31B",
+      "provider": "wandb",
+      "provider_model": "google/gemma-4-31B-it",
+      "family": "google",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    },
+    {
+      "id": "wandb:granite-4.2-8b",
+      "label": "Granite 4.2 8B",
+      "provider": "wandb",
+      "provider_model": "ibm-granite/granite-4.2-8b",
+      "family": "ibm",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 131072,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": null,
+      "whole_budget_tokens": null,
+      "merge_budget_tokens": 4000
+    },
+    {
+      "id": "wandb:Llama-3.1-8B",
+      "label": "Llama 3.1 8B",
+      "provider": "wandb",
+      "provider_model": "meta-llama/Llama-3.1-8B-Instruct",
+      "family": "meta",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 131072,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": null,
+      "whole_budget_tokens": null,
+      "merge_budget_tokens": 4000
+    },
+    {
+      "id": "wandb:Llama-3.3-70B",
+      "label": "Llama 3.3 70B",
+      "provider": "wandb",
+      "provider_model": "meta-llama/Llama-3.3-70B-Instruct",
+      "family": "meta",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 128000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    },
+    {
+      "id": "wandb:Kimi-K2.6",
+      "label": "Kimi K2.6",
+      "provider": "wandb",
+      "provider_model": "moonshotai/Kimi-K2.6",
+      "family": "moonshot",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:Kimi-K2.7-Code",
+      "label": "Kimi K2.7 Code",
+      "provider": "wandb",
+      "provider_model": "moonshotai/Kimi-K2.7-Code",
+      "family": "moonshot",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:Nemotron-3-Ultra-550B",
+      "label": "Nemotron 3 Ultra 550B",
+      "provider": "wandb",
+      "provider_model": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B",
+      "family": "nvidia",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:Nemotron-3.5-Lightning-30B",
+      "label": "Nemotron 3.5 Lightning 30B",
+      "provider": "wandb",
+      "provider_model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B",
+      "family": "nvidia",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 262000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": 8000,
+      "whole_budget_tokens": 8000,
+      "merge_budget_tokens": 16000
+    },
+    {
+      "id": "wandb:Nemotron-3.5-Super-VL-120B",
+      "label": "Nemotron 3.5 Super VL 120B",
+      "provider": "wandb",
+      "provider_model": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
+      "family": "nvidia",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    },
+    {
+      "id": "wandb:gpt-oss-20b",
+      "label": "GPT-OSS 20B",
+      "provider": "wandb",
+      "provider_model": "openai/gpt-oss-20b",
+      "family": "openai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 131072,
+      "token_counter": "o200k_harmony",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": 8000,
+      "whole_budget_tokens": 8000,
+      "merge_budget_tokens": 16000
+    },
+    {
+      "id": "wandb:gpt-oss-120b",
+      "label": "GPT-OSS 120B",
+      "provider": "wandb",
+      "provider_model": "openai/gpt-oss-120b",
+      "family": "openai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 131072,
+      "token_counter": "o200k_harmony",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    },
+    {
+      "id": "wandb:Beam-1.0-501B-A23B",
+      "label": "Beam 1.0 501B A23B",
+      "provider": "wandb",
+      "provider_model": "reflection/Beam-1.0-501B-A23B",
+      "family": "reflection",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:GLM-5.2",
+      "label": "GLM 5.2",
+      "provider": "wandb",
+      "provider_model": "zai-org/GLM-5.2",
+      "family": "zai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:GLM-5.3",
+      "label": "GLM 5.3",
+      "provider": "wandb",
+      "provider_model": "zai-org/GLM-5.3",
+      "family": "zai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
+      "id": "wandb:GLM-5.3-Flash",
+      "label": "GLM 5.3 Flash",
+      "provider": "wandb",
+      "provider_model": "zai-org/GLM-5.3-Flash",
+      "family": "zai",
+      "supported_roles": [
+        "proposal_writer",
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1049000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 2000,
+      "window_budget_tokens": 8000,
+      "whole_budget_tokens": 8000,
+      "merge_budget_tokens": 16000
+    },
+    {
+      "id": "openai:gpt-4o-mini",
+      "label": "GPT-4o mini",
+      "provider": "openai",
+      "provider_model": "gpt-4o-mini",
+      "family": "openai",
+      "supported_roles": [
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 128000,
+      "token_counter": "o200k_base",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    },
+    {
+      "id": "openai:gpt-4o",
+      "label": "GPT-4o",
+      "provider": "openai",
+      "provider_model": "gpt-4o",
+      "family": "openai",
+      "supported_roles": [
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 128000,
+      "token_counter": "o200k_base",
+      "question_budget_tokens": 4000,
+      "window_budget_tokens": 32000,
+      "whole_budget_tokens": 32000,
+      "merge_budget_tokens": 32000
+    }
+  ],
+  "local_executables": {
+    "claude:claude-sonnet-5": "claude",
+    "devin:claude-opus-5-5-medium": "devin",
+    "devin:claude-fable-5-1-medium": "devin",
+    "codex:gpt-5.6-sol": "codex",
+    "codex:gpt-5.6-terra": "codex",
+    "codex:gpt-5.6-luna": "codex",
+    "codex:gpt-5.4-mini": "codex",
+    "claude:claude-haiku-4-5": "claude"
+  },
+  "judge_preferences": [
+    "claude:claude-sonnet-5",
+    "codex:gpt-5.6-sol",
+    "wandb:DeepSeek-V4.1-Flash",
+    "wandb:GLM-5.3",
+    "wandb:gpt-oss-120b",
+    "wandb:Llama-3.1-8B",
+    "wandb:granite-4.2-8b",
+    "wandb:gpt-oss-20b",
+    "claude:claude-haiku-4-5",
+    "openai:gpt-4o-mini",
+    "openai:gpt-4o"
+  ],
+  "evaluator_preferences": [
+    "wandb:gpt-oss-120b",
+    "wandb:Llama-3.1-8B",
+    "wandb:granite-4.2-8b",
+    "wandb:gpt-oss-20b",
+    "codex:gpt-5.6-sol",
+    "claude:claude-sonnet-5",
+    "openai:gpt-4o",
+    "openai:gpt-4o-mini"
+  ],
+  "proposal_preferences": [
+    "wandb:gpt-oss-120b",
+    "wandb:Llama-3.1-8B",
+    "wandb:granite-4.2-8b",
+    "wandb:gpt-oss-20b",
+    "codex:gpt-5.6-sol",
+    "claude:claude-sonnet-5",
+    "codex:gpt-5.6-terra",
+    "codex:gpt-5.6-luna",
+    "codex:gpt-5.4-mini",
+    "claude:claude-haiku-4-5"
+  ],
+  "rubrics": [
+    {
+      "id": "judge.verification",
+      "label": "Verification Discipline",
+      "evaluation_unit": "session",
+      "version": "v4",
+      "content_digest": "sha256:0ab923e793746072a990ded875108dd4cff701ce0bb9e5a4691babc2a8585326",
+      "pass_threshold": 0.5
+    },
+    {
+      "id": "judge.error_recovery",
+      "label": "Error Recovery",
+      "evaluation_unit": "session",
+      "version": "v4",
+      "content_digest": "sha256:950e5dfddb6714d320320533138cac737b8e265b38b758251a650f43b98d2c77",
+      "pass_threshold": 0.5
+    },
+    {
+      "id": "judge.tool_choice",
+      "label": "Tool Choice Quality",
+      "evaluation_unit": "session",
+      "version": "v4",
+      "content_digest": "sha256:5451e7c24741bc4eb9beab1047a7c26d4673662eaf5b2d2fe26e6e489573b13d",
+      "pass_threshold": 0.5
+    },
+    {
+      "id": "judge.state_consistency",
+      "label": "State Consistency",
+      "evaluation_unit": "session",
+      "version": "v4",
+      "content_digest": "sha256:7c3467df9b49e210f3e9fa867758bd06e18c019e7be161ba048c881552522ace",
+      "pass_threshold": 0.5
+    },
+    {
+      "id": "judge.session_outcome",
+      "label": "Session Outcome Quality",
+      "evaluation_unit": "session",
+      "version": "v4",
+      "content_digest": "sha256:88ffeed0ec4c140d362ceeb45056d3caeeff216c54c564021afa224fe30d8669",
+      "pass_threshold": 0.5
+    },
+    {
+      "id": "judge.session_autonomy",
+      "label": "Session Autonomy",
+      "evaluation_unit": "session",
+      "version": "v4",
+      "content_digest": "sha256:6d91f2230b3c0b5be9b94c4c0c815190af2618781f0da4e48b41ef33d13284e8",
+      "pass_threshold": 0.5
+    }
+  ]
+}

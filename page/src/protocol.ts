@@ -178,7 +178,7 @@ export interface ProviderCheck {
   sign_in?: SignIn | null;
 }
 
-/** `catalog`: the server's model and rubric catalogs. */
+/** `catalog`: the model and rubric catalogs. */
 export interface Catalog {
   format: 1;
   models: ModelCatalog;
