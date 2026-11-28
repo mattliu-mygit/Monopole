@@ -1,7 +1,7 @@
 """Confined local-provider implementation of the judge chat interface.
 
 The selected descriptor binds this client to one local CLI provider: ``claude``,
-``codex``, ``agy``, or ``devin``. Model selection happens before this transport
+``codex``, or ``devin``. Model selection happens before this transport
 boundary; this module only executes the exact provider model with a restricted
 environment. `_PROVIDERS` holds, for each provider, how one attempt runs its CLI
 and how its stdout carries the answer.
@@ -22,7 +22,6 @@ from contextlib import AbstractContextManager, contextmanager
 from dataclasses import dataclass, replace
 from typing import Any, Callable, Literal, Mapping
 
-from weave_agent_signals.judges.agy_transport import agy_prompt_invocation
 from weave_agent_signals.judges.families import model_family
 from weave_agent_signals.judges.inference import (
     SCHEMA_FALLBACK_UNSUPPORTED,
@@ -294,18 +293,6 @@ def _process_error_category(
     return "process_error"
 
 
-def _missing_required_schema_fields(
-    parsed: Mapping[str, Any],
-    response_schema: JsonSchemaSpec | None,
-) -> tuple[str, ...]:
-    if response_schema is None:
-        return ()
-    required = response_schema.schema.get("required")
-    if not isinstance(required, list):
-        return ()
-    return tuple(field for field in required if isinstance(field, str) and field not in parsed)
-
-
 def cli_environment(provider: str) -> dict[str, str]:
     """The environment judging runs `provider`'s CLI with, which signs in from its stored login."""
     return prepare_cli_subprocess(
@@ -388,13 +375,6 @@ def _codex_attempt(call: _Call) -> Iterator[_Attempt]:
 
 
 @contextmanager
-def _agy_attempt(call: _Call) -> Iterator[_Attempt]:
-    """Antigravity reads its prompt from a private, attempt-scoped file and home."""
-    with agy_prompt_invocation(prompt=call.prompt, model=call.model, home=_HOME) as invocation:
-        yield _Attempt(invocation.argv, "", invocation.cwd, {**call.env, "HOME": invocation.home})
-
-
-@contextmanager
 def _devin_attempt(call: _Call) -> Iterator[_Attempt]:
     """`devin -p` ignores stdin, and a judge prompt can exceed the argv limit, so the prompt is
     a file. It sits outside the workspace so the workspace stays empty."""
@@ -440,8 +420,6 @@ class _Provider:
     envelope: bool = False
     # The CLI can't enforce a schema and often fences the whole JSON reply.
     fenced: bool = False
-    # The CLI can't enforce a schema's required fields, so a reply missing one is retried.
-    retries_missing_fields: bool = False
     # The CLI reads the output schema from a file in its workspace.
     schema_file: bool = False
 
@@ -449,9 +427,6 @@ class _Provider:
 _PROVIDERS = {
     "claude": _Provider(_claude_attempt, lambda call: call.user, envelope=True),
     "codex": _Provider(_codex_attempt, lambda call: call.prompt, schema_file=True),
-    "agy": _Provider(
-        _agy_attempt, lambda call: call.prompt, fenced=True, retries_missing_fields=True
-    ),
     "devin": _Provider(_devin_attempt, lambda call: call.prompt, fenced=True),
 }
 
@@ -721,52 +696,6 @@ class CliJudgeClient:
 
             if returncode == 0:
                 parsed, content = self._decode_output(stdout, strict=strict)
-                missing_fields = (
-                    _missing_required_schema_fields(parsed, response_schema)
-                    if self._spec.retries_missing_fields
-                    else ()
-                )
-                if missing_fields:
-                    schema_issue = {
-                        "error_category": "schema_validation_error",
-                        "retry_reason": "schema_output",
-                        "exit_code": 0,
-                        "output_sha256": _raw_output_digest(stdout),
-                        "missing_required_field_count": len(missing_fields),
-                    }
-                    if attempt_index < MAX_CLI_RETRIES:
-                        self._emit_transport(
-                            "transport_retry",
-                            f"{model} returned schema-invalid output after {elapsed:.1f}s; "
-                            f"retrying attempt {attempt_index + 2} of {MAX_CLI_RETRIES + 1}",
-                            request_attempt=attempt_index + 2,
-                            elapsed=elapsed,
-                            **event,
-                            **schema_issue,
-                        )
-                        delay = RETRY_BASE_DELAY * (2**attempt_index)
-                        log.info(
-                            "%s returned schema-invalid output for %s, waiting %.0fs...",
-                            self._provider,
-                            model,
-                            delay,
-                        )
-                        self._wait_before_retry(delay)
-                        continue
-                    self._emit_transport(
-                        "transport_failed",
-                        f"{model} failed after {attempt_index + 1} request attempts",
-                        request_attempt=attempt_index + 1,
-                        elapsed=time.monotonic() - invocation_started,
-                        **event,
-                        **schema_issue,
-                    )
-                    error = RuntimeError(
-                        f"{self._provider} judge returned schema-invalid output: "
-                        "error_category=schema_validation_error"
-                    )
-                    _add_transport_request_count(error, attempt_index + 1)
-                    raise error
                 log.info(
                     "CLI judge completed: provider=%s model=%s exit=0 elapsed=%.1fs "
                     "output_len=%d output_sha256=%s output_mode=%s request_count=%d",

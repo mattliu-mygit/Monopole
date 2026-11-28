@@ -25,13 +25,13 @@ def test_judge_parser_accepts_ordered_explicit_panel():
             "--judge-model",
             "claude:claude-sonnet-5",
             "--judge-model",
-            "agy:gemini-3.1-pro-high",
+            "devin:claude-opus-5-5-medium",
         ]
     )
 
     assert args.judge_models == [
         "claude:claude-sonnet-5",
-        "agy:gemini-3.1-pro-high",
+        "devin:claude-opus-5-5-medium",
     ]
 
 

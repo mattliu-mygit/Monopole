@@ -187,10 +187,7 @@ a CES or API error, and 1 on any other error.
   Claude is tool-disabled. Codex uses a deny-by-default filesystem profile with
   an isolated `HOME`; only its empty workspace and minimal runtime paths are
   readable, and network, web search, apps, login shells, customizations, and
-  persistence are disabled. Antigravity runs from an empty workspace in
-  confined `accept-edits` mode with permission auto-approval, a minimal child
-  environment, an isolated temporary home, and a one-use FIFO carrying only
-  its stored OAuth token. Persistent Gemini histories and state are not exposed.
+  persistence are disabled.
   Devin, which runs Claude models without the `claude` CLI, can't turn its tools
   off. It runs with an isolated `HOME` that links only Devin's stored login, so
   the user's rules, config, and plugins don't load, and with an explicit

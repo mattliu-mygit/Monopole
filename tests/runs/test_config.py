@@ -139,7 +139,7 @@ def _catalog_request(**changes):
 
 def test_resolve_run_config_pins_exact_order_descriptors_and_pipeline_version():
     models, rubrics, request = _catalog_request(
-        judge_models=("codex:gpt-5.6-sol", "agy:gemini-3.1-pro-high"),
+        judge_models=("codex:gpt-5.6-sol", "wandb:DeepSeek-V4.1-Flash"),
         rubrics=tuple(rubric.id for rubric in build_rubric_catalog().rubrics[:2]),
     )
 
@@ -152,7 +152,7 @@ def test_resolve_run_config_pins_exact_order_descriptors_and_pipeline_version():
     assert effective.pipeline_version == PIPELINE_VERSION == "9"
     assert [judge.id for judge in effective.models.judges] == [
         "codex:gpt-5.6-sol",
-        "agy:gemini-3.1-pro-high",
+        "wandb:DeepSeek-V4.1-Flash",
     ]
     assert [judge.position for judge in effective.models.judges] == [1, 2]
     assert [judge.id for judge in effective.models.challenge_judges] == ["codex:gpt-5.6-sol"]

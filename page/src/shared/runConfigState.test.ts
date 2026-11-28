@@ -29,7 +29,7 @@ const openai: ModelDescriptor = {
   token_counter: 'utf8_bytes_div_3', ...budgets,
 }
 const meta: ModelDescriptor = {
-  id: 'agy:meta', label: 'Meta', family: 'meta', provider: 'agy', provider_model: 'meta',
+  id: 'devin:meta', label: 'Meta', family: 'meta', provider: 'devin', provider_model: 'meta',
   supported_roles: ['judge', 'proposal_evaluator'], max_input_tokens: 128_000,
   token_counter: 'utf8_bytes_div_3', ...budgets,
 }
@@ -185,10 +185,10 @@ describe('judge panel configuration state', () => {
   })
 
   it('uses fitting alternatives when recommendations exceed selected-session capacity', () => {
-    const roomyWriter = { ...writer, id: 'agy:roomy-writer', max_input_tokens: 1_048_576 }
+    const roomyWriter = { ...writer, id: 'devin:roomy-writer', max_input_tokens: 1_048_576 }
     const roomyJudge: ModelDescriptor = {
       ...anthropic,
-      id: 'agy:roomy-judge',
+      id: 'devin:roomy-judge',
       max_input_tokens: 1_048_576,
       supported_roles: ['judge', 'proposal_evaluator'],
     }

@@ -129,12 +129,6 @@ def test_model_catalog_is_one_provider_qualified_source_for_every_role():
         "proposal_evaluator_preferences",
     }
     by_id = {model["id"]: model for model in data["available_models"]}
-    assert "agy:gemini-3.5-flash-high" in by_id
-    assert "agy:gpt-oss-120b-medium" in by_id
-    assert by_id["agy:gemini-3.5-flash-high"]["provider"] == "agy"
-    assert by_id["agy:gemini-3.5-flash-high"]["provider_model"] == ("Gemini 3.5 Flash (High)")
-    assert by_id["agy:gemini-3.5-flash-high"]["family"] == "google"
-    assert by_id["agy:gpt-oss-120b-medium"]["family"] == "openai"
     for recommendation in (
         data["recommended_proposal_model"],
         *data["recommended_judges"],
@@ -200,7 +194,7 @@ def test_recommendations_follow_each_role_preference_order():
     [
         subset
         for size in range(4)
-        for subset in itertools.combinations(("claude", "codex", "agy"), size)
+        for subset in itertools.combinations(("claude", "codex", "devin"), size)
     ],
     ids=lambda installed: "+".join(installed) or "none",
 )
@@ -277,12 +271,6 @@ def test_every_non_wandb_model_declares_exact_input_capacity_and_token_counter()
         "claude:claude-haiku-4-5": (200_000, "utf8_bytes_div_3"),
         "devin:claude-opus-5-5-medium": (1_000_000, "utf8_bytes_div_3"),
         "devin:claude-fable-5-1-medium": (1_000_000, "utf8_bytes_div_3"),
-        "agy:gemini-3.5-flash-medium": (1_048_576, "utf8_bytes_div_3"),
-        "agy:gemini-3.5-flash-high": (1_048_576, "utf8_bytes_div_3"),
-        "agy:gemini-3.5-flash-low": (1_048_576, "utf8_bytes_div_3"),
-        "agy:gemini-3.1-pro-low": (1_048_576, "utf8_bytes_div_3"),
-        "agy:gemini-3.1-pro-high": (1_048_576, "utf8_bytes_div_3"),
-        "agy:gpt-oss-120b-medium": (131_072, "o200k_harmony"),
         "openai:gpt-4o": (128_000, "o200k_base"),
         "openai:gpt-4o-mini": (128_000, "o200k_base"),
     }

@@ -278,13 +278,6 @@ Each corrected object is validated normally; a third violation fails closed.
 Backend-specific schema emission may omit a keyword that the backend
 rejects when the same invariant remains enforced by the canonical runtime
 validator; the canonical schema and artifact contract are not weakened.
-Antigravity's prompt-only CLI has no protocol-level schema channel, so its
-prompt places the schema before the potentially large user payload. A single
-Markdown JSON fence around the whole response is treated as an Antigravity
-transport envelope and removed before exact-object parsing; prose, multiple
-objects, and invalid content remain rejected. A successful Antigravity process
-that omits top-level required fields retries the same strict request in a fresh
-workspace and fails closed after the bounded transport attempts.
 
 ## Judge panel
 
@@ -407,7 +400,7 @@ ones; reads take the newest Score per Scorer, and write failures remain visible.
 ## Inference trust boundary
 
 Catalog-backed HTTP evaluation supports direct OpenAI and CoreWeave Serverless
-Inference. Local evaluation supports Claude, Codex, Antigravity (`agy`), and
+Inference. Local evaluation supports Claude, Codex, and
 Devin from the same provider-qualified catalog. Every local provider receives a
 minimal child environment and an isolated working directory. Claude is
 tool-disabled. Codex uses isolated state and a deny-by-default filesystem
@@ -423,30 +416,6 @@ never reads it half-written. Devin still loads plugins that its account's team
 manages, whose tools the deny rules block. The prompt is a file outside the
 otherwise empty workspace, and each call's Devin session is deleted when the
 call ends.
-
-Antigravity receives each request through a unique, mode-`0600` temporary
-prompt file rather than a process argument, so the host argument limit no
-longer bounds request size. Because Antigravity's
-headless file reader requires accept-edits mode with permission auto-approval,
-the process also runs inside a deny-by-default host filesystem sandbox. That
-sandbox permits the ephemeral prompt workspace, the minimal runtime and
-read-only access to the user's macOS Keychains directory for its system keyring
-helper, the helper's `/dev/null` output, and provider network access. Each
-attempt receives an isolated temporary home outside the model workspace. The
-Antigravity OAuth token is streamed once through a mode-`0600` FIFO and the
-path is unlinked as soon as the CLI opens it, leaving no credential file for
-model-generated tools; symlinked or non-regular token sources fail closed.
-Persistent histories, knowledge, and other `~/.gemini` state are not exposed.
-The sandbox denies arbitrary repository file-content reads and writes and other
-user-library data. Antigravity startup does require path-metadata access, so
-filenames and existence are not hidden. Keychain item access remains subject to
-macOS Keychain controls; the filesystem sandbox does not make the keyring a
-general evaluation input. Permission auto-approval explicitly trusts
-Antigravity with these authentication paths but not repository checkouts.
-The temporary workspace contains no repository checkout, is removed after
-every attempt, and is not reused across retries or concurrent reviewers. If the
-host confinement mechanism is unavailable or the prompt cannot be read, the
-request fails closed before inference.
 
 The short bootstrap instruction authorizes only reading the named prompt and
 returning its requested response. The prompt file contains the complete system

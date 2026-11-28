@@ -8,7 +8,7 @@ import tempfile
 from collections.abc import Mapping
 
 # The model providers that run as a local coding-agent CLI rather than through an inference API.
-LOCAL_CLI_PROVIDERS = frozenset({"claude", "codex", "agy", "devin"})
+LOCAL_CLI_PROVIDERS = frozenset({"claude", "codex", "devin"})
 
 _PASSTHROUGH_ENV_KEYS = (
     # Executable discovery and OS account/config-store lookup.

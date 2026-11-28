@@ -168,7 +168,7 @@ non-improvements.
 Writer, evaluator, run-judge, and A/B-judge choices all resolve through one
 versioned model catalog. A model's provider-qualified ID is the durable
 selection and audit identity; its pinned provider and exact provider model name
-determine whether the call uses Claude, Codex, Antigravity, CoreWeave
+determine whether the call uses Claude, Codex, Devin, CoreWeave
 Serverless Inference, or OpenAI. Roles may independently select models from
 different providers.
 

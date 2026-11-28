@@ -232,16 +232,14 @@ reflection additionally need a usable model backend:
 - CoreWeave Serverless Inference uses `WANDB_API_KEY` and requires
   inference credits.
 - OpenAI inference uses `OPENAI_API_KEY`.
-- Local Claude, Codex, Antigravity, or Devin inference requires an installed,
-  authenticated `claude`, `codex`, `agy`, or `devin` CLI on `PATH`. Devin judges
+- Local Claude, Codex, or Devin inference requires an installed,
+  authenticated `claude`, `codex`, or `devin` CLI on `PATH`. Devin judges
   run with their own home, `~/.devin-judge/home`, which links only Devin's
   stored login, so your Devin rules, config, and plugins don't reach them.
 
 One provider-qualified model catalog supplies proposal writers, judges, A/B
 verification judges, and proposal evaluators. New run only offers local
-models whose provider executable it detects. Antigravity contributes its
-Gemini/Google and open-source models; duplicate Anthropic choices remain under
-the Claude provider.
+models whose provider executable it detects.
 
 Each catalog model pins its context capacity and four reading budgets, for one
 question, one raw window, one whole-thread request, and one merge; a model may
@@ -366,11 +364,6 @@ environment. It binds to `127.0.0.1` by default and inherits credentials from
 the server process. Passing a non-loopback `--host` explicitly exposes that API
 and its configured credentials to the reachable network.
 
-On macOS,
-[`deploy/com.weave-agent-signals.monitor.plist`](deploy/com.weave-agent-signals.monitor.plist)
-can run `score` followed by `monitor` every hour. Review its paths, environment,
-and optional webhook before loading it into `~/Library/LaunchAgents/`.
-
 ## Troubleshooting
 
 - **`Configuration error: ...` (exit 2):** a setting is missing or wrong, such as
@@ -382,7 +375,7 @@ and optional webhook before loading it into `~/Library/LaunchAgents/`.
   Monopole in Prompting Time, or keep your own `serve` running on the port in the
   plugin's settings (8787 by default).
 - **No proposal-writer model is available:** install and authenticate Claude,
-  Codex, or Antigravity, then restart Monopole so the model catalog is rebuilt.
+  Codex, or Devin, then restart Monopole so the model catalog is rebuilt.
 - **Paired verification cannot start:** verify that the Smol runtime uses an
   immutable OCI `@sha256:` reference or digest-matching local `.smolmachine`,
   contains the pinned agent CLI and tools, and that every declared runtime file
