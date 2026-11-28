@@ -16,3 +16,4 @@ tiktoken-rs = "0.12"
 fancy-regex = "0.14"
 libc = "0.2"
 tempfile = "3"
+ureq.workspace = true

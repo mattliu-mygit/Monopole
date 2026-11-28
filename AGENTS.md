@@ -97,6 +97,8 @@ prompt/schema/config files, HOME), which `crates/eval/src/judges/cli.rs` must ma
 prompts, bound schemas, request identities, and response-parser errors, which
 `crates/eval/src/judges/{sliding,contracts}.rs` must match byte for byte;
 `scripts/golden_plan.py` records canonical judging plans and their IDs;
+`scripts/golden_http_inference.py` records the HTTP judge client's requests, waits,
+events, and results against scripted provider answers;
 `scripts/golden_netrc.py` records Python's netrc parse and set-key's ~/.netrc edit.
 `scripts/shadow_providers.py` runs check-providers, set-key, and sign-in both ways
 against fake CLIs and a local stand-in for W&B Inference and OpenAI, which the

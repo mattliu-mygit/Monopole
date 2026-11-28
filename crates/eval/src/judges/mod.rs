@@ -2,6 +2,7 @@
 
 pub mod cli;
 pub mod contracts;
+pub mod http;
 pub mod inference;
 pub mod plan;
 pub mod sliding;

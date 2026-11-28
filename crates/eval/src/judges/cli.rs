@@ -22,8 +22,8 @@ use monopole_ces::canonical_json::{Style, dumps};
 use serde_json::{Map, Value, json};
 
 use super::inference::{
-    JsonSchemaSpec, Message, explicit_schema_rejection_reason, json_output_contract_messages,
-    parse_exact_json_object, raw_output_digest, safe_provider_text,
+    JsonSchemaSpec, JudgeResponse, Message, explicit_schema_rejection_reason,
+    json_output_contract_messages, parse_exact_json_object, raw_output_digest, safe_provider_text,
 };
 use crate::scorers::py;
 
@@ -688,18 +688,6 @@ impl From<std::io::Error> for CliError {
     }
 }
 
-/// What a judge call answered (`JudgeResponse`, the fields a CLI fills).
-#[derive(Debug, Clone, PartialEq)]
-pub struct JudgeResponse {
-    pub content: String,
-    pub model: String,
-    pub output_mode: &'static str,
-    pub schema_name: Option<String>,
-    pub schema_fallback_reason: Option<&'static str>,
-    pub transport_request_count: u32,
-    pub raw_output_digest: String,
-}
-
 fn signal_group(pid: u32, signal: i32) {
     // The child leads its own process group, so the CLI's helpers stop with it.
     unsafe {
@@ -899,6 +887,8 @@ impl CliJudge {
                 schema_fallback_reason: reason,
                 transport_request_count: count,
                 raw_output_digest: raw_output_digest(&raw),
+                usage: Map::new(),
+                response_diagnostics: Vec::new(),
             },
         ))
     }

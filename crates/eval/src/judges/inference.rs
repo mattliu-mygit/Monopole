@@ -50,6 +50,22 @@ pub fn openai_base() -> String {
     std::env::var("MONOPOLE_TEST_OPENAI_BASE").unwrap_or_else(|_| OPENAI_BASE.into())
 }
 
+/// What a judge call answered (`JudgeResponse`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct JudgeResponse {
+    pub content: String,
+    pub model: String,
+    pub output_mode: &'static str,
+    pub schema_name: Option<String>,
+    pub schema_fallback_reason: Option<&'static str>,
+    pub transport_request_count: u32,
+    pub raw_output_digest: String,
+    /// The provider's usage object as it answered it (empty for a local CLI).
+    pub usage: Map<String, Value>,
+    /// One `InferenceResponseDiagnostic` per provider answer, as JSON.
+    pub response_diagnostics: Vec<Value>,
+}
+
 const OUTPUT_CONTRACT_MARKER: &str = "REQUIRED_JSON_SCHEMA:";
 /// `json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)`.
 const CONTRACT: Style = Style {
@@ -120,7 +136,7 @@ pub fn safe_provider_text(value: &Value) -> Option<String> {
     (!kept.is_empty()).then_some(kept)
 }
 
-const SCHEMA_TOKEN: &str = r"(?:json[_ -]?schema|response[_ -]?format|structured[- ]outputs?|schema[- ]output|output[- ]schema|--json-schema|--output-schema)";
+pub(crate) const SCHEMA_TOKEN: &str = r"(?:json[_ -]?schema|response[_ -]?format|structured[- ]outputs?|schema[- ]output|output[- ]schema|--json-schema|--output-schema)";
 const WHOLE_FEATURE_END: &str = r"(?:$|[.;\n]|(?:by|for|on)\s+(?:(?:this|the)\s+)?(?:model|backend|provider|cli|command|version|endpoint)\b)";
 
 /// `_SCHEMA_REJECTION_PATTERNS`; two hold lookaheads, so these use fancy-regex.
@@ -156,7 +172,7 @@ static NOT_PERMITTED: LazyLock<regex::Regex> = LazyLock::new(|| {
     .unwrap()
 });
 
-const NON_FALLBACK_FAILURE_TERMS: [&str; 18] = [
+pub(crate) const NON_FALLBACK_FAILURE_TERMS: [&str; 18] = [
     "authentication",
     "api key",
     "unauthorized",
@@ -176,7 +192,7 @@ const NON_FALLBACK_FAILURE_TERMS: [&str; 18] = [
     "cancelled",
     "canceled",
 ];
-const SCHEMA_VALIDATION_FAILURE_TERMS: [&str; 10] = [
+pub(crate) const SCHEMA_VALIDATION_FAILURE_TERMS: [&str; 10] = [
     "validation failed",
     "validation error",
     "failed validation",

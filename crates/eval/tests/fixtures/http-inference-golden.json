@@ -1,0 +1,6067 @@
+{
+ "schema": {
+  "name": "judge_verdict",
+  "schema": {
+   "type": "object",
+   "properties": {
+    "score": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "score"
+   ],
+   "additionalProperties": false
+  },
+  "examples": [
+   {
+    "score": 0.75
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "openai schema",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "openai no schema",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": false,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object",
+       "schema_name": null,
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "wandb reasoning off",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "disabled",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "wandb glm reasoning off",
+   "backend": "wandb",
+   "model": "zai-org/GLM-5.3",
+   "schema": true,
+   "reasoning": "disabled",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "zai-org/GLM-5.3",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "reasoning_effort": "low"
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 started",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 completed in <s>",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "rate limit then ok",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {},
+      "headers": {
+       "retry-after": "2.5"
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    2.5
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "gpt-x recovered on provider attempt 2",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    }
+   ]
+  },
+  {
+   "name": "rate limit retry-after junk",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {},
+      "headers": {
+       "retry-after": "soon"
+      }
+     },
+     {
+      "status": 429,
+      "json": {}
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 3,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 3 of 3",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 3 started",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 3 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "gpt-x recovered on provider attempt 3",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3
+    }
+   ]
+  },
+  {
+   "name": "rate limit exhausted",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {
+       "error": {
+        "message": "slow down",
+        "code": "rate_limit"
+       }
+      }
+     },
+     {
+      "status": 429,
+      "json": {
+       "error": {
+        "message": "slow down",
+        "code": "rate_limit"
+       }
+      }
+     },
+     {
+      "status": 429,
+      "json": {
+       "error": {
+        "message": "slow down",
+        "code": "rate_limit"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 3,
+      "provider_error_code": "rate_limit",
+      "provider_error_message": "slow down",
+      "status": 429
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    2.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 3 of 3",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 3 started",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 3 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 3 provider attempts: HTTP 429",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    }
+   ]
+  },
+  {
+   "name": "insufficient quota",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {
+       "error": {
+        "message": "You exceeded your quota",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "insufficient_quota"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 1,
+      "provider_error_code": "insufficient_quota",
+      "provider_error_message": "Provider credits or quota are exhausted; add credits or raise the limit, then run again.",
+      "status": 429
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 429: credits or quota exhausted",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "quota_exhausted",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    }
+   ]
+  },
+  {
+   "name": "quota by type",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {
+       "error": {
+        "message": "no credits",
+        "type": "credit_balance_exhausted",
+        "param": "response_format",
+        "code": null
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 1,
+      "provider_error_code": null,
+      "provider_error_message": "Provider credits or quota are exhausted; add credits or raise the limit, then run again.",
+      "status": 429
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "deepseek-ai/D failed after 1 provider attempts: HTTP 429: credits or quota exhausted",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "quota_exhausted",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    }
+   ]
+  },
+  {
+   "name": "server errors",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 500,
+      "json": {}
+     },
+     {
+      "status": 502,
+      "json": {}
+     },
+     {
+      "status": 503,
+      "json": {
+       "error": {
+        "message": "down"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 3,
+      "provider_error_code": null,
+      "provider_error_message": "down",
+      "status": 503
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 500,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 500 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "server_error",
+     "retry_reason": "http_500",
+     "provider_status": 500
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 502,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 502 after <s>; retrying attempt 3 of 3",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "server_error",
+     "retry_reason": "http_502",
+     "provider_status": 502
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 3 started",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 3 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "provider_status": 503,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 3 provider attempts: HTTP 503",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_503",
+     "provider_status": 503
+    }
+   ]
+  },
+  {
+   "name": "wandb server error recovers",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 503,
+      "json": {}
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "retry_recovery",
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 503,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "deepseek-ai/D received HTTP 503 after <s>; retrying attempt 2 of 3 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "server_error",
+     "retry_reason": "http_503",
+     "provider_status": 503,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 2 started in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 2 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "deepseek-ai/D recovered on provider attempt 2 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "output_mode": "json_object_fallback"
+    }
+   ]
+  },
+  {
+   "name": "credits disabled 402",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 402,
+      "json": {
+       "error": {
+        "message": "Payment required",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "payment_required"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 1,
+      "provider_error_code": "payment_required",
+      "provider_error_message": "Payment required",
+      "status": 402
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 402,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "deepseek-ai/D failed after 1 provider attempts: HTTP 402",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_402",
+     "provider_status": 402
+    }
+   ]
+  },
+  {
+   "name": "explicit schema rejection",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "response_format json_schema is not supported by this model",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "unsupported_value"
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "schema_output_unsupported",
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 400",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "param code rejection",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "bad",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "unsupported_parameter"
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "schema_output_unsupported",
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 400",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "wandb unimplemented keyword",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "Grammar error: Unimplemented keys: [\"additionalProperties\"]",
+        "type": "invalid_request_error",
+        "param": null,
+        "code": null
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "schema_output_unsupported",
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "deepseek-ai/D failed after 1 provider attempts: HTTP 400",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "schema validation not fallback",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "json_schema validation failed: schema is invalid",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "unsupported_value"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 1,
+      "provider_error_code": "unsupported_value",
+      "provider_error_message": "json_schema validation failed: schema is invalid",
+      "status": 400
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 400",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    }
+   ]
+  },
+  {
+   "name": "auth not fallback",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 401,
+      "json": {
+       "error": {
+        "message": "Invalid api_key=sk-secret-1 for json_schema",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "invalid_api_key"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 1,
+      "provider_error_code": "invalid_api_key",
+      "provider_error_message": "Invalid api_key=[REDACTED] for json_schema",
+      "status": 401
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 401,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 401",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_401",
+     "provider_status": 401
+    }
+   ]
+  },
+  {
+   "name": "bearer redacted",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 403,
+      "json": {
+       "error": {
+        "message": "Header Bearer abc.def rejected; token: xyz",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "forbidden"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 1,
+      "provider_error_code": "forbidden",
+      "provider_error_message": "Header Bearer [REDACTED] rejected; token: [REDACTED]",
+      "status": 403
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 403,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 403",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_403",
+     "provider_status": 403
+    }
+   ]
+  },
+  {
+   "name": "context rejection",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "This model's maximum context length is 8192 tokens",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "context_length_exceeded"
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "InferenceContextExceeded",
+      "transport_request_count": 1,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 400",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    }
+   ]
+  },
+  {
+   "name": "negative max tokens",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "max_tokens must be at least 1, got -12",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": null
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "InferenceContextExceeded",
+      "transport_request_count": 1,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "deepseek-ai/D failed after 1 provider attempts: HTTP 400",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    }
+   ]
+  },
+  {
+   "name": "context 413 text",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": false,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 413,
+      "text": "Prompt is too long"
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "InferenceContextExceeded",
+      "transport_request_count": 1,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 413,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 1 provider attempts: HTTP 413",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_413",
+     "provider_status": 413
+    }
+   ]
+  },
+  {
+   "name": "non-json body",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "text": "<html>"
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "JSONDecodeError",
+      "transport_request_count": 1,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x returned a non-JSON provider response",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "invalid_provider_response",
+     "retry_reason": "response_json",
+     "provider_status": 200
+    }
+   ]
+  },
+  {
+   "name": "rate then non-json",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {}
+     },
+     {
+      "status": 200,
+      "text": "nope"
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "JSONDecodeError",
+      "transport_request_count": 2,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x returned a non-JSON provider response",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "invalid_provider_response",
+     "retry_reason": "response_json",
+     "provider_status": 200
+    }
+   ]
+  },
+  {
+   "name": "missing choices",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "model": "m"
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "KeyError",
+      "transport_request_count": 1,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "content not string",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": null
+         },
+         "finish_reason": 5
+        }
+       ]
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {},
+      "response": {
+       "content": "",
+       "model": "gpt-x",
+       "usage": {},
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "response_diagnostics": [
+        {
+         "finish_reason": null,
+         "usage": {},
+         "completion_details": {},
+         "content_characters": 0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "invalid json below limit",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "not json"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 10
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {},
+      "response": {
+       "content": "not json",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 10
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 10
+         },
+         "completion_details": {},
+         "content_characters": 8
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "exhaustion then ok",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"sc"
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100,
+        "completion_tokens_details": {
+         "reasoning_tokens": 90
+        }
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 20
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 14,
+        "prompt_tokens": 10,
+        "completion_tokens": 120
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {
+          "reasoning_tokens": 90
+         },
+         "content_characters": 4
+        },
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 20
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x exhausted 100 output tokens without valid JSON; retrying structured output attempt 2 of 2",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": 90,
+     "output_sha256": "279e489217ae82c2e742a211c1215e13735c96e47d83d359b9a82d6d4758187d",
+     "output_mode": "json_schema"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "gpt-x returned valid JSON on structured output attempt 2",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "output_sha256": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+     "output_mode": "json_schema"
+    }
+   ]
+  },
+  {
+   "name": "exhaustion twice",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": ""
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{"
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 150
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "InferenceOutputExceeded",
+      "transport_request_count": 2,
+      "provider_error_code": null,
+      "provider_error_message": null,
+      "response": {
+       "content": "{",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 14,
+        "prompt_tokens": 10,
+        "completion_tokens": 250
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 2,
+       "raw_output_digest": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+       "response_diagnostics": [
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {},
+         "content_characters": 0
+        },
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 150
+         },
+         "completion_details": {},
+         "content_characters": 1
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x exhausted 100 output tokens without valid JSON; retrying structured output attempt 2 of 2",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": null,
+     "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "output_mode": "json_schema"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x exhausted 100 output tokens on both structured output attempts",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 150,
+     "reasoning_tokens": null,
+     "output_sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96",
+     "output_mode": "json_schema"
+    }
+   ]
+  },
+  {
+   "name": "wandb exhaustion then ok",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": ""
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 14,
+        "prompt_tokens": 10,
+        "completion_tokens": 100
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "retry_recovery",
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {},
+         "content_characters": 0
+        },
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "deepseek-ai/D exhausted 100 output tokens without valid JSON; retrying structured output attempt 2 of 2 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": null,
+     "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "deepseek-ai/D returned valid JSON on structured output attempt 2",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "output_sha256": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+     "output_mode": "json_object_fallback"
+    }
+   ]
+  },
+  {
+   "name": "glm exhaustion thrice",
+   "backend": "wandb",
+   "model": "zai-org/GLM-5.3",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": ""
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": ""
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       }
+      }
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": ""
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "InferenceOutputExceeded",
+      "transport_request_count": 3,
+      "provider_error_code": null,
+      "provider_error_message": null,
+      "response": {
+       "content": "",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 21,
+        "prompt_tokens": 15,
+        "completion_tokens": 300
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "retry_recovery",
+       "transport_request_count": 3,
+       "raw_output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "response_diagnostics": [
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {},
+         "content_characters": 0
+        },
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {},
+         "content_characters": 0
+        },
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {},
+         "content_characters": 0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "zai-org/GLM-5.3",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "zai-org/GLM-5.3",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "reasoning_effort": "low"
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "zai-org/GLM-5.3",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "reasoning_effort": "low"
+     }
+    }
+   ],
+   "sleeps": [],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 started",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 completed in <s>",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "zai-org/GLM-5.3 exhausted 100 output tokens without valid JSON; retrying structured output attempt 2 of 3 in concise JSON recovery mode",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": null,
+     "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 started",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 completed in <s>",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "zai-org/GLM-5.3 exhausted 100 output tokens without valid JSON; retrying structured output attempt 3 of 3 in concise JSON recovery mode",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": null,
+     "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 started",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "zai-org/GLM-5.3 provider request attempt 1 completed in <s>",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "zai-org/GLM-5.3 exhausted 100 output tokens on all 3 structured output attempts",
+     "model": "zai-org/GLM-5.3",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": null,
+     "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "output_mode": "json_object_fallback"
+    }
+   ]
+  },
+  {
+   "name": "exhaustion retry fails",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": ""
+         },
+         "finish_reason": "length"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       }
+      }
+     },
+     {
+      "status": 500,
+      "json": {
+       "error": {
+        "message": "x",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "unsupported_value"
+       }
+      }
+     },
+     {
+      "status": 500,
+      "json": {}
+     },
+     {
+      "status": 500,
+      "json": {}
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 4,
+      "provider_error_code": null,
+      "provider_error_message": null,
+      "status": 500,
+      "response": {
+       "content": "",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5,
+        "completion_tokens": 100
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 1,
+       "raw_output_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+       "response_diagnostics": [
+        {
+         "finish_reason": "length",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5,
+          "completion_tokens": 100
+         },
+         "completion_details": {},
+         "content_characters": 0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x exhausted 100 output tokens without valid JSON; retrying structured output attempt 2 of 2",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 2,
+     "error_category": "output_limit",
+     "retry_reason": "structured_output",
+     "finish_reason": "length",
+     "completion_tokens": 100,
+     "reasoning_tokens": null,
+     "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "output_mode": "json_schema"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 500,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 500 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "server_error",
+     "retry_reason": "http_500",
+     "provider_status": 500
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 500,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 500 after <s>; retrying attempt 3 of 3",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "server_error",
+     "retry_reason": "http_500",
+     "provider_status": 500
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 3 started",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 3 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "provider_status": 500,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 3 provider attempts: HTTP 500",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_500",
+     "provider_status": 500
+    }
+   ]
+  },
+  {
+   "name": "fallback then rate fail",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 429,
+      "json": {}
+     },
+     {
+      "status": 400,
+      "json": {
+       "error": {
+        "message": "json_schema is unsupported",
+        "type": "invalid_request_error",
+        "param": "response_format",
+        "code": "unsupported_value"
+       }
+      }
+     },
+     {
+      "status": 429,
+      "json": {}
+     },
+     {
+      "status": 429,
+      "json": {}
+     },
+     {
+      "status": 429,
+      "json": {}
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "HTTPStatusError",
+      "transport_request_count": 5,
+      "provider_error_code": null,
+      "provider_error_message": null,
+      "status": 429
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 400,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 2 provider attempts: HTTP 400",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_400",
+     "provider_status": 400
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x received HTTP 429 after <s>; retrying attempt 3 of 3",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "rate_limit",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 3 started",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 3 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "provider_status": 429,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "gpt-x failed after 3 provider attempts: HTTP 429",
+     "model": "gpt-x",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "http_error",
+     "retry_reason": "http_429",
+     "provider_status": 429
+    }
+   ]
+  },
+  {
+   "name": "wandb recovery reused",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "status": 503,
+      "json": {}
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ],
+    [
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "retry_recovery",
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    },
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_object_fallback",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": "retry_recovery",
+       "transport_request_count": 1,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 503,
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "deepseek-ai/D received HTTP 503 after <s>; retrying attempt 2 of 3 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "server_error",
+     "retry_reason": "http_503",
+     "provider_status": 503,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 2 started in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 2 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "deepseek-ai/D recovered on provider attempt 2 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "schema_recovery_reused",
+     "message": "deepseek-ai/D is reusing concise JSON recovery mode for judge_verdict",
+     "model": "deepseek-ai/D",
+     "retry_reason": "prior_schema_recovery",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 completed in <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    }
+   ]
+  },
+  {
+   "name": "connection closed then ok",
+   "backend": "openai",
+   "model": "gpt-x",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "close": true
+     },
+     {
+      "status": 200,
+      "json": {
+       "choices": [
+        {
+         "message": {
+          "content": "{\"score\":0.75}"
+         },
+         "finish_reason": "stop"
+        }
+       ],
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       }
+      }
+     }
+    ]
+   ],
+   "results": [
+    {
+     "ok": {
+      "parsed": {
+       "score": 0.75
+      },
+      "response": {
+       "content": "{\"score\":0.75}",
+       "model": "resolved-model",
+       "usage": {
+        "total_tokens": 7,
+        "prompt_tokens": 5
+       },
+       "output_mode": "json_schema",
+       "schema_name": "judge_verdict",
+       "schema_fallback_reason": null,
+       "transport_request_count": 2,
+       "raw_output_digest": "d8d0a7f9d4326c2add39319f3e6fea8e11bdd49b8ab439310784a63c224963b1",
+       "response_diagnostics": [
+        {
+         "finish_reason": "stop",
+         "usage": {
+          "total_tokens": 7,
+          "prompt_tokens": 5
+         },
+         "completion_details": {},
+         "content_characters": 14
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/openai/v1/chat/completions",
+     "authorization": "Bearer openai-key",
+     "project": null,
+     "body": {
+      "model": "gpt-x",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 1 started",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 1 failed after <s>",
+     "model": "gpt-x",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "gpt-x RemoteProtocolError after <s>; retrying attempt 2 of 3",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "retry_reason": "transport_error"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "gpt-x provider request attempt 2 started",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "gpt-x provider request attempt 2 completed in <s>",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "provider_status": 200,
+     "status": "succeeded"
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "gpt-x recovered on provider attempt 2",
+     "model": "gpt-x",
+     "request_attempt": 2,
+     "max_attempts": 3
+    }
+   ]
+  },
+  {
+   "name": "connection closed thrice",
+   "backend": "wandb",
+   "model": "deepseek-ai/D",
+   "schema": true,
+   "reasoning": "default",
+   "calls": [
+    [
+     {
+      "close": true
+     },
+     {
+      "close": true
+     },
+     {
+      "close": true
+     }
+    ]
+   ],
+   "results": [
+    {
+     "error": {
+      "type": "RemoteProtocolError",
+      "transport_request_count": 3,
+      "provider_error_code": null,
+      "provider_error_message": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_schema",
+       "json_schema": {
+        "name": "judge_verdict",
+        "strict": true,
+        "schema": {
+         "type": "object",
+         "properties": {
+          "score": {
+           "type": "number"
+          }
+         },
+         "required": [
+          "score"
+         ],
+         "additionalProperties": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    },
+    {
+     "path": "/wandb/v1/chat/completions",
+     "authorization": "Bearer wandb-key",
+     "project": "team/evals",
+     "body": {
+      "model": "deepseek-ai/D",
+      "messages": [
+       {
+        "role": "system",
+        "content": "REQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"score\":{\"type\":\"number\"}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"score\":0.75}"
+       },
+       {
+        "role": "user",
+        "content": "Return a verdict."
+       }
+      ],
+      "temperature": 0.2,
+      "max_tokens": 100,
+      "response_format": {
+       "type": "json_object"
+      },
+      "chat_template_kwargs": {
+       "enable_thinking": false
+      }
+     }
+    }
+   ],
+   "sleeps": [
+    1.0,
+    1.0
+   ],
+   "events": [
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 1 started",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 1 failed after <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "deepseek-ai/D RemoteProtocolError after <s>; retrying attempt 2 of 3 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "retry_reason": "transport_error",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 2 started in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 2 failed after <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "status": "failed"
+    },
+    {
+     "phase": "transport_retry",
+     "message": "deepseek-ai/D RemoteProtocolError after <s>; retrying attempt 3 of 3 in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "retry_reason": "transport_error",
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_started",
+     "message": "deepseek-ai/D provider request attempt 3 started in concise JSON recovery mode",
+     "model": "deepseek-ai/D",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "output_mode": "json_object_fallback"
+    },
+    {
+     "phase": "transport_attempt_completed",
+     "message": "deepseek-ai/D provider request attempt 3 failed after <s>",
+     "model": "deepseek-ai/D",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "status": "failed"
+    },
+    {
+     "phase": "transport_failed",
+     "message": "deepseek-ai/D failed after 3 provider attempts: RemoteProtocolError",
+     "model": "deepseek-ai/D",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "error_category": "RemoteProtocolError",
+     "retry_reason": "transport_error"
+    }
+   ]
+  }
+ ]
+}
