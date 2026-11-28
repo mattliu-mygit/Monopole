@@ -1,0 +1,1453 @@
+{
+"cases": [
+{
+"a": "",
+"b": "",
+"from": "file:a",
+"to": "file:a",
+"diff": ""
+},
+{
+"a": "",
+"b": "one\n",
+"from": "file:a",
+"to": "file:a",
+"diff": "--- file:a\n+++ file:a\n@@ -0,0 +1 @@\n+one\n"
+},
+{
+"a": "one\n",
+"b": "",
+"from": "file:a",
+"to": "file:a",
+"diff": "--- file:a\n+++ file:a\n@@ -1 +0,0 @@\n-one\n"
+},
+{
+"a": "a\nb\nc\n",
+"b": "a\nb\nc\n",
+"from": "file:a",
+"to": "file:a",
+"diff": ""
+},
+{
+"a": "a\nb",
+"b": "a\nc",
+"from": "file:a",
+"to": "file:a",
+"diff": "--- file:a\n+++ file:a\n@@ -1,2 +1,2 @@\n a\n-b+c"
+},
+{
+"a": "same\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\n",
+"b": "same\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nnew\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\nsame\n",
+"from": "file:a",
+"to": "file:a",
+"diff": "--- file:a\n+++ file:a\n@@ -148,153 +148,154 @@\n same\n same\n same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n-same\n+new\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n+same\n"
+},
+{
+"a": "line 0\nline 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 9\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 18\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 27\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 36\nline 37\nline 38\nline 39\n",
+"b": "line 1\nline 2\nline 3\nline 4\nline 5\nline 6\nline 7\nline 8\nline 10\nline 11\nline 12\nline 13\nline 14\nline 15\nline 16\nline 17\nline 19\nline 20\nline 21\nline 22\nline 23\nline 24\nline 25\nline 26\nline 28\nline 29\nline 30\nline 31\nline 32\nline 33\nline 34\nline 35\nline 37\nline 38\nline 39\n",
+"from": "file:a",
+"to": "file:a",
+"diff": "--- file:a\n+++ file:a\n@@ -1,4 +1,3 @@\n-line 0\n line 1\n line 2\n line 3\n@@ -7,7 +6,6 @@\n line 6\n line 7\n line 8\n-line 9\n line 10\n line 11\n line 12\n@@ -16,7 +14,6 @@\n line 15\n line 16\n line 17\n-line 18\n line 19\n line 20\n line 21\n@@ -25,7 +22,6 @@\n line 24\n line 25\n line 26\n-line 27\n line 28\n line 29\n line 30\n@@ -34,7 +30,6 @@\n line 33\n line 34\n line 35\n-line 36\n line 37\n line 38\n line 39\n"
+},
+{
+"a": "w0\nw4\nw2\nw4\r\nw0\nw3\u2028w0\r\nw0\u2028w0\nw1\nw4\u2028w0",
+"b": "w2\u2028w1\nw4\rw4\nw0\r\nw2\nw4\nw4\nw4\r\nw3\u2028w2\u0085w4\u0085w2\rw1\nw1\nw4\rw4\u0085w2\u0085w2\nw0\u2028w1\fw1\u0085w3\nw0\fw2\fw4\u0085w4\u0085w0\nw2\u0085w0\n",
+"from": "skills:s0/SKILL.md",
+"to": "skills:s0/SKILL.md",
+"diff": "--- skills:s0/SKILL.md\n+++ skills:s0/SKILL.md\n@@ -1,12 +1,30 @@\n+w2\u2028+w1\n+w4\r+w4\n+w0\r\n+w2\n+w4\n+w4\n+w4\r\n+w3\u2028+w2\u0085+w4\u0085+w2\r+w1\n+w1\n+w4\r+w4\u0085+w2\u0085+w2\n+w0\u2028+w1\f+w1\u0085+w3\n+w0\f+w2\f+w4\u0085+w4\u0085 w0\n-w4\n-w2\n-w4\r\n+w2\u0085 w0\n-w3\u2028-w0\r\n-w0\u2028-w0\n-w1\n-w4\u2028-w0"
+},
+{
+"a": "w366\u2028w342\fw11\u0085w181\nw312\nw252\nw111\rw66\r\nw203\u2028w254\nw85\u0085w205\rw70\u2028w281\rw361\u2028w183\u2028w118\nw42\nw77\r\nw337\r\nw6\u0085w301\nw134\rw2\nw214\fw312\fw64\nw233\u2028w203\u2028w201\nw246\u2028w31\r\nw34\r\nw225\nw56\fw307\nw52\nw290\nw274\nw186\nw36\r\nw314\u2028w76\rw177\fw242\nw59\u0085w238\u0085w247\rw43\nw52\fw379\rw245\nw264\nw105\fw75\nw388\rw329\nw356\rw265\fw85\fw395\r\nw272\fw325\r\nw313\r\nw122\u2028w378\r\nw102\u0085w182\nw14\rw241\rw99\fw228\fw186\nw112\nw116\u0085w100\fw104\u0085w319\nw245\fw329\nw338\nw198\r\nw244\nw222\fw44\u2028w237\u2028w380\nw371\nw87\nw14\nw302\u0085w335\nw313\u0085w336\fw79\nw10\nw371\nw269\nw222\r\nw108\nw128\r\nw149\r\nw391\fw132\u2028w67\nw378\fw234\u2028w256\nw272\nw268\nw225\nw311\nw397\nw88\nw242\nw284\nw166\u0085w397\nw286\nw127\r\nw141\nw395\nw259\u0085w287\nw389\nw226\fw313\r\nw354\rw231\u0085w259\r\nw357\rw286\r\nw229\nw213\nw200\u0085w161\nw343\r\nw219\nw108\rw62\nw366\fw73\rw70\u0085w112\nw203",
+"b": "w366\u2028w342\fw11\u0085w181\nw312\nw252\nw111\rw66\r\nw203\u2028w254\nw85\u0085w205\rw70\u2028w281\rw361\u2028w183\u2028w118\nw42\nw77\r\nw337\r\nw6\u0085w301\nw134\rw2\nw214\fw312\fw64\nw233\u2028w203\u2028w201\nw246\u2028w31\r\nw34\r\nw225\nw56\fw307\nw52\nw290\nw274\nw186\nw36\r\nw314\u2028w76\rw177\fw242\nw59\u0085w238\u0085w247\rw43\nw52\fw379\rw245\nw264\nw105\fw75\nw388\rw329\nw356\rw265\fw85\fw395\r\nw272\fw325\r\nw313\r\nw122\u2028w378\r\nw102\u0085w182\nw14\rw241\rw99\fw228\fw186\nw112\nw116\u0085w100\fw104\u0085w319\nw245\fw329\nw338\nw198\r\nw244\nw222\fw44\u2028w237\u2028w380\nw371\nw87\nw14\nw302\u0085w335\nw313\u0085w336\fw79\nw10\nw371\nw269\nw222\r\nw108\nw128\r\nw149\r\nw391\fw132\u2028w67\nw378\fw234\u2028w256\nw272\nw268\nw263\nw225\nw311\nw397\nw88\nw242\nw284\nw166\u0085w397\nw286\nw127\r\nw141\nw395\nw259\u0085w287\nw389\nw226\fw313\r\nw354\rw231\u0085w259\r\nw357\rw286\r\nw229\nw213\nw200\u0085w161\nw343\r\nw219\nw108\rw62\nw366\fw73\rw70\u0085w112\nw203",
+"from": "skills:s1/SKILL.md",
+"to": "skills:s1/SKILL.md",
+"diff": "--- skills:s1/SKILL.md\n+++ skills:s1/SKILL.md\n@@ -108,6 +108,7 @@\n w256\n w272\n w268\n+w263\n w225\n w311\n w397\n"
+},
+{
+"a": "w2\nw2\nw2\u0085w3\nw3\fw4\rw4\nw0\r\nw0\nw2\rw0\nw2\nw3\rw3\nw4\u0085w2\nw2\nw1\u2028w0\rw0\nw2\nw4\r\nw0\rw0\u0085w0\fw4\u2028w2\nw0\r\nw0\nw2\nw1\r\nw2\rw4\r\nw2\u0085w4\nw2\fw0\rw0\nw0\r\nw4\u0085w1\u0085w0\u2028w3\u2028w4\rw1\r\n",
+"b": "w1\u2028w2\nw1\nw0\rw3\nw0\nw3\rw4\r\nw2\nw3\nw1\rw3\nw2\fw2\fw1\nw2\r\nw2\nw0\fw3\nw3\rw4\r\nw1\nw0\rw0\nw3\nw3\nw2\rw1\nw4\nw4\u2028w2\u0085w1\rw4\nw0\u2028w4\nw4\nw4\r\nw0\nw0\nw2\nw3\u0085w4\nw0\r\nw3\rw0\u0085w0\nw4\nw3\rw0\rw1\r\nw1\u0085w3\u2028w0\u0085w2\nw4\r\nw0\nw2\rw2\nw0\u0085w0\u0085w2\nw1\u0085w2\rw3\u0085w3\nw4\r\nw2\nw3\nw2\u0085w0\u0085w2\u2028w1\r\nw0\nw1\rw2\nw4\rw0\fw1\u0085w3\u2028w0\nw0\u0085w3\u2028w2\nw3\fw3\fw0\fw0\fw2\u2028w0\r\nw0\rw2\fw0\u2028w3\nw2\u2028w2\nw2\nw0\rw1\r\nw2\u2028w4\fw1\fw3\nw3\r\nw0\nw3\u0085w4\nw2\u0085w0\nw1\u0085w3\fw2\rw2\rw3\r\nw2\u0085w4\u2028w0\nw1\nw1\u0085w4\r\nw3\f",
+"from": "skills:s2/SKILL.md",
+"to": "skills:s2/SKILL.md",
+"diff": "--- skills:s2/SKILL.md\n+++ skills:s2/SKILL.md\n@@ -1,45 +1,120 @@\n+w1\u2028+w2\n+w1\n+w0\r+w3\n+w0\n+w3\r+w4\r\n+w2\n+w3\n+w1\r+w3\n+w2\f+w2\f+w1\n+w2\r\n+w2\n+w0\f+w3\n+w3\r+w4\r\n+w1\n+w0\r+w0\n+w3\n+w3\n+w2\r+w1\n+w4\n+w4\u2028+w2\u0085+w1\r+w4\n+w0\u2028+w4\n+w4\n+w4\r\n+w0\n+w0\n+w2\n+w3\u0085+w4\n+w0\r\n+w3\r+w0\u0085+w0\n+w4\n+w3\r+w0\r+w1\r\n+w1\u0085+w3\u2028+w0\u0085+w2\n+w4\r\n+w0\n+w2\r+w2\n+w0\u0085+w0\u0085+w2\n+w1\u0085+w2\r+w3\u0085+w3\n+w4\r\n+w2\n+w3\n+w2\u0085+w0\u0085+w2\u2028+w1\r\n+w0\n+w1\r+w2\n+w4\r+w0\f+w1\u0085+w3\u2028+w0\n+w0\u0085+w3\u2028+w2\n+w3\f+w3\f+w0\f+w0\f+w2\u2028+w0\r\n+w0\r+w2\f+w0\u2028+w3\n+w2\u2028 w2\n w2\n+w0\r+w1\r\n+w2\u2028+w4\f+w1\f+w3\n+w3\r\n+w0\n+w3\u0085+w4\n w2\u0085-w3\n+w0\n+w1\u0085 w3\f-w4\r-w4\n-w0\r\n+w2\r+w2\r+w3\r\n+w2\u0085+w4\u2028 w0\n-w2\r-w0\n-w2\n-w3\r-w3\n-w4\u0085-w2\n-w2\n-w1\u2028-w0\r-w0\n-w2\n+w1\n+w1\u0085 w4\r\n-w0\r-w0\u0085-w0\f-w4\u2028-w2\n-w0\r\n-w0\n-w2\n-w1\r\n-w2\r-w4\r\n-w2\u0085-w4\n-w2\f-w0\r-w0\n-w0\r\n-w4\u0085-w1\u0085-w0\u2028-w3\u2028-w4\r-w1\r\n+w3\f"
+},
+{
+"a": "w0\nw2\nw2\r\n",
+"b": "w1\nw3\u2028w3\r\nw3\rw2\nw3\rw4\fw1",
+"from": "skills:s3/SKILL.md",
+"to": "skills:s3/SKILL.md",
+"diff": "--- skills:s3/SKILL.md\n+++ skills:s3/SKILL.md\n@@ -1,3 +1,8 @@\n-w0\n+w1\n+w3\u2028+w3\r\n+w3\r w2\n-w2\r\n+w3\r+w4\f+w1"
+},
+{
+"a": "w228\u2028w159\nw65\nw217\u0085w300\u0085w0\nw200\u0085w229\r\nw55\r\nw79\nw267\nw369\u0085w43\nw0\nw119\nw330\rw65\rw270\u2028w357\nw50\nw153\r\nw198\rw114\nw5\rw235\rw161\r\nw243\r\nw280\r\nw14\u2028w360\rw28\nw99\u0085w345\u2028w41\rw116\u2028w189\r\nw252\nw356\fw367\u2028w185\u2028w101\nw149\nw105\u0085w102\rw392\r\nw118\u0085w113\rw389\rw55\u0085w312\nw114\u0085w213\nw304\nw201\nw109\nw305\nw212\nw363\nw94\u2028w230\fw375\nw40\nw168\r\nw94\u0085w16\rw340\u2028w191\fw226\nw55\nw40\rw41\fw215\nw287\r\nw194\fw393\rw221\nw25\u0085w100\fw277\u0085w98\fw186\u0085w15",
+"b": "w228\u2028w159\nw65\nw217\u0085w237\nw300\u0085w0\nw131\nw310\nw200\u0085w229\r\nw55\r\nw79\nw267\nw369\u0085w43\nw0\nw119\nw330\rw65\rw270\u2028w357\nw50\nw153\r\nw198\rw114\nw5\rw235\rw161\r\nw243\r\nw280\r\nw14\u2028w360\rw28\nw99\u0085w345\u2028w41\rw116\u2028w189\r\nw252\nw356\fw367\u2028w185\u2028w101\nw149\nw105\u0085w102\rw392\r\nw118\u0085w113\rw389\rw55\u0085w312\nw114\u0085w213\nw304\nw201\nw109\nw305\nw212\nw363\nw94\u2028w230\fw375\nw40\nw168\r\nw94\u0085w16\rw340\u2028w191\fw226\nw55\nw40\rw41\fw215\nw287\r\nw194\fw393\rw221\nw25\u0085w100\fw277\u0085w98\fw186\u0085w15",
+"from": "skills:s4/SKILL.md",
+"to": "skills:s4/SKILL.md",
+"diff": "--- skills:s4/SKILL.md\n+++ skills:s4/SKILL.md\n@@ -2,8 +2,11 @@\n w159\n w65\n w217\u0085+w237\n w300\u0085 w0\n+w131\n+w310\n w200\u0085 w229\r\n w55\r\n"
+},
+{
+"a": "w19\nw8\fw8\rw0\nw0\r\nw3\u0085w14\u2028w8\u2028w15\nw15\nw0\rw4\r\nw10\fw14\fw19\nw16\r\nw12\nw7\u2028w2\nw15\fw5\u2028w3\nw8\nw6\nw13\u0085w14\nw7\nw13\u0085w19\r\nw17\n",
+"b": "w19\nw8\fw8\rw0\nw0\r\nw3\u0085w14\u2028w8\u2028w6\nw15\nw15\nw0\rw10\fw14\fw19\nw16\r\nw12\nw7\u2028w2\nw15\fw5\u2028w3\nw8\nw6\nw13\u0085w14\nw7\nw13\u0085w19\r\nw17\n",
+"from": "skills:s5/SKILL.md",
+"to": "skills:s5/SKILL.md",
+"diff": "--- skills:s5/SKILL.md\n+++ skills:s5/SKILL.md\n@@ -6,10 +6,10 @@\n w3\u0085 w14\u2028 w8\u2028+w6\n w15\n w15\n w0\r-w4\r\n w10\f w14\f w19\n"
+},
+{
+"a": "w1\rw4\r\nw2\n",
+"b": "w4\r\nw0\u0085w0\nw0\u0085w1\u0085w2\nw2\r\nw0",
+"from": "skills:s6/SKILL.md",
+"to": "skills:s6/SKILL.md",
+"diff": "--- skills:s6/SKILL.md\n+++ skills:s6/SKILL.md\n@@ -1,3 +1,8 @@\n-w1\r w4\r\n+w0\u0085+w0\n+w0\u0085+w1\u0085 w2\n+w2\r\n+w0"
+},
+{
+"a": "",
+"b": "w2\nw3\rw3\nw0\nw4\fw0\nw1\nw2\fw1\nw1\rw0\r\nw0\fw3\fw2\nw1\rw0\r\nw0\u0085w4\u0085w0\u2028w0\u2028w4\nw4\nw1\u2028w2\u2028w2\rw3\nw2\fw3\u2028w0\fw1\u2028w3\r\nw0\u2028w1\u2028w0\nw3\fw3\nw1\nw0\nw3\nw3\nw4\fw4",
+"from": "/dev/null",
+"to": "skills:s7/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s7/SKILL.md\n@@ -0,0 +1,42 @@\n+w2\n+w3\r+w3\n+w0\n+w4\f+w0\n+w1\n+w2\f+w1\n+w1\r+w0\r\n+w0\f+w3\f+w2\n+w1\r+w0\r\n+w0\u0085+w4\u0085+w0\u2028+w0\u2028+w4\n+w4\n+w1\u2028+w2\u2028+w2\r+w3\n+w2\f+w3\u2028+w0\f+w1\u2028+w3\r\n+w0\u2028+w1\u2028+w0\n+w3\f+w3\n+w1\n+w0\n+w3\n+w3\n+w4\f+w4"
+},
+{
+"a": "w4\u2028w4\r\nw3\nw4\r\nw0\u2028w4\nw3\fw0\nw1\r\nw0\nw2\nw3\u0085w4\rw3\rw4\r\nw3\u2028w2\u0085w4\u0085w1\nw0\u0085w3\r\nw3\u0085w1\u0085w3\nw0\nw2\u2028w2\nw3\nw0\nw0\fw4\nw0\u2028w1\nw0\nw1\nw3\rw1\r\nw0\fw4\rw1\fw4\rw3\nw2\u0085w1\rw4\r\nw2\fw0\r\nw1\u2028w1\rw2\u2028w1\rw0\nw2\u0085w4\nw2\u2028w2\rw3\fw4\nw2\fw0\u0085w1\nw4\nw2\rw2\fw0\nw1\nw2\u2028w3\fw0\nw3\r\nw4\nw0\nw0\fw2\nw4\fw4\r\nw3\rw4\nw1\fw4\u0085w1\nw0\r\nw1\u0085w0\nw1\rw3\rw0\nw4\fw4\u0085w4\u0085w1\nw0\nw0\nw3\nw1\nw0\nw0\r\nw1\u2028w1\u2028w4\nw4\rw0\rw0\u0085w4\nw3\u2028w3\nw3\nw1\nw2\r\nw0\nw2\rw0\rw4\u2028",
+"b": "w2\rw1\nw4\nw1\rw1\r\nw1\fw1\u2028w2\r\nw3\u0085w3\nw0\u2028w1\rw1\u2028w4\nw4\nw1\nw0\nw0\nw2\nw0\nw0\nw0\nw0\nw4\fw1\nw3\nw1\r\nw1\nw0\nw0\rw3\nw1\nw1\rw2\fw3\rw0\fw2\rw0\fw2\u0085w2\nw3\nw3\nw2\u0085w0\r\nw0\rw1\u2028w0\r\nw2\nw0\fw3\nw3\nw3\fw4\rw4\nw2\r\nw1\u0085w1\nw0\u0085w4\nw2\fw0\u2028w3\nw3\nw2\r\nw2\rw3\nw3\r\nw3\nw4\nw2\fw4\nw3\fw1\u0085w3\rw4\r\nw1\fw3\r\nw4\r\nw2\rw4\nw1\r\nw2\fw1\r\nw2\r\nw2\nw1\nw1\u2028w1\nw2\rw3\rw1\nw0\rw1\u2028w3\nw0\u2028w3\r\nw4\rw3\nw1\rw4\u2028w0\r\nw3\u2028w1\r\nw1\nw3\u2028w2\rw0\u2028w1\u2028w1\rw3\u0085w3\nw4\u2028w4\nw2\nw3\u0085w0\nw2\r\nw1\r\nw4\fw0\u0085w4\r\nw3\nw2\fw3\u0085w1\nw3\nw4\fw0\rw2\u2028w3\nw0\nw3\u2028w2\rw0\r\nw2\u2028w4\r\nw3\u0085w1\nw1\nw1\u0085w4\r\nw1\fw3\u0085w2\nw3\fw1\rw3\rw3\nw3\nw2\fw1\rw2\u0085w3\u2028w4\nw2\nw2\u2028w0\nw4\fw1\fw4\nw0\r\nw0\rw2\nw4\nw1\nw3\fw1\r\nw3\nw4\nw4\rw1\u0085w1\nw3\nw4\nw2\u2028w1\nw3\u0085w4\nw3\u0085w1\u0085w1\u0085w1\nw1\fw3\u0085w2\u0085w2\u2028w3\nw1\fw0\nw4\nw2\nw4\u0085w3\nw0\r\nw3\nw2\nw2\fw3\r\nw2\u2028w2\u2028w2\nw2\rw2\u0085w3\fw4\rw4\fw1\u0085w0\fw1\fw2\nw4\nw0\u2028w4\u2028w4\nw3\rw0\nw0\r\nw3\nw4\u2028w4\nw4\nw1\nw3\nw0\nw0\u2028w0\nw2\nw2\rw2\nw3\nw2\nw3\nw3\nw0\u2028w4\u2028w3\nw0\u2028w4\nw3\u2028w4\nw0\u0085w1\nw0\u2028w0\nw0\nw1\nw1\u0085w0\rw4\r\nw3\nw0\fw1\nw2\u0085w3\rw0\nw0\nw0\nw3\rw2\nw3\n",
+"from": "skills:s8/SKILL.md",
+"to": "skills:s8/SKILL.md",
+"diff": "--- skills:s8/SKILL.md\n+++ skills:s8/SKILL.md\n@@ -1,113 +1,260 @@\n-w4\u2028-w4\r\n-w3\n-w4\r\n-w0\u2028-w4\n-w3\f-w0\n-w1\r\n-w0\n-w2\n-w3\u0085-w4\r-w3\r-w4\r\n-w3\u2028-w2\u0085+w2\r+w1\n+w4\n+w1\r+w1\r\n+w1\f+w1\u2028+w2\r\n+w3\u0085+w3\n+w0\u2028+w1\r+w1\u2028+w4\n+w4\n+w1\n+w0\n+w0\n+w2\n+w0\n+w0\n+w0\n+w0\n+w4\f+w1\n+w3\n+w1\r\n+w1\n+w0\n+w0\r+w3\n+w1\n+w1\r+w2\f+w3\r+w0\f+w2\r+w0\f+w2\u0085+w2\n+w3\n+w3\n+w2\u0085+w0\r\n+w0\r+w1\u2028+w0\r\n+w2\n+w0\f+w3\n+w3\n+w3\f+w4\r+w4\n+w2\r\n+w1\u0085+w1\n+w0\u0085+w4\n+w2\f+w0\u2028+w3\n+w3\n+w2\r\n+w2\r+w3\n+w3\r\n+w3\n+w4\n+w2\f+w4\n+w3\f+w1\u0085+w3\r+w4\r\n+w1\f+w3\r\n+w4\r\n+w2\r+w4\n+w1\r\n+w2\f+w1\r\n+w2\r\n+w2\n+w1\n+w1\u2028+w1\n+w2\r+w3\r+w1\n+w0\r+w1\u2028+w3\n+w0\u2028+w3\r\n+w4\r+w3\n+w1\r+w4\u2028+w0\r\n+w3\u2028+w1\r\n+w1\n+w3\u2028+w2\r+w0\u2028+w1\u2028+w1\r+w3\u0085+w3\n+w4\u2028+w4\n+w2\n+w3\u0085+w0\n+w2\r\n+w1\r\n+w4\f+w0\u0085+w4\r\n+w3\n+w2\f+w3\u0085+w1\n+w3\n+w4\f+w0\r+w2\u2028+w3\n+w0\n+w3\u2028+w2\r+w0\r\n+w2\u2028+w4\r\n+w3\u0085+w1\n+w1\n+w1\u0085+w4\r\n+w1\f+w3\u0085+w2\n+w3\f+w1\r+w3\r+w3\n+w3\n+w2\f+w1\r+w2\u0085+w3\u2028+w4\n+w2\n+w2\u2028+w0\n+w4\f+w1\f+w4\n+w0\r\n+w0\r+w2\n+w4\n+w1\n+w3\f+w1\r\n+w3\n+w4\n+w4\r+w1\u0085+w1\n+w3\n+w4\n+w2\u2028+w1\n+w3\u0085+w4\n+w3\u0085+w1\u0085+w1\u0085+w1\n+w1\f+w3\u0085+w2\u0085+w2\u2028+w3\n+w1\f+w0\n+w4\n+w2\n w4\u0085-w1\n+w3\n+w0\r\n+w3\n+w2\n+w2\f+w3\r\n+w2\u2028+w2\u2028+w2\n+w2\r+w2\u0085+w3\f+w4\r+w4\f+w1\u0085+w0\f+w1\f+w2\n+w4\n+w0\u2028+w4\u2028+w4\n+w3\r+w0\n+w0\r\n+w3\n+w4\u2028+w4\n+w4\n+w1\n+w3\n+w0\n+w0\u2028+w0\n+w2\n+w2\r+w2\n+w3\n+w2\n+w3\n+w3\n+w0\u2028+w4\u2028+w3\n+w0\u2028+w4\n+w3\u2028+w4\n w0\u0085-w3\r\n-w3\u0085-w1\u0085-w3\n-w0\n-w2\u2028-w2\n-w3\n-w0\n-w0\f-w4\n-w0\u2028-w1\n-w0\n-w1\n-w3\r-w1\r\n-w0\f-w4\r-w1\f-w4\r-w3\n-w2\u0085-w1\r-w4\r\n-w2\f-w0\r\n-w1\u2028-w1\r-w2\u2028-w1\r-w0\n-w2\u0085-w4\n-w2\u2028-w2\r-w3\f-w4\n-w2\f-w0\u0085-w1\n-w4\n-w2\r-w2\f-w0\n-w1\n-w2\u2028-w3\f-w0\n-w3\r\n-w4\n-w0\n-w0\f-w2\n-w4\f-w4\r\n-w3\r-w4\n-w1\f-w4\u0085-w1\n-w0\r\n-w1\u0085-w0\n-w1\r-w3\r-w0\n-w4\f-w4\u0085-w4\u0085-w1\n-w0\n-w0\n-w3\n-w1\n-w0\n-w0\r\n-w1\u2028-w1\u2028-w4\n-w4\r-w0\r-w0\u0085-w4\n-w3\u2028-w3\n-w3\n-w1\n-w2\r\n-w0\n-w2\r-w0\r-w4\u2028+w1\n+w0\u2028+w0\n+w0\n+w1\n+w1\u0085+w0\r+w4\r\n+w3\n+w0\f+w1\n+w2\u0085+w3\r+w0\n+w0\n+w0\n+w3\r+w2\n+w3\n"
+},
+{
+"a": "w85\nw59\fw330\nw322\u2028w244\u2028w398\u0085w139\fw149\rw31\fw310\nw77\rw299\u2028w126\u2028w198\u2028w308\r\nw231\rw352\nw164\rw137\u2028w80\nw147\nw292\nw140\u0085w177\nw276\u0085w195\r\nw384\r\nw158\nw346\u2028w238\r\nw130\nw197\u0085w276\nw274\fw395\nw119\u2028w296\rw267\fw244\r\nw96\r\nw98\nw92\rw185\fw206\nw126\nw252\fw54\fw323\u0085w41\nw161\nw176\rw265\nw48\nw104\u0085w300\r\nw133\rw218\nw228\nw130\nw173\r\nw92\u2028w42\nw26\nw285\fw361\u0085w249\nw306\u2028w61\nw131\fw289\r\nw328\nw342\u2028w93\u0085w81\fw120\r\nw88\nw131\fw30\nw24\rw262\u0085w28\nw74\fw386\nw101\rw301\u0085w388\n",
+"b": "w85\nw239\nw330\nw322\u2028w244\u2028w398\u0085w139\fw149\rw31\fw310\nw77\rw299\u2028w126\u2028w198\u2028w308\r\nw231\rw352\nw164\rw137\u2028w80\nw147\nw292\nw140\u0085w177\nw276\u0085w195\r\nw384\r\nw158\nw346\u2028w238\r\nw73\nw130\nw197\u0085w276\nw274\fw395\nw119\u2028w296\rw267\fw244\r\nw96\r\nw98\nw92\rw185\fw206\nw126\nw252\fw54\fw323\u0085w41\nw161\nw176\rw265\nw48\nw104\u0085w300\r\nw133\rw218\nw228\nw130\nw173\r\nw92\u2028w194\nw42\nw26\nw285\fw361\u0085w249\nw306\u2028w61\nw131\fw289\r\nw328\nw342\u2028w93\u0085w81\fw120\r\nw88\nw131\fw30\nw24\rw262\u0085w28\nw74\fw386\nw101\rw301\u0085w388\n",
+"from": "skills:s9/SKILL.md",
+"to": "skills:s9/SKILL.md",
+"diff": "--- skills:s9/SKILL.md\n+++ skills:s9/SKILL.md\n@@ -1,5 +1,5 @@\n w85\n-w59\f+w239\n w330\n w322\u2028 w244\u2028@@ -28,6 +28,7 @@\n w158\n w346\u2028 w238\r\n+w73\n w130\n w197\u0085 w276\n@@ -59,6 +60,7 @@\n w130\n w173\r\n w92\u2028+w194\n w42\n w26\n w285\f"
+},
+{
+"a": "w0\nw1\n",
+"b": "w1\nw0\u0085w1\fw0\u0085w0\fw0\fw0\nw0\u0085",
+"from": "skills:s10/SKILL.md",
+"to": "skills:s10/SKILL.md",
+"diff": "--- skills:s10/SKILL.md\n+++ skills:s10/SKILL.md\n@@ -1,2 +1,8 @@\n+w1\n+w0\u0085+w1\f+w0\u0085+w0\f+w0\f w0\n-w1\n+w0\u0085"
+},
+{
+"a": "w13\r\nw4\nw8\rw10\nw8\u0085w3\f",
+"b": "w6\nw4\nw8\rw10\nw8\u0085w3\f",
+"from": "skills:s11/SKILL.md",
+"to": "skills:s11/SKILL.md",
+"diff": "--- skills:s11/SKILL.md\n+++ skills:s11/SKILL.md\n@@ -1,4 +1,4 @@\n-w13\r\n+w6\n w4\n w8\r w10\n"
+},
+{
+"a": "w0\fw1\rw0\r\nw0\u2028w1\u2028w0\nw1\nw0\u0085",
+"b": "w0\fw1\rw0\r\nw0\u2028w1\u2028w0\nw1\n",
+"from": "skills:s12/SKILL.md",
+"to": "skills:s12/SKILL.md",
+"diff": "--- skills:s12/SKILL.md\n+++ skills:s12/SKILL.md\n@@ -5,4 +5,3 @@\n w1\u2028 w0\n w1\n-w0\u0085"
+},
+{
+"a": "",
+"b": "w364\nw389\n",
+"from": "/dev/null",
+"to": "skills:s13/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s13/SKILL.md\n@@ -0,0 +1,2 @@\n+w364\n+w389\n"
+},
+{
+"a": "w265\fw171\rw327\u0085w46\nw209\u0085w68\rw127\nw288\fw18\nw359\fw294\nw182\u0085w264\nw61\fw365\r\nw164\u2028w295\nw149\nw374\u0085w228\nw271\nw10\r\nw45\r\nw316\nw85\nw159\rw284\nw9\n",
+"b": "w265\fw171\rw327\u0085w46\nw209\u0085w68\rw127\nw288\fw18\nw359\fw294\nw182\u0085w264\nw61\fw365\r\nw164\u2028w149\nw374\u0085w326\nw228\nw271\nw10\r\nw45\r\nw316\nw85\nw159\rw284\nw9\n",
+"from": "skills:s14/SKILL.md",
+"to": "skills:s14/SKILL.md",
+"diff": "--- skills:s14/SKILL.md\n+++ skills:s14/SKILL.md\n@@ -14,9 +14,9 @@\n w61\f w365\r\n w164\u2028-w295\n w149\n w374\u0085+w326\n w228\n w271\n w10\r\n"
+},
+{
+"a": "w0\nw0\rw0\u0085w1\rw0\nw0\u2028w0\r\nw0\nw1\u2028w0\nw1\u2028w0\u2028w0\fw1\u2028w0\fw1\fw1\nw1\nw1\r\nw1\nw1\nw0\nw1\u2028w0\nw0\nw1\u2028w1\nw0\nw1\rw0\nw1\nw0\u2028w0\nw1\nw1\fw0\nw0\rw0\u0085w0\u0085w0\nw1\u2028w1\rw0\nw1\u0085",
+"b": "w0\nw0\nw0\u0085w1\rw0\nw0\u2028w0\r\nw0\nw1\u2028w0\nw1\u2028w0\u2028w1\nw0\fw1\u2028w0\fw1\fw1\nw1\nw1\r\nw1\nw1\nw0\nw1\u2028w0\nw0\nw1\u2028w1\nw0\nw1\rw0\nw1\nw1\nw0\u2028w0\nw1\nw1\fw0\nw0\rw0\u0085w0\u0085w0\nw1\u2028w1\rw0\nw1\u0085",
+"from": "skills:s15/SKILL.md",
+"to": "skills:s15/SKILL.md",
+"diff": "--- skills:s15/SKILL.md\n+++ skills:s15/SKILL.md\n@@ -1,5 +1,5 @@\n w0\n-w0\r+w0\n w0\u0085 w1\r w0\n@@ -10,6 +10,7 @@\n w0\n w1\u2028 w0\u2028+w1\n w0\f w1\u2028 w0\f@@ -29,6 +30,7 @@\n w1\r w0\n w1\n+w1\n w0\u2028 w0\n w1\n"
+},
+{
+"a": "w1\nw0\fw1\u0085w1\rw0\rw0\nw0\nw1\u0085w0\u2028w1\fw0\r\nw0\u2028w1\fw0\r\nw1\nw1\rw0\u2028w0\nw1\nw1\u2028w0\u2028w1\nw1\u0085w1\rw1\rw1\u2028w1\fw0\u0085w1\u0085w1\nw1\nw1\u2028w0\nw1\fw0\fw0\u2028w0\nw0\rw1\rw1\u2028w1\u2028w1\fw0\fw1\nw0\r\nw0\u2028w1\u2028w0\r\nw1\u0085w1\u0085w1\nw0\fw1\fw0\rw0\nw1\fw1\nw1\r\nw0\u2028w0\nw0\fw0\u2028w0\nw1\nw1\u2028w0\nw0\r\nw0\u0085w1\nw0\u2028w0\nw0\nw0\nw0\nw1\u0085w1\nw0\fw0\r\nw1\rw0\nw1\nw0\fw0\u0085w1\nw0\r\nw1\nw1\nw0\r\nw0\nw0\nw1\nw1\rw1\rw1\nw0\u2028w0\u2028w1\u2028w1\nw0\nw0\nw1\u2028w0\nw1\u2028w1\nw1\u2028w1\u2028w0\nw1\fw0\u2028w0\u0085w1\fw0\u2028w0\rw0\fw0\r\nw0\nw0\rw0\u0085",
+"b": "w1\nw0\fw1\u0085w1\rw0\rw0\nw0\nw1\u0085w0\u2028w1\fw0\r\nw0\u2028w1\fw0\r\nw1\nw1\rw0\u2028w0\nw1\nw1\u2028w0\u2028w1\nw1\u0085w1\rw1\rw1\u2028w1\fw0\u0085w1\u0085w1\nw1\nw1\u2028w0\nw1\fw0\fw0\u2028w0\nw0\rw1\rw1\u2028w1\u2028w1\fw0\fw1\nw0\r\nw0\nw0\u2028w1\u2028w0\r\nw1\u0085w1\u0085w1\nw0\fw1\fw0\rw0\nw1\fw1\nw1\r\nw0\u2028w0\nw0\fw0\u2028w0\nw1\nw1\u2028w0\nw0\r\nw0\u0085w1\nw0\u2028w0\nw0\nw0\nw0\nw1\u0085w1\nw0\fw0\r\nw1\rw0\nw1\nw0\fw0\u0085w1\nw0\r\nw1\nw1\nw0\r\nw0\nw0\nw1\nw1\rw1\rw1\nw0\u2028w0\u2028w1\u2028w1\nw0\nw0\nw1\u2028w0\nw1\u2028w1\nw1\u2028w1\u2028w0\nw1\fw0\u2028w0\u0085w1\fw0\u2028w0\rw0\fw0\r\nw0\nw0\rw0\u0085",
+"from": "skills:s16/SKILL.md",
+"to": "skills:s16/SKILL.md",
+"diff": "--- skills:s16/SKILL.md\n+++ skills:s16/SKILL.md\n@@ -43,6 +43,7 @@\n w0\f w1\n w0\r\n+w0\n w0\u2028 w1\u2028 w0\r\n"
+},
+{
+"a": "w3\r\nw1\u0085w1\rw4\u0085w4\fw4\r\nw3\r\nw1\nw4\nw4\rw3\nw4\nw2\nw3\nw1\r\nw2\r\nw0\nw4\fw4\rw1\nw2\nw1\rw1\u2028w2\fw3\u0085w1\rw1\nw2\fw3\nw3\r\nw3\fw0\nw2\nw2\r\nw0\u2028w0\nw3\r\nw2\n",
+"b": "w3\r\nw1\u0085w1\rw4\u0085w4\fw4\r\nw3\r\nw1\nw4\nw4\rw3\nw2\nw3\nw1\r\nw0\nw4\fw4\rw1\nw2\nw1\rw1\u2028w2\fw3\u0085w1\rw1\nw2\fw3\nw3\r\nw3\fw0\nw2\nw2\r\nw0\u2028w0\nw3\r\nw2\n",
+"from": "skills:s17/SKILL.md",
+"to": "skills:s17/SKILL.md",
+"diff": "--- skills:s17/SKILL.md\n+++ skills:s17/SKILL.md\n@@ -9,11 +9,9 @@\n w4\n w4\r w3\n-w4\n w2\n w3\n w1\r\n-w2\r\n w0\n w4\f w4\r"
+},
+{
+"a": "",
+"b": "w18\fw0\nw9\nw18\nw7\nw1\fw6\fw2\u2028w12\r\nw8\nw11\u2028w14\fw16\u0085w16\nw6\u2028w16\nw15\r\nw1\rw5\nw7\rw7\nw5\fw11\u2028w2\r\nw9\nw4\u0085w15\r\nw7\nw16\u0085w4\fw9\nw4\r\nw10\nw17\u2028w5\nw19\u0085w12\r\nw3\rw0\fw15\r\nw1\nw8\rw6\nw9\u0085w3\nw10\u0085w14\fw9\nw17\nw1\nw14\u0085w19\nw2\fw18\rw3\u0085w13\u0085w1\nw0\fw2\rw19\rw7\nw4\nw0\u2028w4\rw11\nw16\nw3\rw19\fw12\nw7\nw11\fw7\fw4\fw8\r\nw1\nw3\u2028w1\r\nw15\u2028w15\nw9\nw4\r\nw5\nw14\u2028w2\nw14\u0085w6\r\nw11\nw1\u2028w4\rw2\nw16\u2028w10\nw14\nw5\nw12\rw0\u0085w18\fw18\r\nw15\nw17\fw16\u0085w13\nw12\nw1\fw19\rw18\u2028w11\u0085w4\rw10\nw6\r\nw14\nw4\fw17\u2028w11\r\nw18\u0085w12\rw3\r\nw5\r\nw17\nw7\rw3\r\nw16\rw15\r\nw17\u0085w7\nw16\nw13\nw14\nw3\nw16\nw16\nw14\u2028w17\nw6\u0085w2\nw11\nw12\r\nw1\fw1\nw19\r\nw14\rw3\nw13\nw19\r\nw18\nw11\nw11\fw0\rw3\r\nw11\fw15\nw19\fw3\fw1\nw19\nw1\r\nw8\fw6\u0085w0\u0085w3\nw15\nw2\rw5\nw17\rw12\nw18\rw17\rw14\nw0\fw4\u0085w16\u0085w1\nw2\nw19\u2028w15\nw14\u2028w7\nw11\fw16\r\nw9\nw18\nw6\nw11\u0085w10\u0085w12\fw10\nw10\u0085w1\nw10\r\nw0\r\nw14\nw4\nw8\u2028w8\nw16\rw11\nw1\nw6\u2028w18\nw11\rw7\nw2\rw10\fw16\r\nw11\u2028w10\nw10\fw15\fw7\r\nw11\nw4\r\nw0\u0085w12\u0085w12\rw5\nw4\rw9\rw18\fw2\r\nw18\nw18\nw9\fw14\fw13\nw15\fw5\r",
+"from": "/dev/null",
+"to": "skills:s18/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s18/SKILL.md\n@@ -0,0 +1,226 @@\n+w18\f+w0\n+w9\n+w18\n+w7\n+w1\f+w6\f+w2\u2028+w12\r\n+w8\n+w11\u2028+w14\f+w16\u0085+w16\n+w6\u2028+w16\n+w15\r\n+w1\r+w5\n+w7\r+w7\n+w5\f+w11\u2028+w2\r\n+w9\n+w4\u0085+w15\r\n+w7\n+w16\u0085+w4\f+w9\n+w4\r\n+w10\n+w17\u2028+w5\n+w19\u0085+w12\r\n+w3\r+w0\f+w15\r\n+w1\n+w8\r+w6\n+w9\u0085+w3\n+w10\u0085+w14\f+w9\n+w17\n+w1\n+w14\u0085+w19\n+w2\f+w18\r+w3\u0085+w13\u0085+w1\n+w0\f+w2\r+w19\r+w7\n+w4\n+w0\u2028+w4\r+w11\n+w16\n+w3\r+w19\f+w12\n+w7\n+w11\f+w7\f+w4\f+w8\r\n+w1\n+w3\u2028+w1\r\n+w15\u2028+w15\n+w9\n+w4\r\n+w5\n+w14\u2028+w2\n+w14\u0085+w6\r\n+w11\n+w1\u2028+w4\r+w2\n+w16\u2028+w10\n+w14\n+w5\n+w12\r+w0\u0085+w18\f+w18\r\n+w15\n+w17\f+w16\u0085+w13\n+w12\n+w1\f+w19\r+w18\u2028+w11\u0085+w4\r+w10\n+w6\r\n+w14\n+w4\f+w17\u2028+w11\r\n+w18\u0085+w12\r+w3\r\n+w5\r\n+w17\n+w7\r+w3\r\n+w16\r+w15\r\n+w17\u0085+w7\n+w16\n+w13\n+w14\n+w3\n+w16\n+w16\n+w14\u2028+w17\n+w6\u0085+w2\n+w11\n+w12\r\n+w1\f+w1\n+w19\r\n+w14\r+w3\n+w13\n+w19\r\n+w18\n+w11\n+w11\f+w0\r+w3\r\n+w11\f+w15\n+w19\f+w3\f+w1\n+w19\n+w1\r\n+w8\f+w6\u0085+w0\u0085+w3\n+w15\n+w2\r+w5\n+w17\r+w12\n+w18\r+w17\r+w14\n+w0\f+w4\u0085+w16\u0085+w1\n+w2\n+w19\u2028+w15\n+w14\u2028+w7\n+w11\f+w16\r\n+w9\n+w18\n+w6\n+w11\u0085+w10\u0085+w12\f+w10\n+w10\u0085+w1\n+w10\r\n+w0\r\n+w14\n+w4\n+w8\u2028+w8\n+w16\r+w11\n+w1\n+w6\u2028+w18\n+w11\r+w7\n+w2\r+w10\f+w16\r\n+w11\u2028+w10\n+w10\f+w15\f+w7\r\n+w11\n+w4\r\n+w0\u0085+w12\u0085+w12\r+w5\n+w4\r+w9\r+w18\f+w2\r\n+w18\n+w18\n+w9\f+w14\f+w13\n+w15\f+w5\r"
+},
+{
+"a": "w0\r\nw8\nw10\nw6\fw10\nw15\u2028w19\fw5\nw13\nw2\fw15\u2028w8\u0085w0\nw10\fw1\u2028w19\fw5\nw0\nw6\nw16\nw11\fw13\fw17\nw19\fw7\rw15\nw9\u0085w17\rw11\rw4\rw0\u0085w3\fw4\r\nw12\nw0\nw3\nw17\r\nw17\nw8\fw4\nw5\nw11\r\nw14\u0085w6\fw12\u0085w6\fw0\nw0\nw12\fw1\r\nw18\u2028w13\u2028w7\nw8\nw8\u2028w7\r\nw11\r\nw10\u2028w8\rw15\r\nw18\nw15\rw4\rw9\nw10\nw15\r\nw5\fw19\u0085w6\n",
+"b": "w0\r\nw8\nw10\nw6\fw10\nw15\u2028w19\fw5\nw13\nw2\fw15\u2028w8\u0085w0\nw10\fw1\u2028w19\fw5\nw6\nw16\nw0\nw13\fw17\nw19\fw7\rw15\nw9\u0085w17\rw11\rw4\rw0\u0085w3\fw4\r\nw12\nw0\nw3\nw17\r\nw17\nw8\fw4\nw0\nw5\nw11\r\nw14\u0085w6\fw12\u0085w6\fw0\nw0\nw12\fw1\r\nw18\u2028w13\u2028w7\nw8\nw8\u2028w7\r\nw5\nw11\r\nw10\u2028w8\rw15\r\nw18\nw15\rw4\rw9\nw10\nw15\r\nw5\fw19\u0085w6\n",
+"from": "skills:s19/SKILL.md",
+"to": "skills:s19/SKILL.md",
+"diff": "--- skills:s19/SKILL.md\n+++ skills:s19/SKILL.md\n@@ -15,10 +15,9 @@\n w1\u2028 w19\f w5\n-w0\n w6\n w16\n-w11\f+w0\n w13\f w17\n w19\f@@ -38,6 +37,7 @@\n w17\n w8\f w4\n+w0\n w5\n w11\r\n w14\u0085@@ -54,6 +54,7 @@\n w8\n w8\u2028 w7\r\n+w5\n w11\r\n w10\u2028 w8\r"
+},
+{
+"a": "w0\u0085w1\nw1\fw1\fw0\r\nw0\nw0\nw0\u2028w0\nw0\fw0\nw0\u0085w0\u2028w0\nw0\nw0\fw1\nw1\r\nw0\nw1\nw0\rw1\nw0\r\nw0\u2028",
+"b": "w1\nw1\nw1\rw1\u2028w1\u2028w1\fw1\u2028w0\u2028w1\u2028w0\nw0\rw1\r\nw0\nw0\nw0\u2028w1\u0085w1\u0085w0\u0085w1\fw1\r\nw1\fw0\u2028w1\fw0\r\nw1\rw1\fw1\r\nw0\nw1\r\nw0",
+"from": "skills:s20/SKILL.md",
+"to": "skills:s20/SKILL.md",
+"diff": "--- skills:s20/SKILL.md\n+++ skills:s20/SKILL.md\n@@ -1,24 +1,30 @@\n-w0\u0085 w1\n+w1\n+w1\r+w1\u2028+w1\u2028 w1\f-w1\f-w0\r\n+w1\u2028+w0\u2028+w1\u2028+w0\n+w0\r+w1\r\n w0\n w0\n w0\u2028-w0\n-w0\f-w0\n+w1\u0085+w1\u0085 w0\u0085+w1\f+w1\r\n+w1\f w0\u2028-w0\n-w0\n-w0\f-w1\n+w1\f+w0\r\n+w1\r+w1\f w1\r\n w0\n-w1\n-w0\r-w1\n-w0\r\n-w0\u2028+w1\r\n+w0"
+},
+{
+"a": "",
+"b": "w0\fw3\fw3\nw3\nw2\u2028w0\fw2\rw3\nw2\u2028w2\u0085w0\u0085w3\nw4\nw0\nw2\u0085w4\r\nw4\fw4\fw2\nw0\r\nw0\rw0\nw2\rw2\rw1\rw3\nw4\u0085w0\r\nw1\u2028w2\fw0\u0085w3\fw0\rw3\u2028w4\rw2\r\nw3\nw4\r\nw4\fw0\r\nw0\u0085w3\u2028w1\nw3\nw0\u0085w3\u2028w3\u0085w1\nw3\u2028w3\nw4\nw1\r\nw3\nw2\fw3\u0085w0\nw1\nw4\nw3\nw0\u0085w0\r\nw4\u0085w0\r\nw2\u0085w0\u2028w4\nw3\nw1\fw2\r\nw4\nw4\rw0\fw3\rw2\u2028w4\u2028w0\rw2\r\nw3\u2028w4\rw2",
+"from": "/dev/null",
+"to": "skills:s21/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s21/SKILL.md\n@@ -0,0 +1,80 @@\n+w0\f+w3\f+w3\n+w3\n+w2\u2028+w0\f+w2\r+w3\n+w2\u2028+w2\u0085+w0\u0085+w3\n+w4\n+w0\n+w2\u0085+w4\r\n+w4\f+w4\f+w2\n+w0\r\n+w0\r+w0\n+w2\r+w2\r+w1\r+w3\n+w4\u0085+w0\r\n+w1\u2028+w2\f+w0\u0085+w3\f+w0\r+w3\u2028+w4\r+w2\r\n+w3\n+w4\r\n+w4\f+w0\r\n+w0\u0085+w3\u2028+w1\n+w3\n+w0\u0085+w3\u2028+w3\u0085+w1\n+w3\u2028+w3\n+w4\n+w1\r\n+w3\n+w2\f+w3\u0085+w0\n+w1\n+w4\n+w3\n+w0\u0085+w0\r\n+w4\u0085+w0\r\n+w2\u0085+w0\u2028+w4\n+w3\n+w1\f+w2\r\n+w4\n+w4\r+w0\f+w3\r+w2\u2028+w4\u2028+w0\r+w2\r\n+w3\u2028+w4\r+w2"
+},
+{
+"a": "",
+"b": "w36\nw92\n",
+"from": "/dev/null",
+"to": "skills:s22/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s22/SKILL.md\n@@ -0,0 +1,2 @@\n+w36\n+w92\n"
+},
+{
+"a": "w1\rw1\nw1\r\nw4\nw3\nw1\nw0\u2028w1\rw3\u2028w1\nw1\nw1\u0085w2\r\nw4\fw4\nw2\rw2\r\nw1\r\nw3\nw2\u2028w1\rw1\nw1\u0085w1\nw3\fw3\nw0\fw0\r\nw4\nw2\u0085w2\nw3\nw1\u0085w2\rw4\nw1\nw3\rw1\rw0\nw0\fw1\nw2\nw1\fw2\u0085w3\r\nw2\fw1\nw2\nw4\u0085w0\nw1\u2028w3\nw0\nw4\nw3\nw3\fw0\fw1\fw1\nw2\nw3\rw1\rw0\nw1\nw1\u0085w2\nw2\u0085w1\nw4\nw4\rw2\r\nw2\u2028w4\r\nw1\r\nw4\r\nw0\nw0\nw3\r\nw1\nw1\nw2\nw3\u2028w4\nw2\nw0\r\nw1\r\nw4\nw1\nw4\fw0\nw1\nw2\fw0\u0085w4\nw0\fw3\u2028w0\nw1\nw4\nw1\fw1\r\nw1\r\nw2\nw0\u0085w0\u0085w4\fw0\nw1\nw2\u2028w0\fw4\nw3\u0085w1\rw2\nw3\nw3\u2028w4\rw4\nw0\rw1\r\nw1\u0085w4\r\nw3\nw3\u2028w2\u2028w3\nw1\fw4\u2028w2\nw2\u0085w4\nw0\u0085w3\u2028w4\rw3\nw2\r\nw0\fw3\u0085w4\nw2\fw0\rw1\u0085w3\r\nw0\r\nw0\u2028w1\u2028w2\fw1\fw1\r\nw2\u2028w2\u0085w2\r\nw1\u2028w4\nw0\nw0\r\nw3\rw2\nw4\u2028w1\rw3\nw4\fw3\rw2\fw2\u2028w4\nw3\u0085w2\nw0\nw4\u2028w3\rw4\nw4\u0085w0\fw3\nw0\rw1\r\nw4\nw3\nw4\rw1\rw4\nw3\u2028w0\u2028w3\fw2\fw1\u0085w0\fw1\r\nw4\nw1\rw4\nw2\nw4\rw3\fw1\rw2\u0085w1\fw3\u2028w0\rw2\u2028w2\u2028w3\rw0\r\nw4\u0085w4\u2028w1\fw0\nw2\u0085w4\u2028w0\rw3\fw3\rw0\rw3\nw0\rw2\fw2\r\nw0\nw4\u2028w0\rw1\nw0\u2028w3\fw3\u2028w3\fw2\nw1\u2028w2\nw1\fw0\u2028w0\nw4\r\nw4\u2028w3\r\nw4\rw1\nw1\r\nw4\nw2\nw3\rw1\u2028w4\rw0\rw4\r\nw1\rw0\fw4\nw2\nw4\nw0\fw1\nw3\nw3\rw4\n",
+"b": "w1\rw1\nw1\r\nw4\nw3\nw1\nw0\u2028w1\rw3\u2028w1\nw1\nw1\u0085w2\r\nw4\fw4\nw2\rw2\r\nw1\r\nw3\nw2\u2028w4\nw1\nw1\u0085w1\nw3\fw3\nw0\fw0\r\nw4\nw2\u0085w2\nw3\nw1\u0085w2\rw4\nw1\nw3\rw1\rw0\nw0\fw1\nw2\nw1\fw2\u0085w3\r\nw2\fw1\nw2\nw4\u0085w0\nw1\u2028w3\nw0\nw4\nw3\nw3\fw3\nw1\fw1\nw2\nw3\rw1\rw0\nw1\nw1\u0085w2\nw2\u0085w1\nw4\nw4\rw2\r\nw2\u2028w4\r\nw1\r\nw4\r\nw0\nw0\nw3\r\nw1\nw1\nw2\nw3\u2028w4\nw2\nw0\r\nw1\r\nw4\nw1\nw4\fw0\nw1\nw2\fw0\u0085w4\nw0\fw3\u2028w0\nw1\nw4\nw1\fw1\r\nw1\r\nw2\nw0\u0085w0\u0085w4\fw0\nw1\nw2\u2028w0\fw4\nw3\u0085w1\rw2\nw3\nw3\u2028w4\rw0\rw1\r\nw1\u0085w4\r\nw3\nw3\u2028w2\u2028w3\nw1\fw4\u2028w2\nw2\u0085w4\nw0\u0085w3\u2028w4\rw3\nw2\r\nw0\fw3\u0085w4\nw2\fw0\rw1\u0085w3\r\nw0\r\nw0\u2028w1\u2028w2\fw1\fw1\r\nw2\u2028w2\u0085w2\r\nw1\u2028w4\nw0\nw0\r\nw3\rw2\nw4\u2028w1\rw3\nw4\fw3\rw2\fw2\u2028w4\nw3\u0085w2\nw0\nw4\u2028w3\rw4\nw4\u0085w0\fw2\nw3\nw0\rw1\r\nw4\nw3\nw4\rw1\rw4\nw3\u2028w0\u2028w3\fw2\fw1\u0085w0\fw1\r\nw4\nw1\rw4\nw2\nw4\rw3\fw1\rw2\u0085w1\fw3\u2028w0\rw2\u2028w2\u2028w3\rw0\r\nw4\u0085w4\u2028w1\fw0\nw2\u0085w4\u2028w0\rw3\fw3\rw0\rw3\nw0\rw2\fw2\r\nw0\nw4\u2028w0\rw1\nw0\u2028w3\fw3\u2028w3\fw2\nw1\u2028w2\nw1\fw0\u2028w0\nw4\r\nw4\u2028w3\r\nw4\rw1\nw1\r\nw4\nw2\nw3\rw1\u2028w4\rw0\rw4\r\nw1\rw0\fw4\nw2\nw4\nw0\fw1\nw3\nw3\rw4\n",
+"from": "skills:s23/SKILL.md",
+"to": "skills:s23/SKILL.md",
+"diff": "--- skills:s23/SKILL.md\n+++ skills:s23/SKILL.md\n@@ -18,7 +18,7 @@\n w1\r\n w3\n w2\u2028-w1\r+w4\n w1\n w1\u0085 w1\n@@ -54,7 +54,7 @@\n w4\n w3\n w3\f-w0\f+w3\n w1\f w1\n w2\n@@ -115,7 +115,6 @@\n w3\n w3\u2028 w4\r-w4\n w0\r w1\r\n w1\u0085@@ -172,6 +171,7 @@\n w4\n w4\u0085 w0\f+w2\n w3\n w0\r w1\r\n"
+},
+{
+"a": "w0\r\nw5\nw16\rw13\fw2\rw2\nw12\u2028w16",
+"b": "w1\fw17\fw8\nw15\nw13\u0085w19\u0085w6\fw19",
+"from": "skills:s24/SKILL.md",
+"to": "skills:s24/SKILL.md",
+"diff": "--- skills:s24/SKILL.md\n+++ skills:s24/SKILL.md\n@@ -1,8 +1,8 @@\n-w0\r\n-w5\n-w16\r-w13\f-w2\r-w2\n-w12\u2028-w16+w1\f+w17\f+w8\n+w15\n+w13\u0085+w19\u0085+w6\f+w19"
+},
+{
+"a": "w0\u0085w0\r\nw1\r\nw1\nw0\nw1\r\nw1\nw1\f",
+"b": "w0\u0085w0\r\nw1\nw1\r\nw1\nw0\nw1\r\nw1\nw1\f",
+"from": "skills:s25/SKILL.md",
+"to": "skills:s25/SKILL.md",
+"diff": "--- skills:s25/SKILL.md\n+++ skills:s25/SKILL.md\n@@ -1,5 +1,6 @@\n w0\u0085 w0\r\n+w1\n w1\r\n w1\n w0\n"
+},
+{
+"a": "",
+"b": "w98\n",
+"from": "skills:s26/SKILL.md",
+"to": "skills:s26/SKILL.md",
+"diff": "--- skills:s26/SKILL.md\n+++ skills:s26/SKILL.md\n@@ -0,0 +1 @@\n+w98\n"
+},
+{
+"a": "w82\u2028w68\nw6\nw109\u2028w14\nw44\u0085w399\nw104\nw165\fw319\u0085w248\r\nw3\r\nw104\fw195\nw50\nw102\u0085w233\u0085w389\nw291\nw240\nw204\r\nw367\u0085w354\u0085w310\nw60\u0085w306\u2028w32\r\nw117\nw200\r\nw324\nw124\nw102\nw19\u0085w24\u2028w123\r\nw396\nw284\u2028w134\nw78\u0085w9\u0085w387\nw388\nw95\nw270\nw315\fw54\u2028w1\nw15\nw257\nw361\nw338\rw234\u2028w343\nw286\r\nw12\nw259\u0085w106\nw362\r\nw343\u2028w56\nw279\fw346\nw44\r\nw51\nw188\rw154\rw390\rw75\u0085w310\fw393\r\nw3\nw38\nw58\r\nw266\u2028w233\u2028w312\r\nw388\nw11\nw366\nw343\nw220\nw92\rw226\rw361\nw129\rw178\nw166\u2028w48\nw226\nw334\u0085w390\fw140\r\nw6\u2028w275\nw174\r\nw278\fw168\nw394\r\nw175\nw272\nw53\nw160\u2028w321\fw187\nw275\nw234\nw108\nw332\r\nw208\nw331\r\nw111\rw386\nw365\rw220\nw90\u0085w314\nw353\rw385\u2028w127\fw131\nw46\r\nw328\rw316\nw335\nw306\nw355\u2028w155\nw32\nw274\nw37\fw38\nw285\nw369\u0085w331\rw393\u0085w91\nw130\rw202\u2028w356\nw227\nw235\fw165\r\nw15\u2028w115\nw106\fw343\fw142\nw97\nw45\nw337\rw338\rw92\nw73\u0085w49\nw196\rw333\nw291\r\nw31\nw151\nw137\nw181\fw277\nw70\fw377\rw189\fw85\nw127\nw146\u2028w391\nw114\r\nw112\u2028w187\r\nw328\u0085w134\nw25\nw339\u2028w189\r\nw144\nw241\u0085w249\nw56\u0085w284\u0085w47\u2028w60\u0085w245\nw118\u2028w225\nw60\r\nw34\rw184\u0085w240\r\nw173\nw36\r\nw247\r\nw288\u2028w56\n",
+"b": "w82\u2028w68\nw6\nw109\u2028w14\nw44\u0085w399\nw104\nw165\fw319\u0085w248\r\nw3\r\nw104\fw195\nw50\nw102\u0085w233\u0085w389\nw291\nw240\nw204\r\nw367\u0085w354\u0085w310\nw60\u0085w306\u2028w32\r\nw117\nw200\r\nw324\nw124\nw102\nw19\u0085w24\u2028w123\r\nw396\nw284\u2028w134\nw78\u0085w9\u0085w387\nw388\nw95\nw270\nw315\fw54\u2028w1\nw15\nw257\nw361\nw338\rw234\u2028w343\nw286\r\nw12\nw259\u0085w106\nw362\r\nw343\u2028w56\nw279\fw346\nw44\r\nw51\nw188\rw154\rw390\rw75\u0085w310\fw393\r\nw3\nw38\nw58\r\nw266\u2028w233\u2028w312\r\nw388\nw11\nw366\nw343\nw220\nw92\rw226\rw361\nw129\rw178\nw166\u2028w48\nw226\nw334\u0085w390\fw140\r\nw6\u2028w275\nw174\r\nw278\fw168\nw394\r\nw175\nw272\nw53\nw160\u2028w321\fw187\nw275\nw234\nw108\nw332\r\nw208\nw331\r\nw111\rw386\nw365\rw220\nw90\u0085w314\nw353\rw385\u2028w127\fw131\nw46\r\nw328\rw316\nw335\nw306\nw355\u2028w155\nw32\nw274\nw37\fw285\nw369\u0085w331\rw393\u0085w91\nw130\rw202\u2028w356\nw227\nw235\fw165\r\nw15\u2028w115\nw106\fw343\fw142\nw97\nw45\nw337\rw338\rw92\nw73\u0085w49\nw196\rw333\nw291\r\nw31\nw151\nw137\nw181\fw277\nw70\fw377\rw189\fw85\nw127\nw146\u2028w391\nw114\r\nw112\u2028w187\r\nw328\u0085w134\nw25\nw339\u2028w189\r\nw144\nw241\u0085w249\nw56\u0085w284\u0085w47\u2028w60\u0085w245\nw118\u2028w225\nw60\r\nw34\rw184\u0085w240\r\nw173\nw36\r\nw247\r\nw288\u2028w56\n",
+"from": "skills:s27/SKILL.md",
+"to": "skills:s27/SKILL.md",
+"diff": "--- skills:s27/SKILL.md\n+++ skills:s27/SKILL.md\n@@ -128,7 +128,6 @@\n w32\n w274\n w37\f-w38\n w285\n w369\u0085 w331\r"
+},
+{
+"a": "w1\r",
+"b": "w0\nw1\fw0\r\nw1\fw0\nw1\u0085w1\nw0\n",
+"from": "skills:s28/SKILL.md",
+"to": "skills:s28/SKILL.md",
+"diff": "--- skills:s28/SKILL.md\n+++ skills:s28/SKILL.md\n@@ -1 +1,8 @@\n-w1\r+w0\n+w1\f+w0\r\n+w1\f+w0\n+w1\u0085+w1\n+w0\n"
+},
+{
+"a": "",
+"b": "w2\nw1\nw4\u0085",
+"from": "/dev/null",
+"to": "skills:s29/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s29/SKILL.md\n@@ -0,0 +1,3 @@\n+w2\n+w1\n+w4\u0085"
+},
+{
+"a": "w1\nw0\rw1\r\nw0",
+"b": "w1\nw0\nw1\r\n",
+"from": "skills:s30/SKILL.md",
+"to": "skills:s30/SKILL.md",
+"diff": "--- skills:s30/SKILL.md\n+++ skills:s30/SKILL.md\n@@ -1,4 +1,3 @@\n w1\n-w0\r+w0\n w1\r\n-w0"
+},
+{
+"a": "w1\r\nw3\r\nw2\u0085w2\r\nw2\nw3\nw2\u2028w0\fw1\r\nw0\nw4\rw4\u0085w3\u2028w1\rw1\nw2\u2028w1\nw4\nw4\fw0\nw1\u2028w1\nw4\u0085w3\rw4\r\nw1\rw3\nw0\u2028w0\nw2\nw2\nw1\u2028w0\u2028w2\nw3\r\nw3\fw4\r\nw3\nw4\rw4\u2028w1\rw1\u2028w2\rw0\nw4\u0085w1\fw0\u0085w3\fw1\u0085w2\r\nw3\nw1\u2028w3\nw1\fw2\u2028w3\fw1\r\nw1\rw0\nw4\nw3\u2028w0\u0085w4\u0085w2\fw2\u2028w2\nw3\nw1\u2028w2\nw2\r\nw1\r\nw2\rw2\nw0\u0085w4\nw1\nw4\u2028w4\rw0\n",
+"b": "w0\r\nw0\nw1\nw2\r\nw0\nw0\nw0\r\nw1\u0085w2\nw4\fw2\rw3\u0085w2\fw0\nw2\nw2\nw0\nw2\nw2\fw4\u0085w1\r\nw4\nw1\u2028w3\rw0\r\nw2\nw3\nw0\nw1\u0085w3\r\nw4\nw3\u2028w1\nw1\r\nw0\u0085w1\rw4\u2028w4\fw0\nw1\nw1\rw1\u0085w4\r\nw1\r\nw2\rw1\nw0\r\nw3\fw2\u2028w2\rw0\fw0\rw0\fw4\r\nw1\nw1\u0085w0\r\nw2\nw4\fw3\rw0\nw0\u2028w3\u0085w0\rw4\r\nw3\fw3\u2028w2\u0085w2\nw0\u0085w0\rw1\nw4\nw0\u0085w4\nw2\nw2\u2028w4\nw1\u2028w0\nw0\rw1\nw0\fw1\u2028w1\r\nw1\u2028w3\fw2\nw1\u0085w4\nw0\rw3\u0085w1\nw4\rw3\u2028w1\nw1\u0085w0\fw1\nw2\u0085w1\fw2\nw2\r\nw3\nw0\r\nw4\fw0\rw4\nw0\fw1\fw2\fw2\fw4\fw3\u2028w2\nw1\nw3\r\nw0\nw1\rw2\f",
+"from": "skills:s31/SKILL.md",
+"to": "skills:s31/SKILL.md",
+"diff": "--- skills:s31/SKILL.md\n+++ skills:s31/SKILL.md\n@@ -1,79 +1,120 @@\n-w1\r\n-w3\r\n-w2\u0085+w0\r\n+w0\n+w1\n w2\r\n+w0\n+w0\n+w0\r\n+w1\u0085 w2\n-w3\n-w2\u2028-w0\f-w1\r\n-w0\n-w4\r-w4\u0085-w3\u2028-w1\r-w1\n-w2\u2028-w1\n-w4\n w4\f-w0\n-w1\u2028-w1\n-w4\u0085-w3\r-w4\r\n-w1\r-w3\n-w0\u2028+w2\r+w3\u0085+w2\f w0\n w2\n w2\n+w0\n+w2\n+w2\f+w4\u0085+w1\r\n+w4\n w1\u2028+w3\r+w0\r\n+w2\n+w3\n+w0\n+w1\u0085+w3\r\n+w4\n+w3\u2028+w1\n+w1\r\n+w0\u0085+w1\r+w4\u2028+w4\f+w0\n+w1\n+w1\r+w1\u0085+w4\r\n+w1\r\n+w2\r+w1\n+w0\r\n+w3\f+w2\u2028+w2\r+w0\f+w0\r+w0\f+w4\r\n+w1\n+w1\u0085+w0\r\n+w2\n+w4\f+w3\r+w0\n w0\u2028+w3\u0085+w0\r+w4\r\n+w3\f+w3\u2028+w2\u0085 w2\n-w3\r\n+w0\u0085+w0\r+w1\n+w4\n+w0\u0085+w4\n+w2\n+w2\u2028+w4\n+w1\u2028+w0\n+w0\r+w1\n+w0\f+w1\u2028+w1\r\n+w1\u2028 w3\f-w4\r\n-w3\n+w2\n+w1\u0085+w4\n+w0\r+w3\u0085+w1\n w4\r-w4\u2028-w1\r-w1\u2028-w2\r-w0\n-w4\u0085+w3\u2028+w1\n+w1\u0085+w0\f+w1\n+w2\u0085 w1\f-w0\u0085-w3\f-w1\u0085+w2\n w2\r\n w3\n-w1\u2028-w3\n+w0\r\n+w4\f+w0\r+w4\n+w0\f w1\f-w2\u2028-w3\f-w1\r\n+w2\f+w2\f+w4\f+w3\u2028+w2\n+w1\n+w3\r\n+w0\n w1\r-w0\n-w4\n-w3\u2028-w0\u0085-w4\u0085 w2\f-w2\u2028-w2\n-w3\n-w1\u2028-w2\n-w2\r\n-w1\r\n-w2\r-w2\n-w0\u0085-w4\n-w1\n-w4\u2028-w4\r-w0\n"
+},
+{
+"a": "w2\nw2\nw2\nw4\nw4\u0085w2\u0085w3\r\nw2",
+"b": "w1\nw3\nw2\nw2\nw4\nw4\u0085w2\u0085w3\r\nw2",
+"from": "skills:s32/SKILL.md",
+"to": "skills:s32/SKILL.md",
+"diff": "--- skills:s32/SKILL.md\n+++ skills:s32/SKILL.md\n@@ -1,4 +1,5 @@\n-w2\n+w1\n+w3\n w2\n w2\n w4\n"
+},
+{
+"a": "w159\u0085w193\rw326\u0085w163\fw375\rw378\f",
+"b": "w159\u0085w193\rw277\nw326\u0085w35\nw378\fw116\n",
+"from": "skills:s33/SKILL.md",
+"to": "skills:s33/SKILL.md",
+"diff": "--- skills:s33/SKILL.md\n+++ skills:s33/SKILL.md\n@@ -1,6 +1,7 @@\n w159\u0085 w193\r+w277\n w326\u0085-w163\f-w375\r+w35\n w378\f+w116\n"
+},
+{
+"a": "w1\nw0\u2028w0\n",
+"b": "w1\nw0\nw0\f",
+"from": "skills:s34/SKILL.md",
+"to": "skills:s34/SKILL.md",
+"diff": "--- skills:s34/SKILL.md\n+++ skills:s34/SKILL.md\n@@ -1,3 +1,3 @@\n w1\n-w0\u2028 w0\n+w0\f"
+},
+{
+"a": "w0\u2028w1\fw2\fw4\nw3\nw1\u2028w4\nw1\nw4\nw4\fw0\nw1\nw4\r\nw4\u0085w1\r\nw1\nw3\nw3\nw4\rw4\rw1\u2028w1\u0085w0\nw0\fw1\r\nw4\rw1\nw1\nw1\nw3\r\nw2\u2028w4\nw3\nw3\nw0\u2028w1\fw3\nw1\fw3\r\nw1\r\nw1\u2028w2\u2028w2\rw1\r\nw3\nw1\r\nw4\fw0",
+"b": "w0\u2028w1\fw2\fw4\nw3\nw1\u2028w4\nw1\nw4\nw4\fw0\nw1\nw4\u0085w1\r\nw1\nw3\nw4\rw4\rw1\u2028w1\u0085w0\nw0\fw1\r\nw4\rw1\nw1\nw1\nw3\r\nw2\u2028w4\nw3\nw3\nw0\u2028w1\fw3\nw3\nw3\r\nw1\r\nw1\u2028w2\u2028w2\rw1\r\nw3\nw1\r\nw4\fw0",
+"from": "skills:s35/SKILL.md",
+"to": "skills:s35/SKILL.md",
+"diff": "--- skills:s35/SKILL.md\n+++ skills:s35/SKILL.md\n@@ -10,11 +10,9 @@\n w4\f w0\n w1\n-w4\r\n w4\u0085 w1\r\n w1\n-w3\n w3\n w4\r w4\r@@ -35,7 +33,7 @@\n w0\u2028 w1\f w3\n-w1\f+w3\n w3\r\n w1\r\n w1\u2028"
+},
+{
+"a": "w1\r\nw0\fw3\nw3\nw2\u2028w2\fw3\nw3\nw0\u0085w2\u2028w3\rw1\nw1\fw3\fw4\r\nw2\nw4\u2028w1\rw0\nw0\fw3\u0085w3\rw2\nw2\fw3\nw2\rw3\rw0\fw3\nw2\nw2\fw2\u0085w1\u2028w0\nw1\r\nw0\nw1\rw1\r\nw0\u2028w2\nw0\nw4\nw1\u2028w1\nw3\u2028w3\nw1\nw2\nw0\nw1\nw0\nw2\nw0\u0085w1\nw1\r\nw4\fw1\fw0\u2028w2\u2028w3\rw3\r\nw3\nw1\nw1\nw2\nw3\nw3\nw3\u0085w0\fw3\nw0\nw3\nw3\nw0\nw2\u2028w1\u2028w3\fw3\nw2\u2028w1\rw1\nw4\fw2\rw4\fw1\u0085w2\nw3\nw1\u2028w0\u2028w2\u2028w0\nw4\nw0\u2028w2\nw4\u2028w3\rw0\u0085w2\nw0\u0085w2\r\nw0\rw2\fw1\u2028w4\rw3\fw3\u0085w0\nw1\rw0\nw2\u2028w1\rw4\nw3\u0085w0\nw0\nw1\u0085w4\u0085w0\rw2\nw1\nw1\rw2\nw1\r\nw3\r\nw2\rw0\r\nw1\rw0\u2028w4\u0085w1\nw3\u0085w2\nw3\r\nw3\u0085w4\r\nw2\nw4\nw4\fw3\nw1\u0085w3\u0085w2\fw0\u0085w4\fw1\fw0\fw3\nw1\u0085w4\rw2\u2028w4\nw2\nw2\r\nw3\nw2\u0085w2\fw3\r\nw4\nw2\r\nw4\r\nw2\rw1\nw3\nw1\nw1\nw1\nw2\nw1\nw2\nw3\nw2\fw4\nw4\u2028w2\nw0\r\nw1\r\nw0\r\nw0\rw4\fw3\u2028w0\nw4\u2028w0\rw4\nw3\fw0\nw0\u2028w4\u2028w1\fw2\nw2\fw2\nw1\nw1\nw0\nw1\rw4\nw4\u0085w3\u0085w4\nw0\r\nw3\nw1\nw1\fw1\nw3\u2028w3\fw3\nw1\nw3\r\nw0\nw1\nw2\nw2\nw2\nw3\rw0\u0085w1\nw1\rw3\fw0\u2028w1\nw3\nw1\nw2\nw2\nw0\r\nw4\u2028w1\r\nw1\u2028w2\u0085w0\r\nw3\nw1\u2028w0\r\nw3\nw4\rw2\fw1\rw2\r\nw0\u2028w3\u2028w0\nw0\nw0\r\nw2\nw3\u0085w2\r\nw0\u0085w4\u0085w2\nw4\u0085w1\nw0\u0085w3\nw0\n",
+"b": "w0\nw0\fw1\nw1\rw2\nw2\u2028w2\nw3\u0085w1\nw1\nw4\u2028w1\nw2\nw0\u2028w0\r\nw0\nw0\fw0\rw4\fw4\u0085w4\r\nw2\r\nw3\fw1\fw2\r\nw4\rw4\nw4\nw3\u2028w4\nw0\rw2\nw3\fw4\u0085w1\u2028w4\rw2\u2028w0\rw3\fw1\u0085w2\rw3\fw0\fw1\r\nw3\rw2\nw2\nw2\fw3\nw3\rw1\fw2\u0085w0\nw3\nw2\r\nw2\u0085w0\nw2\u2028w3\rw3\nw2\nw1\nw2\rw0\r\nw2\nw1\nw3\u2028w1\nw2\nw0\rw3\u2028w4\rw0\u2028w3\nw3\nw2\nw2\fw1\nw4\r\nw1\nw4\r\nw2\nw1\r\nw1\u0085w4\fw0\nw4\fw4\nw4\u0085w0\r\nw1\u0085w2\u2028w2\nw1\nw2\u2028w1\u2028w1\fw4\r\nw3\nw4\rw2\u0085w3\u0085w0\nw3\u0085w1\nw4\u0085w4\u2028w1\nw2\u0085w0\rw3\r\nw0\nw0\nw1\fw0\u2028w3\u0085w2\fw4\fw1\nw4\u0085w0\fw2\r\nw1\u2028w2\fw4\rw2\nw4\fw0\fw4\fw1\fw0\fw1\u2028w0\fw1\u2028w0\nw1\u0085w2\u2028w2\r\nw1\u0085w1\fw0\nw3\r\nw2\u2028w0\u0085w4\u0085w1\nw0\nw1\rw4\nw4\nw4\fw2\nw3\nw1\rw2\rw1\r\nw3\fw4\nw2\u0085w3\nw0\nw0\nw4\nw2\nw1\nw0\r\nw3\nw3\r\nw1\r\nw2\fw4\nw1\fw2\nw0\nw4\nw0\nw2\rw2\nw1\u0085w4\rw4\nw0\rw1\rw0\u0085w4\nw3\u0085w3\u0085w1\r\nw2\rw4\r\nw1\rw3\nw1\nw1\u0085w2\u0085w4\fw4\u0085w0\fw3\r\nw1\fw3\u2028w1\nw3\nw3\r\nw1\r\nw2\nw2\rw2\nw3\rw3\r\nw2\u2028w0\rw2\nw4\nw1\rw0\u2028w3\u2028w3\r\nw0\nw3\nw4\nw2\r\nw3\u2028w2\nw0\nw4\r\nw1\u0085w4\r\nw3\u0085w0\nw1\u0085w0\nw4\u2028w1\rw4\r\nw4\nw2\fw0\u0085w0\nw2\nw2\nw0\nw1\r\nw1\nw2\rw0\rw3\nw2\nw2\u0085w1\fw1\u2028w0\r\nw0\nw2\nw3\u0085w0\r\nw1\fw0\fw3\u2028w4",
+"from": "skills:s36/SKILL.md",
+"to": "skills:s36/SKILL.md",
+"diff": "--- skills:s36/SKILL.md\n+++ skills:s36/SKILL.md\n@@ -1,256 +1,260 @@\n-w1\r\n-w0\f-w3\n-w3\n-w2\u2028-w2\f-w3\n-w3\n+w0\n+w0\f+w1\n+w1\r+w2\n+w2\u2028+w2\n+w3\u0085+w1\n+w1\n+w4\u2028+w1\n+w2\n+w0\u2028+w0\r\n+w0\n+w0\f+w0\r+w4\f+w4\u0085+w4\r\n+w2\r\n+w3\f+w1\f+w2\r\n+w4\r+w4\n+w4\n+w3\u2028+w4\n+w0\r+w2\n+w3\f+w4\u0085+w1\u2028+w4\r+w2\u2028+w0\r+w3\f+w1\u0085+w2\r+w3\f+w0\f+w1\r\n+w3\r+w2\n+w2\n+w2\f+w3\n+w3\r+w1\f+w2\u0085+w0\n+w3\n+w2\r\n+w2\u0085+w0\n+w2\u2028+w3\r+w3\n+w2\n+w1\n+w2\r+w0\r\n+w2\n+w1\n+w3\u2028+w1\n+w2\n+w0\r+w3\u2028+w4\r+w0\u2028+w3\n+w3\n+w2\n+w2\f+w1\n+w4\r\n+w1\n+w4\r\n+w2\n+w1\r\n+w1\u0085+w4\f+w0\n+w4\f+w4\n+w4\u0085+w0\r\n+w1\u0085+w2\u2028+w2\n+w1\n+w2\u2028+w1\u2028+w1\f+w4\r\n+w3\n+w4\r+w2\u0085+w3\u0085+w0\n+w3\u0085+w1\n+w4\u0085+w4\u2028+w1\n+w2\u0085+w0\r+w3\r\n+w0\n+w0\n+w1\f+w0\u2028+w3\u0085+w2\f+w4\f+w1\n+w4\u0085+w0\f+w2\r\n+w1\u2028+w2\f+w4\r+w2\n+w4\f+w0\f+w4\f+w1\f+w0\f+w1\u2028+w0\f+w1\u2028+w0\n+w1\u0085+w2\u2028+w2\r\n+w1\u0085+w1\f+w0\n+w3\r\n+w2\u2028 w0\u0085-w2\u2028-w3\r-w1\n-w1\f-w3\f-w4\r\n-w2\n+w4\u0085+w1\n+w0\n+w1\r+w4\n+w4\n+w4\f+w2\n+w3\n+w1\r+w2\r+w1\r\n+w3\f+w4\n+w2\u0085+w3\n+w0\n+w0\n+w4\n+w2\n+w1\n+w0\r\n+w3\n+w3\r\n+w1\r\n+w2\f+w4\n+w1\f+w2\n+w0\n+w4\n+w0\n+w2\r+w2\n+w1\u0085+w4\r+w4\n+w0\r+w1\r+w0\u0085+w4\n+w3\u0085+w3\u0085+w1\r\n+w2\r+w4\r\n+w1\r+w3\n+w1\n+w1\u0085+w2\u0085+w4\f+w4\u0085+w0\f+w3\r\n+w1\f+w3\u2028+w1\n+w3\n+w3\r\n+w1\r\n+w2\n+w2\r+w2\n+w3\r+w3\r\n+w2\u2028+w0\r+w2\n+w4\n+w1\r+w0\u2028+w3\u2028+w3\r\n+w0\n+w3\n+w4\n+w2\r\n+w3\u2028+w2\n+w0\n+w4\r\n+w1\u0085+w4\r\n+w3\u0085+w0\n+w1\u0085+w0\n w4\u2028 w1\r-w0\n-w0\f-w3\u0085-w3\r-w2\n-w2\f-w3\n-w2\r-w3\r-w0\f-w3\n-w2\n-w2\f-w2\u0085-w1\u2028-w0\n-w1\r\n-w0\n-w1\r-w1\r\n-w0\u2028-w2\n-w0\n-w4\n-w1\u2028-w1\n-w3\u2028-w3\n-w1\n-w2\n-w0\n-w1\n-w0\n-w2\n+w4\r\n+w4\n+w2\f w0\u0085-w1\n-w1\r\n-w4\f-w1\f-w0\u2028-w2\u2028-w3\r-w3\r\n-w3\n-w1\n-w1\n-w2\n-w3\n-w3\n-w3\u0085-w0\f-w3\n-w0\n-w3\n-w3\n-w0\n-w2\u2028-w1\u2028-w3\f-w3\n-w2\u2028-w1\r-w1\n-w4\f-w2\r-w4\f-w1\u0085-w2\n-w3\n-w1\u2028-w0\u2028-w2\u2028-w0\n-w4\n-w0\u2028-w2\n-w4\u2028-w3\r-w0\u0085-w2\n-w0\u0085-w2\r\n-w0\r-w2\f-w1\u2028-w4\r-w3\f-w3\u0085-w0\n-w1\r-w0\n-w2\u2028-w1\r-w4\n-w3\u0085-w0\n-w0\n-w1\u0085-w4\u0085-w0\r-w2\n-w1\n-w1\r-w2\n-w1\r\n-w3\r\n-w2\r-w0\r\n-w1\r-w0\u2028-w4\u0085-w1\n-w3\u0085-w2\n-w3\r\n-w3\u0085-w4\r\n-w2\n-w4\n-w4\f-w3\n-w1\u0085-w3\u0085-w2\f-w0\u0085-w4\f-w1\f-w0\f-w3\n-w1\u0085-w4\r-w2\u2028-w4\n-w2\n-w2\r\n-w3\n-w2\u0085-w2\f-w3\r\n-w4\n-w2\r\n-w4\r\n-w2\r-w1\n-w3\n-w1\n-w1\n-w1\n-w2\n-w1\n-w2\n-w3\n-w2\f-w4\n-w4\u2028-w2\n-w0\r\n-w1\r\n-w0\r\n-w0\r-w4\f-w3\u2028-w0\n-w4\u2028-w0\r-w4\n-w3\f-w0\n-w0\u2028-w4\u2028-w1\f-w2\n-w2\f-w2\n-w1\n-w1\n-w0\n-w1\r-w4\n-w4\u0085-w3\u0085-w4\n-w0\r\n-w3\n-w1\n-w1\f-w1\n-w3\u2028-w3\f-w3\n-w1\n-w3\r\n-w0\n-w1\n-w2\n-w2\n-w2\n-w3\r-w0\u0085-w1\n-w1\r-w3\f-w0\u2028-w1\n-w3\n-w1\n-w2\n-w2\n-w0\r\n-w4\u2028-w1\r\n-w1\u2028-w2\u0085-w0\r\n-w3\n-w1\u2028-w0\r\n-w3\n-w4\r-w2\f-w1\r-w2\r\n-w0\u2028-w3\u2028-w0\n-w0\n-w0\r\n-w2\n-w3\u0085-w2\r\n-w0\u0085-w4\u0085-w2\n-w4\u0085-w1\n-w0\u0085-w3\n-w0\n+w0\n+w2\n+w2\n+w0\n+w1\r\n+w1\n+w2\r+w0\r+w3\n+w2\n+w2\u0085+w1\f+w1\u2028+w0\r\n+w0\n+w2\n+w3\u0085+w0\r\n+w1\f+w0\f+w3\u2028+w4"
+},
+{
+"a": "w299\u0085w140\nw208\u2028w108\nw286\r\nw236\r\nw285\nw40\fw220\nw6\rw321\u0085w323\nw98\u0085w67\rw222\r\nw73\u2028w336\nw336\rw11\u2028w226\fw266\r\nw172\nw65\nw343\nw146\nw151\rw279\nw59\nw374\nw153\nw398\fw360\nw315\u2028w325\u2028w62\nw267\u0085w153\u0085w227\u2028w54\u2028w116\u2028w102\fw245\u2028w201\rw56\nw333\u0085w134\r\nw78\u0085w199\rw185\nw308\nw217\nw139\r\nw62\nw213\nw17\u0085w339\rw300\u0085w363\nw52\nw207\rw259\nw192\fw64\u0085w45\nw13\nw257\r\nw326\nw46\r\nw309\nw70\rw213\u0085w128\r\nw160\nw288\nw278\u2028w156\nw57\nw219\nw292\r\nw300\rw346\u0085w148\nw294\u2028w10\rw233\fw153\rw326\nw48\u0085w174\r\nw188\nw162\rw368\rw191\r\nw211\rw304\r\nw222\u0085w131\r\nw69\nw285\nw40\rw360\nw184\rw353\r\nw204\u0085w89\nw153\nw94\u0085w328\u2028w22\r\nw200\u2028w350\u2028w100\fw341\rw206\u2028w263\u2028w96\u2028w72\fw284\u0085w18\nw123\nw366\nw184\rw235\u0085w170\rw307\fw94\nw87\nw79\r\nw244\fw52\nw73\r\nw168\rw154\nw136\r\nw202\nw222\r\nw194\u0085w6\u0085w323\u2028w0\nw116\u2028w129\r\nw12\nw236\u2028w297\nw126\u0085w146\r\nw29\fw293\nw63\nw321\u0085w281\nw204\nw276\u0085w136\fw204\nw97\nw362\fw306\u2028w99\rw290\fw24\fw259\nw19\fw130\rw339\rw220\u0085w230\u0085w239\fw56\nw58\r\nw380\nw107\nw107\u0085w341\fw96\fw372\u0085w246\nw323\nw29\nw228\nw34\u0085w15\nw246\u2028w258\nw211\r\nw70\nw300\u2028w121\fw156\u0085w212\u2028w29\nw165\nw310\u2028w103\r\nw171\nw13\nw28\u2028w250\u0085w191\nw299\u2028w297\fw6\u2028w321\rw209\nw255\u2028w53\u0085w50\u2028w337\nw254\u2028w258\nw59\u0085w392\rw23\u2028w340\rw342\nw242\r\nw179\u0085w193\nw151\nw169\rw278\r\nw290\u2028",
+"b": "w299\u0085w140\nw208\u2028w108\nw286\r\nw236\r\nw285\nw40\fw220\nw6\rw321\u0085w360\nw98\u0085w67\rw222\r\nw73\u2028w336\nw336\rw11\u2028w226\fw266\r\nw172\nw65\nw343\nw146\nw151\rw279\nw59\nw374\nw153\nw398\fw360\nw315\u2028w325\u2028w62\nw267\u0085w153\u0085w227\u2028w54\u2028w116\u2028w102\fw245\u2028w201\rw56\nw333\u0085w134\r\nw78\u0085w199\rw185\nw308\nw217\nw139\r\nw62\nw213\nw17\u0085w339\rw300\u0085w363\nw52\nw207\rw259\nw192\fw64\u0085w45\nw13\nw257\r\nw326\nw46\r\nw309\nw70\rw213\u0085w128\r\nw160\nw288\nw278\u2028w156\nw57\nw219\nw292\r\nw300\rw346\u0085w148\nw294\u2028w10\rw233\fw153\rw326\nw48\u0085w174\r\nw188\nw162\rw368\rw191\r\nw211\rw304\r\nw222\u0085w131\r\nw69\nw285\nw40\rw360\nw184\rw353\r\nw204\u0085w89\nw153\nw94\u0085w328\u2028w22\r\nw200\u2028w350\u2028w100\fw341\rw206\u2028w263\u2028w96\u2028w72\fw282\nw284\u0085w18\nw123\nw366\nw184\rw235\u0085w170\rw307\fw94\nw87\nw79\r\nw244\fw52\nw73\r\nw168\rw154\nw136\r\nw202\nw222\r\nw194\u0085w6\u0085w323\u2028w0\nw116\u2028w129\r\nw12\nw236\u2028w297\nw126\u0085w146\r\nw293\nw63\nw321\u0085w281\nw204\nw276\u0085w136\fw204\nw97\nw362\fw306\u2028w375\nw290\fw24\fw19\fw130\rw339\rw220\u0085w230\u0085w239\fw56\nw58\r\nw380\nw107\nw107\u0085w341\fw96\fw372\u0085w246\nw323\nw29\nw228\nw34\u0085w15\nw246\u2028w258\nw211\r\nw70\nw300\u2028w121\fw156\u0085w212\u2028w29\nw165\nw310\u2028w103\r\nw171\nw13\nw28\u2028w250\u0085w191\nw299\u2028w297\fw6\u2028w321\rw209\nw255\u2028w53\u0085w50\u2028w337\nw254\u2028w258\nw59\u0085w392\rw23\u2028w340\rw342\nw242\r\nw179\u0085w193\nw151\nw169\rw278\r\nw290\u2028",
+"from": "skills:s37/SKILL.md",
+"to": "skills:s37/SKILL.md",
+"diff": "--- skills:s37/SKILL.md\n+++ skills:s37/SKILL.md\n@@ -9,7 +9,7 @@\n w220\n w6\r w321\u0085-w323\n+w360\n w98\u0085 w67\r w222\r\n@@ -115,6 +115,7 @@\n w263\u2028 w96\u2028 w72\f+w282\n w284\u0085 w18\n w123\n@@ -145,7 +146,6 @@\n w297\n w126\u0085 w146\r\n-w29\f w293\n w63\n w321\u0085@@ -157,10 +157,9 @@\n w97\n w362\f w306\u2028-w99\r+w375\n w290\f w24\f-w259\n w19\f w130\r w339\r"
+},
+{
+"a": "w0\r\nw0\n",
+"b": "w4\n",
+"from": "skills:s38/SKILL.md",
+"to": "skills:s38/SKILL.md",
+"diff": "--- skills:s38/SKILL.md\n+++ skills:s38/SKILL.md\n@@ -1,2 +1 @@\n-w0\r\n-w0\n+w4\n"
+},
+{
+"a": "",
+"b": "w78\u0085w89\rw189\nw270\rw252\nw62\nw0\u2028w280\nw167\fw36\nw194\nw155\nw297\nw235\nw249\nw110\nw157\r\nw0\nw132\nw392\nw395\u0085w324\fw66\nw160\u2028w350\nw346\u0085w141\rw309\nw69\fw77\r\nw355\nw344\nw103\rw392\nw156\fw50\rw395\u0085w276\nw226\nw47\fw205\nw82\r\nw37\nw46\u2028w42\nw126\u0085w339\nw209\u0085w59\nw203\fw102\r\nw300\u2028w365\fw232\fw358\nw197\nw149\u2028w144\rw378\nw109\u2028w166\u0085w144\r\nw326\u0085w155\u2028w318\nw60\u0085w32\u0085w218\rw253\rw202\nw118\nw261\u2028w97\nw246\u2028w175\u2028w328\nw285\nw200\nw157\u2028w263\nw147\fw228\u0085w147\u0085w313\nw88\rw327\nw211\nw140\u0085w191\r\nw218\nw239\u2028w372\r\nw357\nw45\r\nw158\u2028w103\u2028w190\u0085w324\u2028w187\u2028w55\r\nw35\rw265\nw298\u0085w389\u2028w338\fw292\u2028w323\nw122\u2028w168\rw197\fw252\u0085w19\u0085w288\r\nw338\nw81\nw177\rw40\r\nw121\u0085w399\rw226\u2028w272\nw21\nw88\r\nw352\nw194\nw270\rw185\nw72\fw335\u2028w114\nw22\nw249\fw17\u2028w320\rw190\u0085w119\rw95\u0085w92\nw390\u0085w366\fw388\nw305\u2028w390\nw97\rw185\rw272\r\nw327\nw284\fw196\r\nw317\fw6\nw227\u2028w323\fw154\u0085w118\r\nw152\r\nw370\fw287\u0085w293\fw356\u2028w42\nw294\nw301\u2028w322\fw254\r\nw222\r\nw250\nw240\r\nw167\u0085w398\nw355\rw149\nw325\u0085w375\r\nw145\u0085w306\nw373\r\n",
+"from": "/dev/null",
+"to": "skills:s39/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s39/SKILL.md\n@@ -0,0 +1,177 @@\n+w78\u0085+w89\r+w189\n+w270\r+w252\n+w62\n+w0\u2028+w280\n+w167\f+w36\n+w194\n+w155\n+w297\n+w235\n+w249\n+w110\n+w157\r\n+w0\n+w132\n+w392\n+w395\u0085+w324\f+w66\n+w160\u2028+w350\n+w346\u0085+w141\r+w309\n+w69\f+w77\r\n+w355\n+w344\n+w103\r+w392\n+w156\f+w50\r+w395\u0085+w276\n+w226\n+w47\f+w205\n+w82\r\n+w37\n+w46\u2028+w42\n+w126\u0085+w339\n+w209\u0085+w59\n+w203\f+w102\r\n+w300\u2028+w365\f+w232\f+w358\n+w197\n+w149\u2028+w144\r+w378\n+w109\u2028+w166\u0085+w144\r\n+w326\u0085+w155\u2028+w318\n+w60\u0085+w32\u0085+w218\r+w253\r+w202\n+w118\n+w261\u2028+w97\n+w246\u2028+w175\u2028+w328\n+w285\n+w200\n+w157\u2028+w263\n+w147\f+w228\u0085+w147\u0085+w313\n+w88\r+w327\n+w211\n+w140\u0085+w191\r\n+w218\n+w239\u2028+w372\r\n+w357\n+w45\r\n+w158\u2028+w103\u2028+w190\u0085+w324\u2028+w187\u2028+w55\r\n+w35\r+w265\n+w298\u0085+w389\u2028+w338\f+w292\u2028+w323\n+w122\u2028+w168\r+w197\f+w252\u0085+w19\u0085+w288\r\n+w338\n+w81\n+w177\r+w40\r\n+w121\u0085+w399\r+w226\u2028+w272\n+w21\n+w88\r\n+w352\n+w194\n+w270\r+w185\n+w72\f+w335\u2028+w114\n+w22\n+w249\f+w17\u2028+w320\r+w190\u0085+w119\r+w95\u0085+w92\n+w390\u0085+w366\f+w388\n+w305\u2028+w390\n+w97\r+w185\r+w272\r\n+w327\n+w284\f+w196\r\n+w317\f+w6\n+w227\u2028+w323\f+w154\u0085+w118\r\n+w152\r\n+w370\f+w287\u0085+w293\f+w356\u2028+w42\n+w294\n+w301\u2028+w322\f+w254\r\n+w222\r\n+w250\n+w240\r\n+w167\u0085+w398\n+w355\r+w149\n+w325\u0085+w375\r\n+w145\u0085+w306\n+w373\r\n"
+},
+{
+"a": "w1\nw3\rw0\fw4\nw0\rw2\u2028w2\u0085w2\fw2\nw1\fw1\fw1\u2028w2\fw0\rw2\nw4\rw1\r\nw2\n",
+"b": "w1\nw0\fw4\nw0\rw2\u2028w2\u0085w2\fw0\nw2\nw1\fw1\u2028w2\fw2\nw4\rw1\r\nw2\n",
+"from": "skills:s40/SKILL.md",
+"to": "skills:s40/SKILL.md",
+"diff": "--- skills:s40/SKILL.md\n+++ skills:s40/SKILL.md\n@@ -1,17 +1,15 @@\n w1\n-w3\r w0\f w4\n w0\r w2\u2028 w2\u0085 w2\f+w0\n w2\n-w1\f w1\f w1\u2028 w2\f-w0\r w2\n w4\r w1\r\n"
+},
+{
+"a": "w15\u0085w10\nw7\rw19\nw7\r\nw7\nw6\r\nw4\u0085w11\u0085w11\nw6\r\nw13\u0085w6\nw10\nw2\rw11\nw15\nw16\nw3\nw12\nw9\r\nw18\fw15\nw15\fw12\r\nw11\nw15\u0085w6\r\nw17\nw14\r\nw19\nw10\nw3\r\nw17\fw11\nw13\nw17\nw9\u2028w14\u0085w8\fw9\nw6\u0085w5\nw6\fw18\u2028w6\nw2\nw19\nw0\u0085w14\rw8\nw13\rw16\nw8\nw14\r\nw6\r\nw4\nw18\rw4\u0085w13\fw0\u2028w13\nw16\nw15\nw12\nw15\u0085w5\nw16\u2028w4\u2028w8\rw2\r\nw3\u0085w11\nw16\nw16\r\nw4\nw2\fw7\fw7\nw1\u2028w5\nw2\u0085w15\r\nw13\rw6\nw17\u0085w15\nw1\fw17\r\nw10\nw6\u0085w3\n",
+"b": "w15\u0085w10\nw7\rw19\nw7\r\nw7\nw6\r\nw4\u0085w11\u0085w11\nw6\r\nw13\u0085w6\nw10\nw2\rw11\nw15\nw16\nw12\nw9\r\nw18\fw15\nw15\fw12\r\nw11\nw15\u0085w6\r\nw17\nw14\r\nw19\nw10\nw3\r\nw17\fw11\nw13\nw17\nw9\u2028w14\u0085w8\fw9\nw6\u0085w5\nw6\fw18\u2028w6\nw2\nw19\nw0\u0085w14\rw8\nw13\rw16\nw8\nw14\r\nw6\r\nw4\nw18\rw4\u0085w13\fw0\u2028w13\nw16\nw15\nw12\nw15\u0085w16\u2028w4\u2028w8\rw2\r\nw3\u0085w11\nw16\nw16\r\nw13\nw4\nw2\fw7\nw1\u2028w5\nw2\u0085w15\r\nw13\rw1\nw17\u0085w15\nw1\fw17\r\nw10\nw6\u0085w3\n",
+"from": "skills:s41/SKILL.md",
+"to": "skills:s41/SKILL.md",
+"diff": "--- skills:s41/SKILL.md\n+++ skills:s41/SKILL.md\n@@ -16,7 +16,6 @@\n w11\n w15\n w16\n-w3\n w12\n w9\r\n w18\f@@ -64,7 +63,6 @@\n w15\n w12\n w15\u0085-w5\n w16\u2028 w4\u2028 w8\r@@ -73,16 +71,16 @@\n w11\n w16\n w16\r\n+w13\n w4\n w2\f-w7\f w7\n w1\u2028 w5\n w2\u0085 w15\r\n w13\r-w6\n+w1\n w17\u0085 w15\n w1\f"
+},
+{
+"a": "",
+"b": "w13\nw13\r\nw17\fw16\u2028w4\u2028w8w5\n",
+"from": "/dev/null",
+"to": "skills:s42/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s42/SKILL.md\n@@ -0,0 +1,6 @@\n+w13\n+w13\r\n+w17\f+w16\u2028+w4\u2028+w8w5\n"
+},
+{
+"a": "w0\rw1\fw0\r\nw0\u0085w1\u0085w1\u2028w0\r\nw0\fw0\fw1\nw0\u2028w0\nw1\u0085w0\nw0\u2028w1\r\nw0\r\nw1\fw0\fw0\u0085w0\fw0\fw0\nw1\u2028w0\fw0\u0085w0\fw0\nw1\nw1\rw1\u0085w0\rw1\u0085w0\nw0\u0085w0\r\nw1\nw1\rw1\u0085w1\nw1\nw1\rw0\fw0\u2028w1\nw0\fw1\r\nw0\nw1\rw0\u2028w0\nw1\nw0\nw1\u0085w1\r\nw1\rw1\nw0\nw0\nw1\nw1\r\nw0\u0085w1\u0085w0\rw1\nw1\fw1\nw0\fw1\rw1\nw0\nw0\u2028w1\nw1\fw1\r\nw0\rw0\n",
+"b": "w0\rw1\fw0\r\nw0\u0085w1\u0085w1\u2028w0\r\nw0\fw0\fw1\nw0\u2028w0\nw1\u0085w0\nw0\u2028w1\r\nw0\r\nw1\fw0\fw0\u0085w0\fw0\fw0\nw1\u2028w0\fw0\u0085w0\fw0\nw1\nw1\rw1\u0085w0\rw1\u0085w0\nw0\u0085w0\r\nw1\nw1\rw1\u0085w1\nw1\nw1\rw0\fw0\u2028w1\nw0\fw1\r\nw0\nw1\rw0\u2028w0\nw1\nw0\nw1\nw1\u0085w1\r\nw1\rw1\nw0\nw0\nw1\nw0\u0085w1\u0085w0\rw1\nw1\fw1\nw0\fw1\rw1\nw0\nw0\u2028w1\nw1\fw1\r\nw0\rw0\n",
+"from": "skills:s43/SKILL.md",
+"to": "skills:s43/SKILL.md",
+"diff": "--- skills:s43/SKILL.md\n+++ skills:s43/SKILL.md\n@@ -51,6 +51,7 @@\n w0\n w1\n w0\n+w1\n w1\u0085 w1\r\n w1\r@@ -58,7 +59,6 @@\n w0\n w0\n w1\n-w1\r\n w0\u0085 w1\u0085 w0\r"
+},
+{
+"a": "",
+"b": "w1\n",
+"from": "skills:s44/SKILL.md",
+"to": "skills:s44/SKILL.md",
+"diff": "--- skills:s44/SKILL.md\n+++ skills:s44/SKILL.md\n@@ -0,0 +1 @@\n+w1\n"
+},
+{
+"a": "w2\u2028w1\fw4\r\nw3\fw0\fw4\u0085w0\nw4\rw4\nw1\fw2\u2028w0\nw0\nw3\rw2\nw1\r",
+"b": "w2\u2028w4\r\nw3\fw0\fw4\u0085w0\nw4\rw4\nw1\fw2\u2028w0\nw0\nw3\rw1\r",
+"from": "skills:s45/SKILL.md",
+"to": "skills:s45/SKILL.md",
+"diff": "--- skills:s45/SKILL.md\n+++ skills:s45/SKILL.md\n@@ -1,5 +1,4 @@\n w2\u2028-w1\f w4\r\n w3\f w0\f@@ -12,5 +11,4 @@\n w0\n w0\n w3\r-w2\n w1\r"
+},
+{
+"a": "w1\nw1\u2028w1\fw1\rw0\nw1\nw0\u2028w0\nw1\nw1\nw0\r\nw0\nw1\nw0\nw0\nw0\nw1\nw0\u2028w1\rw0\r\nw1\rw1\nw1\u2028",
+"b": "w1\nw1\u2028w1\fw1\rw0\nw1\nw0\u2028w0\nw1\nw1\nw0\r\nw0\nw1\nw0\nw0\nw0\nw1\nw1\rw1\nw0\r\nw1\rw1\nw1\u2028",
+"from": "skills:s46/SKILL.md",
+"to": "skills:s46/SKILL.md",
+"diff": "--- skills:s46/SKILL.md\n+++ skills:s46/SKILL.md\n@@ -15,8 +15,8 @@\n w0\n w0\n w1\n-w0\u2028 w1\r+w1\n w0\r\n w1\r w1\n"
+},
+{
+"a": "w203\fw290\nw332\u0085w23\nw240\nw45\u2028w164\r\nw133\u0085w331\nw227\u0085w296\rw271\fw249\r\nw220\nw211\nw260\fw364\nw277\u2028w341\r\nw122\r\nw123\r\nw174\n",
+"b": "w203\fw290\nw332\u0085w23\nw240\nw45\u2028w164\r\nw133\u0085w331\nw227\u0085w296\rw271\fw249\r\nw220\nw211\nw260\fw364\nw277\u2028w341\r\nw122\r\nw123\r\nw174\n",
+"from": "skills:s47/SKILL.md",
+"to": "skills:s47/SKILL.md",
+"diff": ""
+},
+{
+"a": "w372\rw389\nw241\u0085w237\rw205\nw49\u0085w315\fw95\nw369\u0085w89\r\nw138\fw377\nw168\nw297\fw178\u2028w306\nw173\fw367\fw156",
+"b": "w301\nw236\fw112\nw1\fw110\u2028w273\rw169\rw273\nw38\rw356\fw37\u2028w294\rw387\nw177\u2028w12\rw130\nw188\nw297\nw121\u0085w48\fw36\rw178\nw73\nw379\u0085w230\r\nw91\rw265\fw373\u0085w342\rw209",
+"from": "skills:s48/SKILL.md",
+"to": "skills:s48/SKILL.md",
+"diff": "--- skills:s48/SKILL.md\n+++ skills:s48/SKILL.md\n@@ -1,19 +1,30 @@\n-w372\r-w389\n-w241\u0085-w237\r-w205\n-w49\u0085-w315\f-w95\n-w369\u0085-w89\r\n-w138\f-w377\n-w168\n-w297\f-w178\u2028-w306\n-w173\f-w367\f-w156+w301\n+w236\f+w112\n+w1\f+w110\u2028+w273\r+w169\r+w273\n+w38\r+w356\f+w37\u2028+w294\r+w387\n+w177\u2028+w12\r+w130\n+w188\n+w297\n+w121\u0085+w48\f+w36\r+w178\n+w73\n+w379\u0085+w230\r\n+w91\r+w265\f+w373\u0085+w342\r+w209"
+},
+{
+"a": "w1\fw0\u2028w1\rw1\r\nw0\nw0\nw1\u0085w0\nw0\fw1\nw0\u2028w1\r\nw0\nw1\r\nw0\r\nw0\r\nw0\nw1\nw1\u2028w1\u0085w0\u2028w1\nw1\u2028w1\nw0\nw1\u0085w0\nw0\fw0\nw1\u0085w1\u2028w0\u2028w1\nw1\rw0\nw1\fw0\r\nw0\u0085w1\u0085w1\nw0\r\nw1\fw0\nw1\nw1\nw1\u0085w0\u2028w0\nw1\r\nw0\nw0\fw1\fw0\fw0\rw0\nw0\fw0\nw1\nw0\nw1\u2028w1\fw0\u0085w0\nw0\u0085w1\rw1\nw1\fw1\nw0\nw1\nw1\nw1\nw0\rw0",
+"b": "w0\u2028w0\nw1\nw1\nw0\nw0\r\nw0\nw1\fw1\nw1\u2028w0\u0085w0\rw0\r\nw1\u2028w0\u0085w0\rw0\fw1\r\nw1\u2028w0\nw0\nw1\nw1\nw0\nw0\nw0\r\nw1\u2028w0\rw1\nw1\u0085w0\u0085w1\u0085w0\rw0\r\nw1\rw1\nw0\nw0\r\nw0\nw0\u0085w0\nw1\fw1\r\nw1\nw1\r\nw1\nw1\rw1\fw1\nw0\rw1\nw0\nw1\u0085w0\u0085w0\nw1\nw0\fw0\r\nw1\nw0\r\nw1\nw0\nw1\fw0\r\nw1\rw0\rw1\nw1\r\nw1\u2028w1\nw1\nw0\nw1\nw0\r\nw1\nw0\r\nw0\nw1\nw1\fw1\nw0\nw0\nw0\nw0\fw0\u2028w1\fw1\u2028w0\nw1\r\nw0\nw1\u0085w0\u2028w1\r\nw0\u0085w1\u2028w1\rw1\rw1\nw1\u0085w1\nw1\nw1\rw0\u0085w1\nw0\nw1\u0085w1\u0085w1\fw1\nw1\nw0\fw1\nw1\fw1\u2028w1\nw0\nw0\fw0\u2028w1\u2028w0\u0085w0\r\nw1\nw0\nw1\fw1\u0085w1\u2028w1\r\nw1\r\nw0\u0085w1\nw1\nw0\u0085w0\u2028w1\nw0\nw1\u0085w0\u0085w0\u0085w1\rw0\u0085w0\nw0\r\nw1\nw0\u0085w1\u0085w0\nw1\rw0\rw0\rw0\rw0\r\nw0\u0085w0\u0085w0\nw0\fw1\rw0\fw1\nw0\u2028w1\u0085w0\rw0\nw0\r\nw1\nw0\fw1\fw1\nw0\nw1\u2028w0\u0085w0\nw0\u2028w0\r\nw0\r\nw0\nw1\nw0\u2028w1\nw0\nw0\u0085w1\fw0\fw0\nw1\nw1\nw0\rw0\fw1\nw1\r\nw1\nw0\r\nw0\nw0\nw0\nw0\rw1\r\nw0\nw1\r\nw0\nw0\u2028w0\nw0\r\nw0\nw0\nw1\rw1\u2028w1\u0085w0\r\nw0\u0085w0\fw1\u0085w1\u2028w0\nw1\u0085w0\nw0\rw1\u0085w1\nw1\nw1\nw0\r\nw1\u0085w0\fw1\rw0\rw1\r\nw1\nw0\nw1\fw1\rw1\nw1\fw0\nw1\nw0\r\nw1\nw1\u0085w1\u2028w1\nw1\rw0\u0085w0\u0085w1\nw1\fw0\nw0\u0085w1\r\nw0\nw1\nw1\u2028w0\nw0\u2028w1\nw0\nw1\nw0\nw0\nw1\u0085w1\fw0\n",
+"from": "skills:s49/SKILL.md",
+"to": "skills:s49/SKILL.md",
+"diff": "--- skills:s49/SKILL.md\n+++ skills:s49/SKILL.md\n@@ -1,74 +1,260 @@\n-w1\f-w0\u2028-w1\r-w1\r\n-w0\n-w0\n-w1\u0085-w0\n-w0\f-w1\n-w0\u2028-w1\r\n-w0\n-w1\r\n-w0\r\n-w0\r\n-w0\n-w1\n-w1\u2028-w1\u0085-w0\u2028-w1\n-w1\u2028-w1\n-w0\n-w1\u0085-w0\n-w0\f-w0\n-w1\u0085-w1\u2028-w0\u2028-w1\n-w1\r-w0\n-w1\f-w0\r\n-w0\u0085-w1\u0085-w1\n-w0\r\n-w1\f-w0\n-w1\n-w1\n-w1\u0085-w0\u2028-w0\n-w1\r\n-w0\n-w0\f-w1\f-w0\f-w0\r-w0\n-w0\f-w0\n-w1\n-w0\n-w1\u2028-w1\f-w0\u0085-w0\n-w0\u0085-w1\r-w1\n-w1\f-w1\n-w0\n-w1\n-w1\n-w1\n-w0\r-w0+w0\u2028+w0\n+w1\n+w1\n+w0\n+w0\r\n+w0\n+w1\f+w1\n+w1\u2028+w0\u0085+w0\r+w0\r\n+w1\u2028+w0\u0085+w0\r+w0\f+w1\r\n+w1\u2028+w0\n+w0\n+w1\n+w1\n+w0\n+w0\n+w0\r\n+w1\u2028+w0\r+w1\n+w1\u0085+w0\u0085+w1\u0085+w0\r+w0\r\n+w1\r+w1\n+w0\n+w0\r\n+w0\n+w0\u0085+w0\n+w1\f+w1\r\n+w1\n+w1\r\n+w1\n+w1\r+w1\f+w1\n+w0\r+w1\n+w0\n+w1\u0085+w0\u0085+w0\n+w1\n+w0\f+w0\r\n+w1\n+w0\r\n+w1\n+w0\n+w1\f+w0\r\n+w1\r+w0\r+w1\n+w1\r\n+w1\u2028+w1\n+w1\n+w0\n+w1\n+w0\r\n+w1\n+w0\r\n+w0\n+w1\n+w1\f+w1\n+w0\n+w0\n+w0\n+w0\f+w0\u2028+w1\f+w1\u2028+w0\n+w1\r\n+w0\n+w1\u0085+w0\u2028+w1\r\n+w0\u0085+w1\u2028+w1\r+w1\r+w1\n+w1\u0085+w1\n+w1\n+w1\r+w0\u0085+w1\n+w0\n+w1\u0085+w1\u0085+w1\f+w1\n+w1\n+w0\f+w1\n+w1\f+w1\u2028+w1\n+w0\n+w0\f+w0\u2028+w1\u2028+w0\u0085+w0\r\n+w1\n+w0\n+w1\f+w1\u0085+w1\u2028+w1\r\n+w1\r\n+w0\u0085+w1\n+w1\n+w0\u0085+w0\u2028+w1\n+w0\n+w1\u0085+w0\u0085+w0\u0085+w1\r+w0\u0085+w0\n+w0\r\n+w1\n+w0\u0085+w1\u0085+w0\n+w1\r+w0\r+w0\r+w0\r+w0\r\n+w0\u0085+w0\u0085+w0\n+w0\f+w1\r+w0\f+w1\n+w0\u2028+w1\u0085+w0\r+w0\n+w0\r\n+w1\n+w0\f+w1\f+w1\n+w0\n+w1\u2028+w0\u0085+w0\n+w0\u2028+w0\r\n+w0\r\n+w0\n+w1\n+w0\u2028+w1\n+w0\n+w0\u0085+w1\f+w0\f+w0\n+w1\n+w1\n+w0\r+w0\f+w1\n+w1\r\n+w1\n+w0\r\n+w0\n+w0\n+w0\n+w0\r+w1\r\n+w0\n+w1\r\n+w0\n+w0\u2028+w0\n+w0\r\n+w0\n+w0\n+w1\r+w1\u2028+w1\u0085+w0\r\n+w0\u0085+w0\f+w1\u0085+w1\u2028+w0\n+w1\u0085+w0\n+w0\r+w1\u0085+w1\n+w1\n+w1\n+w0\r\n+w1\u0085+w0\f+w1\r+w0\r+w1\r\n+w1\n+w0\n+w1\f+w1\r+w1\n+w1\f+w0\n+w1\n+w0\r\n+w1\n+w1\u0085+w1\u2028+w1\n+w1\r+w0\u0085+w0\u0085+w1\n+w1\f+w0\n+w0\u0085+w1\r\n+w0\n+w1\n+w1\u2028+w0\n+w0\u2028+w1\n+w0\n+w1\n+w0\n+w0\n+w1\u0085+w1\f+w0\n"
+},
+{
+"a": "",
+"b": "w1\nw1\nw1\n",
+"from": "skills:s50/SKILL.md",
+"to": "skills:s50/SKILL.md",
+"diff": "--- skills:s50/SKILL.md\n+++ skills:s50/SKILL.md\n@@ -0,0 +1,3 @@\n+w1\n+w1\n+w1\n"
+},
+{
+"a": "w0\u2028",
+"b": "w0\u2028",
+"from": "skills:s51/SKILL.md",
+"to": "skills:s51/SKILL.md",
+"diff": ""
+},
+{
+"a": "w4\fw2\rw1\u0085w4\rw3\rw4\r\nw1",
+"b": "w4\fw3\nw2\rw1\u0085w4\rw2\nw3\rw4\r\nw1",
+"from": "skills:s52/SKILL.md",
+"to": "skills:s52/SKILL.md",
+"diff": "--- skills:s52/SKILL.md\n+++ skills:s52/SKILL.md\n@@ -1,7 +1,9 @@\n w4\f+w3\n w2\r w1\u0085 w4\r+w2\n w3\r w4\r\n w1"
+},
+{
+"a": "w1\u0085w0\nw0\u0085w0\rw1\nw1\u0085w0\u2028w0\fw1\nw1\nw1\nw1\r\nw1\u0085w0\nw1\rw0\rw0\u2028w1\fw0\rw1\u2028w1\nw0",
+"b": "w1\u0085w0\nw0\u0085w0\rw1\nw1\u0085w0\u2028w0\fw1\nw1\nw1\nw1\r\nw1\u0085w0\nw1\rw0\rw0\u2028w1\fw0\rw1\u2028w1\nw0",
+"from": "skills:s53/SKILL.md",
+"to": "skills:s53/SKILL.md",
+"diff": ""
+},
+{
+"a": "w0\fw0\fw2\r\nw0\nw2\rw0\nw3\r\nw2\rw0\r\nw0\r\nw3\u2028w2\fw4\fw4\fw1\nw4\nw3\nw1\fw4\u0085w0\r\nw4\r\nw0\fw4\nw1\fw1\f",
+"b": "w0\fw0\fw2\r\nw0\nw2\rw0\nw3\r\nw2\rw0\r\nw0\r\nw0\nw3\u2028w2\fw4\fw2\nw4\fw1\nw4\nw1\nw3\nw1\fw4\u0085w0\r\nw4\nw0\fw1\nw4\nw1\fw1\f",
+"from": "skills:s54/SKILL.md",
+"to": "skills:s54/SKILL.md",
+"diff": "--- skills:s54/SKILL.md\n+++ skills:s54/SKILL.md\n@@ -8,18 +8,22 @@\n w2\r w0\r\n w0\r\n+w0\n w3\u2028 w2\f w4\f+w2\n w4\f w1\n w4\n+w1\n w3\n w1\f w4\u0085 w0\r\n-w4\r\n+w4\n w0\f+w1\n w4\n w1\f w1\f"
+},
+{
+"a": "w2\r\nw14\u0085w17\rw16\u0085w4\r\nw4\nw12\u2028w1\nw13\nw1\nw8\u2028w3\u0085w13\u2028w10\u2028w16\rw1\r\nw4\fw6\fw1\fw11\nw9\u2028w6\fw17\nw8\u0085w13\fw9\r\nw14\fw19\u2028w13\nw9\nw15\nw11\nw19\nw10\r\nw7\r\nw5\u0085w4\rw2\nw15\u2028w19\u0085w2\fw15\fw3\nw2\u2028w2\fw9\fw16\rw0\r\nw4\nw16\r\nw11\u0085w5\u2028w0\nw6\fw9\rw19\fw13\nw13\nw17\u0085w8\r\nw3\rw13\rw18\rw1\nw6\nw17\fw1\nw4\u0085w16\r\nw12\nw16\rw6\nw7\r\nw4\nw16\nw17\u0085w11\nw16\u0085w10\u2028w17\nw13\nw12\fw1\rw5\u2028w19\nw17\r\nw17\nw4\nw18\nw12\nw5\r\nw19\nw17\u2028w16\nw0\u2028w15\nw6\u0085w2\r\nw3\u2028w2\u0085w7\nw14\nw12\u0085w19\nw13\rw14\nw12\fw16\r\nw8\u0085",
+"b": "w4\fw16\nw15\u0085w12\rw13\r\nw1\nw7\u0085w19\nw16\nw2\nw18\r\nw2\nw11\u2028w19\nw17\fw16\nw17\u2028w14\nw13\nw3\u0085w2\u0085w11\fw3\nw16\nw11\u0085w6\u0085w4\u0085w5\r\nw10\r\nw14\u2028w9\u0085w12\nw13\u2028w7\u0085w13\u0085w11\u0085w0\r\nw11\rw17\rw5\r\nw2\nw6\fw4\nw16\nw1\rw16\fw5\rw6\u0085w17\r\nw19\nw3\nw19\nw17\u0085w9\nw19\nw13\nw2\nw2\u2028w1\rw14\nw16\rw2\u2028w8\u0085w2\nw5\u0085w5\nw10\fw17\nw4\r\nw2\nw1\nw6\rw0\nw6\fw10\nw16\u0085w4\fw14\nw15\nw5\u0085w2\r\nw18\nw5\r\nw10\nw7\r\nw10\nw10\nw11\fw2\fw9\fw7\u2028w18\rw4\r\nw9\nw4\rw2\fw0\u0085w16\u0085w17\nw16\nw8\rw15\r\nw5\r\nw14\fw0\rw8\nw3\u0085w15\rw16\u0085w2\nw15\nw9\rw3\u2028w0\nw8\r\nw1\r\nw14\u2028w10\nw16\u2028w19\u0085",
+"from": "skills:s55/SKILL.md",
+"to": "skills:s55/SKILL.md",
+"diff": "--- skills:s55/SKILL.md\n+++ skills:s55/SKILL.md\n@@ -1,109 +1,120 @@\n+w4\f+w16\n+w15\u0085+w12\r+w13\r\n+w1\n+w7\u0085+w19\n+w16\n+w2\n+w18\r\n+w2\n+w11\u2028+w19\n+w17\f+w16\n+w17\u2028+w14\n+w13\n+w3\u0085+w2\u0085+w11\f+w3\n+w16\n+w11\u0085+w6\u0085+w4\u0085+w5\r\n+w10\r\n+w14\u2028+w9\u0085+w12\n+w13\u2028+w7\u0085+w13\u0085+w11\u0085+w0\r\n+w11\r+w17\r+w5\r\n+w2\n+w6\f+w4\n+w16\n+w1\r+w16\f+w5\r+w6\u0085+w17\r\n+w19\n+w3\n+w19\n+w17\u0085+w9\n+w19\n+w13\n+w2\n+w2\u2028+w1\r+w14\n+w16\r+w2\u2028+w8\u0085+w2\n+w5\u0085+w5\n+w10\f+w17\n+w4\r\n+w2\n+w1\n+w6\r+w0\n+w6\f+w10\n+w16\u0085+w4\f+w14\n+w15\n+w5\u0085 w2\r\n-w14\u0085-w17\r-w16\u0085-w4\r\n-w4\n-w12\u2028-w1\n-w13\n-w1\n-w8\u2028-w3\u0085-w13\u2028-w10\u2028-w16\r-w1\r\n-w4\f-w6\f-w1\f-w11\n-w9\u2028-w6\f-w17\n-w8\u0085-w13\f-w9\r\n-w14\f-w19\u2028-w13\n-w9\n-w15\n-w11\n-w19\n-w10\r\n+w18\n+w5\r\n+w10\n w7\r\n-w5\u0085-w4\r-w2\n-w15\u2028-w19\u0085-w2\f-w15\f-w3\n-w2\u2028+w10\n+w10\n+w11\f w2\f w9\f-w16\r-w0\r\n-w4\n-w16\r\n-w11\u0085-w5\u2028+w7\u2028+w18\r+w4\r\n+w9\n+w4\r+w2\f+w0\u0085+w16\u0085+w17\n+w16\n+w8\r+w15\r\n+w5\r\n+w14\f+w0\r+w8\n+w3\u0085+w15\r+w16\u0085+w2\n+w15\n+w9\r+w3\u2028 w0\n-w6\f-w9\r-w19\f-w13\n-w13\n-w17\u0085 w8\r\n-w3\r-w13\r-w18\r-w1\n-w6\n-w17\f-w1\n-w4\u0085-w16\r\n-w12\n-w16\r-w6\n-w7\r\n-w4\n-w16\n-w17\u0085-w11\n-w16\u0085-w10\u2028-w17\n-w13\n-w12\f-w1\r-w5\u2028-w19\n-w17\r\n-w17\n-w4\n-w18\n-w12\n-w5\r\n-w19\n-w17\u2028-w16\n-w0\u2028-w15\n-w6\u0085-w2\r\n-w3\u2028-w2\u0085-w7\n-w14\n-w12\u0085-w19\n-w13\r-w14\n-w12\f-w16\r\n-w8\u0085+w1\r\n+w14\u2028+w10\n+w16\u2028+w19\u0085"
+},
+{
+"a": "w81\fw357\rw352\nw261\nw341\nw227\rw223\r\nw179\u0085w31\nw146\rw232\nw16\rw305\u2028w65\rw263\u2028w190\u0085w340\fw348\nw56\nw2\rw211\nw39\r\nw286\r\nw385\fw269\nw371\nw43\r\n",
+"b": "w81\fw357\rw352\nw261\nw341\nw227\rw223\r\nw179\u0085w31\nw146\rw232\nw16\rw305\u2028w65\rw263\u2028w190\u0085w340\fw348\nw56\nw2\rw211\nw39\r\nw286\r\nw385\fw269\nw378\nw43\r\n",
+"from": "skills:s56/SKILL.md",
+"to": "skills:s56/SKILL.md",
+"diff": "--- skills:s56/SKILL.md\n+++ skills:s56/SKILL.md\n@@ -23,5 +23,5 @@\n w286\r\n w385\f w269\n-w371\n+w378\n w43\r\n"
+},
+{
+"a": "w1",
+"b": "w1",
+"from": "skills:s57/SKILL.md",
+"to": "skills:s57/SKILL.md",
+"diff": ""
+},
+{
+"a": "w11\fw17\n",
+"b": "w13\nw11\nw17\n",
+"from": "skills:s58/SKILL.md",
+"to": "skills:s58/SKILL.md",
+"diff": "--- skills:s58/SKILL.md\n+++ skills:s58/SKILL.md\n@@ -1,2 +1,3 @@\n-w11\f+w13\n+w11\n w17\n"
+},
+{
+"a": "w1\u2028w1\u0085w0",
+"b": "w1\u0085w0",
+"from": "skills:s59/SKILL.md",
+"to": "skills:s59/SKILL.md",
+"diff": "--- skills:s59/SKILL.md\n+++ skills:s59/SKILL.md\n@@ -1,3 +1,2 @@\n-w1\u2028 w1\u0085 w0"
+},
+{
+"a": "",
+"b": "w17\fw9\rw15\nw7\r\nw16\nw19\rw15\nw3\f",
+"from": "skills:s60/SKILL.md",
+"to": "skills:s60/SKILL.md",
+"diff": "--- skills:s60/SKILL.md\n+++ skills:s60/SKILL.md\n@@ -0,0 +1,8 @@\n+w17\f+w9\r+w15\n+w7\r\n+w16\n+w19\r+w15\n+w3\f"
+},
+{
+"a": "w0\rw0\u2028w0",
+"b": "w0\nw0\nw1\n",
+"from": "skills:s61/SKILL.md",
+"to": "skills:s61/SKILL.md",
+"diff": "--- skills:s61/SKILL.md\n+++ skills:s61/SKILL.md\n@@ -1,3 +1,3 @@\n-w0\r-w0\u2028-w0+w0\n+w0\n+w1\n"
+},
+{
+"a": "w3\r\nw3\nw0\fw4\r\nw4\u0085w4\rw2\r\nw4\r\nw3\nw3\nw1\nw3\u0085w0\nw0\u2028w0\rw3\fw2\fw1\u0085w2\u0085w1\rw2\fw1\rw3\nw2\nw3\u2028w3\fw2\u0085w3\u2028w4\fw1\fw1\nw0\r\nw2\fw1\u0085w3\nw3\r\nw1\fw0\fw2\nw1\rw2\r\nw3\nw0\nw4\r\nw0\nw2\u2028w1\nw1\nw1\r\nw1\nw0",
+"b": "w0\nw2\nw0\nw1\nw3\rw0\nw4\rw2\nw0\nw4\nw4\r\nw3\rw1\nw1\nw0\u0085w2\nw4\nw1\rw0\u0085w2\u0085w0\nw4\fw4\nw3\u0085w3\nw1\u0085w3\r\nw2\u2028w0\r\nw2\r\nw3\r\nw4\nw0\r\nw0\u2028w3\nw4\u0085w0\fw0\nw4\nw3\rw1\nw1\nw1\nw2\rw3\rw3\nw2\nw0\fw4\nw2\u2028w0\nw4\nw4\fw4\r\nw1\nw1\u2028w1\fw4\nw3\u2028w0\nw3\nw0\nw1\nw0\rw4\fw4\r\nw0\nw1\r\nw3\nw0\u0085w2\nw4\nw0\nw4\nw3\nw1\fw2\nw4\u0085w2\u2028w2\u2028w0\u2028w0\u2028w1\nw3\rw3\nw3\nw1\r\nw4\r\nw0\r\nw1\rw2\nw0\nw0\fw4\nw4\u0085w0\nw1\fw2\nw0\nw0\u2028w4\u2028w1\fw1\rw1\fw3\u2028w3\nw1\nw4\rw1\u0085w2\u0085w4\u0085w3\r\nw0\rw1\nw3\fw2\u2028w4\nw4\fw3\nw4",
+"from": "skills:s62/SKILL.md",
+"to": "skills:s62/SKILL.md",
+"diff": "--- skills:s62/SKILL.md\n+++ skills:s62/SKILL.md\n@@ -1,51 +1,120 @@\n+w0\n+w2\n+w0\n+w1\n+w3\r+w0\n+w4\r+w2\n+w0\n+w4\n+w4\r\n+w3\r+w1\n+w1\n+w0\u0085+w2\n+w4\n+w1\r+w0\u0085+w2\u0085+w0\n+w4\f+w4\n+w3\u0085+w3\n+w1\u0085 w3\r\n+w2\u2028+w0\r\n+w2\r\n+w3\r\n+w4\n+w0\r\n+w0\u2028 w3\n+w4\u0085 w0\f+w0\n+w4\n+w3\r+w1\n+w1\n+w1\n+w2\r+w3\r+w3\n+w2\n+w0\f+w4\n+w2\u2028+w0\n+w4\n+w4\f w4\r\n+w1\n+w1\u2028+w1\f+w4\n+w3\u2028+w0\n+w3\n+w0\n+w1\n+w0\r+w4\f+w4\r\n+w0\n+w1\r\n+w3\n+w0\u0085+w2\n+w4\n+w0\n+w4\n+w3\n+w1\f+w2\n w4\u0085-w4\r-w2\r\n-w4\r\n+w2\u2028+w2\u2028+w0\u2028+w0\u2028+w1\n+w3\r w3\n w3\n-w1\n-w3\u0085+w1\r\n+w4\r\n+w0\r\n+w1\r+w2\n+w0\n+w0\f+w4\n+w4\u0085+w0\n+w1\f+w2\n w0\n w0\u2028-w0\r-w3\f-w2\f+w4\u2028+w1\f+w1\r+w1\f+w3\u2028+w3\n+w1\n+w4\r w1\u0085 w2\u0085-w1\r-w2\f-w1\r+w4\u0085+w3\r\n+w0\r+w1\n+w3\f+w2\u2028+w4\n+w4\f w3\n-w2\n-w3\u2028-w3\f-w2\u0085-w3\u2028-w4\f-w1\f-w1\n-w0\r\n-w2\f-w1\u0085-w3\n-w3\r\n-w1\f-w0\f-w2\n-w1\r-w2\r\n-w3\n-w0\n-w4\r\n-w0\n-w2\u2028-w1\n-w1\n-w1\r\n-w1\n-w0+w4"
+},
+{
+"a": "w13\fw1\r\nw4\u0085w1\nw5\u2028w4\u2028w11\nw19\rw7\r\nw7\fw0\nw15\u2028w10\nw11\u2028w16\u0085w10\r\nw10\nw7\fw15\fw15\nw13\r\nw0\u0085w3\u0085w19\u2028w17\u0085w2\nw11\nw19\nw13\r\nw8\u0085w11\nw4\rw10\fw19\fw0\r\nw2\rw10\nw6\r\nw1\u0085w13\r\nw5\nw14\r\nw13\nw3\rw4\nw15\nw4\u0085w6\rw6\rw14\r\nw16\nw10\nw1\u0085w3\nw19\nw13\nw1\rw6\u0085w10\fw3\rw10\nw17\nw16\r\nw1\fw7\nw2\rw14\u0085w3\nw17\nw8\u0085w8\fw11\u2028w8\u0085w13\r\nw11\fw1\u2028w9\r\nw6\nw5\rw4\fw14\nw10\nw15\nw13\rw12\nw16\rw3\nw17\nw12\u0085w0\nw4\nw7\rw16\nw7\u0085w0\u0085w1\u0085w19\n",
+"b": "w13\fw1\r\nw4\u0085w1\nw5\u2028w4\u2028w11\nw19\rw7\r\nw7\fw0\nw15\u2028w10\nw11\u2028w16\u0085w10\r\nw10\nw7\fw13\nw15\nw13\r\nw0\u0085w3\u0085w19\u2028w17\u0085w2\nw11\nw19\nw13\r\nw8\u0085w11\nw4\rw10\fw19\fw0\r\nw2\rw10\nw6\r\nw1\u0085w13\r\nw5\nw14\r\nw13\nw3\rw4\nw15\nw4\u0085w6\rw6\rw14\r\nw16\nw10\nw1\u0085w3\nw19\nw13\nw1\rw6\u0085w10\fw3\rw10\nw17\nw16\r\nw1\fw7\nw2\rw14\u0085w3\nw17\nw8\u0085w8\fw11\u2028w8\u0085w13\r\nw11\fw1\u2028w9\r\nw6\nw5\rw4\fw14\nw10\nw13\rw12\nw16\rw3\nw17\nw12\u0085w0\nw4\nw7\rw16\nw7\u0085w0\u0085w1\u0085w19\n",
+"from": "skills:s63/SKILL.md",
+"to": "skills:s63/SKILL.md",
+"diff": "--- skills:s63/SKILL.md\n+++ skills:s63/SKILL.md\n@@ -16,7 +16,7 @@\n w10\r\n w10\n w7\f-w15\f+w13\n w15\n w13\r\n w0\u0085@@ -80,7 +80,6 @@\n w4\f w14\n w10\n-w15\n w13\r w12\n w16\r"
+},
+{
+"a": "w13\u2028w1\r\n",
+"b": "",
+"from": "skills:s64/SKILL.md",
+"to": "skills:s64/SKILL.md",
+"diff": "--- skills:s64/SKILL.md\n+++ skills:s64/SKILL.md\n@@ -1,2 +0,0 @@\n-w13\u2028-w1\r\n"
+},
+{
+"a": "w394\rw385\rw201\u2028w315\u0085w79\fw117\nw374\nw211\nw136\u2028w325\nw149\r\nw300\u0085w162\nw35\r\nw352\fw332\nw89\r\nw248\nw138\fw352\fw265\nw384\rw318\nw213\u0085w275\rw197\fw329\nw117\u0085w332\nw253\nw228\u0085w369\u0085w190\nw117\u0085w354\r\nw321\fw27\rw138\u2028w317\rw243\rw36\nw190\nw202\nw187\r\nw193\nw257\u0085w145\nw347\nw9\nw223\rw247\nw72\u2028w118\fw237\nw215\nw241\nw10\rw71\nw77\nw390\nw378\rw11\nw377\rw164\fw1\rw375\nw358\rw187\fw113\u2028w186\r\nw101\u2028w303\u0085w240\rw371\nw240\r\nw48\u2028w134\u2028w368\fw386\fw360\nw373\u2028w92\nw175\rw181\nw79\nw157\u0085w148\nw361\fw4\fw249\nw79\u0085w386\nw217\u0085w160\u0085w291\u0085w347\u0085w171\r\nw192\u2028w2\nw195\fw221\nw386\rw265\nw292\r\nw185\u2028w368\nw385\u0085w215\nw99\nw369\r\nw310\u0085w236\fw250\u0085w219\u0085w320\r\nw368\nw122\nw195\fw153\r\nw189\u0085w299\nw143\r\nw2\rw10\nw330\r\nw392\u2028w249\u2028w199\u0085w372\r\nw185\u2028w147\fw175\nw210\r\nw341\nw93\nw286\rw391\nw195\u0085w112\rw63\u0085w374\nw1\fw360\rw94\nw277\nw166\rw308\fw380\r\nw383\u2028w100\nw299\nw282\u2028w350\u2028w4\u2028w315\u2028w180\r\nw209\nw4\nw211\nw245\r\nw159\r\nw128\nw19\nw155\rw162\nw231\rw32\fw38\fw181\nw149\nw217\u0085w370\nw68\nw163\fw33\rw79\nw82\u2028w209\nw44\fw17\u0085w299\fw261\u0085w203\rw207\fw176\fw221\u2028w107\nw181\r\nw332\u0085w112\rw56\r\nw59\u0085w329\r\nw122\r\nw247\r\n",
+"b": "w143\u2028w234\r\nw372\u0085w320\u0085w46\u2028w270\r\nw391\rw268\u0085w296\nw96\u2028w369\u0085w381\rw253\rw145\nw368\r\nw252\fw39\nw60\nw351\u0085w384\u0085w210\nw312\fw105\nw230\nw336\rw229\nw278\nw117\r\nw229\nw46\nw284\nw378\r\nw318\nw38\fw83\u2028w112\nw51\nw89\fw233\fw237\nw270\rw187\nw29\nw77\u2028w85\u0085w83\nw376\fw318\nw43\nw332\u0085w75\nw169\u2028w16\u0085w67\u2028w25\rw50\nw130\r\nw263\nw86\rw107\fw336\r\nw353\nw222\nw380\fw145\rw388\nw215\rw305\nw322\rw38\nw304\nw145\fw394\u2028w60\fw285\rw54\u2028w284\nw372\u0085w335\nw352\u2028w390\nw99\nw203\nw156\nw161\u2028w212\r\nw395\u2028w10\nw218\fw308\fw23\nw340\rw351\nw331\nw320\rw64\nw161\nw328\nw156\rw208\u0085w304\u0085w27\rw370\u0085w291\rw103\nw112\nw333\u2028w59\nw329\fw81\u2028w6\u2028w382\nw228\nw349\nw289\nw376\nw367\fw100\u0085w351\nw84\nw341\rw242\u2028w356\nw259\fw209\nw187\nw85\u0085w72\u0085w278\nw170\nw109\u2028w373\nw75\r\nw101\u2028w315\nw317\u0085w202\r\nw171\u2028w27\u0085w268\u2028w1\nw317\u0085w365\rw206\u0085w252\nw216\nw203\fw100\fw72\nw132\fw177\r\nw164\nw302\nw359\u0085w66\u2028w386\nw312\nw388\rw208\nw284\rw60\nw171\nw188\u2028w377\fw170\nw92\u0085w131\nw74\fw315\nw188\u0085w62\nw306\u2028w162\u2028w386\u0085w212\nw390\nw381\nw125\nw136\fw345\nw376\fw132\u0085w168\rw213\nw93\r\nw216\nw87\nw148\nw24\u0085w202\nw242\fw10\nw283\fw69\nw305\nw193\fw344\u0085w41\r\nw204\fw249\u2028w142\fw268\rw50\rw305\nw303\nw208\u2028w315\u2028w366\u0085w226\nw365\nw9\fw154\r\nw73\nw207\nw115\nw116\u2028w110\nw77\nw294\rw109\rw239\u2028w88\u2028w301\nw145\fw224\r\nw389\u2028w134\nw28\nw178\nw118\u2028w240\nw186\nw93\nw33\rw119\nw283\r\nw209\r\nw381\fw30\fw102\nw306\fw199\u0085w165\r\nw155\nw204\fw343\u0085w259\u0085w56\fw243\nw152\u0085w95\u2028w137\u2028w364\u0085w218\u2028w348\nw175\nw131\u0085w250\u0085w227\nw116\n",
+"from": "skills:s65/SKILL.md",
+"to": "skills:s65/SKILL.md",
+"diff": "--- skills:s65/SKILL.md\n+++ skills:s65/SKILL.md\n@@ -1,195 +1,260 @@\n-w394\r-w385\r-w201\u2028-w315\u0085-w79\f-w117\n-w374\n-w211\n-w136\u2028-w325\n-w149\r\n-w300\u0085-w162\n-w35\r\n-w352\f-w332\n-w89\r\n-w248\n-w138\f-w352\f-w265\n-w384\r+w143\u2028+w234\r\n+w372\u0085+w320\u0085+w46\u2028+w270\r\n+w391\r+w268\u0085+w296\n+w96\u2028+w369\u0085+w381\r+w253\r+w145\n+w368\r\n+w252\f+w39\n+w60\n+w351\u0085+w384\u0085+w210\n+w312\f+w105\n+w230\n+w336\r+w229\n+w278\n+w117\r\n+w229\n+w46\n+w284\n+w378\r\n w318\n-w213\u0085-w275\r-w197\f-w329\n-w117\u0085-w332\n-w253\n-w228\u0085-w369\u0085-w190\n-w117\u0085-w354\r\n-w321\f+w38\f+w83\u2028+w112\n+w51\n+w89\f+w233\f+w237\n+w270\r+w187\n+w29\n+w77\u2028+w85\u0085+w83\n+w376\f+w318\n+w43\n+w332\u0085+w75\n+w169\u2028+w16\u0085+w67\u2028+w25\r+w50\n+w130\r\n+w263\n+w86\r+w107\f+w336\r\n+w353\n+w222\n+w380\f+w145\r+w388\n+w215\r+w305\n+w322\r+w38\n+w304\n+w145\f+w394\u2028+w60\f+w285\r+w54\u2028+w284\n+w372\u0085+w335\n+w352\u2028+w390\n+w99\n+w203\n+w156\n+w161\u2028+w212\r\n+w395\u2028+w10\n+w218\f+w308\f+w23\n+w340\r+w351\n+w331\n+w320\r+w64\n+w161\n+w328\n+w156\r+w208\u0085+w304\u0085 w27\r-w138\u2028-w317\r-w243\r-w36\n-w190\n+w370\u0085+w291\r+w103\n+w112\n+w333\u2028+w59\n+w329\f+w81\u2028+w6\u2028+w382\n+w228\n+w349\n+w289\n+w376\n+w367\f+w100\u0085+w351\n+w84\n+w341\r+w242\u2028+w356\n+w259\f+w209\n+w187\n+w85\u0085+w72\u0085+w278\n+w170\n+w109\u2028+w373\n+w75\r\n+w101\u2028+w315\n+w317\u0085+w202\r\n+w171\u2028+w27\u0085+w268\u2028+w1\n+w317\u0085+w365\r+w206\u0085+w252\n+w216\n+w203\f+w100\f+w72\n+w132\f+w177\r\n+w164\n+w302\n+w359\u0085+w66\u2028+w386\n+w312\n+w388\r+w208\n+w284\r+w60\n+w171\n+w188\u2028+w377\f+w170\n+w92\u0085+w131\n+w74\f+w315\n+w188\u0085+w62\n+w306\u2028+w162\u2028+w386\u0085+w212\n+w390\n+w381\n+w125\n+w136\f+w345\n+w376\f+w132\u0085+w168\r+w213\n+w93\r\n+w216\n+w87\n+w148\n+w24\u0085 w202\n-w187\r\n-w193\n-w257\u0085-w145\n-w347\n-w9\n-w223\r-w247\n-w72\u2028-w118\f-w237\n-w215\n-w241\n-w10\r-w71\n+w242\f+w10\n+w283\f+w69\n+w305\n+w193\f+w344\u0085+w41\r\n+w204\f+w249\u2028+w142\f+w268\r+w50\r+w305\n+w303\n+w208\u2028+w315\u2028+w366\u0085+w226\n+w365\n+w9\f+w154\r\n+w73\n+w207\n+w115\n+w116\u2028+w110\n w77\n-w390\n-w378\r-w11\n-w377\r-w164\f-w1\r-w375\n-w358\r-w187\f-w113\u2028-w186\r\n-w101\u2028-w303\u0085-w240\r-w371\n-w240\r\n-w48\u2028-w134\u2028-w368\f-w386\f-w360\n-w373\u2028-w92\n-w175\r-w181\n-w79\n-w157\u0085-w148\n-w361\f-w4\f-w249\n-w79\u0085-w386\n-w217\u0085-w160\u0085-w291\u0085-w347\u0085-w171\r\n-w192\u2028-w2\n-w195\f-w221\n-w386\r-w265\n-w292\r\n-w185\u2028-w368\n-w385\u0085-w215\n-w99\n-w369\r\n-w310\u0085-w236\f+w294\r+w109\r+w239\u2028+w88\u2028+w301\n+w145\f+w224\r\n+w389\u2028+w134\n+w28\n+w178\n+w118\u2028+w240\n+w186\n+w93\n+w33\r+w119\n+w283\r\n+w209\r\n+w381\f+w30\f+w102\n+w306\f+w199\u0085+w165\r\n+w155\n+w204\f+w343\u0085+w259\u0085+w56\f+w243\n+w152\u0085+w95\u2028+w137\u2028+w364\u0085+w218\u2028+w348\n+w175\n+w131\u0085 w250\u0085-w219\u0085-w320\r\n-w368\n-w122\n-w195\f-w153\r\n-w189\u0085-w299\n-w143\r\n-w2\r-w10\n-w330\r\n-w392\u2028-w249\u2028-w199\u0085-w372\r\n-w185\u2028-w147\f-w175\n-w210\r\n-w341\n-w93\n-w286\r-w391\n-w195\u0085-w112\r-w63\u0085-w374\n-w1\f-w360\r-w94\n-w277\n-w166\r-w308\f-w380\r\n-w383\u2028-w100\n-w299\n-w282\u2028-w350\u2028-w4\u2028-w315\u2028-w180\r\n-w209\n-w4\n-w211\n-w245\r\n-w159\r\n-w128\n-w19\n-w155\r-w162\n-w231\r-w32\f-w38\f-w181\n-w149\n-w217\u0085-w370\n-w68\n-w163\f-w33\r-w79\n-w82\u2028-w209\n-w44\f-w17\u0085-w299\f-w261\u0085-w203\r-w207\f-w176\f-w221\u2028-w107\n-w181\r\n-w332\u0085-w112\r-w56\r\n-w59\u0085-w329\r\n-w122\r\n-w247\r\n+w227\n+w116\n"
+},
+{
+"a": "w1\u0085w0\nw0\nw0\rw1\u0085w1\u0085w0\u0085w0\nw1\nw0\nw1\nw1\u0085w1\nw0\nw1\fw0\u0085w1\nw1\rw0\r\nw1\r\nw1\u2028w1\nw0\nw0\r\nw1\fw1\nw1\fw1\u2028w1\fw0\u0085w1\nw1\fw1\nw1\u0085w1\fw0\u2028w1\r\nw0\r\nw0\u2028w0\nw0\nw1\u2028w0\fw1\nw0\u2028w1\nw1\u2028w1\nw1\r\nw1\u0085w1\nw0\u0085w1\rw1\fw1\u2028w1\nw0\nw0\u0085w1\u0085w1\rw0\nw0\u0085w0\u0085w1\u0085w0\r\nw1\r\nw1\nw1\nw1\rw0\r\nw0\rw1\u0085w0\nw0\u0085w1\nw0\nw1\fw1\u0085w0\nw1\nw0\nw1\u2028w1\nw1\u2028w1\nw0\nw0\nw1\nw0\fw0\u2028w0\nw0\u2028w1\nw1\nw0\fw1\r\nw0\rw0\u0085w0\r\nw1\nw0\nw0\r\nw0\nw0\nw1\u2028w0\u2028w0\rw0\u0085w0\u0085w1\u2028w0\nw1\u2028w0\u0085w0\u0085w1\rw1\u2028w0\r\nw1\u2028w0\rw1\u2028w1\u0085w0\fw1\rw0\u0085w0\u0085w0\rw1\r\nw0\u2028w1\fw1\nw1\nw1\rw0\nw1\u0085w0\rw1\nw1\nw1\nw1\u2028w1\u2028w1\r\nw0\fw1\u0085w1\nw1\u0085w1\r\nw0\nw0\nw1\u2028w1\r\nw1\u2028w1\u2028w1\r\nw1\nw1\fw1\r\n",
+"b": "w0\r\nw0\rw1\rw0\nw0\r\nw1\rw0\nw1\nw0\r\nw1\u2028w0\rw1\nw0\u2028w0\rw0\r\nw0\nw0\u0085w0\r\nw0\u2028w0\r\nw1\u2028w0\r\nw1\u0085w0\r\nw0\u0085w1\nw1\r\nw0\nw1\r\nw1\u2028w1\u2028w1\u0085w0\nw0\nw1\fw1\u2028w1\u2028w0\nw0\u2028w1\u2028w0\r\nw0\r\nw0\u2028w1\r\nw0\r\nw1\u2028w0\nw0\nw0\u2028w1\nw0\nw1\u0085w1\nw0\fw1\u2028w0\nw1\u2028w0\nw0\fw0\r\nw0\u0085w0\nw0\u2028w1\u2028w1\nw0\rw0\rw1\nw0\u2028w0\rw1\r\nw0\nw0\u2028w1\rw0\nw1\fw1\nw1\rw0\nw1\rw1\r\nw1\nw1\r\nw1\nw1\nw0\nw1\u2028w0\u0085w1\fw1\nw0\u2028w1\rw1\nw1\nw1\fw1\nw1\u2028w0\nw1\r\nw0\fw0\fw0\u2028w0\u2028w0\r\nw1\nw0\nw1\fw1\u2028w1\rw1\rw1\rw1\rw0\r\nw1\nw1\nw0\fw0\nw0\nw1\rw0\r\nw1\u0085w0\rw1\nw0\nw1\fw1\r\nw0\rw0\r\nw1\u0085w1\u2028w1\u0085w1\nw1\rw1\rw0\nw1\rw1\nw0\u0085w1\nw1\u0085w1\rw1\rw0\fw0\nw1\r\nw1\fw0\fw0\nw0\nw1\nw0\u0085w1\nw1\r\nw1\u0085w0\nw1\fw0\r\nw1\nw0\r\nw1\u0085w0\fw1\nw1\nw0\rw1\u2028w0\u2028w1\fw1\u2028w0\u2028w0\u2028w1\fw0\nw0\nw0\fw1\rw1\nw1\u2028w1\u2028w0\u0085w1\nw0\r\nw0\nw0\rw0\nw1\nw0\r\nw1\rw0\u2028w1\nw1\nw1\fw0\fw0\u0085w0\rw1\nw1\rw1\fw0\u0085w1\nw0\r\nw1\nw1\nw0\nw0\rw1\u2028w1\nw0\nw0\nw0\rw1\nw1\fw1\u2028w0\fw0\rw1\nw1\fw1\u0085w0\rw1\u0085w0\rw1\nw1\u2028w0\u2028w0\rw1\nw0\r\nw0\nw0\nw1\nw1\nw0\nw0\nw1\u0085w1\fw0\u2028w1\nw1\rw0\u2028w0\u2028w0\rw1\nw0\nw0\u2028w0\nw1\rw1\u0085w1\nw0\nw1\rw0\nw0\nw0\rw0\u2028w0\fw0\nw1\rw1\u0085w0\nw0\r\nw0\r",
+"from": "skills:s66/SKILL.md",
+"to": "skills:s66/SKILL.md",
+"diff": "--- skills:s66/SKILL.md\n+++ skills:s66/SKILL.md\n@@ -1,156 +1,260 @@\n-w1\u0085-w0\n-w0\n-w0\r-w1\u0085-w1\u0085-w0\u0085-w0\n-w1\n-w0\n-w1\n-w1\u0085-w1\n-w0\n-w1\f-w0\u0085-w1\n-w1\r-w0\r\n-w1\r\n-w1\u2028-w1\n-w0\n-w0\r\n-w1\f-w1\n-w1\f-w1\u2028-w1\f-w0\u0085-w1\n-w1\f-w1\n-w1\u0085-w1\f-w0\u2028-w1\r\n-w0\r\n-w0\u2028-w0\n-w0\n-w1\u2028-w0\f-w1\n-w0\u2028-w1\n-w1\u2028-w1\n-w1\r\n-w1\u0085-w1\n-w0\u0085-w1\r-w1\f-w1\u2028-w1\n-w0\n-w0\u0085-w1\u0085-w1\r-w0\n-w0\u0085-w0\u0085-w1\u0085-w0\r\n-w1\r\n-w1\n-w1\n-w1\r-w0\r\n-w0\r-w1\u0085-w0\n-w0\u0085-w1\n-w0\n-w1\f-w1\u0085-w0\n-w1\n-w0\n-w1\u2028-w1\n-w1\u2028-w1\n-w0\n-w0\n-w1\n-w0\f-w0\u2028-w0\n-w0\u2028-w1\n-w1\n-w0\f-w1\r\n-w0\r-w0\u0085-w0\r\n-w1\n-w0\n-w0\r\n-w0\n-w0\n-w1\u2028-w0\u2028-w0\r-w0\u0085-w0\u0085-w1\u2028-w0\n-w1\u2028-w0\u0085-w0\u0085-w1\r-w1\u2028-w0\r\n-w1\u2028-w0\r-w1\u2028-w1\u0085-w0\f-w1\r-w0\u0085-w0\u0085-w0\r-w1\r\n-w0\u2028-w1\f-w1\n-w1\n-w1\r-w0\n-w1\u0085-w0\r-w1\n-w1\n-w1\n-w1\u2028-w1\u2028-w1\r\n-w0\f-w1\u0085-w1\n-w1\u0085-w1\r\n-w0\n-w0\n-w1\u2028-w1\r\n-w1\u2028-w1\u2028-w1\r\n-w1\n-w1\f-w1\r\n+w0\r\n+w0\r+w1\r+w0\n+w0\r\n+w1\r+w0\n+w1\n+w0\r\n+w1\u2028+w0\r+w1\n+w0\u2028+w0\r+w0\r\n+w0\n+w0\u0085+w0\r\n+w0\u2028+w0\r\n+w1\u2028+w0\r\n+w1\u0085+w0\r\n+w0\u0085+w1\n+w1\r\n+w0\n+w1\r\n+w1\u2028+w1\u2028+w1\u0085+w0\n+w0\n+w1\f+w1\u2028+w1\u2028+w0\n+w0\u2028+w1\u2028+w0\r\n+w0\r\n+w0\u2028+w1\r\n+w0\r\n+w1\u2028+w0\n+w0\n+w0\u2028+w1\n+w0\n+w1\u0085+w1\n+w0\f+w1\u2028+w0\n+w1\u2028+w0\n+w0\f+w0\r\n+w0\u0085+w0\n+w0\u2028+w1\u2028+w1\n+w0\r+w0\r+w1\n+w0\u2028+w0\r+w1\r\n+w0\n+w0\u2028+w1\r+w0\n+w1\f+w1\n+w1\r+w0\n+w1\r+w1\r\n+w1\n+w1\r\n+w1\n+w1\n+w0\n+w1\u2028+w0\u0085+w1\f+w1\n+w0\u2028+w1\r+w1\n+w1\n+w1\f+w1\n+w1\u2028+w0\n+w1\r\n+w0\f+w0\f+w0\u2028+w0\u2028+w0\r\n+w1\n+w0\n+w1\f+w1\u2028+w1\r+w1\r+w1\r+w1\r+w0\r\n+w1\n+w1\n+w0\f+w0\n+w0\n+w1\r+w0\r\n+w1\u0085+w0\r+w1\n+w0\n+w1\f+w1\r\n+w0\r+w0\r\n+w1\u0085+w1\u2028+w1\u0085+w1\n+w1\r+w1\r+w0\n+w1\r+w1\n+w0\u0085+w1\n+w1\u0085+w1\r+w1\r+w0\f+w0\n+w1\r\n+w1\f+w0\f+w0\n+w0\n+w1\n+w0\u0085+w1\n+w1\r\n+w1\u0085+w0\n+w1\f+w0\r\n+w1\n+w0\r\n+w1\u0085+w0\f+w1\n+w1\n+w0\r+w1\u2028+w0\u2028+w1\f+w1\u2028+w0\u2028+w0\u2028+w1\f+w0\n+w0\n+w0\f+w1\r+w1\n+w1\u2028+w1\u2028+w0\u0085+w1\n+w0\r\n+w0\n+w0\r+w0\n+w1\n+w0\r\n+w1\r+w0\u2028+w1\n+w1\n+w1\f+w0\f+w0\u0085+w0\r+w1\n+w1\r+w1\f+w0\u0085+w1\n+w0\r\n+w1\n+w1\n+w0\n+w0\r+w1\u2028+w1\n+w0\n+w0\n+w0\r+w1\n+w1\f+w1\u2028+w0\f+w0\r+w1\n+w1\f+w1\u0085+w0\r+w1\u0085+w0\r+w1\n+w1\u2028+w0\u2028+w0\r+w1\n+w0\r\n+w0\n+w0\n+w1\n+w1\n+w0\n+w0\n+w1\u0085+w1\f+w0\u2028+w1\n+w1\r+w0\u2028+w0\u2028+w0\r+w1\n+w0\n+w0\u2028+w0\n+w1\r+w1\u0085+w1\n+w0\n+w1\r+w0\n+w0\n+w0\r+w0\u2028+w0\f+w0\n+w1\r+w1\u0085+w0\n+w0\r\n+w0\r"
+},
+{
+"a": "w223\u0085w259\u2028w63\rw145\fw353\nw110\rw397\r\nw35\nw332\rw262\fw258\n",
+"b": "w223\u0085w259\u2028w63\rw176\nw145\fw353\nw110\rw397\r\nw35\nw262\fw159\nw258\n",
+"from": "skills:s67/SKILL.md",
+"to": "skills:s67/SKILL.md",
+"diff": "--- skills:s67/SKILL.md\n+++ skills:s67/SKILL.md\n@@ -1,11 +1,12 @@\n w223\u0085 w259\u2028 w63\r+w176\n w145\f w353\n w110\r w397\r\n w35\n-w332\r w262\f+w159\n w258\n"
+},
+{
+"a": "w92",
+"b": "w56\nw116\u0085w374\nw260\r\nw206\u0085w141\nw270\fw113",
+"from": "skills:s68/SKILL.md",
+"to": "skills:s68/SKILL.md",
+"diff": "--- skills:s68/SKILL.md\n+++ skills:s68/SKILL.md\n@@ -1 +1,8 @@\n-w92+w56\n+w116\u0085+w374\n+w260\r\n+w206\u0085+w141\n+w270\f+w113"
+},
+{
+"a": "w393\nw243\fw116\nw103\u0085w398\nw300\nw383\fw173\r\nw192\u2028w139\fw152\u2028w379\nw272\nw392\rw315\rw232\u0085",
+"b": "w146\nw156\nw146\u2028w202\r\nw0\rw196\rw23\fw219\nw201\nw27\u0085w9\rw48\fw388\u2028w305\nw127\nw345\u0085w181\r\nw57\nw174\nw332\u2028w78\nw96\u0085w334\r\nw324\u0085w121\u2028w305\u2028w333\u2028w298\r\nw237\r\nw146\n",
+"from": "skills:s69/SKILL.md",
+"to": "skills:s69/SKILL.md",
+"diff": "--- skills:s69/SKILL.md\n+++ skills:s69/SKILL.md\n@@ -1,16 +1,30 @@\n-w393\n-w243\f-w116\n-w103\u0085-w398\n-w300\n-w383\f-w173\r\n-w192\u2028-w139\f-w152\u2028-w379\n-w272\n-w392\r-w315\r-w232\u0085+w146\n+w156\n+w146\u2028+w202\r\n+w0\r+w196\r+w23\f+w219\n+w201\n+w27\u0085+w9\r+w48\f+w388\u2028+w305\n+w127\n+w345\u0085+w181\r\n+w57\n+w174\n+w332\u2028+w78\n+w96\u0085+w334\r\n+w324\u0085+w121\u2028+w305\u2028+w333\u2028+w298\r\n+w237\r\n+w146\n"
+},
+{
+"a": "w204\u2028w309\u2028w337\u2028w369\fw234\u2028w113\r\nw344\nw236\u0085w112\nw243\nw88\fw132\nw314\u2028w168\u2028w314\nw229\r\nw318\fw322\nw303\u2028w225\fw217\fw342\fw369\u0085w248\u2028w207\u0085w59\nw240\u2028w150\nw40\u0085w244\u2028w399\r\nw115\n",
+"b": "w275\u2028w184\u2028w238\fw125\r\nw33\fw20\rw204\u2028w235\nw67\rw164\u2028w134\fw56\fw44\nw351\nw201\rw27\nw50\rw263\r\nw230\r\nw70\nw197\nw237\fw390\r\nw188\rw179\rw96\rw150\u2028w323\nw347\nw266\u0085w168\nw328\nw3\u2028w327\nw278\nw32\fw175\fw302\nw75\nw63\u0085w225\nw325\u0085w220\r\nw25\r\nw295\u2028w9\rw119\rw70\rw150\u0085w310\u0085w197\rw341\nw338\nw190\u2028w71\nw256\nw145\nw86\nw125\nw146\rw336\rw146\fw170\r\nw296\u2028w55\nw107\u2028w283\rw96\u0085w2\rw328\r\nw398\nw292\nw233\u2028w179\rw260\u2028w28\u2028w165\nw306\u0085w135\nw254\rw123\u0085w334\nw50\nw120\nw203\nw18\r\nw174\u2028w310\u2028w309\nw45\fw360\nw89\u2028w118\nw28\nw52\nw136\fw83\nw317\rw239\nw193\nw112\u2028w305\u2028w347\r\nw339\rw83\u2028w386\fw26\nw239\r\nw116\rw175\nw44\nw185\nw75\nw174\rw149\nw222\r\nw126\r\nw352\u2028w120\nw218",
+"from": "skills:s70/SKILL.md",
+"to": "skills:s70/SKILL.md",
+"diff": "--- skills:s70/SKILL.md\n+++ skills:s70/SKILL.md\n@@ -1,32 +1,120 @@\n+w275\u2028+w184\u2028+w238\f+w125\r\n+w33\f+w20\r w204\u2028-w309\u2028-w337\u2028-w369\f-w234\u2028-w113\r\n-w344\n-w236\u0085-w112\n-w243\n-w88\f-w132\n-w314\u2028-w168\u2028-w314\n-w229\r\n-w318\f-w322\n-w303\u2028-w225\f-w217\f-w342\f-w369\u0085-w248\u2028-w207\u0085-w59\n-w240\u2028-w150\n-w40\u0085-w244\u2028-w399\r\n-w115\n+w235\n+w67\r+w164\u2028+w134\f+w56\f+w44\n+w351\n+w201\r+w27\n+w50\r+w263\r\n+w230\r\n+w70\n+w197\n+w237\f+w390\r\n+w188\r+w179\r+w96\r+w150\u2028+w323\n+w347\n+w266\u0085+w168\n+w328\n+w3\u2028+w327\n+w278\n+w32\f+w175\f+w302\n+w75\n+w63\u0085+w225\n+w325\u0085+w220\r\n+w25\r\n+w295\u2028+w9\r+w119\r+w70\r+w150\u0085+w310\u0085+w197\r+w341\n+w338\n+w190\u2028+w71\n+w256\n+w145\n+w86\n+w125\n+w146\r+w336\r+w146\f+w170\r\n+w296\u2028+w55\n+w107\u2028+w283\r+w96\u0085+w2\r+w328\r\n+w398\n+w292\n+w233\u2028+w179\r+w260\u2028+w28\u2028+w165\n+w306\u0085+w135\n+w254\r+w123\u0085+w334\n+w50\n+w120\n+w203\n+w18\r\n+w174\u2028+w310\u2028+w309\n+w45\f+w360\n+w89\u2028+w118\n+w28\n+w52\n+w136\f+w83\n+w317\r+w239\n+w193\n+w112\u2028+w305\u2028+w347\r\n+w339\r+w83\u2028+w386\f+w26\n+w239\r\n+w116\r+w175\n+w44\n+w185\n+w75\n+w174\r+w149\n+w222\r\n+w126\r\n+w352\u2028+w120\n+w218"
+},
+{
+"a": "w8\r\nw3\rw9\u0085w5\nw3\nw4\r\n",
+"b": "w11\nw8\nw16\nw5\nw3\nw2\nw4\r\n",
+"from": "skills:s71/SKILL.md",
+"to": "skills:s71/SKILL.md",
+"diff": "--- skills:s71/SKILL.md\n+++ skills:s71/SKILL.md\n@@ -1,6 +1,7 @@\n-w8\r\n-w3\r-w9\u0085+w11\n+w8\n+w16\n w5\n w3\n+w2\n w4\r\n"
+},
+{
+"a": "w17\u0085w17\rw15\nw6\u0085w19\nw10\u0085w14\r",
+"b": "w17\rw15\nw13\nw7\nw15\nw10\u0085w7\n",
+"from": "skills:s72/SKILL.md",
+"to": "skills:s72/SKILL.md",
+"diff": "--- skills:s72/SKILL.md\n+++ skills:s72/SKILL.md\n@@ -1,7 +1,7 @@\n-w17\u0085 w17\r w15\n-w6\u0085-w19\n+w13\n+w7\n+w15\n w10\u0085-w14\r+w7\n"
+},
+{
+"a": "w11\n",
+"b": "w11\nw13\n",
+"from": "skills:s73/SKILL.md",
+"to": "skills:s73/SKILL.md",
+"diff": "--- skills:s73/SKILL.md\n+++ skills:s73/SKILL.md\n@@ -1 +1,2 @@\n w11\n+w13\n"
+},
+{
+"a": "w1\r\nw0\nw1\u2028w0\u0085w0\nw0\nw1\u2028w0\fw1\nw0",
+"b": "w1\r\nw1\nw0\nw1\u2028w0\u0085w0\nw0\nw0\nw1\u2028w0\fw0\nw1\nw0",
+"from": "skills:s74/SKILL.md",
+"to": "skills:s74/SKILL.md",
+"diff": "--- skills:s74/SKILL.md\n+++ skills:s74/SKILL.md\n@@ -1,10 +1,13 @@\n w1\r\n+w1\n w0\n w1\u2028 w0\u0085 w0\n w0\n+w0\n w1\u2028 w0\f+w0\n w1\n w0"
+},
+{
+"a": "w3\fw0\nw0\u0085w2\u2028w1\r\nw0\u0085w1\r\nw2\fw1\nw4\nw4\u0085w4\rw3\nw4\nw0\nw0\rw4\nw0\nw0\nw4\u2028w0\r\nw3\r\nw2",
+"b": "w3\fw0\nw0\u0085w2\u2028w1\r\nw0\u0085w1\r\nw2\fw1\nw4\nw4\u0085w4\rw3\nw4\nw0\rw4\nw0\nw0\nw4\u2028w0\r\nw3\r\nw2",
+"from": "skills:s75/SKILL.md",
+"to": "skills:s75/SKILL.md",
+"diff": "--- skills:s75/SKILL.md\n+++ skills:s75/SKILL.md\n@@ -12,7 +12,6 @@\n w4\r w3\n w4\n-w0\n w0\r w4\n w0\n"
+},
+{
+"a": "w98\u2028w220\n",
+"b": "",
+"from": "skills:s76/SKILL.md",
+"to": "skills:s76/SKILL.md",
+"diff": "--- skills:s76/SKILL.md\n+++ skills:s76/SKILL.md\n@@ -1,2 +0,0 @@\n-w98\u2028-w220\n"
+},
+{
+"a": "w0\u0085w0\r",
+"b": "w0\nw0\n",
+"from": "skills:s77/SKILL.md",
+"to": "skills:s77/SKILL.md",
+"diff": "--- skills:s77/SKILL.md\n+++ skills:s77/SKILL.md\n@@ -1,2 +1,2 @@\n-w0\u0085-w0\r+w0\n+w0\n"
+},
+{
+"a": "w0\r\nw1\rw1\nw1\rw0\r\nw0\u0085w1\r\nw1\fw0\rw0\u2028w0\r\nw1\fw0\r\nw1\nw1\u2028w0\nw0\fw0\nw1\nw0\rw0\nw0",
+"b": "w0\r\nw1\rw1\nw1\rw1\nw1\r\nw1\fw0\rw0\u2028w0\r\nw1\fw0\r\nw1\nw1\u2028w0\nw0\fw0\nw1\nw0\rw0\nw0",
+"from": "skills:s78/SKILL.md",
+"to": "skills:s78/SKILL.md",
+"diff": "--- skills:s78/SKILL.md\n+++ skills:s78/SKILL.md\n@@ -2,8 +2,7 @@\n w1\r w1\n w1\r-w0\r\n-w0\u0085+w1\n w1\r\n w1\f w0\r"
+},
+{
+"a": "w0\r\nw2\nw2\rw4\nw2\rw3\nw3\u2028w3\r\nw3\nw0\nw4\nw2\nw0\r\nw3\u0085w0\r\nw0\nw4\nw4\u0085w0\nw1\fw3\nw2\nw2\nw2\nw1\rw3\nw1\nw1\nw1\u0085w0\fw4\rw2\r\nw3\u0085w2\nw1\u2028w0\nw1\nw0\nw2\nw2\r\nw4\nw4\nw4\u2028w4\rw4\u2028w2\rw2\r\nw4\nw1\u0085w0\rw1\r\nw0\u0085w0\fw0\nw0\nw1\fw2\nw1\nw2\nw1\rw0\r\nw0\nw1\fw2\nw3\fw4\u0085w2\nw3\nw1\fw0\rw4\rw2\u0085w4\u0085w4\fw4\r\nw4\fw3\nw3\nw1\nw3\rw3\u0085w4\nw1\nw3\u2028w1\nw3\u2028w4\u2028w1\rw3\nw2\rw1\fw1\rw0\nw1\nw0\nw1\nw2\nw3\nw1\nw2\rw1\u2028w2\r\nw0\rw2\r\nw4\nw3\fw0\nw0\nw3\nw0\fw2\r\nw1\r\nw2\rw1\fw4\rw2\rw1\u0085w1\nw4\u2028w3\fw1\nw0\nw1\nw4\u0085w3\rw1\u2028w4\u2028w3\nw0",
+"b": "w0\r\nw2\nw2\rw4\nw2\rw3\nw3\u2028w3\r\nw3\nw0\nw4\nw2\nw0\r\nw3\u0085w0\r\nw0\nw4\nw4\u0085w0\nw1\fw3\nw2\nw2\nw2\nw1\rw3\nw1\nw1\nw1\u0085w0\fw4\rw2\r\nw3\u0085w2\nw1\u2028w0\nw1\nw0\nw2\nw0\nw2\r\nw4\nw4\nw4\u2028w4\rw4\u2028w2\rw2\r\nw4\nw1\u0085w0\rw1\r\nw0\u0085w0\fw0\nw0\nw1\fw2\nw1\nw2\nw1\rw0\r\nw0\nw1\fw2\nw3\fw4\u0085w2\nw3\nw1\fw0\rw4\rw2\u0085w4\u0085w4\fw4\r\nw4\fw3\nw3\nw1\nw3\rw3\u0085w4\nw1\nw3\u2028w1\nw3\u2028w4\u2028w1\rw3\nw2\rw1\fw1\rw0\nw1\nw0\nw1\nw2\nw3\nw1\nw3\nw2\rw1\u2028w2\r\nw0\rw2\r\nw4\nw3\fw0\nw0\nw3\nw0\fw2\r\nw1\r\nw2\rw1\fw4\rw2\rw1\u0085w1\nw4\u2028w3\fw1\nw0\nw1\nw4\u0085w3\rw1\u2028w4\u2028w3\nw0",
+"from": "skills:s79/SKILL.md",
+"to": "skills:s79/SKILL.md",
+"diff": "--- skills:s79/SKILL.md\n+++ skills:s79/SKILL.md\n@@ -37,6 +37,7 @@\n w1\n w0\n w2\n+w0\n w2\r\n w4\n w4\n@@ -97,6 +98,7 @@\n w2\n w3\n w1\n+w3\n w2\r w1\u2028 w2\r\n"
+},
+{
+"a": "w131\nw374\nw363\u2028w125\nw178\rw242\fw43\u2028w126\u2028w389\r\nw73\nw127\nw131\rw211\u2028w282\u2028w235\nw175\fw260\nw27\u0085w246\u0085w334\u0085w252\nw30\fw169\rw67\u0085w388\rw239\nw310\nw293\nw263\nw249\fw212\fw139\u0085w232\nw395\u0085w44\nw72\nw270\nw289\u2028w48\u0085w0\nw278\fw334\nw174\u2028w25\nw75\rw104\nw202\fw398\r\nw127\r\nw106\nw354\r\nw121\nw324\r\nw122\r\nw213\nw121\u0085w339\nw122\u0085w136\u2028w214\r\nw86\fw26\fw46\u0085w2\r\nw345\rw25\rw245\r\nw388\rw205\u2028w303\fw268\nw177\nw92\nw267\r\nw211\fw199\nw315\nw102\nw261\u0085w354\u0085w347\rw229\fw108\rw21\nw354\fw188\rw133\nw101\nw306\rw241\r\nw21",
+"b": "w131\nw374\nw363\u2028w125\nw178\rw242\fw43\u2028w126\u2028w389\r\nw73\nw127\nw215\nw131\rw211\u2028w282\u2028w235\nw175\fw27\u0085w246\u0085w334\u0085w252\nw30\fw169\rw67\u0085w388\rw274\nw239\nw310\nw293\nw263\nw249\fw212\fw139\u0085w232\nw395\u0085w44\nw72\nw270\nw289\u2028w48\u0085w0\nw278\fw334\nw174\u2028w25\nw75\rw104\nw202\fw398\r\nw127\r\nw106\nw354\r\nw121\nw324\r\nw122\r\nw213\nw121\u0085w339\nw122\u0085w136\u2028w214\r\nw86\fw26\fw46\u0085w2\r\nw345\rw25\rw245\r\nw388\rw205\u2028w303\fw268\nw177\nw92\nw267\r\nw211\fw199\nw238\nw315\nw102\nw261\u0085w354\u0085w347\rw361\nw108\rw21\nw354\fw188\rw24\nw133\nw101\nw306\rw241\r\nw21",
+"from": "skills:s80/SKILL.md",
+"to": "skills:s80/SKILL.md",
+"diff": "--- skills:s80/SKILL.md\n+++ skills:s80/SKILL.md\n@@ -9,12 +9,12 @@\n w389\r\n w73\n w127\n+w215\n w131\r w211\u2028 w282\u2028 w235\n w175\f-w260\n w27\u0085 w246\u0085 w334\u0085@@ -23,6 +23,7 @@\n w169\r w67\u0085 w388\r+w274\n w239\n w310\n w293\n@@ -74,16 +75,18 @@\n w267\r\n w211\f w199\n+w238\n w315\n w102\n w261\u0085 w354\u0085 w347\r-w229\f+w361\n w108\r w21\n w354\f w188\r+w24\n w133\n w101\n w306\r"
+},
+{
+"a": "w91\rw125\fw246\u0085w95\u0085",
+"b": "w91\rw125\fw246\u0085w90\n",
+"from": "skills:s81/SKILL.md",
+"to": "skills:s81/SKILL.md",
+"diff": "--- skills:s81/SKILL.md\n+++ skills:s81/SKILL.md\n@@ -1,4 +1,4 @@\n w91\r w125\f w246\u0085-w95\u0085+w90\n"
+},
+{
+"a": "w4\fw2\rw3\u2028",
+"b": "w4\fw2\nw1\n",
+"from": "skills:s82/SKILL.md",
+"to": "skills:s82/SKILL.md",
+"diff": "--- skills:s82/SKILL.md\n+++ skills:s82/SKILL.md\n@@ -1,3 +1,3 @@\n w4\f-w2\r-w3\u2028+w2\n+w1\n"
+},
+{
+"a": "w0\nw1\fw0\nw1\u2028w0\u2028w1\rw1\rw0\u2028",
+"b": "w1\nw0\nw1\fw0\nw1\u2028w0\u2028w1\rw1\rw0\u2028",
+"from": "skills:s83/SKILL.md",
+"to": "skills:s83/SKILL.md",
+"diff": "--- skills:s83/SKILL.md\n+++ skills:s83/SKILL.md\n@@ -1,3 +1,4 @@\n+w1\n w0\n w1\f w0\n"
+},
+{
+"a": "",
+"b": "w8\nw18\nw8\u2028w10\rw3\fw0\rw9\r\nw1\n",
+"from": "/dev/null",
+"to": "skills:s84/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s84/SKILL.md\n@@ -0,0 +1,8 @@\n+w8\n+w18\n+w8\u2028+w10\r+w3\f+w0\r+w9\r\n+w1\n"
+},
+{
+"a": "w12\u0085w12\nw19\rw7\nw6\nw17\fw6\rw9\nw9\nw3\fw6\nw16\nw9\nw10\fw7\u0085w18\u0085w19\fw5\fw9\nw2\u0085w0\nw14\r\nw4\nw2\r\nw2\r\nw17\nw9\r\nw5\r\nw2\nw15\nw17\nw19\u0085w5\u2028w16\nw10\nw5\u0085",
+"b": "w12\u0085w12\nw19\rw7\nw6\nw17\fw6\rw9\nw3\fw6\nw16\nw9\nw10\fw7\u0085w18\u0085w19\fw5\fw9\nw2\u0085w0\nw14\r\nw14\nw2\nw4\nw2\r\nw2\r\nw17\nw9\r\nw5\r\nw2\nw15\nw17\nw19\u0085w5\u2028w16\nw6\nw5\u0085",
+"from": "skills:s85/SKILL.md",
+"to": "skills:s85/SKILL.md",
+"diff": "--- skills:s85/SKILL.md\n+++ skills:s85/SKILL.md\n@@ -5,7 +5,6 @@\n w6\n w17\f w6\r-w9\n w9\n w3\f w6\n@@ -20,6 +19,8 @@\n w2\u0085 w0\n w14\r\n+w14\n+w2\n w4\n w2\r\n w2\r\n@@ -32,5 +33,5 @@\n w19\u0085 w5\u2028 w16\n-w10\n+w6\n w5\u0085"
+},
+{
+"a": "w0\fw0\nw1\nw0\nw0\fw0\nw1\r\nw0\rw0\nw1\fw0\fw0\nw0\nw0\nw0\nw0\fw1\u2028w1\r\nw1\nw1\u2028w1\rw0\nw1\r",
+"b": "w0\fw0\nw1\nw0\nw0\fw0\nw0\nw1\r\nw0\rw0\nw1\fw0\fw0\nw0\nw0\fw1\r\nw1\u2028w1\rw0\nw1\r",
+"from": "skills:s86/SKILL.md",
+"to": "skills:s86/SKILL.md",
+"diff": "--- skills:s86/SKILL.md\n+++ skills:s86/SKILL.md\n@@ -3,6 +3,7 @@\n w1\n w0\n w0\f+w0\n w0\n w1\r\n w0\r@@ -11,12 +12,8 @@\n w0\f w0\n w0\n-w0\n-w0\n w0\f-w1\u2028 w1\r\n-w1\n w1\u2028 w1\r w0\n"
+},
+{
+"a": "w1\rw1\fw0\nw1\u0085w0\u0085w1\nw0\nw0\u0085w1\rw0\nw1\nw1\nw0\nw0\r\nw1\nw0\u0085w1\u2028w0\r\nw1\rw1\nw0\fw0\u0085w0\nw0\nw0\u0085w1\nw1\rw1\u0085w0\r\nw1\rw0\nw0\u0085w0\r\nw1\u0085w0\fw1\fw1\fw1\u0085w0\rw1\nw0\nw1\u0085w1\nw0\nw1\nw0\rw1\nw1\nw1\fw1\nw0\r\nw0\u0085w1\fw0\nw0",
+"b": "w1\rw1\fw0\nw1\u0085w0\u0085w1\nw0\nw0\u0085w1\rw0\nw1\nw1\nw0\nw0\r\nw1\nw1\nw1\u2028w0\r\nw1\rw1\nw0\fw0\u0085w0\nw0\nw1\nw0\u0085w1\nw1\rw1\u0085w0\r\nw1\rw0\nw0\u0085w0\r\nw1\u0085w0\fw1\fw1\fw1\u0085w0\rw1\nw0\nw1\u0085w1\nw0\nw1\nw0\rw1\nw1\nw1\fw1\nw0\r\nw0\u0085w1\fw0\nw0",
+"from": "skills:s87/SKILL.md",
+"to": "skills:s87/SKILL.md",
+"diff": "--- skills:s87/SKILL.md\n+++ skills:s87/SKILL.md\n@@ -13,7 +13,7 @@\n w0\n w0\r\n w1\n-w0\u0085+w1\n w1\u2028 w0\r\n w1\r@@ -22,6 +22,7 @@\n w0\u0085 w0\n w0\n+w1\n w0\u0085 w1\n w1\r"
+},
+{
+"a": "w0\u2028w2\rw0\u0085w4\r\nw4\u0085w3\r\nw1\nw4\nw2\u2028w2\nw2\nw0\u0085w1\rw1\r\nw4\u2028",
+"b": "w1\nw3\nw3\u2028w4\nw0\u2028w0\r\nw1\fw4\r\nw1\u0085w4\fw0\fw0\nw1\u0085w4\fw4\nw0\u0085w4\fw4\u2028w1\fw1\u2028w3\u2028w1\u0085w3\rw0\nw1\rw3\rw0\nw3\u0085w2\u2028w0\n",
+"from": "skills:s88/SKILL.md",
+"to": "skills:s88/SKILL.md",
+"diff": "--- skills:s88/SKILL.md\n+++ skills:s88/SKILL.md\n@@ -1,15 +1,30 @@\n+w1\n+w3\n+w3\u2028+w4\n w0\u2028-w2\r+w0\r\n+w1\f+w4\r\n+w1\u0085+w4\f+w0\f+w0\n+w1\u0085+w4\f+w4\n w0\u0085-w4\r\n-w4\u0085-w3\r\n-w1\n-w4\n+w4\f+w4\u2028+w1\f+w1\u2028+w3\u2028+w1\u0085+w3\r+w0\n+w1\r+w3\r+w0\n+w3\u0085 w2\u2028-w2\n-w2\n-w0\u0085-w1\r-w1\r\n-w4\u2028+w0\n"
+},
+{
+"a": "w1\nw1\nw1\r",
+"b": "w1\n",
+"from": "skills:s89/SKILL.md",
+"to": "skills:s89/SKILL.md",
+"diff": "--- skills:s89/SKILL.md\n+++ skills:s89/SKILL.md\n@@ -1,3 +1 @@\n w1\n-w1\n-w1\r"
+},
+{
+"a": "w0\u2028w1\r\nw3\fw2\r\nw4\fw2\rw4\nw0\rw0\nw4\u0085w1\rw2\nw3\nw2\rw0\r\nw0\nw3\nw4\r\nw4\nw1\u2028w0\u2028w4\u2028w2\u0085w2\u0085w1\nw3\r\nw1\u0085w4\nw0\rw2\nw1\nw0\nw1\nw1\rw2\nw0\nw0\nw3\nw2\u0085w3\fw0\nw0\u2028w4\nw0\u2028w1\rw3\r\nw4\u0085w2\nw1\rw1\nw0\nw0\nw4\r\nw1\u2028w4\r\nw2\r\nw4\rw0\u2028w4\fw0\u0085w4\u2028w4\nw3\u0085w0\r\nw2\r\nw3\nw3\rw0\rw2\rw4\nw1\u0085w0\fw2\nw3\rw0\u2028w4\r\nw3\u2028w0\u2028w3\nw2\nw4\u2028w2\nw0\u0085w4\u0085w3\rw2\r\nw1\nw2\fw4\u2028w0\fw4\nw1\r\nw2\nw4\nw4\rw3\nw3\u0085w2\nw0\u2028w4\fw1\r\nw1\u0085w4\nw2\u0085w2\r\nw2\rw1\u2028w1\fw1\nw4\nw2\nw2\nw2\u0085w3\u0085w0\r\nw4\r\nw1\fw1\nw2\fw2\r\nw0\nw2\nw2\nw1\nw2\r\nw3\nw1\r\nw2\nw1\nw1\nw2\fw3\nw0\u0085w0\nw2\u0085w1\nw3\u2028w3\u2028w3\r\nw4\fw2\fw2\nw0\r\nw3\rw0\nw4\r\nw1\fw1\nw0\u0085w0\r\nw0\nw4\nw1\rw1\fw4\nw4\fw0\u2028w0\nw0\r\n",
+"b": "w0\u2028w1\r\nw3\fw2\r\nw4\fw2\rw4\nw0\rw0\nw4\u0085w1\rw2\nw3\nw2\rw0\r\nw0\nw3\nw4\r\nw4\nw1\u2028w0\u2028w4\u2028w2\u0085w2\u0085w1\nw3\r\nw1\u0085w4\nw0\rw2\nw1\nw0\nw1\nw1\rw2\nw0\nw0\nw3\nw2\u0085w3\fw0\nw0\u2028w4\nw0\u2028w1\rw3\r\nw4\u0085w2\nw1\rw1\nw0\nw0\nw4\r\nw1\u2028w4\r\nw2\r\nw4\rw0\u2028w4\fw0\u0085w4\u2028w4\nw3\u0085w0\r\nw2\r\nw3\nw3\rw0\rw2\rw4\nw1\u0085w0\fw2\nw3\rw0\u2028w4\r\nw3\u2028w0\u2028w3\nw2\nw4\u2028w2\nw0\u0085w4\u0085w3\rw4\nw2\fw4\u2028w0\fw4\nw1\r\nw2\nw4\nw4\rw3\nw3\u0085w2\nw0\u2028w4\fw1\r\nw1\u0085w4\nw2\u0085w2\r\nw2\rw1\u2028w1\fw1\nw4\nw2\nw2\nw2\u0085w3\u0085w0\r\nw4\r\nw1\fw1\nw2\fw2\r\nw0\nw2\nw2\nw1\nw2\r\nw3\nw1\r\nw2\nw1\nw1\nw2\fw3\nw0\u0085w0\nw2\u0085w1\nw3\u2028w3\u2028w3\r\nw4\fw2\fw2\nw0\r\nw3\rw0\nw4\r\nw1\fw1\nw0\u0085w0\r\nw0\nw4\nw1\rw1\fw4\nw4\fw0\u2028w0\nw0\r\n",
+"from": "skills:s90/SKILL.md",
+"to": "skills:s90/SKILL.md",
+"diff": "--- skills:s90/SKILL.md\n+++ skills:s90/SKILL.md\n@@ -83,8 +83,7 @@\n w0\u0085 w4\u0085 w3\r-w2\r\n-w1\n+w4\n w2\f w4\u2028 w0\f"
+},
+{
+"a": "w130\rw212\nw187\r\n",
+"b": "w130\rw212\nw187\r\n",
+"from": "skills:s91/SKILL.md",
+"to": "skills:s91/SKILL.md",
+"diff": ""
+},
+{
+"a": "w1\u0085w15\nw10\u2028w17\fw14\rw16\nw1\nw17\fw6\nw18\nw0\nw7\r\nw17\fw15\nw10\nw3\rw1\rw15\u0085w1\u2028w15\fw13\nw0\nw16\r\nw4\r\nw7\u0085w1\u2028w5\u2028w11\nw17\fw10\u2028w16\nw4\nw12\r\nw3\fw0\rw13\nw13\r\nw16\u2028w4\nw13\nw12\u0085w16\nw5\nw17\nw4\u0085w13\r\nw3\rw4\nw15\nw4\nw13\u0085w4\nw15\nw11\r\nw15\rw14\rw1\u2028w15\r\nw10\u0085w17\fw10\nw3\nw3\r\nw3\nw2\n",
+"b": "w1\u0085w15\nw10\u2028w17\fw14\rw16\nw1\nw17\fw6\nw18\nw0\nw7\r\nw17\fw15\nw10\nw3\rw1\rw15\u0085w15\nw15\fw13\nw0\nw16\r\nw4\r\nw7\u0085w1\u2028w5\u2028w11\nw17\fw10\u2028w16\nw4\nw12\r\nw3\fw0\rw13\nw13\r\nw16\u2028w4\nw13\nw12\u0085w18\nw5\nw17\nw4\u0085w13\r\nw3\rw4\nw11\nw4\nw13\u0085w4\nw15\nw11\r\nw15\rw8\nw14\rw1\u2028w15\r\nw10\u0085w17\fw10\nw3\nw3\r\nw3\nw2\n",
+"from": "skills:s92/SKILL.md",
+"to": "skills:s92/SKILL.md",
+"diff": "--- skills:s92/SKILL.md\n+++ skills:s92/SKILL.md\n@@ -16,7 +16,7 @@\n w3\r w1\r w15\u0085-w1\u2028+w15\n w15\f w13\n w0\n@@ -39,20 +39,21 @@\n w4\n w13\n w12\u0085-w16\n+w18\n w5\n w17\n w4\u0085 w13\r\n w3\r w4\n-w15\n+w11\n w4\n w13\u0085 w4\n w15\n w11\r\n w15\r+w8\n w14\r w1\u2028 w15\r\n"
+},
+{
+"a": "w2\nw1\u2028w4\nw3\r\nw2\u0085w1\rw3\u2028w1\fw1\fw4\fw0\rw2\u0085w0\nw4\u2028w4\r\nw3\rw3\rw3\nw4\r\n",
+"b": "w2\nw1\nw1\u2028w4\nw4\nw3\r\nw2\u0085w1\rw0\nw3\u2028w1\fw1\fw4\fw0\rw2\u0085w2\nw0\nw4\u2028w4\r\nw3\rw3\rw3\nw4\n",
+"from": "skills:s93/SKILL.md",
+"to": "skills:s93/SKILL.md",
+"diff": "--- skills:s93/SKILL.md\n+++ skills:s93/SKILL.md\n@@ -1,19 +1,23 @@\n w2\n+w1\n w1\u2028+w4\n w4\n w3\r\n w2\u0085 w1\r+w0\n w3\u2028 w1\f w1\f w4\f w0\r w2\u0085+w2\n w0\n w4\u2028 w4\r\n w3\r w3\r w3\n-w4\r\n+w4\n"
+},
+{
+"a": "w1\r\nw0\nw0\rw0\rw1\u0085w0\nw1\u0085w1\n",
+"b": "w1\r\nw0\nw0\rw0\rw1\u0085w0\nw1\u0085w1\n",
+"from": "skills:s94/SKILL.md",
+"to": "skills:s94/SKILL.md",
+"diff": ""
+},
+{
+"a": "w4\nw9\rw13\nw16\rw5\rw3\u0085w9\fw15\u2028w18\rw18\nw17\r\nw15\nw3\u0085w7\nw9\rw13\u0085w18\nw0\nw2\r\nw7\nw11\nw14\nw7\u0085w2\nw16\nw19\rw14\fw17\fw18\nw2\r\nw16\nw16\u2028w6\u2028w11\fw5\rw1\r\nw5\r\nw7\nw7\nw1\nw16\nw3\nw1\nw19\nw18\nw0\u0085w4\nw1\u2028w1\fw6\nw19\nw1\fw4\nw4\r\nw17\rw14\nw0\nw13\u2028w12\nw9\fw7\nw12\u0085w12\nw2\u0085w14\u0085w4\nw0\nw4\nw18\nw9\rw3\nw6\r\nw5\u2028w16\r\nw18\rw7\nw18\nw13\nw3\u2028w18\u0085w17\r\nw6\nw18\u2028w15\u0085w11\nw6\u0085w1\r\nw6\u0085w6\u2028w14\nw5\r",
+"b": "w11\fw17\nw15\r\nw13\nw14\nw18\r\nw13\nw9\nw6\u0085w10\u2028w1\nw1\u2028w10\u2028w18\u2028w10\u0085w19\r\nw14\u0085w13\rw5\r\nw5\rw11\fw16\u2028w15\fw4\nw12\r\nw1\u0085w14\u0085w8\u0085w12\r\nw9\nw4\u2028w16\fw1\nw3\u2028w1\u0085w15\u2028w8\r\nw19\r\nw16\u2028w3\r\nw16\nw8\nw15\rw15\nw6\fw9\r\nw2\rw15\r\nw17\rw19\nw19\fw12\rw7\nw19\rw8\nw19\r\nw12\nw8\u0085w19\nw14\fw6\u2028w6\u0085w9\nw4\u0085w3\nw15\rw5\nw6\nw18\fw14\nw3\u2028w5\nw17\nw8\nw7\nw15\nw0\r\nw3\nw10\nw7\rw5\u0085w6\fw2\nw5\fw12\r\nw9\nw8\r\nw2\u2028w12\nw8\nw14\u0085w0\nw7\rw15\u2028w1\nw0\rw1\r\nw17\u2028w9\fw10\fw5\u2028w13\nw6\nw14\fw18\nw9\nw0\u2028w10\u2028w13\u0085w14\u0085w10\r\nw17\u0085w1\nw7\u2028w2\u2028w11\rw2\nw19\r\nw19\nw7\r\n",
+"from": "skills:s95/SKILL.md",
+"to": "skills:s95/SKILL.md",
+"diff": "--- skills:s95/SKILL.md\n+++ skills:s95/SKILL.md\n@@ -1,91 +1,120 @@\n+w11\f+w17\n+w15\r\n+w13\n+w14\n+w18\r\n+w13\n+w9\n+w6\u0085+w10\u2028+w1\n+w1\u2028+w10\u2028+w18\u2028+w10\u0085+w19\r\n+w14\u0085+w13\r+w5\r\n+w5\r+w11\f+w16\u2028+w15\f w4\n-w9\r+w12\r\n+w1\u0085+w14\u0085+w8\u0085+w12\r\n+w9\n+w4\u2028+w16\f+w1\n+w3\u2028+w1\u0085+w15\u2028+w8\r\n+w19\r\n+w16\u2028+w3\r\n+w16\n+w8\n+w15\r+w15\n+w6\f+w9\r\n+w2\r+w15\r\n+w17\r+w19\n+w19\f+w12\r+w7\n+w19\r+w8\n+w19\r\n+w12\n+w8\u0085+w19\n+w14\f+w6\u2028+w6\u0085+w9\n+w4\u0085+w3\n+w15\r+w5\n+w6\n+w18\f+w14\n+w3\u2028+w5\n+w17\n+w8\n+w7\n+w15\n+w0\r\n+w3\n+w10\n+w7\r+w5\u0085+w6\f+w2\n+w5\f+w12\r\n+w9\n+w8\r\n+w2\u2028+w12\n+w8\n+w14\u0085+w0\n+w7\r+w15\u2028+w1\n+w0\r+w1\r\n+w17\u2028+w9\f+w10\f+w5\u2028 w13\n-w16\r-w5\r-w3\u0085-w9\f-w15\u2028-w18\r+w6\n+w14\f w18\n-w17\r\n-w15\n-w3\u0085-w7\n-w9\r+w9\n+w0\u2028+w10\u2028 w13\u0085-w18\n-w0\n-w2\r\n-w7\n-w11\n-w14\n-w7\u0085+w14\u0085+w10\r\n+w17\u0085+w1\n+w7\u2028+w2\u2028+w11\r w2\n-w16\n-w19\r-w14\f-w17\f-w18\n-w2\r\n-w16\n-w16\u2028-w6\u2028-w11\f-w5\r-w1\r\n-w5\r\n-w7\n-w7\n-w1\n-w16\n-w3\n-w1\n+w19\r\n w19\n-w18\n-w0\u0085-w4\n-w1\u2028-w1\f-w6\n-w19\n-w1\f-w4\n-w4\r\n-w17\r-w14\n-w0\n-w13\u2028-w12\n-w9\f-w7\n-w12\u0085-w12\n-w2\u0085-w14\u0085-w4\n-w0\n-w4\n-w18\n-w9\r-w3\n-w6\r\n-w5\u2028-w16\r\n-w18\r-w7\n-w18\n-w13\n-w3\u2028-w18\u0085-w17\r\n-w6\n-w18\u2028-w15\u0085-w11\n-w6\u0085-w1\r\n-w6\u0085-w6\u2028-w14\n-w5\r+w7\r\n"
+},
+{
+"a": "",
+"b": "w2\r\nw0\fw0\nw0\nw0\n",
+"from": "/dev/null",
+"to": "skills:s96/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s96/SKILL.md\n@@ -0,0 +1,5 @@\n+w2\r\n+w0\f+w0\n+w0\n+w0\n"
+},
+{
+"a": "w2\nw2\u2028w1\nw0\fw0\u0085w1\nw0\nw4\u0085w1\rw0\fw1\nw3\rw0\fw1\u2028w4\nw4\nw1\u0085w1\nw2\rw0\rw3\n",
+"b": "w2\nw2\u2028w1\nw0\fw0\u0085w1\nw0\nw4\u0085w1\rw0\fw4\nw1\nw1\nw0\fw1\u2028w4\nw4\nw1\u0085w1\nw0\nw2\rw0\rw3\n",
+"from": "skills:s97/SKILL.md",
+"to": "skills:s97/SKILL.md",
+"diff": "--- skills:s97/SKILL.md\n+++ skills:s97/SKILL.md\n@@ -8,14 +8,16 @@\n w4\u0085 w1\r w0\f+w4\n w1\n-w3\r+w1\n w0\f w1\u2028 w4\n w4\n w1\u0085 w1\n+w0\n w2\r w0\r w3\n"
+},
+{
+"a": "",
+"b": "",
+"from": "skills:s98/SKILL.md",
+"to": "skills:s98/SKILL.md",
+"diff": ""
+},
+{
+"a": "w6\nw15\u2028",
+"b": "w0\nw6\n",
+"from": "skills:s99/SKILL.md",
+"to": "skills:s99/SKILL.md",
+"diff": "--- skills:s99/SKILL.md\n+++ skills:s99/SKILL.md\n@@ -1,2 +1,2 @@\n+w0\n w6\n-w15\u2028"
+},
+{
+"a": "w0\nw1\r\nw0\r\nw1\u0085w0\nw1\fw1\nw1\rw1\rw1\r\nw1\nw1\fw1\nw1\r\nw1\fw0\nw0\r\nw1\rw0\nw1\u0085w1\nw1\r\nw1\fw0\nw1\fw0\fw0\u0085w1\fw1\nw0\r\nw0\r\nw1\nw1\r\nw0\u0085w1\rw1\u0085w1\nw1\nw1\rw0\nw0\nw0\nw0\fw1\nw0\nw1\u2028w0\rw0\fw1\u2028w1\nw1\nw1\nw1\nw0\r\nw1\nw0\u2028w0\nw0\u0085w0\fw1\r\nw1\nw1\nw1\rw0\u2028w1\u2028w1\nw0\rw1\nw0\fw1\u0085w0\nw0\u0085w0\rw1\rw1\rw0\rw0\u0085w1\u2028w1\nw1\u2028w0\rw1\nw1\r\nw0\u0085w0\nw1\nw1\r\nw0\rw1\nw0\nw0\u2028w0\fw0\fw1\u0085w0\r\nw1\u2028w0\nw0\nw0\nw0\u2028w1\nw1\nw0\nw1\rw1\fw0\nw1\fw1\fw0\fw1\nw0\fw1\u2028w0\nw0\nw0\nw1\fw0\rw0\nw0\nw1\r\nw0\nw1\r\nw1\u0085w0\r\nw1\r\nw1\fw1\nw1\nw0\nw1\u2028w0\fw1\u0085w1\nw1\rw1\nw1\nw1\nw0\nw1\nw0\rw1\fw1\nw0\nw1\fw1\nw1\r\nw1\r\nw0\u0085w1\nw0\u2028w1\u2028w0\nw1\nw0\nw1\u0085w1\r\nw1\nw1\u0085w1\u2028w0\nw0\r\nw0\nw0\rw1\r\nw0\fw0\u2028w0\fw0\u2028w0\u2028w1\nw0\nw1\r\nw1\u2028w0\fw1\r\nw0\rw1\rw1\nw1\rw1\nw1\rw1\u2028w1\u2028w1\nw1\nw0\nw0\r\nw1\u2028w0\u2028w1\nw0\u0085w0\rw1\r\nw0\u2028w1\u2028w1\u2028w0\rw0\r\nw1\u2028w1\nw0\rw1\u2028w1\n",
+"b": "w0\nw1\r\nw0\r\nw1\u0085w0\nw1\fw1\nw1\rw1\nw1\rw1\r\nw1\nw1\fw1\nw1\r\nw1\fw0\nw0\r\nw1\rw0\nw1\u0085w1\nw1\r\nw1\fw0\nw1\fw0\fw0\u0085w1\fw1\nw0\r\nw0\r\nw1\nw1\r\nw0\u0085w1\rw1\u0085w1\nw1\nw1\rw0\nw0\nw0\nw0\fw1\nw0\nw1\u2028w0\rw0\fw1\u2028w1\nw1\nw1\nw1\nw0\r\nw1\nw0\u2028w0\nw0\u0085w0\fw1\r\nw1\nw1\nw1\rw0\u2028w1\u2028w1\nw0\rw1\nw0\fw1\u0085w0\nw0\u0085w0\rw1\rw1\rw0\rw0\u0085w1\u2028w1\nw1\u2028w0\rw1\nw1\r\nw0\u0085w0\nw1\nw1\r\nw0\rw1\nw0\nw0\u2028w0\fw0\fw1\u0085w0\r\nw1\u2028w0\nw0\nw0\nw0\u2028w1\nw1\nw0\nw1\rw1\fw0\nw1\fw1\fw0\fw0\fw1\u2028w0\nw0\nw0\nw1\fw0\rw0\nw0\nw1\r\nw0\nw1\r\nw1\u0085w0\r\nw1\r\nw1\fw1\nw1\nw0\nw1\u2028w0\fw1\u0085w1\nw1\rw1\nw1\nw1\nw0\nw1\nw0\rw1\fw1\nw0\nw1\fw1\nw1\r\nw1\r\nw0\u0085w1\nw0\u2028w1\u2028w0\nw1\nw0\nw1\u0085w1\r\nw1\nw1\u0085w1\u2028w0\nw0\r\nw0\nw0\rw1\r\nw0\fw0\u2028w0\fw0\u2028w0\u2028w1\nw0\nw1\r\nw1\u2028w0\fw1\r\nw0\rw1\rw1\nw1\rw1\nw1\rw1\u2028w1\u2028w1\nw1\nw0\nw0\r\nw1\u2028w0\u2028w1\nw0\u0085w0\rw1\r\nw0\u2028w1\u2028w1\u2028w0\rw0\r\nw1\u2028w1\nw0\rw1\u2028w1\n",
+"from": "skills:s100/SKILL.md",
+"to": "skills:s100/SKILL.md",
+"diff": "--- skills:s100/SKILL.md\n+++ skills:s100/SKILL.md\n@@ -6,198 +6,198 @@\n w1\f w1\n w1\r-w1\r-w1\r\n-w1\n-w1\f-w1\n-w1\r\n-w1\f-w0\n-w0\r\n-w1\r-w0\n-w1\u0085-w1\n-w1\r\n-w1\f-w0\n-w1\f-w0\f-w0\u0085-w1\f-w1\n-w0\r\n-w0\r\n-w1\n-w1\r\n-w0\u0085-w1\r-w1\u0085-w1\n-w1\n-w1\r-w0\n-w0\n-w0\n-w0\f-w1\n-w0\n-w1\u2028-w0\r-w0\f-w1\u2028-w1\n-w1\n-w1\n-w1\n-w0\r\n-w1\n-w0\u2028-w0\n-w0\u0085-w0\f-w1\r\n-w1\n-w1\n-w1\r-w0\u2028-w1\u2028-w1\n-w0\r-w1\n-w0\f-w1\u0085-w0\n-w0\u0085-w0\r-w1\r-w1\r-w0\r-w0\u0085-w1\u2028-w1\n-w1\u2028-w0\r-w1\n-w1\r\n-w0\u0085-w0\n-w1\n-w1\r\n-w0\r-w1\n-w0\n-w0\u2028-w0\f-w0\f-w1\u0085-w0\r\n-w1\u2028-w0\n-w0\n-w0\n-w0\u2028-w1\n-w1\n-w0\n-w1\r-w1\f-w0\n-w1\f-w1\f-w0\f-w1\n-w0\f-w1\u2028-w0\n-w0\n-w0\n-w1\f-w0\r-w0\n-w0\n-w1\r\n-w0\n-w1\r\n-w1\u0085-w0\r\n-w1\r\n-w1\f-w1\n-w1\n-w0\n-w1\u2028-w0\f-w1\u0085-w1\n-w1\r-w1\n-w1\n-w1\n-w0\n-w1\n-w0\r-w1\f-w1\n-w0\n-w1\f-w1\n-w1\r\n-w1\r\n-w0\u0085-w1\n-w0\u2028-w1\u2028-w0\n-w1\n-w0\n-w1\u0085-w1\r\n-w1\n-w1\u0085-w1\u2028-w0\n-w0\r\n-w0\n-w0\r-w1\r\n-w0\f-w0\u2028-w0\f-w0\u2028-w0\u2028-w1\n-w0\n-w1\r\n-w1\u2028-w0\f-w1\r\n-w0\r-w1\r-w1\n-w1\r-w1\n-w1\r-w1\u2028-w1\u2028-w1\n-w1\n-w0\n-w0\r\n-w1\u2028-w0\u2028-w1\n-w0\u0085-w0\r-w1\r\n-w0\u2028-w1\u2028-w1\u2028-w0\r-w0\r\n-w1\u2028-w1\n-w0\r-w1\u2028-w1\n+w1\n+w1\r+w1\r\n+w1\n+w1\f+w1\n+w1\r\n+w1\f+w0\n+w0\r\n+w1\r+w0\n+w1\u0085+w1\n+w1\r\n+w1\f+w0\n+w1\f+w0\f+w0\u0085+w1\f+w1\n+w0\r\n+w0\r\n+w1\n+w1\r\n+w0\u0085+w1\r+w1\u0085+w1\n+w1\n+w1\r+w0\n+w0\n+w0\n+w0\f+w1\n+w0\n+w1\u2028+w0\r+w0\f+w1\u2028+w1\n+w1\n+w1\n+w1\n+w0\r\n+w1\n+w0\u2028+w0\n+w0\u0085+w0\f+w1\r\n+w1\n+w1\n+w1\r+w0\u2028+w1\u2028+w1\n+w0\r+w1\n+w0\f+w1\u0085+w0\n+w0\u0085+w0\r+w1\r+w1\r+w0\r+w0\u0085+w1\u2028+w1\n+w1\u2028+w0\r+w1\n+w1\r\n+w0\u0085+w0\n+w1\n+w1\r\n+w0\r+w1\n+w0\n+w0\u2028+w0\f+w0\f+w1\u0085+w0\r\n+w1\u2028+w0\n+w0\n+w0\n+w0\u2028+w1\n+w1\n+w0\n+w1\r+w1\f+w0\n+w1\f+w1\f+w0\f+w0\f+w1\u2028+w0\n+w0\n+w0\n+w1\f+w0\r+w0\n+w0\n+w1\r\n+w0\n+w1\r\n+w1\u0085+w0\r\n+w1\r\n+w1\f+w1\n+w1\n+w0\n+w1\u2028+w0\f+w1\u0085+w1\n+w1\r+w1\n+w1\n+w1\n+w0\n+w1\n+w0\r+w1\f+w1\n+w0\n+w1\f+w1\n+w1\r\n+w1\r\n+w0\u0085+w1\n+w0\u2028+w1\u2028+w0\n+w1\n+w0\n+w1\u0085+w1\r\n+w1\n+w1\u0085+w1\u2028+w0\n+w0\r\n+w0\n+w0\r+w1\r\n+w0\f+w0\u2028+w0\f+w0\u2028+w0\u2028+w1\n+w0\n+w1\r\n+w1\u2028+w0\f+w1\r\n+w0\r+w1\r+w1\n+w1\r+w1\n+w1\r+w1\u2028+w1\u2028+w1\n+w1\n+w0\n+w0\r\n+w1\u2028+w0\u2028+w1\n+w0\u0085+w0\r+w1\r\n+w0\u2028+w1\u2028+w1\u2028+w0\r+w0\r\n+w1\u2028+w1\n+w0\r+w1\u2028+w1\n"
+},
+{
+"a": "w4\r\nw0\r\nw4\u0085w2\nw3\fw0\nw3\nw2\u2028w4\u2028w1\u2028w4\nw0\nw0\fw0",
+"b": "w1\nw4\r\nw0\r\nw4\u0085w2\nw3\fw0\nw3\nw2\u2028w4\u2028w1\u2028w4\nw0\nw0\fw0",
+"from": "skills:s101/SKILL.md",
+"to": "skills:s101/SKILL.md",
+"diff": "--- skills:s101/SKILL.md\n+++ skills:s101/SKILL.md\n@@ -1,3 +1,4 @@\n+w1\n w4\r\n w0\r\n w4\u0085"
+},
+{
+"a": "w3\rw0\f",
+"b": "w3\r",
+"from": "skills:s102/SKILL.md",
+"to": "skills:s102/SKILL.md",
+"diff": "--- skills:s102/SKILL.md\n+++ skills:s102/SKILL.md\n@@ -1,2 +1 @@\n w3\r-w0\f"
+},
+{
+"a": "",
+"b": "w1\nw1\n",
+"from": "skills:s103/SKILL.md",
+"to": "skills:s103/SKILL.md",
+"diff": "--- skills:s103/SKILL.md\n+++ skills:s103/SKILL.md\n@@ -0,0 +1,2 @@\n+w1\n+w1\n"
+},
+{
+"a": "w8\f",
+"b": "w6\nw16\nw13\n",
+"from": "skills:s104/SKILL.md",
+"to": "skills:s104/SKILL.md",
+"diff": "--- skills:s104/SKILL.md\n+++ skills:s104/SKILL.md\n@@ -1 +1,3 @@\n-w8\f+w6\n+w16\n+w13\n"
+},
+{
+"a": "",
+"b": "w115\n",
+"from": "skills:s105/SKILL.md",
+"to": "skills:s105/SKILL.md",
+"diff": "--- skills:s105/SKILL.md\n+++ skills:s105/SKILL.md\n@@ -0,0 +1 @@\n+w115\n"
+},
+{
+"a": "w0\n",
+"b": "",
+"from": "skills:s106/SKILL.md",
+"to": "skills:s106/SKILL.md",
+"diff": "--- skills:s106/SKILL.md\n+++ skills:s106/SKILL.md\n@@ -1 +0,0 @@\n-w0\n"
+},
+{
+"a": "w4\nw3\nw3\r\nw3\r\nw0\u0085w0\nw2\nw1\rw2\u2028w4\nw1\nw4\nw1\u2028w0\nw4\nw0\u2028w3\nw3\nw2\fw3\u2028w2\rw0\u2028w4\fw0\nw2\rw4\u0085w3\u2028w0\nw0\r\nw0\nw1\fw1\nw0\u2028w1\r\nw3\u0085w3\r\nw3\nw3\rw4\r\nw2\rw3\u2028w0\nw1\nw2\r\nw3\r\nw3\u2028w2\u0085w4\u2028w0\u2028w4\rw1\u0085w0\fw1\nw2\u2028w3\nw1\u0085w0\fw3\u0085w4\fw1\u2028w4\u2028w0\rw1\u0085w1\r\nw2\rw1\nw3\r\nw1\nw0\nw2\fw2\r\nw0\u2028w1\r\nw4\r\nw1\fw4\rw3\r\nw1\nw1\fw3\u0085w0\r\nw0\nw2\nw2\r\nw0\nw4\nw2\nw0\r\nw4\u0085w4\u2028w4\fw4\nw2\rw0\r\nw0\fw3\u2028w1\nw2\u0085w2\u0085w2\r\nw2\r\nw2\nw3\nw3\u2028w0\nw4\nw3\r\nw0\nw3\fw0\nw1\u0085w4\nw2\r\nw1\u2028w0\r\nw2\nw2\nw0\nw0\fw3\u0085w3\nw0\rw1\rw4\r\nw3\fw3\u2028w2\rw3\nw0\u2028w1\u2028w0\r\nw4\nw4\nw0\fw1\nw1\u0085w4\r\nw0\u0085w4\u0085w2\nw1\u0085w4\r\nw1\rw3\nw3\u2028w3\r\nw4\nw4\fw4\nw2\u2028w1\r\nw2\r\nw3\nw2\rw4\rw0\u0085w3\rw2\nw1\u2028w3\u0085w4\rw0\r\nw1\u0085w0\nw3\nw3\rw1\r\nw0\u0085w4\r\nw3\u2028w0\fw4\nw0\fw2\u0085w1\nw2\rw1\fw1\nw0\u0085w0\nw2\rw2\nw3\u0085w4\rw2\fw2\u0085w4\nw2\u0085w4\u0085w3\u0085w0\r\nw0\u2028w2\nw3\r\nw1\r\nw0\u0085w4\nw2\fw0\u0085w2\nw2\r\nw2\fw1\fw2\r\nw2\u0085w0\rw0\r\nw2\nw1\r\nw0\nw3\fw3\n",
+"b": "w4\nw3\nw3\r\nw0\u0085w0\nw2\nw1\rw2\u2028w4\nw1\nw4\nw1\u2028w0\nw4\nw0\u2028w3\nw3\nw2\fw3\u2028w2\rw0\u2028w4\fw0\nw2\rw4\u0085w3\u2028w0\nw0\r\nw0\nw1\fw1\nw0\u2028w1\r\nw3\u0085w3\r\nw3\nw3\rw4\r\nw2\rw3\u2028w0\nw1\nw2\r\nw3\r\nw3\u2028w2\u0085w4\u2028w0\u2028w4\rw1\u0085w0\fw1\nw2\u2028w3\nw1\u0085w0\fw3\u0085w4\fw1\u2028w4\u2028w0\rw1\u0085w1\r\nw2\rw1\nw3\r\nw1\nw0\nw2\fw2\r\nw0\u2028w1\r\nw4\r\nw1\fw4\rw3\r\nw1\nw1\fw3\u0085w0\r\nw0\nw2\nw2\r\nw0\nw4\nw2\nw0\r\nw4\u0085w4\u2028w4\fw4\nw2\rw0\r\nw3\u2028w1\nw2\u0085w2\u0085w2\r\nw2\r\nw2\nw3\nw3\u2028w0\nw4\nw3\r\nw0\nw3\fw0\nw1\u0085w4\nw3\nw2\r\nw1\u2028w0\r\nw2\nw2\nw0\nw0\fw3\u0085w3\nw0\rw1\rw4\r\nw3\fw3\u2028w2\rw3\nw0\u2028w1\u2028w0\r\nw4\nw4\nw0\fw1\nw1\u0085w4\r\nw0\u0085w4\u0085w2\nw1\u0085w4\r\nw1\rw3\nw3\u2028w3\r\nw4\nw4\fw4\nw2\u2028w1\r\nw2\r\nw3\nw2\rw4\rw0\u0085w3\rw2\nw1\u2028w3\u0085w4\rw0\r\nw1\u0085w0\nw3\nw3\rw1\r\nw0\u0085w4\r\nw3\u2028w0\fw4\nw0\fw2\u0085w1\nw2\rw1\fw1\nw0\u0085w0\nw2\rw2\nw3\u0085w4\rw2\fw2\u0085w4\nw2\u0085w4\u0085w3\u0085w0\r\nw0\u2028w2\nw3\r\nw1\r\nw0\u0085w4\nw2\fw0\u0085w2\nw2\r\nw2\fw1\fw2\r\nw2\u0085w0\rw0\r\nw2\nw1\r\nw0\nw3\fw3\n",
+"from": "skills:s107/SKILL.md",
+"to": "skills:s107/SKILL.md",
+"diff": "--- skills:s107/SKILL.md\n+++ skills:s107/SKILL.md\n@@ -1,6 +1,5 @@\n w4\n w3\n-w3\r\n w3\r\n w0\u0085 w0\n@@ -92,7 +91,6 @@\n w4\n w2\r w0\r\n-w0\f w3\u2028 w1\n w2\u0085@@ -110,6 +108,7 @@\n w0\n w1\u0085 w4\n+w3\n w2\r\n w1\u2028 w0\r\n"
+},
+{
+"a": "w13\u0085w2\fw18\nw8\u2028",
+"b": "w9\nw2\fw18\nw9\n",
+"from": "skills:s108/SKILL.md",
+"to": "skills:s108/SKILL.md",
+"diff": "--- skills:s108/SKILL.md\n+++ skills:s108/SKILL.md\n@@ -1,4 +1,4 @@\n-w13\u0085+w9\n w2\f w18\n-w8\u2028+w9\n"
+},
+{
+"a": "w3\nw0\u0085w3\u0085w2\rw2\fw4\nw4\u2028w1\u2028w4\u2028w3\u2028w0\u2028w2\nw4\nw1\fw0\nw1\u0085w2\u0085w4\nw4\u2028w3\nw3\fw0\nw1\u0085w3\u2028w3\u0085w2\rw0\nw4\rw3\nw2\rw1\nw4\nw1\fw3\nw3\nw2\rw3\nw4\nw0\nw1\rw1\u0085w0\nw4\u2028w4\nw2\fw0\nw0\r\n",
+"b": "w3\nw0\u0085w3\u0085w2\rw2\fw4\nw4\u2028w1\u2028w4\u2028w3\u2028w0\u2028w2\nw4\nw1\fw0\nw1\u0085w2\u0085w4\nw4\u2028w4\nw3\fw0\nw1\u0085w3\u2028w3\u0085w2\rw0\nw4\rw3\nw2\rw1\nw4\nw1\fw3\nw2\rw3\nw4\nw0\nw1\rw1\u0085w0\nw4\u2028w4\nw2\fw0\nw0\r\n",
+"from": "skills:s109/SKILL.md",
+"to": "skills:s109/SKILL.md",
+"diff": "--- skills:s109/SKILL.md\n+++ skills:s109/SKILL.md\n@@ -17,7 +17,7 @@\n w2\u0085 w4\n w4\u2028-w3\n+w4\n w3\f w0\n w1\u0085@@ -32,7 +32,6 @@\n w4\n w1\f w3\n-w3\n w2\r w3\n w4\n"
+},
+{
+"a": "w18\u0085w16\nw11\nw0\r\nw19\u2028w16\u2028w1\nw12\u0085w6\nw7\rw12\u2028w17\nw8\r\nw1\nw10\rw12\r\nw8\r\nw5\rw8\rw1\rw13\fw2\r\nw10\u2028w6\u2028w6\fw0\fw6\r\nw14\nw0\r\nw12\fw17\u0085w0\u0085w3\rw19\nw14\nw4\rw14\nw5\r\nw14\r\nw4\rw3\r\nw14\nw19\nw12\fw7\nw13\nw11\rw12\nw13\u2028w17\u2028w5\nw18\u2028w3\r\nw5\nw13\rw0\u2028w1\nw18\nw15\nw0\nw3\nw7\u2028w2\fw9\u2028w10\nw19\u0085w7\r\nw12\u0085w0\fw18\r\nw10\fw11\nw8\rw18\nw4\nw7\fw2\nw19\r\nw10\fw4\nw2\u0085w7\r\nw6\nw5\nw17\nw4\fw18\nw18\rw5\r\nw5\fw7\rw9\r\nw11\u0085w18\fw8\fw0\fw16\r\nw10\u2028w19\nw16\fw9\u2028w1\nw2\nw15\u2028w19\u2028w2\nw3\nw13\nw4\u0085w9\nw17\u2028w2\fw7\nw9\nw18\rw11\r\nw5\u0085w8\fw6\rw2\r\nw14\nw0\r\nw12\rw4\fw18\nw17\nw4\r\nw16\u2028w9\rw6\r\nw6\u0085w0\rw0\u0085w1\nw14\nw7\u0085w7\r\nw4\u0085w18\fw0\rw11\rw19\nw8\u2028w11\r\nw2\r\nw6\nw1\u0085w10\rw5\fw13\r\nw5\u2028w15\rw3\u2028w7\fw8\nw18\u2028w10\r\nw10\fw3\nw18\nw15\r\nw11\r\nw6\u2028w11\fw6\fw14\nw11\u0085w14\nw3\nw3\u0085w1\rw19\r\nw4\nw3\nw2\rw14\r\nw10\fw17\u0085w17\fw6\nw7\nw11\nw7\nw14\nw4\nw8\u2028w10\u2028w18\u0085w15\u0085w5\nw6\u2028w17\fw8\rw5\r\nw0\nw13\u2028w5\rw5\u2028w9\fw16\rw15\u2028w5\fw5\u0085w2\nw9",
+"b": "w18\u0085w16\nw11\nw0\r\nw19\u2028w16\u2028w1\nw12\u0085w7\rw12\u2028w17\nw8\r\nw1\nw10\rw12\r\nw8\r\nw5\rw8\rw1\rw13\fw2\r\nw10\u2028w6\u2028w6\fw0\fw6\r\nw14\nw0\r\nw12\fw17\u0085w0\u0085w3\rw19\nw14\nw4\rw14\nw5\r\nw14\r\nw4\rw3\r\nw14\nw19\nw12\fw7\nw13\nw11\rw12\nw13\u2028w17\u2028w5\nw18\u2028w3\r\nw5\nw13\rw0\u2028w1\nw18\nw15\nw0\nw3\nw7\u2028w2\fw9\u2028w10\nw19\u0085w7\r\nw12\u0085w0\fw18\r\nw10\fw11\nw8\rw18\nw4\nw7\fw2\nw19\r\nw10\fw4\nw2\u0085w7\r\nw6\nw5\nw17\nw4\fw18\nw18\rw5\r\nw5\fw7\rw9\r\nw11\u0085w18\fw2\nw8\fw0\fw16\r\nw10\u2028w19\nw16\fw9\u2028w1\nw2\nw15\u2028w19\u2028w2\nw3\nw13\nw4\u0085w9\nw0\nw17\u2028w2\fw7\nw9\nw18\rw11\r\nw5\u0085w8\fw6\rw2\r\nw14\nw0\r\nw12\rw4\fw18\nw17\nw4\r\nw16\u2028w9\rw6\r\nw6\u0085w0\rw0\u0085w1\nw14\nw7\u0085w7\r\nw4\u0085w18\fw0\rw11\rw19\nw8\u2028w11\r\nw2\r\nw6\nw1\u0085w10\rw5\fw13\r\nw5\u2028w15\rw3\u2028w7\fw8\nw18\u2028w10\r\nw10\fw3\nw18\nw15\r\nw11\r\nw6\u2028w11\fw6\fw14\nw11\u0085w14\nw3\nw3\u0085w1\rw19\r\nw4\nw3\nw2\rw14\r\nw10\fw17\u0085w17\fw6\nw7\nw11\nw7\nw14\nw4\nw8\u2028w10\u2028w18\u0085w15\u0085w5\nw6\u2028w17\fw8\rw5\r\nw0\nw0\nw13\u2028w5\rw5\u2028w9\fw16\rw15\u2028w5\fw5\u0085w2\nw9",
+"from": "skills:s110/SKILL.md",
+"to": "skills:s110/SKILL.md",
+"diff": "--- skills:s110/SKILL.md\n+++ skills:s110/SKILL.md\n@@ -6,7 +6,6 @@\n w16\u2028 w1\n w12\u0085-w6\n w7\r w12\u2028 w17\n@@ -92,6 +91,7 @@\n w9\r\n w11\u0085 w18\f+w2\n w8\f w0\f w16\r\n@@ -108,6 +108,7 @@\n w13\n w4\u0085 w9\n+w0\n w17\u2028 w2\f w7\n@@ -193,6 +194,7 @@\n w8\r w5\r\n w0\n+w0\n w13\u2028 w5\r w5\u2028"
+},
+{
+"a": "w0\nw0\nw1\nw1\r\nw0\nw0\u2028w0\nw0\nw0\r\nw0\fw1\u0085w0\u2028w1\u0085w1",
+"b": "w0\nw0\nw1\nw1\r\nw0\nw0\u2028w1\nw0\nw0\nw0\r\nw1\nw0\nw1\nw0\u2028w1\u0085w1",
+"from": "skills:s111/SKILL.md",
+"to": "skills:s111/SKILL.md",
+"diff": "--- skills:s111/SKILL.md\n+++ skills:s111/SKILL.md\n@@ -4,11 +4,13 @@\n w1\r\n w0\n w0\u2028+w1\n w0\n w0\n w0\r\n-w0\f-w1\u0085+w1\n+w0\n+w1\n w0\u2028 w1\u0085 w1"
+},
+{
+"a": "w1",
+"b": "w0\nw1\nw0\nw1w1\n",
+"from": "skills:s112/SKILL.md",
+"to": "skills:s112/SKILL.md",
+"diff": "--- skills:s112/SKILL.md\n+++ skills:s112/SKILL.md\n@@ -1 +1,4 @@\n-w1+w0\n+w1\n+w0\n+w1w1\n"
+},
+{
+"a": "w0\nw0\nw3\u0085w3\rw1\nw1\nw0\u2028w1\nw1\nw1\fw4\nw2\u2028w0\nw1\u0085w3\fw3\nw2\u2028w4\nw4\rw4\rw2\rw4\nw1\rw4\u2028w3\r\nw2\nw1\u2028w3\u2028w2\u0085w1\nw0\nw3\nw0\r\nw3\nw4\r\nw3\fw2\rw4\rw4\rw0\fw3\r",
+"b": "w0\nw4\u2028w0\u0085w0\u2028w4\r\nw4\nw0\u0085w3\u0085w1\nw0\nw4\u2028w3\fw4\nw3\nw1\nw0\u0085w2\rw4\rw3\nw1\rw1\nw0\u2028w1\u0085w3\u2028w1\rw0\r\nw0\rw2\nw1\u2028w3\u0085w0\fw1\r\nw3\nw2\nw4\nw2\nw4\u0085w1\fw1\fw1\u2028w3\nw2\fw2\rw4\r\nw4\nw2\fw4\rw2\nw1\nw4\u0085w2\nw1\u0085w3\rw0\r\nw2\rw2\r\nw3\u0085w3\u0085w2\nw1\nw2\nw3\u2028w2\rw0\u2028w3\fw2\nw1\u0085w4\u2028w4\u0085w1\fw1\fw4\r\nw1\nw3\u0085w4\fw2\fw4\u0085w4\fw4\nw3\u0085w1\nw3\u0085w2\u2028w2\nw4\fw3\u2028w2\rw0\nw0\nw4\rw1\nw2\nw1\rw2\fw2\u0085w0\rw0\fw1\nw4\u2028w2\r\nw3\nw2\nw4\fw2\fw2\rw2\u0085w4\fw2\r\nw3\rw0\nw1\r\nw2\nw1\nw1\fw4\rw3\nw3\u0085w2\u2028w4\u2028w4",
+"from": "skills:s113/SKILL.md",
+"to": "skills:s113/SKILL.md",
+"diff": "--- skills:s113/SKILL.md\n+++ skills:s113/SKILL.md\n@@ -1,41 +1,120 @@\n+w0\n+w4\u2028+w0\u0085+w0\u2028+w4\r\n+w4\n+w0\u0085+w3\u0085+w1\n+w0\n+w4\u2028+w3\f+w4\n+w3\n+w1\n+w0\u0085+w2\r+w4\r+w3\n+w1\r+w1\n+w0\u2028+w1\u0085+w3\u2028+w1\r+w0\r\n+w0\r+w2\n+w1\u2028+w3\u0085+w0\f+w1\r\n+w3\n+w2\n+w4\n+w2\n+w4\u0085+w1\f+w1\f+w1\u2028+w3\n+w2\f+w2\r+w4\r\n+w4\n+w2\f+w4\r+w2\n+w1\n+w4\u0085+w2\n+w1\u0085+w3\r+w0\r\n+w2\r+w2\r\n+w3\u0085+w3\u0085+w2\n+w1\n+w2\n+w3\u2028+w2\r+w0\u2028+w3\f+w2\n+w1\u0085+w4\u2028+w4\u0085+w1\f+w1\f+w4\r\n+w1\n+w3\u0085+w4\f+w2\f+w4\u0085+w4\f+w4\n+w3\u0085+w1\n+w3\u0085+w2\u2028+w2\n+w4\f+w3\u2028+w2\r w0\n w0\n-w3\u0085+w4\r+w1\n+w2\n+w1\r+w2\f+w2\u0085+w0\r+w0\f+w1\n+w4\u2028+w2\r\n+w3\n+w2\n+w4\f+w2\f+w2\r+w2\u0085+w4\f+w2\r\n w3\r-w1\n-w1\n-w0\u2028-w1\n+w0\n+w1\r\n+w2\n w1\n w1\f-w4\n+w4\r+w3\n+w3\u0085 w2\u2028-w0\n-w1\u0085-w3\f-w3\n-w2\u2028-w4\n-w4\r-w4\r-w2\r-w4\n-w1\r w4\u2028-w3\r\n-w2\n-w1\u2028-w3\u2028-w2\u0085-w1\n-w0\n-w3\n-w0\r\n-w3\n-w4\r\n-w3\f-w2\r-w4\r-w4\r-w0\f-w3\r+w4"
+},
+{
+"a": "w14\u0085",
+"b": "",
+"from": "skills:s114/SKILL.md",
+"to": "skills:s114/SKILL.md",
+"diff": "--- skills:s114/SKILL.md\n+++ skills:s114/SKILL.md\n@@ -1 +0,0 @@\n-w14\u0085"
+},
+{
+"a": "",
+"b": "w3\nw0\n",
+"from": "/dev/null",
+"to": "skills:s115/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s115/SKILL.md\n@@ -0,0 +1,2 @@\n+w3\n+w0\n"
+},
+{
+"a": "w37\r\nw268\fw385\nw45\nw28\nw113\nw127\u2028w212\r\nw119\rw191\u0085w108\u2028w17",
+"b": "w37\r\nw103\nw268\fw385\nw45\nw28\nw228\nw127\u2028w212\r\nw119\rw265\nw108\u2028w17",
+"from": "skills:s116/SKILL.md",
+"to": "skills:s116/SKILL.md",
+"diff": "--- skills:s116/SKILL.md\n+++ skills:s116/SKILL.md\n@@ -1,12 +1,13 @@\n w37\r\n+w103\n w268\f w385\n w45\n w28\n-w113\n+w228\n w127\u2028 w212\r\n w119\r-w191\u0085+w265\n w108\u2028 w17"
+},
+{
+"a": "",
+"b": "w0\nw1\nw0\u0085w1\nw1\nw1\r\nw0\nw0\nw1\nw1\nw1\fw0\nw1\r\nw1\rw1\nw1\r\nw0\u0085w1\nw0\u2028w0\rw0\r\nw1\u2028w0\r\nw0\nw0\nw1\nw0\nw1\nw1\nw1\nw1\fw1\fw0\rw1\rw0\fw1\nw1\u2028w0\rw1\r\nw0\u2028w0\fw0\fw1\nw0\u2028w0\nw0\nw0\nw0\u2028w1\u2028w0\nw1\fw1\nw0\u0085w0\fw0\nw0\u0085w1\fw1\nw1\nw1\nw0\r\nw0\fw1\rw0\r\nw0\nw1\nw0\u0085w1\fw1\rw1\r\nw1\nw1\u0085w1\u2028w0\rw1\u2028w0\nw0\u2028w0\nw0\fw0\fw1\r\nw1\r\nw1\u0085w1\u2028w1\u0085w0\fw0\nw1\r\nw1\rw0\f",
+"from": "/dev/null",
+"to": "skills:s117/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s117/SKILL.md\n@@ -0,0 +1,90 @@\n+w0\n+w1\n+w0\u0085+w1\n+w1\n+w1\r\n+w0\n+w0\n+w1\n+w1\n+w1\f+w0\n+w1\r\n+w1\r+w1\n+w1\r\n+w0\u0085+w1\n+w0\u2028+w0\r+w0\r\n+w1\u2028+w0\r\n+w0\n+w0\n+w1\n+w0\n+w1\n+w1\n+w1\n+w1\f+w1\f+w0\r+w1\r+w0\f+w1\n+w1\u2028+w0\r+w1\r\n+w0\u2028+w0\f+w0\f+w1\n+w0\u2028+w0\n+w0\n+w0\n+w0\u2028+w1\u2028+w0\n+w1\f+w1\n+w0\u0085+w0\f+w0\n+w0\u0085+w1\f+w1\n+w1\n+w1\n+w0\r\n+w0\f+w1\r+w0\r\n+w0\n+w1\n+w0\u0085+w1\f+w1\r+w1\r\n+w1\n+w1\u0085+w1\u2028+w0\r+w1\u2028+w0\n+w0\u2028+w0\n+w0\f+w0\f+w1\r\n+w1\r\n+w1\u0085+w1\u2028+w1\u0085+w0\f+w0\n+w1\r\n+w1\r+w0\f"
+},
+{
+"a": "w1\nw0\u0085w1\r\nw1\nw1\nw1\nw1\nw1\r\nw1\r\nw1\fw1\fw1\nw0\u0085w1\nw0\nw0\r\nw0\rw0\nw0\u2028w0\u0085w0\u0085w1\nw1\u2028w0\nw1\u0085w1\nw1\nw1\nw0\rw1\u0085w1\u0085w1\rw1\u0085w0\nw0\nw1\u2028w1\fw1\nw0\u2028w0\nw1\r\nw1\u2028w1\r\nw1\rw0\u2028w0\u0085w0\nw0\nw0\u2028w0\r\nw1\u0085w1\nw0\nw0\nw1\nw1\rw0\u2028w1\nw1\r\nw1\u0085w1\fw0\u2028w0\rw1\u2028w1\u2028w1\u0085w0\u0085w0\u2028w0\rw0\nw1\nw1\r\nw0\nw0\nw0\r\nw0\nw1\u2028w0\nw1\rw0\u0085w0\u2028w0\nw1\rw0\r\nw0\rw1\rw0\fw0\nw0\u2028w1\nw0\nw0\u0085w0\nw0\nw1\nw0\u2028w1\nw1\u2028w0\u0085w0\nw1\u0085w1\u2028w0\nw1\nw1\rw1\rw0\nw0\nw0\rw1\fw0\nw0\nw1\rw1\r\nw1\u0085w0\u0085w0\rw0\nw1\rw0\nw0\nw1\nw0\r\nw1\u2028w0\fw1\fw0\nw1\nw0\nw1\fw0\u2028w1\nw0\u0085w1\u2028w1\nw0\nw1\u0085w1\fw0\nw0\nw1\nw0\r\nw0\fw0\nw1\nw1\u2028w1\nw1\nw1\u2028w0\u2028w1\u2028w1\u2028w1\fw0\u2028w0\r\nw0\rw0\nw1\rw1\fw1\nw1\r\nw0\u2028w0\r\nw1\nw0\nw1\nw1\u0085w1\nw1\fw1\nw1\u0085w0\u2028w1\r\nw1\rw1\fw1\rw0\fw0\rw1\u0085w0\nw0\r\nw1\r\nw0\r\nw0\fw1\r\nw1\nw0\nw0\u0085w0\u0085w0\r\nw0\u0085w1\u0085w0\nw1\r\nw1\nw0\r\nw1\u0085w1\nw0\rw0\nw0\nw0\u0085w0\fw1\u0085w1\r\nw1\u2028w1\rw1\nw1\nw1\nw1\rw0\u0085w0\r\nw1\r\nw0\u2028w1\r\nw1\rw0\nw1\u0085w1\nw0\nw1\rw1\nw1\rw1\r\nw0\r\nw0\u0085w1\r\nw0\nw0\r\nw0\fw0\nw0\rw1\u0085w0\rw0\nw0\nw1\nw1\r\nw0\u0085w0\u2028w0\u0085w1\u2028w0\nw0\nw1\u0085w1\u2028w1\rw1\fw0\nw1\nw1\nw0\u2028w0\fw1\nw0\u2028w1\n",
+"b": "w1\nw0\u0085w1\r\nw1\nw1\nw1\nw1\nw1\r\nw1\r\nw1\fw1\fw1\nw0\u0085w1\nw0\nw0\r\nw0\rw0\nw0\u2028w0\u0085w0\u0085w1\nw1\u2028w0\nw1\u0085w1\nw1\nw1\nw0\rw1\u0085w1\u0085w1\rw1\u0085w0\nw0\nw1\u2028w1\fw1\nw0\u2028w0\nw1\r\nw1\u2028w1\r\nw1\rw0\u2028w0\u0085w0\nw0\nw0\u2028w0\r\nw1\u0085w1\nw0\nw0\nw1\nw1\rw0\u2028w1\nw1\r\nw1\u0085w1\fw0\u2028w0\rw1\u2028w1\u2028w1\u0085w0\u0085w0\u2028w0\rw0\nw1\nw1\r\nw0\nw0\nw0\r\nw0\nw1\u2028w0\nw1\rw0\u0085w0\u2028w0\nw1\rw0\r\nw0\rw1\rw0\fw0\nw0\u2028w1\nw0\nw0\u0085w0\nw0\nw1\nw0\u2028w1\nw1\u2028w0\u0085w0\nw1\u0085w1\u2028w0\nw1\nw1\rw1\rw0\nw0\nw0\rw1\fw0\nw0\nw1\rw1\r\nw1\u0085w0\u0085w0\rw0\nw1\rw0\nw0\nw1\nw1\nw0\r\nw1\u2028w0\fw1\fw0\nw1\nw0\nw1\fw0\u2028w1\nw0\u0085w1\u2028w1\nw0\nw1\u0085w1\fw0\nw0\nw1\nw0\r\nw0\fw0\nw1\nw1\u2028w1\nw1\nw0\u2028w1\u2028w1\u2028w1\fw0\u2028w0\r\nw0\rw0\nw1\rw1\fw1\nw1\r\nw0\u2028w0\r\nw1\nw0\nw1\nw1\u0085w1\nw1\fw1\nw1\u0085w0\u2028w1\r\nw1\rw1\fw1\rw0\fw0\rw1\u0085w0\nw0\r\nw1\r\nw0\r\nw0\fw1\r\nw1\nw0\nw0\u0085w0\u0085w0\r\nw0\u0085w1\u0085w0\nw1\r\nw1\nw0\r\nw1\u0085w1\nw0\rw0\nw0\nw0\u0085w0\fw1\u0085w1\r\nw1\u2028w1\rw1\nw1\nw1\nw1\rw0\u0085w0\r\nw1\r\nw0\u2028w1\r\nw1\rw0\nw1\u0085w1\nw0\nw1\rw1\nw1\rw1\r\nw0\r\nw0\u0085w1\r\nw0\nw0\r\nw0\fw0\nw0\rw1\u0085w0\nw0\nw1\nw1\r\nw0\u0085w0\u2028w0\u0085w1\u2028w0\nw0\nw1\u0085w1\u2028w1\rw1\fw0\nw1\nw1\nw0\u2028w0\fw1\nw0\u2028w1\n",
+"from": "skills:s118/SKILL.md",
+"to": "skills:s118/SKILL.md",
+"diff": "--- skills:s118/SKILL.md\n+++ skills:s118/SKILL.md\n@@ -120,138 +120,137 @@\n w0\n w0\n w1\n-w0\r\n-w1\u2028-w0\f-w1\f-w0\n-w1\n-w0\n-w1\f-w0\u2028-w1\n-w0\u0085-w1\u2028-w1\n-w0\n-w1\u0085-w1\f-w0\n-w0\n-w1\n-w0\r\n-w0\f-w0\n-w1\n-w1\u2028-w1\n-w1\n-w1\u2028-w0\u2028-w1\u2028-w1\u2028-w1\f-w0\u2028-w0\r\n-w0\r-w0\n-w1\r-w1\f-w1\n-w1\r\n-w0\u2028-w0\r\n-w1\n-w0\n-w1\n-w1\u0085-w1\n-w1\f-w1\n-w1\u0085-w0\u2028-w1\r\n-w1\r-w1\f-w1\r-w0\f-w0\r-w1\u0085-w0\n-w0\r\n-w1\r\n-w0\r\n-w0\f-w1\r\n-w1\n-w0\n-w0\u0085-w0\u0085-w0\r\n-w0\u0085-w1\u0085-w0\n-w1\r\n-w1\n-w0\r\n-w1\u0085-w1\n-w0\r-w0\n-w0\n-w0\u0085-w0\f-w1\u0085-w1\r\n-w1\u2028-w1\r-w1\n-w1\n-w1\n-w1\r-w0\u0085-w0\r\n-w1\r\n-w0\u2028-w1\r\n-w1\r-w0\n-w1\u0085-w1\n-w0\n-w1\r-w1\n-w1\r-w1\r\n-w0\r\n-w0\u0085-w1\r\n-w0\n-w0\r\n-w0\f-w0\n-w0\r-w1\u0085-w0\r-w0\n-w0\n-w1\n-w1\r\n-w0\u0085-w0\u2028-w0\u0085-w1\u2028-w0\n-w0\n-w1\u0085-w1\u2028-w1\r-w1\f-w0\n-w1\n-w1\n-w0\u2028-w0\f-w1\n-w0\u2028-w1\n+w1\n+w0\r\n+w1\u2028+w0\f+w1\f+w0\n+w1\n+w0\n+w1\f+w0\u2028+w1\n+w0\u0085+w1\u2028+w1\n+w0\n+w1\u0085+w1\f+w0\n+w0\n+w1\n+w0\r\n+w0\f+w0\n+w1\n+w1\u2028+w1\n+w1\n+w0\u2028+w1\u2028+w1\u2028+w1\f+w0\u2028+w0\r\n+w0\r+w0\n+w1\r+w1\f+w1\n+w1\r\n+w0\u2028+w0\r\n+w1\n+w0\n+w1\n+w1\u0085+w1\n+w1\f+w1\n+w1\u0085+w0\u2028+w1\r\n+w1\r+w1\f+w1\r+w0\f+w0\r+w1\u0085+w0\n+w0\r\n+w1\r\n+w0\r\n+w0\f+w1\r\n+w1\n+w0\n+w0\u0085+w0\u0085+w0\r\n+w0\u0085+w1\u0085+w0\n+w1\r\n+w1\n+w0\r\n+w1\u0085+w1\n+w0\r+w0\n+w0\n+w0\u0085+w0\f+w1\u0085+w1\r\n+w1\u2028+w1\r+w1\n+w1\n+w1\n+w1\r+w0\u0085+w0\r\n+w1\r\n+w0\u2028+w1\r\n+w1\r+w0\n+w1\u0085+w1\n+w0\n+w1\r+w1\n+w1\r+w1\r\n+w0\r\n+w0\u0085+w1\r\n+w0\n+w0\r\n+w0\f+w0\n+w0\r+w1\u0085+w0\n+w0\n+w1\n+w1\r\n+w0\u0085+w0\u2028+w0\u0085+w1\u2028+w0\n+w0\n+w1\u0085+w1\u2028+w1\r+w1\f+w0\n+w1\n+w1\n+w0\u2028+w0\f+w1\n+w0\u2028+w1\n"
+},
+{
+"a": "w399\nw242\u2028w118\fw4\fw142\u0085w364\u2028w120\u0085w256\nw392\nw264\nw128\rw120\u2028w335\nw281\u2028w317\fw332",
+"b": "w399\nw375\nw4\fw142\u0085w364\u2028w120\u0085w256\nw392\nw264\nw128\rw120\u2028w335\nw319\nw281\u2028w317\fw332",
+"from": "skills:s119/SKILL.md",
+"to": "skills:s119/SKILL.md",
+"diff": "--- skills:s119/SKILL.md\n+++ skills:s119/SKILL.md\n@@ -1,6 +1,5 @@\n w399\n-w242\u2028-w118\f+w375\n w4\f w142\u0085 w364\u2028@@ -11,6 +10,7 @@\n w128\r w120\u2028 w335\n+w319\n w281\u2028 w317\f w332"
+},
+{
+"a": "w1\r\nw1\r\nw1\nw0\nw0\nw1\f",
+"b": "w1\r\nw0\nw1\nw0\nw1\fw0\n",
+"from": "skills:s120/SKILL.md",
+"to": "skills:s120/SKILL.md",
+"diff": "--- skills:s120/SKILL.md\n+++ skills:s120/SKILL.md\n@@ -1,6 +1,6 @@\n w1\r\n-w1\r\n+w0\n w1\n w0\n+w1\f w0\n-w1\f"
+},
+{
+"a": "w3\nw2\rw16\nw1\u0085",
+"b": "w18\nw11\nw11\nw10\u0085w10\nw2\nw5\u0085w3\n",
+"from": "skills:s121/SKILL.md",
+"to": "skills:s121/SKILL.md",
+"diff": "--- skills:s121/SKILL.md\n+++ skills:s121/SKILL.md\n@@ -1,4 +1,8 @@\n+w18\n+w11\n+w11\n+w10\u0085+w10\n+w2\n+w5\u0085 w3\n-w2\r-w16\n-w1\u0085"
+},
+{
+"a": "w127\u2028w213\rw290\nw344\u0085w354\nw324\nw6\r\nw389\nw278\nw207\nw208\r\nw209\u0085w26\nw120\nw366\r\nw383\r\nw236\fw303\r\nw199\u2028w286\nw389\nw300\fw86\nw79\r\nw186\fw222\nw119\rw163\nw111\fw162\nw96\u2028",
+"b": "w311\nw184\fw279\rw392\nw2\r\nw102\u0085w123\fw61\nw136\r\nw38\fw289\u0085w256\rw274\nw3\nw71\u2028w340\rw395\fw385\fw398\nw259\nw242\nw19\u0085w277\fw31\u0085w398\r\nw84\nw88\nw398\u2028w360\fw168\u0085w61\fw252\nw19\rw303\fw312\u0085w17\nw356\fw294\rw91\rw117\u0085w235\u2028w254\nw233\u0085w238\nw145\rw145\fw218\nw103\u0085w382\nw13\rw155\u0085w111\rw242\nw300\r\nw40\nw383\rw170\nw316\rw258\u2028w312\fw91\nw305\rw110\u2028w47\u0085w4\u0085w220\r\nw52\u2028w242\u2028w155\r\nw224\u0085w349\r\nw22\nw318\nw5\nw261\rw226\nw268\rw249\nw347\nw340\u0085w246\nw359\nw159\fw204\r\nw75\fw176\nw16\u0085w242\nw13\nw148\rw310\u2028w147\u0085w353\nw357\nw336\r\nw64\u0085w264\r\nw52\nw88\nw354\u0085w266\nw190\u0085w80\nw252\rw156\u0085w392\r\nw353\rw118\u2028w359\rw38\u2028w379\nw153\nw383\rw274\rw273\u0085w338\fw215\u2028w22\u2028w210\rw53\rw171\u2028w370\nw70\nw214\nw389\fw183\fw162\nw257\nw272\rw272\r\nw270\fw90\nw141\fw202\u2028w69\nw158\fw11\u2028w285\nw164\u2028w203\u0085w187\nw391\u0085w176\rw284\nw122\fw132\u2028w293\r\nw326\fw311\u0085w352\rw48\r\nw340\nw153\nw71\nw140\u0085w133\nw273\fw98\u2028w253\r\nw30\nw377\u2028w188\nw306\nw17\r\nw152\fw339\u2028w72\u0085w325\u0085w135\nw145\r\nw118\nw164\rw172\nw126\u0085w326\fw269\u2028w119\fw49\nw395\u2028w155\rw382\r\nw192\u2028w47\fw346\rw55\rw108\u0085w146\rw195\r\nw269\fw51\fw185\nw98\nw264\u0085w74\rw347\r\nw149\r\nw17\u2028w385\r\nw157\fw75\rw180\rw301\fw161\nw30\fw367\fw204\u2028w379\u0085w358\r\nw79\u0085w375\u2028w93\r\nw41\fw332\fw332\u0085w235\u0085w280\nw204\r\nw393\nw305\nw17\fw259\fw297\fw28\nw103\u0085w308\r\nw59\nw152\u0085w384\nw268\nw330\rw171\u2028w229\fw111\r\nw393\rw303\u2028w363\nw132\nw336\rw32\fw353\u0085w209\rw299\nw212\rw29\u0085w144\nw32\r\nw172\u0085w383\fw362\fw49\nw119\fw264\fw328\rw120\nw19\r\nw380\nw375\rw250\nw360\u2028w301\r\n",
+"from": "skills:s122/SKILL.md",
+"to": "skills:s122/SKILL.md",
+"diff": "--- skills:s122/SKILL.md\n+++ skills:s122/SKILL.md\n@@ -1,31 +1,260 @@\n-w127\u2028-w213\r-w290\n-w344\u0085-w354\n-w324\n-w6\r\n-w389\n-w278\n-w207\n-w208\r\n-w209\u0085-w26\n+w311\n+w184\f+w279\r+w392\n+w2\r\n+w102\u0085+w123\f+w61\n+w136\r\n+w38\f+w289\u0085+w256\r+w274\n+w3\n+w71\u2028+w340\r+w395\f+w385\f+w398\n+w259\n+w242\n+w19\u0085+w277\f+w31\u0085+w398\r\n+w84\n+w88\n+w398\u2028+w360\f+w168\u0085+w61\f+w252\n+w19\r+w303\f+w312\u0085+w17\n+w356\f+w294\r+w91\r+w117\u0085+w235\u2028+w254\n+w233\u0085+w238\n+w145\r+w145\f+w218\n+w103\u0085+w382\n+w13\r+w155\u0085+w111\r+w242\n+w300\r\n+w40\n+w383\r+w170\n+w316\r+w258\u2028+w312\f+w91\n+w305\r+w110\u2028+w47\u0085+w4\u0085+w220\r\n+w52\u2028+w242\u2028+w155\r\n+w224\u0085+w349\r\n+w22\n+w318\n+w5\n+w261\r+w226\n+w268\r+w249\n+w347\n+w340\u0085+w246\n+w359\n+w159\f+w204\r\n+w75\f+w176\n+w16\u0085+w242\n+w13\n+w148\r+w310\u2028+w147\u0085+w353\n+w357\n+w336\r\n+w64\u0085+w264\r\n+w52\n+w88\n+w354\u0085+w266\n+w190\u0085+w80\n+w252\r+w156\u0085+w392\r\n+w353\r+w118\u2028+w359\r+w38\u2028+w379\n+w153\n+w383\r+w274\r+w273\u0085+w338\f+w215\u2028+w22\u2028+w210\r+w53\r+w171\u2028+w370\n+w70\n+w214\n+w389\f+w183\f+w162\n+w257\n+w272\r+w272\r\n+w270\f+w90\n+w141\f+w202\u2028+w69\n+w158\f+w11\u2028+w285\n+w164\u2028+w203\u0085+w187\n+w391\u0085+w176\r+w284\n+w122\f+w132\u2028+w293\r\n+w326\f+w311\u0085+w352\r+w48\r\n+w340\n+w153\n+w71\n+w140\u0085+w133\n+w273\f+w98\u2028+w253\r\n+w30\n+w377\u2028+w188\n+w306\n+w17\r\n+w152\f+w339\u2028+w72\u0085+w325\u0085+w135\n+w145\r\n+w118\n+w164\r+w172\n+w126\u0085+w326\f+w269\u2028+w119\f+w49\n+w395\u2028+w155\r+w382\r\n+w192\u2028+w47\f+w346\r+w55\r+w108\u0085+w146\r+w195\r\n+w269\f+w51\f+w185\n+w98\n+w264\u0085+w74\r+w347\r\n+w149\r\n+w17\u2028+w385\r\n+w157\f+w75\r+w180\r+w301\f+w161\n+w30\f+w367\f+w204\u2028+w379\u0085+w358\r\n+w79\u0085+w375\u2028+w93\r\n+w41\f+w332\f+w332\u0085+w235\u0085+w280\n+w204\r\n+w393\n+w305\n+w17\f+w259\f+w297\f+w28\n+w103\u0085+w308\r\n+w59\n+w152\u0085+w384\n+w268\n+w330\r+w171\u2028+w229\f+w111\r\n+w393\r+w303\u2028+w363\n+w132\n+w336\r+w32\f+w353\u0085+w209\r+w299\n+w212\r+w29\u0085+w144\n+w32\r\n+w172\u0085+w383\f+w362\f+w49\n+w119\f+w264\f+w328\r w120\n-w366\r\n-w383\r\n-w236\f-w303\r\n-w199\u2028-w286\n-w389\n-w300\f-w86\n-w79\r\n-w186\f-w222\n-w119\r-w163\n-w111\f-w162\n-w96\u2028+w19\r\n+w380\n+w375\r+w250\n+w360\u2028+w301\r\n"
+},
+{
+"a": "w1\nw1\u0085w0\n",
+"b": "w1\u0085w0\nw1\nw0\nw1\n",
+"from": "skills:s123/SKILL.md",
+"to": "skills:s123/SKILL.md",
+"diff": "--- skills:s123/SKILL.md\n+++ skills:s123/SKILL.md\n@@ -1,3 +1,5 @@\n-w1\n w1\u0085 w0\n+w1\n+w0\n+w1\n"
+},
+{
+"a": "w15\fw11\nw1\r\nw16\r\nw16\n",
+"b": "w17\nw15\fw11\nw6\nw1\r\nw10\n",
+"from": "skills:s124/SKILL.md",
+"to": "skills:s124/SKILL.md",
+"diff": "--- skills:s124/SKILL.md\n+++ skills:s124/SKILL.md\n@@ -1,5 +1,6 @@\n+w17\n w15\f w11\n+w6\n w1\r\n-w16\r\n-w16\n+w10\n"
+},
+{
+"a": "",
+"b": "w1\nw0\nw0\u0085w0\nw1\nw0\u0085w1\nw0\nw1\u0085w0\fw1\nw0\nw0\rw1\fw0\nw1\rw1\rw0\u2028w1\rw0\nw1\fw1\u2028w1\nw0\u2028w1\nw0\u0085w1\u2028w0\nw1\rw0\u2028w0",
+"from": "/dev/null",
+"to": "skills:s125/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s125/SKILL.md\n@@ -0,0 +1,31 @@\n+w1\n+w0\n+w0\u0085+w0\n+w1\n+w0\u0085+w1\n+w0\n+w1\u0085+w0\f+w1\n+w0\n+w0\r+w1\f+w0\n+w1\r+w1\r+w0\u2028+w1\r+w0\n+w1\f+w1\u2028+w1\n+w0\u2028+w1\n+w0\u0085+w1\u2028+w0\n+w1\r+w0\u2028+w0"
+},
+{
+"a": "w40\nw177\rw45\nw387\rw196\rw316\rw97\u2028w244\nw345\u0085w346\fw12\u0085w123\nw214\nw352\u0085w351\nw264\rw27\rw180\nw385\r\nw285\rw293\nw24\nw65\fw50\r\nw84\fw14\u0085w40\u0085w43\fw15\nw58\nw369\u2028w168\u0085w265\u0085w207\u2028w301\nw391\nw151\u0085w12\nw63\u0085w164\nw48\nw102\nw213\r\nw291\u2028w235\u0085w62\nw151\nw51\nw30\nw114\nw103\r\nw111\u2028w124\fw369\r\nw255\u2028w380\nw98\r\nw382\nw282\u2028w87\nw65\rw113\nw80\nw398\fw316\nw163\u2028w375\r\nw101\r\nw381\rw103\nw181\u0085w258\r\nw393\r\nw122\u0085w215\u2028w264\nw107\nw108\fw207\nw229\rw300\nw340\u0085w131\u2028w181\fw274\fw43\rw31\r\nw44\fw297\r\nw176\r\nw151\r\nw160\r\nw285\nw123\rw122\u2028w285\nw58\u0085w40\nw38\nw214\fw388\u2028w342\nw118\nw279\fw274\rw267\fw92\u2028w235\fw70\rw317\rw143\u0085w344\rw334\rw108\r\nw395\nw111\rw2\u2028w236\nw149\n",
+"b": "w40\nw177\rw45\nw387\rw196\rw316\rw97\u2028w244\nw345\u0085w346\fw12\u0085w123\nw214\nw352\u0085w351\nw264\rw27\rw180\nw385\r\nw285\rw293\nw24\nw65\fw50\r\nw84\fw14\u0085w40\u0085w43\fw15\nw58\nw369\u2028w168\u0085w265\u0085w207\u2028w301\nw391\nw123\nw12\nw63\u0085w164\nw48\nw102\nw213\r\nw291\u2028w235\u0085w151\nw51\nw30\nw114\nw103\r\nw111\u2028w124\fw369\r\nw255\u2028w380\nw98\r\nw382\nw282\u2028w87\nw65\rw113\nw80\nw398\fw316\nw163\u2028w375\r\nw101\r\nw381\rw103\nw181\u0085w258\r\nw393\r\nw122\u0085w215\u2028w264\nw107\nw108\fw207\nw229\rw300\nw340\u0085w131\u2028w181\fw274\fw43\rw31\r\nw44\fw297\r\nw176\r\nw151\r\nw160\r\nw285\nw123\rw122\u2028w285\nw58\u0085w56\nw38\nw214\fw388\u2028w342\nw118\nw279\fw274\rw267\fw92\u2028w235\fw70\rw317\rw143\u0085w344\rw334\rw108\r\nw395\nw111\rw2\u2028w236\nw149\n",
+"from": "skills:s126/SKILL.md",
+"to": "skills:s126/SKILL.md",
+"diff": "--- skills:s126/SKILL.md\n+++ skills:s126/SKILL.md\n@@ -34,7 +34,7 @@\n w207\u2028 w301\n w391\n-w151\u0085+w123\n w12\n w63\u0085 w164\n@@ -43,7 +43,6 @@\n w213\r\n w291\u2028 w235\u0085-w62\n w151\n w51\n w30\n@@ -95,7 +94,7 @@\n w122\u2028 w285\n w58\u0085-w40\n+w56\n w38\n w214\f w388\u2028"
+},
+{
+"a": "w1\r\nw1\fw1\u0085w1\nw4\u2028w0\r\nw0\u2028w4\u2028w3\fw1\fw2\nw4\nw0\u2028w4\r\nw1\u2028w3\u0085w0\r\nw0\u2028w4\u2028w1\fw4\fw1\nw3\fw4\nw0\r\nw3\nw3\nw2\nw1\nw1\r\nw1\u2028w2\u0085w2\u0085w2\r\nw3\nw2\nw1\u2028w2\nw1\rw4\nw1\rw0\r\nw1\u0085w3\rw4\nw4\rw1\u0085w0\rw3\u2028w2\nw3\r\nw4\u0085w3\nw2\nw0\u2028w3\u2028w0\u0085w2\nw1\u2028w1\nw2\nw0\r\nw4\u2028w2\nw3\nw0\u2028w2\u2028w0\u0085w2\r\nw4\nw0\u2028w4\u0085w4\fw2\u2028w0\nw2\u2028w3\nw3\r\nw3\nw2\u2028w4\r\nw1\r\nw3\rw4\u2028w1\nw4\fw0\fw3\u0085w3\u0085w0\nw3\fw2\u0085w3\fw1\u0085w4\nw0\fw2\rw2\fw1\rw1\fw2\nw1\u2028w2\nw4\rw2\u2028w2\rw0\u2028w1\nw1\r\nw4\nw0\fw2\rw0\u0085w2\nw2\u0085w1\nw4\r\nw0\nw4\nw2\rw0\nw4\u0085w1\fw4\fw2\nw1\nw1\u0085w2\r\nw1\u2028w2\rw2\r\nw4\u0085w3\nw4\u2028w3\fw0\nw2\nw1\fw0\u2028w4\nw4\fw2\nw4\nw1\r\nw1\nw0\r\nw0\nw1\u2028w2\rw1\rw3\fw3\rw1\nw3\u2028w3\r\nw3\fw3\u0085w1\rw2\u0085w3\fw0\rw4\nw4\u2028w4\u2028w2\nw1\fw4\u2028w1\nw1\nw4\r\nw0\u0085w1\r\nw3\u2028w1\nw0\r\nw3\r\nw4\r\nw1\rw0\u0085w2\rw2\nw4\nw4\rw4\nw3\nw1\u0085w4\u0085w2\nw4\nw1\rw1\nw0\r\nw2\r\nw0\rw2\rw3\u2028w3\rw2\u0085w0\rw0\u2028w0\rw4\fw3\rw2\nw2\u2028w3\fw2\nw1\r\nw2\r\nw4\u2028w2\u2028w4\r\nw1\nw4\u2028w2\r\n",
+"b": "w1\r\nw1\fw1\u0085w1\nw4\u2028w0\r\nw0\u2028w4\u2028w3\fw4\nw1\fw2\nw4\nw0\u2028w4\r\nw1\u2028w3\u0085w0\r\nw0\u2028w4\u2028w1\fw4\fw1\nw3\fw4\nw0\r\nw3\nw3\nw1\nw1\nw1\r\nw1\u2028w2\u0085w2\u0085w2\r\nw3\nw2\nw1\u2028w2\nw1\rw4\nw1\rw0\r\nw1\u0085w3\rw4\nw4\rw1\u0085w0\rw3\u2028w2\nw3\r\nw4\u0085w3\nw2\nw0\u2028w3\u2028w0\u0085w2\nw1\u2028w1\nw2\nw0\r\nw4\u2028w2\nw3\nw0\u2028w2\u2028w0\u0085w2\r\nw4\nw0\u2028w4\u0085w4\fw2\u2028w0\nw2\u2028w3\nw3\r\nw3\nw2\u2028w4\r\nw1\r\nw3\rw4\u2028w1\nw4\fw0\fw3\u0085w3\u0085w0\nw3\fw3\fw1\u0085w4\nw0\fw2\rw2\fw1\rw1\fw2\nw1\u2028w2\nw4\rw2\u2028w2\rw0\u2028w1\nw1\r\nw4\nw0\fw2\rw0\u0085w2\nw2\u0085w1\nw4\r\nw0\nw4\nw2\rw0\nw4\u0085w1\fw4\fw2\nw1\nw1\u0085w2\r\nw1\u2028w2\rw2\r\nw4\u0085w3\nw4\u2028w3\fw0\nw2\nw1\fw0\u2028w4\nw4\fw2\nw4\nw1\r\nw1\nw0\r\nw0\nw1\u2028w2\rw1\rw3\fw3\rw1\nw3\u2028w3\r\nw3\fw3\u0085w1\rw2\u0085w3\fw0\rw4\nw4\u2028w4\u2028w2\nw1\fw4\u2028w1\nw1\nw4\r\nw0\u0085w1\r\nw3\u2028w1\nw0\r\nw3\r\nw4\r\nw1\rw2\rw2\nw4\nw4\rw4\nw3\nw1\u0085w4\u0085w2\nw4\nw1\rw1\nw0\r\nw2\r\nw0\rw2\rw3\u2028w3\rw2\u0085w0\u2028w0\rw4\fw3\rw2\nw1\nw2\u2028w3\fw2\nw1\r\nw2\r\nw4\u2028w2\u2028w4\r\nw1\nw4\u2028w2\r\n",
+"from": "skills:s127/SKILL.md",
+"to": "skills:s127/SKILL.md",
+"diff": "--- skills:s127/SKILL.md\n+++ skills:s127/SKILL.md\n@@ -7,25 +7,26 @@\n w0\u2028 w4\u2028 w3\f-w1\f-w2\n-w4\n-w0\u2028-w4\r\n-w1\u2028-w3\u0085-w0\r\n-w0\u2028-w4\u2028-w1\f-w4\f-w1\n-w3\f-w4\n-w0\r\n-w3\n-w3\n-w2\n+w4\n+w1\f+w2\n+w4\n+w0\u2028+w4\r\n+w1\u2028+w3\u0085+w0\r\n+w0\u2028+w4\u2028+w1\f+w4\f+w1\n+w3\f+w4\n+w0\r\n+w3\n+w3\n+w1\n w1\n w1\r\n w1\u2028@@ -89,7 +90,6 @@\n w3\u0085 w0\n w3\f-w2\u0085 w3\f w1\u0085 w4\n@@ -176,7 +176,6 @@\n w3\r\n w4\r\n w1\r-w0\u0085 w2\r w2\n w4\n@@ -196,20 +195,20 @@\n w3\u2028 w3\r w2\u0085-w0\r-w0\u2028-w0\r-w4\f-w3\r-w2\n-w2\u2028-w3\f-w2\n-w1\r\n-w2\r\n-w4\u2028-w2\u2028-w4\r\n-w1\n-w4\u2028-w2\r\n+w0\u2028+w0\r+w4\f+w3\r+w2\n+w1\n+w2\u2028+w3\f+w2\n+w1\r\n+w2\r\n+w4\u2028+w2\u2028+w4\r\n+w1\n+w4\u2028+w2\r\n"
+},
+{
+"a": "w57\u2028w351\fw22\r\nw324\u0085w21\fw388\nw306\rw122\n",
+"b": "w323\nw283\nw128\r\nw108\fw145\nw222\r\nw375\fw342\rw32\u0085w325\u2028w143\rw244\nw81\u0085w178\nw91\fw49\r\nw53\rw392\rw251\nw77\nw264\r\nw348\fw222\r\nw19\r\nw317\nw271\r\nw182\rw76\r\nw119\fw140\n",
+"from": "skills:s128/SKILL.md",
+"to": "skills:s128/SKILL.md",
+"diff": "--- skills:s128/SKILL.md\n+++ skills:s128/SKILL.md\n@@ -1,8 +1,30 @@\n-w57\u2028-w351\f-w22\r\n-w324\u0085-w21\f-w388\n-w306\r-w122\n+w323\n+w283\n+w128\r\n+w108\f+w145\n+w222\r\n+w375\f+w342\r+w32\u0085+w325\u2028+w143\r+w244\n+w81\u0085+w178\n+w91\f+w49\r\n+w53\r+w392\r+w251\n+w77\n+w264\r\n+w348\f+w222\r\n+w19\r\n+w317\n+w271\r\n+w182\r+w76\r\n+w119\f+w140\n"
+},
+{
+"a": "w176\u0085w214\r",
+"b": "w176\u0085w214\rw162\n",
+"from": "skills:s129/SKILL.md",
+"to": "skills:s129/SKILL.md",
+"diff": "--- skills:s129/SKILL.md\n+++ skills:s129/SKILL.md\n@@ -1,2 +1,3 @@\n w176\u0085 w214\r+w162\n"
+},
+{
+"a": "w1\nw2\nw3\nw4\r\nw4\u2028w1\u2028w3\nw1\nw3\nw2\rw3\rw2\rw1\u2028w3\fw0\nw1\fw2\r\nw2\nw3\u0085w2\nw0\u2028w3\r\nw3\rw4\nw3\fw4\nw0\nw0",
+"b": "w1\nw2\nw3\nw4\r\nw4\nw2\nw1\u2028w3\nw1\nw3\nw2\rw1\nw3\rw2\rw1\u2028w3\fw0\nw1\nw1\fw2\r\nw2\nw3\u0085w2\nw0\u2028w3\r\nw3\rw4\nw3\fw4\nw0\nw0\n",
+"from": "skills:s130/SKILL.md",
+"to": "skills:s130/SKILL.md",
+"diff": "--- skills:s130/SKILL.md\n+++ skills:s130/SKILL.md\n@@ -2,17 +2,20 @@\n w2\n w3\n w4\r\n-w4\u2028+w4\n+w2\n w1\u2028 w3\n w1\n w3\n w2\r+w1\n w3\r w2\r w1\u2028 w3\f w0\n+w1\n w1\f w2\r\n w2\n@@ -25,4 +28,4 @@\n w3\f w4\n w0\n-w0+w0\n"
+},
+{
+"a": "w3\rw0\r\nw4\fw2\u0085w3\fw4\u0085w2\fw3\u2028w1\u0085w1\u2028w4\nw2\nw4\u0085w2\fw4\nw4\u2028w2\nw1\u2028w2\u0085w0\u0085w0\r\nw2\rw0\u2028w2\nw3",
+"b": "w3\rw0\r\nw4\fw2\u0085w3\fw4\u0085w2\fw3\u2028w1\u0085w1\u2028w4\nw2\nw4\u0085w2\fw4\nw4\u2028w2\nw1\u2028w3\nw0\u0085w0\r\nw2\rw0\u2028w2\nw3",
+"from": "skills:s131/SKILL.md",
+"to": "skills:s131/SKILL.md",
+"diff": "--- skills:s131/SKILL.md\n+++ skills:s131/SKILL.md\n@@ -16,7 +16,7 @@\n w4\u2028 w2\n w1\u2028-w2\u0085+w3\n w0\u0085 w0\r\n w2\r"
+},
+{
+"a": "",
+"b": "w5\nw17\u0085w4\rw7\r\nw14\u2028w5\nw15\u0085w17\nw0\nw16\u2028w5\u2028w7\u0085w5\fw18\nw18\nw14\nw13\nw16\nw8\nw17\fw12\nw8\nw17\u0085w3\u0085w18\nw6\r\nw6\fw19\nw3\rw8\u2028w5\rw5\nw15\u2028w0\nw8\nw17\r\nw17\nw2\u2028w3\nw15\u2028w8\nw15\nw17\rw5\r\nw8\rw7\rw12\nw6\rw1\nw1\u2028",
+"from": "/dev/null",
+"to": "skills:s132/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s132/SKILL.md\n@@ -0,0 +1,50 @@\n+w5\n+w17\u0085+w4\r+w7\r\n+w14\u2028+w5\n+w15\u0085+w17\n+w0\n+w16\u2028+w5\u2028+w7\u0085+w5\f+w18\n+w18\n+w14\n+w13\n+w16\n+w8\n+w17\f+w12\n+w8\n+w17\u0085+w3\u0085+w18\n+w6\r\n+w6\f+w19\n+w3\r+w8\u2028+w5\r+w5\n+w15\u2028+w0\n+w8\n+w17\r\n+w17\n+w2\u2028+w3\n+w15\u2028+w8\n+w15\n+w17\r+w5\r\n+w8\r+w7\r+w12\n+w6\r+w1\n+w1\u2028"
+},
+{
+"a": "",
+"b": "",
+"from": "/dev/null",
+"to": "skills:s133/SKILL.md",
+"diff": ""
+},
+{
+"a": "w1\nw1\rw0\rw0\fw0\u2028w0\nw1\nw0\fw1\u2028w0\r\nw1\u2028w1\u0085w1\nw1\fw0\nw1\fw0\nw1\nw1\nw0\nw1\nw1\u2028w0\nw1\nw0\u0085w0\nw1\nw0\nw0\fw0\u2028w1\nw1\nw1\u2028w0\fw1\nw1\u2028w1\fw1\r\nw0\fw1\r\nw1\u2028w1\nw0\u0085w0\nw1\u2028w0\nw0\u0085w0\u0085w0\nw1\nw1\fw0\u0085w1\u0085w1\u2028w1\u0085w1\nw1\fw0\fw1\nw0\u0085w0\nw0\nw0\rw1\u2028w0\rw1\fw0\fw0\nw1\u0085w0\rw1\nw0\rw1\nw0\r\nw1\u0085w0\rw1\nw0\rw0\u2028w1\u0085w1\u0085",
+"b": "w0\nw1\rw0\rw0\fw0\u2028w0\nw1\nw0\fw1\u2028w0\r\nw1\u2028w1\u0085w1\nw1\fw0\nw1\fw0\nw1\nw1\nw0\nw1\nw1\u2028w0\nw1\nw0\u0085w0\nw1\nw0\nw0\fw0\u2028w1\nw1\nw0\fw1\nw1\u2028w1\fw1\r\nw0\fw1\r\nw1\u2028w1\nw0\u0085w0\nw1\u2028w0\nw0\u0085w0\u0085w0\nw1\nw1\fw0\u0085w1\u0085w1\nw0\nw1\u2028w1\u0085w1\nw1\fw0\fw1\nw0\u0085w0\nw0\nw0\rw1\u2028w0\rw1\fw0\fw0\nw1\u0085w0\rw1\nw0\nw1\nw0\r\nw1\u0085w0\rw1\nw0\rw0\u2028w1\u0085w1\u0085",
+"from": "skills:s134/SKILL.md",
+"to": "skills:s134/SKILL.md",
+"diff": "--- skills:s134/SKILL.md\n+++ skills:s134/SKILL.md\n@@ -1,4 +1,4 @@\n-w1\n+w0\n w1\r w0\r w0\f@@ -30,7 +30,6 @@\n w0\u2028 w1\n w1\n-w1\u2028 w0\f w1\n w1\u2028@@ -51,6 +50,8 @@\n w1\f w0\u0085 w1\u0085+w1\n+w0\n w1\u2028 w1\u0085 w1\n@@ -69,7 +70,7 @@\n w1\u0085 w0\r w1\n-w0\r+w0\n w1\n w0\r\n w1\u0085"
+},
+{
+"a": "w1\n",
+"b": "w1\n",
+"from": "skills:s135/SKILL.md",
+"to": "skills:s135/SKILL.md",
+"diff": ""
+},
+{
+"a": "w260\u0085w314\fw59",
+"b": "w204\n",
+"from": "skills:s136/SKILL.md",
+"to": "skills:s136/SKILL.md",
+"diff": "--- skills:s136/SKILL.md\n+++ skills:s136/SKILL.md\n@@ -1,3 +1 @@\n-w260\u0085-w314\f-w59+w204\n"
+},
+{
+"a": "w1",
+"b": "w1\n",
+"from": "skills:s137/SKILL.md",
+"to": "skills:s137/SKILL.md",
+"diff": "--- skills:s137/SKILL.md\n+++ skills:s137/SKILL.md\n@@ -1 +1 @@\n-w1+w1\n"
+},
+{
+"a": "w0",
+"b": "w0\nw1\fw1",
+"from": "skills:s138/SKILL.md",
+"to": "skills:s138/SKILL.md",
+"diff": "--- skills:s138/SKILL.md\n+++ skills:s138/SKILL.md\n@@ -1 +1,3 @@\n-w0+w0\n+w1\f+w1"
+},
+{
+"a": "w27\r\nw335\rw396\rw192\u0085w288\fw52\fw238\nw378\u2028w322\nw46\fw41\r\nw364\rw176\fw218\fw344\r\nw235\rw263\nw34\rw179\r\nw21\u0085w375\rw245\u2028w359\u2028w232\nw15\rw289\nw57\fw15\r\nw29\u0085w166\u0085w243\r\nw17\u0085w220\r\nw312\r\nw52\nw276\nw92\nw157\nw214\u0085w42\rw262\r\nw84\u0085w251\u0085",
+"b": "w27\r\nw335\rw396\rw192\u0085w288\fw52\fw238\nw378\u2028w322\nw46\fw41\r\nw364\rw176\fw218\fw344\r\nw235\rw263\nw34\rw179\r\nw21\u0085w375\rw245\u2028w359\u2028w232\nw15\rw289\nw57\fw15\r\nw238\nw166\u0085w243\r\nw17\u0085w220\r\nw312\r\nw52\nw238\nw276\nw92\nw157\nw214\u0085w42\rw262\r\nw84\u0085w251\u0085",
+"from": "skills:s139/SKILL.md",
+"to": "skills:s139/SKILL.md",
+"diff": "--- skills:s139/SKILL.md\n+++ skills:s139/SKILL.md\n@@ -26,13 +26,14 @@\n w289\n w57\f w15\r\n-w29\u0085+w238\n w166\u0085 w243\r\n w17\u0085 w220\r\n w312\r\n w52\n+w238\n w276\n w92\n w157\n"
+},
+{
+"a": "w3\rw0\nw1\nw4\nw3\rw2\nw1\nw3\u2028",
+"b": "w1\r\nw3\nw0\nw1\nw3\rw2\r\nw2\nw1\n",
+"from": "skills:s140/SKILL.md",
+"to": "skills:s140/SKILL.md",
+"diff": "--- skills:s140/SKILL.md\n+++ skills:s140/SKILL.md\n@@ -1,8 +1,8 @@\n-w3\r+w1\r\n+w3\n w0\n w1\n-w4\n w3\r+w2\r\n w2\n w1\n-w3\u2028"
+},
+{
+"a": "w0\fw3\u2028w1\u0085w2\u0085w4\nw2\fw3\nw3\u2028w0\u2028w1\u0085w1\u0085w1\nw0\nw4\u2028w1\u2028w2\u2028w1\nw4\rw4\u2028w2\nw1\rw3\u2028w2\nw3\u0085w4\rw1\nw2\r\nw4\nw2\nw1",
+"b": "w0\fw3\u2028w1\u0085w2\u0085w4\nw2\fw3\nw4\nw3\u2028w0\u2028w1\u0085w1\u0085w1\nw0\nw4\u2028w1\u2028w2\u2028w4\nw1\nw4\rw4\u2028w2\nw1\rw3\u2028w0\nw2\nw3\nw3\u0085w4\rw1\nw2\r\nw4\nw4\nw2\nw1",
+"from": "skills:s141/SKILL.md",
+"to": "skills:s141/SKILL.md",
+"diff": "--- skills:s141/SKILL.md\n+++ skills:s141/SKILL.md\n@@ -5,6 +5,7 @@\n w4\n w2\f w3\n+w4\n w3\u2028 w0\u2028 w1\u0085@@ -14,17 +15,21 @@\n w4\u2028 w1\u2028 w2\u2028+w4\n w1\n w4\r w4\u2028 w2\n w1\r w3\u2028+w0\n w2\n+w3\n w3\u0085 w4\r w1\n w2\r\n w4\n+w4\n w2\n w1"
+},
+{
+"a": "w10\u0085w12\nw14\nw8\u2028w13\u2028w9\nw4\rw6\rw0\u0085w14\u2028w5\nw0\nw9",
+"b": "w2\nw3\r\nw3\r\nw6\nw18\fw8\nw19\u2028w9\r\nw4\r\nw12\nw2\fw9\nw18\u2028w15\rw9\nw18\u2028w5\u2028w6\rw15\nw2\nw14\fw13\r\nw1\nw9\fw16\r\nw9\fw8\nw3\rw18\u2028w9\u0085",
+"from": "skills:s142/SKILL.md",
+"to": "skills:s142/SKILL.md",
+"diff": "--- skills:s142/SKILL.md\n+++ skills:s142/SKILL.md\n@@ -1,13 +1,30 @@\n-w10\u0085+w2\n+w3\r\n+w3\r\n+w6\n+w18\f+w8\n+w19\u2028+w9\r\n+w4\r\n w12\n-w14\n-w8\u2028-w13\u2028+w2\f w9\n-w4\r+w18\u2028+w15\r+w9\n+w18\u2028+w5\u2028 w6\r-w0\u0085-w14\u2028-w5\n-w0\n-w9+w15\n+w2\n+w14\f+w13\r\n+w1\n+w9\f+w16\r\n+w9\f+w8\n+w3\r+w18\u2028+w9\u0085"
+},
+{
+"a": "w2\nw2\u0085w1\nw4\u2028w2\nw1\u0085w0\r\nw1\u0085w2\u2028w3\fw4\fw0\nw3\fw0\rw0\r\nw1\nw1\r\nw3\r\nw0\nw0\u2028w4\r\nw4\fw2\nw1\fw2\nw1\u0085w0\nw0\r\nw4\u2028w0\nw3\nw0\u2028w2\nw4\nw1\nw1\u2028w4\r\nw0\u0085w2\nw3\rw0\u2028w1\u0085w4\u0085w3\r\nw3\rw2\nw2\u0085w3\nw3\nw4\nw3\fw4\u0085w2\rw4\u0085w2\nw2\u2028w0\fw2\u0085w4\fw4",
+"b": "w2\nw2\u0085w1\nw4\u2028w2\nw1\u0085w0\r\nw1\u0085w2\u2028w3\fw4\fw0\nw3\fw0\rw0\r\nw1\nw4\nw3\r\nw0\nw0\u2028w4\r\nw2\nw1\fw2\nw1\u0085w0\nw0\r\nw4\u2028w0\nw3\nw0\u2028w4\nw4\nw1\nw1\u2028w4\r\nw0\u0085w2\nw3\rw0\u2028w4\nw1\u0085w4\u0085w3\r\nw3\rw2\nw2\nw3\nw3\nw4\nw3\fw4\u0085w2\rw4\u0085w2\nw2\u2028w0\fw2\u0085w4",
+"from": "skills:s143/SKILL.md",
+"to": "skills:s143/SKILL.md",
+"diff": "--- skills:s143/SKILL.md\n+++ skills:s143/SKILL.md\n@@ -14,12 +14,11 @@\n w0\r w0\r\n w1\n-w1\r\n+w4\n w3\r\n w0\n w0\u2028 w4\r\n-w4\f w2\n w1\f w2\n@@ -30,7 +29,7 @@\n w0\n w3\n w0\u2028-w2\n+w4\n w4\n w1\n w1\u2028@@ -39,12 +38,13 @@\n w2\n w3\r w0\u2028+w4\n w1\u0085 w4\u0085 w3\r\n w3\r w2\n-w2\u0085+w2\n w3\n w3\n w4\n@@ -56,5 +56,4 @@\n w2\u2028 w0\f w2\u0085-w4\f w4"
+},
+{
+"a": "w84\rw339\u2028w270\nw159\u2028w10\nw76\fw147\nw365",
+"b": "w84\rw367\nw215\nw298\nw270\nw227\nw159\u2028w10\nw76\fw365",
+"from": "skills:s144/SKILL.md",
+"to": "skills:s144/SKILL.md",
+"diff": "--- skills:s144/SKILL.md\n+++ skills:s144/SKILL.md\n@@ -1,8 +1,10 @@\n w84\r-w339\u2028+w367\n+w215\n+w298\n w270\n+w227\n w159\u2028 w10\n w76\f-w147\n w365"
+},
+{
+"a": "w0\fw0\nw0\fw0\r\nw0\u2028w0\nw0\fw0\nw1\u0085w0\nw0\fw1\nw0\u0085w1\nw1\nw0\nw0\nw0\nw0\u0085w0\fw0\nw1\nw0\nw0\r\nw1\nw1\u2028w1\nw0\nw0\fw0\u2028w1\fw0\nw1\r\nw1\r\nw0\rw0\nw0\nw0\u2028w1\nw1\fw0\u0085w0\fw0\n",
+"b": "w1\nw1\nw1\fw0\u2028w0\nw1\nw1\fw0\fw0\fw0\u2028w0\nw0\r\nw0\nw1\fw0\u2028w0\nw0\fw1\u2028w0\r\nw0\fw0\u0085w0\nw1\rw0\nw0\fw1\nw0\nw1\fw0\nw1\r\nw0\nw0\fw1\nw0\r\nw1\r\nw1\nw1\rw1\fw1\u0085w1\nw0\r\nw0\nw0\nw1\u2028w1\nw0\rw0\nw1\rw1\fw1\nw1\u0085w0\nw1\r\nw1\u0085w1\nw1\r\nw0\u2028w1\u2028w1\nw1\nw0\u0085w0\rw1\nw1\nw0\nw0\fw0\rw0\nw1\fw0\rw0\nw0\nw1\nw1\nw1\nw1\fw0\fw1\nw0\u0085w1\nw1\fw0\u0085w1\rw0\u2028w0\nw0\r\nw1\r\nw1\rw0\rw0\nw0\nw0\nw0\u0085w1\rw0\fw0\nw1\r\nw0\r\nw1\r\nw1\nw0\u2028w0\rw1\fw0\rw0\fw0\rw1\rw1\rw0\nw1\nw1\rw1\fw0\fw0\u2028w0\nw1\u0085w1\fw1\nw1\u0085w1\n",
+"from": "skills:s145/SKILL.md",
+"to": "skills:s145/SKILL.md",
+"diff": "--- skills:s145/SKILL.md\n+++ skills:s145/SKILL.md\n@@ -1,43 +1,120 @@\n+w1\n+w1\n+w1\f+w0\u2028+w0\n+w1\n+w1\f w0\f+w0\f+w0\u2028 w0\n-w0\f w0\r\n+w0\n+w1\f w0\u2028 w0\n w0\f+w1\u2028+w0\r\n+w0\f+w0\u0085 w0\n+w1\r+w0\n+w0\f+w1\n+w0\n+w1\f+w0\n+w1\r\n+w0\n+w0\f+w1\n+w0\r\n+w1\r\n+w1\n+w1\r+w1\f+w1\u0085+w1\n+w0\r\n+w0\n+w0\n+w1\u2028+w1\n+w0\r+w0\n+w1\r+w1\f+w1\n w1\u0085 w0\n+w1\r\n+w1\u0085+w1\n+w1\r\n+w0\u2028+w1\u2028+w1\n+w1\n+w0\u0085+w0\r+w1\n+w1\n+w0\n+w0\f+w0\r+w0\n+w1\f+w0\r+w0\n+w0\n+w1\n+w1\n+w1\n+w1\f w0\f w1\n w0\u0085 w1\n-w1\n+w1\f+w0\u0085+w1\r+w0\u2028+w0\n+w0\r\n+w1\r\n+w1\r+w0\r w0\n w0\n w0\n w0\u0085+w1\r w0\f w0\n+w1\r\n+w0\r\n+w1\r\n w1\n+w0\u2028+w0\r+w1\f+w0\r+w0\f+w0\r+w1\r+w1\r w0\n-w0\r\n w1\n-w1\u2028-w1\n-w0\n+w1\r+w1\f w0\f w0\u2028+w0\n+w1\u0085 w1\f-w0\n-w1\r\n-w1\r\n-w0\r-w0\n-w0\n-w0\u2028 w1\n-w1\f-w0\u0085-w0\f-w0\n+w1\u0085+w1\n"
+},
+{
+"a": "w66\nw310\nw2\nw175\fw163\nw193\r\nw170\nw386\fw120\u0085w27\u2028w208\nw20\nw184\r\nw226\r\nw374\u0085w12\nw80\rw242\n",
+"b": "w295\r\nw239\nw38\fw150\nw174\u2028w263\fw301\nw206\fw229\r\nw344\u2028w322\rw396\nw397\u0085w50\u2028w41\nw200\nw82\nw19\nw141\fw44\u0085w87\u2028w233\nw281\fw341\r\nw317\fw288\r\nw145\fw242\u0085w98\rw226\u0085w90\nw181\u0085w332\u0085w2\u2028w101\u2028w18\rw394\nw77\nw208\rw4\nw323\nw233\nw59\fw334\u2028w244\nw343\nw145\fw322\rw245\u2028w123\nw62\nw333\nw105\u0085w249\r\nw183\r\nw196\rw43\nw260\u2028w28\u0085w369\u0085w265\u0085w67\nw182\nw173\nw269\nw355\u0085w257\u2028w327\r\nw126\nw214\r\nw272\u0085w65\fw67\nw244\nw18\r\nw4\u2028w148\u0085w248\rw44\rw98\nw346\r\nw188\nw199\nw212\rw347\u0085w372\nw245\nw353\nw303\nw115\rw119\nw132\r\nw369\rw89\u2028w250\nw312\nw174\fw79\nw103\nw46\rw53\fw240\u2028w398\u0085w283\r\nw39\fw30\nw276\fw354\u0085w235\r\nw223\nw316\u0085w345\rw59\fw209\u2028w289\u2028w152\u0085w349\nw170\nw263\fw95\n",
+"from": "skills:s146/SKILL.md",
+"to": "skills:s146/SKILL.md",
+"diff": "--- skills:s146/SKILL.md\n+++ skills:s146/SKILL.md\n@@ -1,18 +1,120 @@\n-w66\n-w310\n-w2\n-w175\f-w163\n-w193\r\n+w295\r\n+w239\n+w38\f+w150\n+w174\u2028+w263\f+w301\n+w206\f+w229\r\n+w344\u2028+w322\r+w396\n+w397\u0085+w50\u2028+w41\n+w200\n+w82\n+w19\n+w141\f+w44\u0085+w87\u2028+w233\n+w281\f+w341\r\n+w317\f+w288\r\n+w145\f+w242\u0085+w98\r+w226\u0085+w90\n+w181\u0085+w332\u0085+w2\u2028+w101\u2028+w18\r+w394\n+w77\n+w208\r+w4\n+w323\n+w233\n+w59\f+w334\u2028+w244\n+w343\n+w145\f+w322\r+w245\u2028+w123\n+w62\n+w333\n+w105\u0085+w249\r\n+w183\r\n+w196\r+w43\n+w260\u2028+w28\u0085+w369\u0085+w265\u0085+w67\n+w182\n+w173\n+w269\n+w355\u0085+w257\u2028+w327\r\n+w126\n+w214\r\n+w272\u0085+w65\f+w67\n+w244\n+w18\r\n+w4\u2028+w148\u0085+w248\r+w44\r+w98\n+w346\r\n+w188\n+w199\n+w212\r+w347\u0085+w372\n+w245\n+w353\n+w303\n+w115\r+w119\n+w132\r\n+w369\r+w89\u2028+w250\n+w312\n+w174\f+w79\n+w103\n+w46\r+w53\f+w240\u2028+w398\u0085+w283\r\n+w39\f+w30\n+w276\f+w354\u0085+w235\r\n+w223\n+w316\u0085+w345\r+w59\f+w209\u2028+w289\u2028+w152\u0085+w349\n w170\n-w386\f-w120\u0085-w27\u2028-w208\n-w20\n-w184\r\n-w226\r\n-w374\u0085-w12\n-w80\r-w242\n+w263\f+w95\n"
+},
+{
+"a": "",
+"b": "w1\nw18\u2028w5\fw19\nw4\rw2\nw9\fw7\fw14\fw1\u2028w1\u2028w2\nw17\fw2\rw4\nw7\nw19\fw10\fw4\nw3\rw8\r\nw9\fw3\nw10\nw16\u0085w8\fw12\nw4\u2028w14\fw3",
+"from": "/dev/null",
+"to": "skills:s147/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s147/SKILL.md\n@@ -0,0 +1,30 @@\n+w1\n+w18\u2028+w5\f+w19\n+w4\r+w2\n+w9\f+w7\f+w14\f+w1\u2028+w1\u2028+w2\n+w17\f+w2\r+w4\n+w7\n+w19\f+w10\f+w4\n+w3\r+w8\r\n+w9\f+w3\n+w10\n+w16\u0085+w8\f+w12\n+w4\u2028+w14\f+w3"
+},
+{
+"a": "w3\rw0\rw4\fw2\r\nw0\rw2\u2028w0\nw2\rw2\nw3\r\nw4\fw1\u0085w1\nw1\nw4\r\nw2\nw4\nw3\nw1\rw4\u0085w2\r\nw2\u2028w4\rw0\rw1\nw4\nw4\u2028w0\fw2\fw3\nw3\r\nw0\u0085w2\fw4\u0085w1\u2028w3\r\nw0\r\nw2\nw0\r\nw2\nw4\rw1\u0085w0\u0085w4\u2028w2\r\nw4\u2028w4\nw0\nw3\u0085w4\u2028w0\nw2\rw4\u2028w3\nw4\r\nw0\nw1\n",
+"b": "w3\rw0\rw4\fw2\r\nw0\rw2\u2028w0\nw2\rw2\nw3\r\nw4\fw1\u0085w1\nw1\nw4\r\nw2\nw4\nw3\nw1\rw4\u0085w2\r\nw2\u2028w4\rw0\rw1\nw4\nw4\u2028w0\fw2\fw1\nw3\r\nw0\u0085w2\fw4\u0085w1\u2028w3\r\nw0\r\nw2\nw0\r\nw2\nw4\rw1\u0085w0\u0085w4\u2028w2\r\nw0\nw3\u0085w4\u2028w0\nw2\rw4\u2028w2\nw3\nw4\r\nw0\nw1\n",
+"from": "skills:s148/SKILL.md",
+"to": "skills:s148/SKILL.md",
+"diff": "--- skills:s148/SKILL.md\n+++ skills:s148/SKILL.md\n@@ -27,7 +27,7 @@\n w4\u2028 w0\f w2\f-w3\n+w1\n w3\r\n w0\u0085 w2\f@@ -43,14 +43,13 @@\n w0\u0085 w4\u2028 w2\r\n-w4\u2028-w4\n w0\n w3\u0085 w4\u2028 w0\n w2\r w4\u2028+w2\n w3\n w4\r\n w0\n"
+},
+{
+"a": "w2\u0085w2\u2028w3\nw1\u0085w0\u2028w0\nw3\u0085w1\nw0\u2028w1\rw0\u0085w3\u0085w0\u2028w2\nw3\u2028w2\rw3\nw3\nw0\u2028w2\rw3\nw0\nw3\nw0\nw2\r\n",
+"b": "w2\u0085w2\u2028w3\nw1\u0085w0\u2028w0\nw3\u0085w1\nw3\nw0\u2028w1\rw0\u0085w3\u0085w0\u2028w2\nw3\u2028w2\rw3\nw0\u2028w2\rw3\nw0\nw3\nw0\nw2\r\n",
+"from": "skills:s149/SKILL.md",
+"to": "skills:s149/SKILL.md",
+"diff": "--- skills:s149/SKILL.md\n+++ skills:s149/SKILL.md\n@@ -6,6 +6,7 @@\n w0\n w3\u0085 w1\n+w3\n w0\u2028 w1\r w0\u0085@@ -15,7 +16,6 @@\n w3\u2028 w2\r w3\n-w3\n w0\u2028 w2\r w3\n"
+},
+{
+"a": "w1\u2028w0\fw0\nw1\nw0\fw1\r\nw1\r\nw0\fw0\r\nw0\nw0\rw0\u0085w0\nw0\nw0\r\nw1\fw0\u2028w1\nw0\fw0\rw0\r\nw1\nw0\u2028w1\fw1\rw1\fw1\r\nw1\r\nw1\u0085w0\nw1\nw1\fw0\nw1\fw0\nw1\nw1\nw0\nw0\nw1\nw0\nw0\u2028w0\fw1\nw0\nw0\u2028w1\nw1\u0085w0\u0085w1\u0085w0\nw1\u2028w0\r\nw1\u2028w1\u0085w0\nw0\nw0\r\nw1\nw0\nw1\nw0\nw0\nw1\fw1\rw1\r\nw0\nw1\u2028w0\rw0\r\nw0\r\nw1\u2028w0\nw1\nw1\rw0\r\nw0\u2028w1\u2028w1\rw0\r\nw1\fw0\u2028w0\nw1\nw1\u0085w0\r\nw0\u0085w1\u2028w0\nw0\nw1\u2028w0\nw0\u2028w1\nw0\u2028w1\u0085w0\nw0\u2028w0\rw1\rw1\nw1\r\nw0\rw1\nw0\r\nw1\rw0\nw1\nw1\nw1\nw0\u0085w1\nw1\nw1\nw1\u0085w1\rw1\rw0\nw0\nw1\nw1\r\nw1\u0085w0\u2028w1\r\nw0\rw1\u2028w1\nw0\rw1\rw0\nw0\fw0\nw0\nw0\u2028w0\n",
+"b": "w1\u2028w0\fw0\nw1\nw0\fw1\r\nw1\r\nw0\fw0\r\nw0\nw0\rw0\u0085w0\nw0\nw0\r\nw1\fw0\u2028w1\nw0\fw0\rw0\r\nw1\nw0\u2028w1\fw1\rw1\fw1\r\nw1\r\nw1\u0085w0\nw1\nw1\fw0\nw1\fw0\nw1\nw1\nw0\nw0\nw1\nw0\nw0\u2028w0\fw1\nw0\nw0\u2028w1\nw1\u0085w0\u0085w1\u0085w0\nw1\u2028w0\r\nw1\u2028w1\u0085w0\nw0\nw0\r\nw1\nw0\nw1\nw0\nw0\nw1\fw1\rw1\r\nw0\nw1\u2028w0\rw0\r\nw0\r\nw1\u2028w0\nw1\nw1\rw0\r\nw0\u2028w1\u2028w1\rw0\r\nw1\fw0\u2028w0\nw1\nw1\u0085w0\r\nw0\u0085w1\u2028w0\nw0\nw1\u2028w0\nw0\u2028w1\nw0\u2028w1\u0085w0\nw0\u2028w0\rw1\rw1\nw1\r\nw0\rw1\nw0\r\nw1\rw0\nw1\nw1\nw1\nw0\u0085w1\nw1\nw1\nw1\u0085w1\rw1\rw0\nw0\nw1\nw1\r\nw1\u0085w0\u2028w1\r\nw0\rw1\u2028w1\nw0\rw1\rw0\nw0\fw0\nw0\nw0\u2028w0\n",
+"from": "skills:s150/SKILL.md",
+"to": "skills:s150/SKILL.md",
+"diff": ""
+},
+{
+"a": "w4\nw1\fw1\nw3\r\nw2\r\nw2\u0085",
+"b": "w4\nw0\nw1\fw3\nw1\nw4\nw2\nw2\r\nw2\u0085",
+"from": "skills:s151/SKILL.md",
+"to": "skills:s151/SKILL.md",
+"diff": "--- skills:s151/SKILL.md\n+++ skills:s151/SKILL.md\n@@ -1,6 +1,9 @@\n w4\n+w0\n w1\f+w3\n w1\n-w3\r\n+w4\n+w2\n w2\r\n w2\u0085"
+},
+{
+"a": "w1\fw1\nw0\r\nw0\u0085w1\r\nw0\rw1\rw1\r\nw1\nw1\r\nw0\nw1\u2028w0\rw0\fw1\rw0\rw1\nw1\nw0\u2028w0\nw1\r\nw0\u0085w0\r\nw0\u0085w0\u0085w0\r\nw0\u0085w1\nw1\nw1\u2028w0\nw0\u0085w0\rw0\u2028w0\fw0\rw1\nw0\rw1\u2028w0\r\nw1\u2028w0\nw0\u0085w0\fw1\nw0\r\nw1\u2028w0\u0085w0\nw0\nw1\nw1\u0085w1\r\nw1\rw0\nw0\r\nw0\nw1\nw1\u0085w0\fw0\r\nw1\rw1\nw1\nw0\r\nw1\nw1\r\nw0\u0085w1\fw1\fw0\u2028w1\r\nw1\nw0\u0085w0\nw0\u0085w1\nw1\fw0\nw0\nw0\nw0\rw1\nw1\nw1\nw1\rw0\nw0\r\nw1\u0085w0\r\nw0\nw1\nw0\r\nw0\fw1\nw0\nw1\fw0\nw0\rw0\u0085w0\u2028w0\u2028w0\u0085w1\nw0\u2028w1\r\nw0\nw0\nw0\r\nw0\rw0\nw1\u0085w0\nw0\rw0\nw1\r\nw0\nw0\nw0\r\nw1\nw0\nw1\nw1\u0085w0\rw1\u0085w1\u2028w1\fw1\u2028w1\rw0\u0085w1\u0085w0\u2028w1\u0085w1\rw0\nw0\u0085w1\nw0\fw1\u2028w0\fw0\r\nw0\rw0\nw1\fw0\r\nw0\nw0\nw1\nw0\nw1\u0085w0\nw1\nw1\nw0\rw1\fw1\r",
+"b": "w1\fw1\nw0\r\nw0\u0085w1\r\nw0\rw1\rw1\r\nw1\nw1\r\nw0\nw1\u2028w0\rw0\fw1\rw0\rw1\nw1\nw0\u2028w0\nw1\r\nw0\u0085w0\r\nw0\u0085w0\u0085w0\r\nw0\u0085w1\nw1\nw1\u2028w0\nw0\u0085w0\rw0\u2028w0\fw0\rw1\nw0\rw1\u2028w0\r\nw1\u2028w0\nw0\u0085w0\fw1\nw0\r\nw1\u2028w0\u0085w0\nw0\nw1\nw1\u0085w1\r\nw1\rw0\nw0\r\nw0\nw1\nw1\u0085w0\fw0\r\nw1\rw1\nw1\nw0\r\nw1\nw1\r\nw0\u0085w1\fw1\fw0\u2028w1\r\nw1\nw0\u0085w0\nw0\u0085w1\nw1\fw0\nw0\nw0\nw0\rw1\nw1\nw1\nw1\rw0\nw0\r\nw1\u0085w0\r\nw0\nw1\nw0\r\nw0\fw1\nw0\nw1\fw0\nw0\rw0\u0085w0\u2028w0\u2028w0\u0085w1\nw0\u2028w1\r\nw0\nw0\nw0\r\nw0\nw1\u0085w0\nw0\rw0\nw1\r\nw1\nw0\nw0\nw0\r\nw1\nw0\nw1\nw1\u0085w0\rw1\u0085w1\u2028w1\fw1\u2028w1\rw0\u0085w1\u0085w0\u2028w1\rw0\nw1\nw0\fw1\u2028w0\fw0\r\nw0\rw0\nw1\fw0\r\nw0\nw0\nw1\nw0\nw1\u0085w0\nw1\nw1\nw0\rw1\fw1\r",
+"from": "skills:s152/SKILL.md",
+"to": "skills:s152/SKILL.md",
+"diff": "--- skills:s152/SKILL.md\n+++ skills:s152/SKILL.md\n@@ -107,13 +107,13 @@\n w0\n w0\n w0\r\n-w0\r w0\n w1\u0085 w0\n w0\r w0\n w1\r\n+w1\n w0\n w0\n w0\r\n@@ -130,10 +130,8 @@\n w0\u0085 w1\u0085 w0\u2028-w1\u0085 w1\r w0\n-w0\u0085 w1\n w0\f w1\u2028"
+},
+{
+"a": "w16\n",
+"b": "w13\nw10\n",
+"from": "skills:s153/SKILL.md",
+"to": "skills:s153/SKILL.md",
+"diff": "--- skills:s153/SKILL.md\n+++ skills:s153/SKILL.md\n@@ -1 +1,2 @@\n-w16\n+w13\n+w10\n"
+},
+{
+"a": "",
+"b": "w5\u0085w11\r\nw3\u2028w18\r\nw1\nw5\nw4\nw15\fw17\nw6\fw10\r\nw10\u0085w1\r\nw16\fw3\rw11\u2028w10\nw12\nw7\rw11\r\nw1\fw14\nw14\nw12\u0085w10\rw11\u0085w10\u0085w13\nw3\u0085w2\n",
+"from": "/dev/null",
+"to": "skills:s154/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s154/SKILL.md\n@@ -0,0 +1,30 @@\n+w5\u0085+w11\r\n+w3\u2028+w18\r\n+w1\n+w5\n+w4\n+w15\f+w17\n+w6\f+w10\r\n+w10\u0085+w1\r\n+w16\f+w3\r+w11\u2028+w10\n+w12\n+w7\r+w11\r\n+w1\f+w14\n+w14\n+w12\u0085+w10\r+w11\u0085+w10\u0085+w13\n+w3\u0085+w2\n"
+},
+{
+"a": "w10\fw18\u2028w12\nw1\nw13\nw3\r\nw8\u0085w5\r\nw6\u2028w9\rw8\rw14\u2028w10\u2028w5\nw5\fw18\nw9\u0085w4\u0085w14\nw0\u0085w3\fw1\nw13\nw3\nw15\nw18",
+"b": "w10\fw18\u2028w12\nw1\nw13\nw3\r\nw8\u0085w5\r\nw6\u2028w9\rw8\rw14\u2028w10\u2028w5\nw5\fw18\nw9\u0085w4\u0085w14\nw0\u0085w3\fw1\nw13\nw3\nw15\nw18",
+"from": "skills:s155/SKILL.md",
+"to": "skills:s155/SKILL.md",
+"diff": ""
+},
+{
+"a": "",
+"b": "",
+"from": "skills:s156/SKILL.md",
+"to": "skills:s156/SKILL.md",
+"diff": ""
+},
+{
+"a": "w1\nw0\f",
+"b": "w1\nw0\fw1\nw1\n",
+"from": "skills:s157/SKILL.md",
+"to": "skills:s157/SKILL.md",
+"diff": "--- skills:s157/SKILL.md\n+++ skills:s157/SKILL.md\n@@ -1,2 +1,4 @@\n w1\n w0\f+w1\n+w1\n"
+},
+{
+"a": "w4\nw0\u2028w0\u2028w2\nw4\nw3\rw4\nw2\r\nw0\nw1\nw4\u0085w4\nw0\nw1\fw2\nw4\nw2\nw2\nw2\fw3\u2028w3\fw1\nw3\nw0\fw1\nw0\nw3\u2028w3\fw0\u2028w2\u0085w2\u0085w0\rw0\fw0\nw0\rw2\nw4\rw0\rw4\r",
+"b": "w4\nw2\nw0\u2028w2\nw4\nw3\rw4\nw2\r\nw0\nw4\nw4\u0085w3\nw4\nw0\nw1\fw2\nw4\nw2\nw2\nw2\fw4\nw3\u2028w3\fw1\nw3\nw0\fw1\nw0\nw3\u2028w3\fw0\u2028w2\u0085w2\u0085w0\rw0\nw0\nw0\rw2\nw4\rw0\r",
+"from": "skills:s158/SKILL.md",
+"to": "skills:s158/SKILL.md",
+"diff": "--- skills:s158/SKILL.md\n+++ skills:s158/SKILL.md\n@@ -1,5 +1,5 @@\n w4\n-w0\u2028+w2\n w0\u2028 w2\n w4\n@@ -7,8 +7,9 @@\n w4\n w2\r\n w0\n-w1\n+w4\n w4\u0085+w3\n w4\n w0\n w1\f@@ -17,6 +18,7 @@\n w2\n w2\n w2\f+w4\n w3\u2028 w3\f w1\n@@ -30,10 +32,9 @@\n w2\u0085 w2\u0085 w0\r-w0\f+w0\n w0\n w0\r w2\n w4\r w0\r-w4\r"
+},
+{
+"a": "w23\fw224\nw275\fw315\rw111\r\nw172\nw291\nw329\nw21\nw238\u0085w321\nw85\nw282\u2028w47\u2028w157\nw263\nw27\u2028w381\nw369\r\nw39\u2028w226\u2028w108\nw103\u2028w11\rw354\nw111\nw47\r\nw311\u2028w197\u2028w83\r\nw72\r\nw44\r\nw71\nw287\rw127\fw344\nw330\nw126\nw263\rw213\u2028w192\u0085w29\r\nw155\nw93\nw140\r\nw260\fw158\rw140\nw332\r\nw37\nw150\nw234\nw252\nw170\r\nw144\rw271\nw226\r\nw25\r\nw92\u0085w2\fw59\u0085w342\nw196\r\nw195\u0085w240\nw256\u0085w325\nw214\nw130\u0085w106\u0085w281\nw82\u2028w218\u2028w151\u2028w29\fw7\nw69\nw179\r\nw40\nw60\nw11\r\nw323\nw138\fw10\fw142\u2028w261\u2028w309\r\nw383\nw240\nw174\nw278\u2028w359\nw282\u0085w392\fw396\rw49\u0085w15\u0085w141\rw382\rw88\u0085w317\nw48\rw399\u0085w273\u2028w399",
+"b": "w23\fw224\nw275\fw315\rw111\r\nw172\nw291\nw329\nw238\u0085w321\nw85\nw282\u2028w47\u2028w157\nw263\nw27\u2028w381\nw369\r\nw39\u2028w226\u2028w108\nw103\u2028w11\rw163\nw354\nw111\nw287\nw311\u2028w197\u2028w83\r\nw72\r\nw44\r\nw71\nw287\rw127\fw344\nw330\nw268\nw126\nw263\rw213\u2028w192\u0085w29\r\nw155\nw93\nw140\r\nw260\fw158\rw140\nw332\r\nw37\nw150\nw234\nw252\nw170\r\nw144\rw271\nw226\r\nw25\r\nw92\u0085w2\fw59\u0085w342\nw196\r\nw195\u0085w240\nw256\u0085w325\nw214\nw130\u0085w106\u0085w281\nw82\u2028w218\u2028w151\u2028w29\fw7\nw69\nw179\r\nw40\nw60\nw11\r\nw323\nw138\fw10\fw142\u2028w261\u2028w309\r\nw383\nw240\nw174\nw278\u2028w359\nw282\u0085w392\fw396\rw49\u0085w15\u0085w141\rw382\rw88\u0085w317\nw48\rw399\u0085w273\u2028w399",
+"from": "skills:s159/SKILL.md",
+"to": "skills:s159/SKILL.md",
+"diff": "--- skills:s159/SKILL.md\n+++ skills:s159/SKILL.md\n@@ -6,7 +6,6 @@\n w172\n w291\n w329\n-w21\n w238\u0085 w321\n w85\n@@ -22,9 +21,10 @@\n w108\n w103\u2028 w11\r+w163\n w354\n w111\n-w47\r\n+w287\n w311\u2028 w197\u2028 w83\r\n@@ -35,6 +35,7 @@\n w127\f w344\n w330\n+w268\n w126\n w263\r w213\u2028"
+},
+{
+"a": "",
+"b": "w152\rw52\nw231\nw356\nw174\fw202\r\nw95\fw156\u2028w358\nw124\nw148\rw253\nw184\r\nw142\r\nw197\u0085w37\u0085w61\u0085w115\nw61\nw240\u2028w361\rw250\fw126\nw201\u0085w271\rw176\nw183\u0085w371\u2028w345\u2028w270\nw90\nw219\nw193\nw208\fw18\nw62\nw213\fw351\nw82\nw39\r\nw107\nw59\nw87\u2028w162\fw333\u0085w106\nw325\r\nw38\nw324\nw309\r\nw164\u0085w191\rw290\r\nw296\nw3\nw152\r\nw231\fw316\nw25\u0085w181\u2028w288\r\nw214\u0085w256\nw360\u2028w331\nw30\rw163\nw29\nw98\u0085w31\nw153\u0085w347\nw302\rw62\u2028w232\nw357\nw261\nw169\r\nw228\nw330\nw372\nw71\nw40\nw51\nw391\fw236\nw340\nw103\nw205\nw355\fw302\rw380\r\nw176\u0085w191\nw42\rw32\nw7\nw266\fw147\u0085w334\r\nw245\u0085w70\nw258\rw10\nw111\fw211\nw336\r\nw227\fw49\nw40\nw259\nw245\u0085w227\fw160\u0085w369\fw177\u2028w49\u0085w389\nw158\nw40\fw154\r\nw127\nw30\nw313\rw207\nw305\u0085w151\nw14\fw228\fw340\rw382\u2028w83\nw2\nw247\nw214\rw174\u2028w217\u2028w67\nw46\r\nw377\nw367\u0085w397\nw244\nw194\nw206\nw102\nw321\u0085w140\nw111\r\nw345\nw125\u2028w145\u2028w105\nw273\r\nw305\rw272\rw20\u2028w105\u0085w56\nw196\nw9\u2028w136\nw268\nw387\fw191\rw280\r\nw238",
+"from": "/dev/null",
+"to": "skills:s160/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s160/SKILL.md\n@@ -0,0 +1,167 @@\n+w152\r+w52\n+w231\n+w356\n+w174\f+w202\r\n+w95\f+w156\u2028+w358\n+w124\n+w148\r+w253\n+w184\r\n+w142\r\n+w197\u0085+w37\u0085+w61\u0085+w115\n+w61\n+w240\u2028+w361\r+w250\f+w126\n+w201\u0085+w271\r+w176\n+w183\u0085+w371\u2028+w345\u2028+w270\n+w90\n+w219\n+w193\n+w208\f+w18\n+w62\n+w213\f+w351\n+w82\n+w39\r\n+w107\n+w59\n+w87\u2028+w162\f+w333\u0085+w106\n+w325\r\n+w38\n+w324\n+w309\r\n+w164\u0085+w191\r+w290\r\n+w296\n+w3\n+w152\r\n+w231\f+w316\n+w25\u0085+w181\u2028+w288\r\n+w214\u0085+w256\n+w360\u2028+w331\n+w30\r+w163\n+w29\n+w98\u0085+w31\n+w153\u0085+w347\n+w302\r+w62\u2028+w232\n+w357\n+w261\n+w169\r\n+w228\n+w330\n+w372\n+w71\n+w40\n+w51\n+w391\f+w236\n+w340\n+w103\n+w205\n+w355\f+w302\r+w380\r\n+w176\u0085+w191\n+w42\r+w32\n+w7\n+w266\f+w147\u0085+w334\r\n+w245\u0085+w70\n+w258\r+w10\n+w111\f+w211\n+w336\r\n+w227\f+w49\n+w40\n+w259\n+w245\u0085+w227\f+w160\u0085+w369\f+w177\u2028+w49\u0085+w389\n+w158\n+w40\f+w154\r\n+w127\n+w30\n+w313\r+w207\n+w305\u0085+w151\n+w14\f+w228\f+w340\r+w382\u2028+w83\n+w2\n+w247\n+w214\r+w174\u2028+w217\u2028+w67\n+w46\r\n+w377\n+w367\u0085+w397\n+w244\n+w194\n+w206\n+w102\n+w321\u0085+w140\n+w111\r\n+w345\n+w125\u2028+w145\u2028+w105\n+w273\r\n+w305\r+w272\r+w20\u2028+w105\u0085+w56\n+w196\n+w9\u2028+w136\n+w268\n+w387\f+w191\r+w280\r\n+w238"
+},
+{
+"a": "",
+"b": "w18\nw8\nw14\nw4\u0085w6\nw12\nw2w1\n",
+"from": "/dev/null",
+"to": "skills:s161/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s161/SKILL.md\n@@ -0,0 +1,7 @@\n+w18\n+w8\n+w14\n+w4\u0085+w6\n+w12\n+w2w1\n"
+},
+{
+"a": "w350\nw375\fw239\u2028w31\nw301\nw79\fw361\u2028w126\u0085w250\rw58\r\nw201\nw185\u2028w10\u0085w83\fw38\r",
+"b": "w375\fw239\u2028w31\nw301\nw79\fw361\u2028w126\u0085w250\rw58\r\nw381\nw201\nw185\u2028w10\u0085w83\fw38\rw243\n",
+"from": "skills:s162/SKILL.md",
+"to": "skills:s162/SKILL.md",
+"diff": "--- skills:s162/SKILL.md\n+++ skills:s162/SKILL.md\n@@ -1,4 +1,3 @@\n-w350\n w375\f w239\u2028 w31\n@@ -8,8 +7,10 @@\n w126\u0085 w250\r w58\r\n+w381\n w201\n w185\u2028 w10\u0085 w83\f w38\r+w243\n"
+},
+{
+"a": "w14\r\nw19\r\nw5\fw11\nw10\u0085w0\r\nw13\u0085w12\nw6\nw11\fw18\nw8\r\nw11\nw9\nw2\nw12\nw1\nw9\u2028w8\nw3\fw1\nw1\nw17\rw16\nw16\nw14",
+"b": "w14\r\nw19\r\nw5\fw11\nw10\u0085w0\r\nw13\u0085w12\nw6\nw11\fw18\nw8\r\nw11\nw9\nw2\nw12\nw1\nw9\u2028w8\nw3\fw1\nw1\nw17\rw16\nw16\nw14",
+"from": "skills:s163/SKILL.md",
+"to": "skills:s163/SKILL.md",
+"diff": ""
+},
+{
+"a": "w99\nw183\u0085w58\u2028w209\fw52\rw92\u2028w51\u2028w93\fw76\r\nw390\fw303\u0085w310\nw372\nw269\u0085w378\u0085w177\r\nw27\u0085w199\u2028w67\rw1\rw121\nw16\nw180\u2028w326\r\nw21\nw88\fw230\r\nw370\nw47\r\nw231\r\nw103\nw182\nw13\nw187\nw111\rw393\u0085w234\rw176\u2028w253\u2028w355\nw45\u0085w29\nw49\r\nw250",
+"b": "w99\nw183\u0085w58\u2028w209\fw52\rw92\u2028w51\u2028w93\fw76\r\nw390\fw303\u0085w310\nw372\nw269\u0085w378\u0085w177\r\nw27\u0085w199\u2028w67\rw1\rw121\nw16\nw180\u2028w326\r\nw21\nw88\fw230\r\nw370\nw47\r\nw231\r\nw103\nw182\nw13\nw187\nw111\rw393\u0085w234\rw176\u2028w253\u2028w355\nw45\u0085w29\nw49\r\nw250",
+"from": "skills:s164/SKILL.md",
+"to": "skills:s164/SKILL.md",
+"diff": ""
+},
+{
+"a": "w0\u0085w0\u0085w1\u0085",
+"b": "w1\nw1\nw1\u0085w0\n",
+"from": "skills:s165/SKILL.md",
+"to": "skills:s165/SKILL.md",
+"diff": "--- skills:s165/SKILL.md\n+++ skills:s165/SKILL.md\n@@ -1,3 +1,4 @@\n-w0\u0085-w0\u0085+w1\n+w1\n w1\u0085+w0\n"
+},
+{
+"a": "w18\nw9\nw0\rw1\u0085w1\nw9\u0085w12\nw12\r\nw8\r\nw0\nw15\r\nw5\nw13\nw14\u0085w3\u0085w6\nw4\fw19\u0085w12\nw19\rw11\nw0\nw15\fw4\fw7\nw13\fw16\r\nw16\u0085w5\r\nw17\n",
+"b": "w18\nw9\nw0\rw1\u0085w1\nw9\u0085w12\nw12\r\nw8\r\nw0\nw15\r\nw5\nw13\nw14\u0085w3\u0085w6\nw4\fw19\u0085w12\nw19\rw11\nw15\fw4\fw7\nw13\fw16\r\nw16\u0085w5\r\nw17\n",
+"from": "skills:s166/SKILL.md",
+"to": "skills:s166/SKILL.md",
+"diff": "--- skills:s166/SKILL.md\n+++ skills:s166/SKILL.md\n@@ -19,7 +19,6 @@\n w12\n w19\r w11\n-w0\n w15\f w4\f w7\n"
+},
+{
+"a": "w8\n",
+"b": "w14\nw12\rw9",
+"from": "skills:s167/SKILL.md",
+"to": "skills:s167/SKILL.md",
+"diff": "--- skills:s167/SKILL.md\n+++ skills:s167/SKILL.md\n@@ -1 +1,3 @@\n-w8\n+w14\n+w12\r+w9"
+},
+{
+"a": "w1\fw0\rw1\nw0\rw0\r\nw1\r\nw1\nw1\fw1\fw1\r\nw1\u2028w0\nw0\u2028w1\u2028w1\u0085w0\fw0\fw1\nw1\nw0\fw0\nw0\u2028w1\rw0\u0085w1\u0085w0\u0085w1\rw0\nw0\rw1\u2028w1\nw0\rw0\r\nw0\u2028w0\r\nw1\fw1\nw1\fw0\u2028w1\r\nw0\r\nw1\nw1\nw1\nw1\u2028w1\u0085w0\u0085w0\r\nw0\nw0\nw1\fw0\u0085w0\nw0\u2028w0\fw1\u2028w1\nw1\nw1\nw1\u0085w1\u0085w0\fw0\u2028w0\fw1\rw1\rw0\nw1\u2028w1\nw0\fw0\u2028w1\nw0\nw1\fw1\rw0\rw1\fw0\r\nw0\u2028w0\fw0\u2028w0\u2028w1\rw0\nw1\fw0\fw1\u2028w0\u2028w1\rw0\r\nw0\nw0\r\nw0\u2028w1\u2028w1\nw0\r",
+"b": "w1\fw0\rw1\nw0\rw0\r\nw1\r\nw1\nw1\fw1\fw1\r\nw1\u2028w0\nw0\u2028w1\u2028w1\u0085w0\fw0\fw1\nw1\nw0\fw0\nw0\u2028w1\rw0\u0085w1\u0085w0\u0085w1\rw0\nw0\rw1\u2028w1\nw0\rw0\r\nw0\u2028w0\r\nw1\fw1\nw1\fw0\u2028w1\r\nw0\r\nw1\nw1\nw1\nw1\u2028w1\u0085w0\u0085w0\r\nw0\nw0\nw1\fw0\u0085w0\nw0\u2028w0\fw1\u2028w1\nw1\nw1\nw1\u0085w1\u0085w0\fw0\u2028w0\fw1\rw1\rw0\nw1\u2028w1\nw0\fw0\u2028w1\nw0\nw1\fw1\rw0\rw1\fw0\r\nw0\fw0\u2028w0\u2028w1\rw0\nw1\fw0\fw1\u2028w0\u2028w1\rw0\r\nw0\nw0\r\nw0\u2028w1\u2028w1\nw0\r",
+"from": "skills:s168/SKILL.md",
+"to": "skills:s168/SKILL.md",
+"diff": "--- skills:s168/SKILL.md\n+++ skills:s168/SKILL.md\n@@ -76,7 +76,6 @@\n w0\r w1\f w0\r\n-w0\u2028 w0\f w0\u2028 w0\u2028"
+},
+{
+"a": "",
+"b": "w16\u0085w6\fw17\nw11\r\nw0\fw11\nw10\nw6\nw17\nw9\u0085w10\rw18\fw13\r\nw19\u2028w17\nw14\rw11\u2028w18\nw13\r\nw10\u2028w1\r\n",
+"from": "/dev/null",
+"to": "skills:s169/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s169/SKILL.md\n@@ -0,0 +1,21 @@\n+w16\u0085+w6\f+w17\n+w11\r\n+w0\f+w11\n+w10\n+w6\n+w17\n+w9\u0085+w10\r+w18\f+w13\r\n+w19\u2028+w17\n+w14\r+w11\u2028+w18\n+w13\r\n+w10\u2028+w1\r\n"
+},
+{
+"a": "w357\nw182\nw79\u0085w153\nw9\rw17\nw8\r\nw47\nw26\fw8\u0085w311\fw217\nw365\nw315\nw21\u0085w210\r\nw332\u2028w111\nw139\fw371\nw344\nw301\u0085w236\nw200\fw78\u0085w296\nw40\rw232\rw160\u2028w22\nw327\fw366\rw24\rw331\u0085w32\fw290\rw46\u0085w135\nw89\u2028w233\rw345\rw272\nw224\nw358\r\nw78\nw85\nw375\nw351\nw388\rw385\nw350\nw390\nw132\fw359\fw317\u2028w22\rw82\rw155\u0085w325\u2028w65\rw142\u2028w306\fw262\u2028w87\u0085w274\r\nw339\rw241\nw204\nw392\u2028w240\nw305\u0085w358\nw188\u2028w352\fw43\rw110\rw41\nw364\r\nw36\rw127\u0085w299\nw44\u2028w114\nw394\nw103\nw73\nw12\u2028w18\fw301\u0085w317\nw355\rw247\u2028w201\nw282\nw242\r\nw384\u0085w308\nw53\u0085w267\r\nw177\r\nw28\u0085w70\u0085w230\nw332\u0085w216\nw172\r\nw112\nw34\rw298\r\nw62\n",
+"b": "w357\nw182\nw79\u0085w153\nw9\rw17\nw8\r\nw47\nw26\fw8\u0085w311\fw217\nw365\nw315\nw21\u0085w210\r\nw332\u2028w111\nw139\fw373\nw371\nw344\nw301\u0085w236\nw200\fw78\u0085w296\nw40\rw232\rw160\u2028w22\nw327\fw366\rw24\rw331\u0085w32\fw290\rw46\u0085w135\nw89\u2028w233\rw345\rw272\nw224\nw358\r\nw78\nw85\nw375\nw351\nw388\rw385\nw350\nw390\nw132\fw359\fw317\u2028w22\rw82\rw155\u0085w325\u2028w65\rw142\u2028w381\nw306\fw262\u2028w255\nw87\u0085w274\r\nw339\rw241\nw204\nw392\u2028w240\nw305\u0085w358\nw188\u2028w352\fw43\rw110\rw41\nw364\r\nw36\rw127\u0085w299\nw194\nw44\u2028w114\nw394\nw103\nw73\nw12\u2028w18\fw301\u0085w317\nw355\rw247\u2028w201\nw282\nw242\r\nw384\u0085w308\nw53\u0085w267\r\nw177\r\nw28\u0085w70\u0085w230\nw332\u0085w216\nw172\r\nw112\nw34\rw298\r\nw62\n",
+"from": "skills:s170/SKILL.md",
+"to": "skills:s170/SKILL.md",
+"diff": "--- skills:s170/SKILL.md\n+++ skills:s170/SKILL.md\n@@ -17,6 +17,7 @@\n w332\u2028 w111\n w139\f+w373\n w371\n w344\n w301\u0085@@ -59,8 +60,10 @@\n w325\u2028 w65\r w142\u2028+w381\n w306\f w262\u2028+w255\n w87\u0085 w274\r\n w339\r@@ -79,6 +82,7 @@\n w36\r w127\u0085 w299\n+w194\n w44\u2028 w114\n w394\n"
+},
+{
+"a": "",
+"b": "",
+"from": "/dev/null",
+"to": "skills:s171/SKILL.md",
+"diff": ""
+},
+{
+"a": "w8\u0085w5\rw3\u0085w1\rw8\u2028",
+"b": "w8\u0085w14\nw5\rw3\u0085w1\rw8\u2028",
+"from": "skills:s172/SKILL.md",
+"to": "skills:s172/SKILL.md",
+"diff": "--- skills:s172/SKILL.md\n+++ skills:s172/SKILL.md\n@@ -1,4 +1,5 @@\n w8\u0085+w14\n w5\r w3\u0085 w1\r"
+},
+{
+"a": "w1\nw1\nw1\r\nw1\nw0\nw1\r\nw0\rw0\nw0\rw1\nw0\nw1\u0085w1\u2028w0\u2028w1\fw0\r\nw0\nw1\rw1\nw0\rw0\fw0\rw0\nw1\r\nw1\u0085w0\nw0\nw1\rw1\r\nw1\fw1\u0085w0\nw1\rw1\nw1\nw1\rw1\rw1\u0085w1\u0085w0\u2028w1\u0085w0\u0085w1\u2028w0\nw0\nw0\nw0\nw0\nw1\r\nw0\fw0\nw1\u0085w0\nw1\r\nw0\u0085w0\nw1\nw1\rw0\u0085w1\nw0\u2028w1\nw1\rw1\nw0\u2028w1\fw0\nw0\u2028w0\u0085w1\rw1\nw1\rw1\nw0\rw1\nw0\r\nw1\r\nw1\u2028w0\fw0\rw1\rw0\r\nw1\fw1\r\nw0\nw0\fw0\u0085w1\rw1\nw1\u0085w1\nw1\nw0\nw1\fw0\rw0\rw0\u2028w1\r\nw1\fw0\rw0\u2028w0\nw1\r\nw0\nw0\nw1\u0085w1\nw0\rw0\u0085w0\u0085w1\u0085w0\nw1\nw0\nw1\u2028w1\u2028w0\u2028w0\fw1\fw0\nw1\nw1\fw0\u2028w0\rw1\rw0\u0085w0\rw0\r",
+"b": "w1\nw1\nw1\r\nw1\nw0\nw1\r\nw0\rw0\nw0\rw1\nw0\nw1\u0085w1\u2028w0\u2028w1\fw0\r\nw0\nw1\rw1\nw0\rw0\fw0\rw0\nw1\r\nw1\u0085w0\nw0\nw1\rw1\r\nw1\fw1\u0085w0\nw1\rw0\nw1\nw1\nw1\rw1\rw1\u0085w1\u0085w0\u2028w1\u0085w0\u0085w1\u2028w0\nw0\nw0\nw0\nw0\nw1\r\nw0\fw0\nw1\u0085w0\nw1\r\nw0\u0085w0\nw1\nw1\rw1\nw0\u2028w1\nw1\rw1\nw0\u2028w1\fw0\nw0\u2028w0\u0085w1\rw0\nw1\rw1\nw0\rw1\nw0\r\nw1\r\nw1\u2028w0\fw0\rw1\rw0\r\nw1\fw1\r\nw0\nw0\fw0\u0085w1\rw1\nw1\u0085w1\nw1\nw0\nw1\fw0\rw0\rw0\u2028w1\r\nw0\nw1\fw0\rw0\u2028w0\nw1\r\nw0\nw0\nw1\nw0\rw0\u0085w0\u0085w1\u0085w0\nw1\nw0\nw1\u2028w1\u2028w0\u2028w0\fw1\fw0\nw1\nw1\fw0\u2028w0\rw1\rw0\u0085w0\rw0\r",
+"from": "skills:s173/SKILL.md",
+"to": "skills:s173/SKILL.md",
+"diff": "--- skills:s173/SKILL.md\n+++ skills:s173/SKILL.md\n@@ -31,6 +31,7 @@\n w1\u0085 w0\n w1\r+w0\n w1\n w1\n w1\r@@ -56,7 +57,6 @@\n w0\n w1\n w1\r-w0\u0085 w1\n w0\u2028 w1\n@@ -68,7 +68,7 @@\n w0\u2028 w0\u0085 w1\r-w1\n+w0\n w1\r w1\n w0\r@@ -96,6 +96,7 @@\n w0\r w0\u2028 w1\r\n+w0\n w1\f w0\r w0\u2028@@ -103,7 +104,6 @@\n w1\r\n w0\n w0\n-w1\u0085 w1\n w0\r w0\u0085"
+},
+{
+"a": "w3\nw4\u2028w3\nw4\rw1\fw0\u0085w0\nw3\u0085w2\fw2\nw2\u2028w2\fw4\u0085w4\r\nw0\r\nw2\nw2\r\nw3\nw3\rw0\rw0\nw0\nw2\u2028w3\fw0\u2028w1\u2028w3\nw3\u0085w0\nw3\nw3\r\nw0\u2028w4\fw4\u0085w0\fw4\r\nw1\rw2\nw4\r\nw1\rw1\nw2\nw0\rw1\nw2\r\nw4\nw4\rw2\u2028w4\u2028w3\u0085w3\fw3\u2028w0\fw0\r\nw2\rw2\nw1\nw1\fw1\rw4\u2028w4\u0085w2\nw2\u0085w2\nw0\u0085w0\u2028w4\nw4\rw2\fw1\u2028w4\nw1\r\nw3\r\nw3\r\nw4\nw1\u2028w3\nw0\rw0\rw1\nw0\nw0\u2028w4\r\nw1\rw2\u2028w0\nw4\r\nw3\nw4\rw3\nw0\u2028w0\u0085w3\u2028w3\rw1\u0085w1\fw0\r\nw0\nw3\r\nw1",
+"b": "w3\nw4\u2028w3\nw4\rw1\fw0\u0085w0\nw3\u0085w2\fw2\u2028w2\fw4\u0085w4\r\nw0\r\nw2\nw2\r\nw3\nw3\rw0\rw0\nw0\nw2\u2028w3\fw0\u2028w1\u2028w3\nw3\u0085w0\nw3\nw3\r\nw0\u2028w4\fw4\u0085w0\fw4\r\nw1\rw2\nw4\r\nw1\rw1\nw3\nw0\rw1\nw2\r\nw4\nw4\rw2\u2028w4\u2028w3\u0085w3\fw3\u2028w0\fw0\r\nw2\rw2\nw1\nw3\nw1\fw1\rw4\u2028w4\u0085w2\nw2\u0085w2\nw0\u0085w0\u2028w4\nw4\rw2\fw1\u2028w4\nw1\r\nw3\r\nw3\r\nw4\nw1\u2028w3\nw1\nw4\nw0\rw1\nw0\nw0\u2028w4\r\nw1\rw2\u2028w0\nw4\r\nw3\nw4\rw3\nw2\nw0\u0085w3\u2028w3\rw1\u0085w1\fw0\r\nw0\nw3\r\nw1",
+"from": "skills:s174/SKILL.md",
+"to": "skills:s174/SKILL.md",
+"diff": "--- skills:s174/SKILL.md\n+++ skills:s174/SKILL.md\n@@ -7,7 +7,6 @@\n w0\n w3\u0085 w2\f-w2\n w2\u2028 w2\f w4\u0085@@ -39,7 +38,7 @@\n w4\r\n w1\r w1\n-w2\n+w3\n w0\r w1\n w2\r\n@@ -55,6 +54,7 @@\n w2\r w2\n w1\n+w3\n w1\f w1\r w4\u2028@@ -75,7 +75,8 @@\n w4\n w1\u2028 w3\n-w0\r+w1\n+w4\n w0\r w1\n w0\n@@ -88,7 +89,7 @@\n w3\n w4\r w3\n-w0\u2028+w2\n w0\u0085 w3\u2028 w3\r"
+},
+{
+"a": "w341\n",
+"b": "",
+"from": "skills:s175/SKILL.md",
+"to": "skills:s175/SKILL.md",
+"diff": "--- skills:s175/SKILL.md\n+++ skills:s175/SKILL.md\n@@ -1 +0,0 @@\n-w341\n"
+},
+{
+"a": "w17\nw3\rw14",
+"b": "w16\u2028w15\fw6\u0085w10\nw18\nw16\u2028w12\nw5",
+"from": "skills:s176/SKILL.md",
+"to": "skills:s176/SKILL.md",
+"diff": "--- skills:s176/SKILL.md\n+++ skills:s176/SKILL.md\n@@ -1,3 +1,8 @@\n-w17\n-w3\r-w14+w16\u2028+w15\f+w6\u0085+w10\n+w18\n+w16\u2028+w12\n+w5"
+},
+{
+"a": "w16\fw3\fw3\u2028",
+"b": "w16\fw3\f",
+"from": "skills:s177/SKILL.md",
+"to": "skills:s177/SKILL.md",
+"diff": "--- skills:s177/SKILL.md\n+++ skills:s177/SKILL.md\n@@ -1,3 +1,2 @@\n w16\f w3\f-w3\u2028"
+},
+{
+"a": "w19",
+"b": "w19",
+"from": "skills:s178/SKILL.md",
+"to": "skills:s178/SKILL.md",
+"diff": ""
+},
+{
+"a": "w4\nw0\r\nw4\nw2\rw2\r\nw3",
+"b": "w1\rw3\r\nw3\r\nw1\rw0\r\nw2\nw0\nw3",
+"from": "skills:s179/SKILL.md",
+"to": "skills:s179/SKILL.md",
+"diff": "--- skills:s179/SKILL.md\n+++ skills:s179/SKILL.md\n@@ -1,6 +1,8 @@\n-w4\n+w1\r+w3\r\n+w3\r\n+w1\r w0\r\n-w4\n-w2\r-w2\r\n+w2\n+w0\n w3"
+},
+{
+"a": "w246\f",
+"b": "w301\nw71\nw184\nw44\nw381\n",
+"from": "skills:s180/SKILL.md",
+"to": "skills:s180/SKILL.md",
+"diff": "--- skills:s180/SKILL.md\n+++ skills:s180/SKILL.md\n@@ -1 +1,5 @@\n-w246\f+w301\n+w71\n+w184\n+w44\n+w381\n"
+},
+{
+"a": "w290\rw43\u0085w87\fw9\nw269\fw61\u2028w360\nw207\rw109\r\nw375\fw339\u2028w145\rw270\nw162\u0085w366\nw63\nw378\fw293\r\nw135\n",
+"b": "w290\rw43\u0085w87\fw9\nw269\fw61\u2028w360\nw207\rw375\fw339\u2028w145\rw270\nw162\u0085w366\nw63\nw6\nw305\nw378\fw293\r\nw135\n",
+"from": "skills:s181/SKILL.md",
+"to": "skills:s181/SKILL.md",
+"diff": "--- skills:s181/SKILL.md\n+++ skills:s181/SKILL.md\n@@ -6,7 +6,6 @@\n w61\u2028 w360\n w207\r-w109\r\n w375\f w339\u2028 w145\r@@ -14,6 +13,8 @@\n w162\u0085 w366\n w63\n+w6\n+w305\n w378\f w293\r\n w135\n"
+},
+{
+"a": "w14\u2028w8\u0085w8",
+"b": "w14\u2028w8\u0085w8",
+"from": "skills:s182/SKILL.md",
+"to": "skills:s182/SKILL.md",
+"diff": ""
+},
+{
+"a": "",
+"b": "",
+"from": "skills:s183/SKILL.md",
+"to": "skills:s183/SKILL.md",
+"diff": ""
+},
+{
+"a": "w14\u0085w16\fw6\nw5\nw11\fw8\u2028w9\nw19\rw13\r\nw8\rw7\u2028w1\nw1\fw2\nw14\nw1\fw17\fw3\nw19\fw11\u2028w13\nw9\fw18\r\nw14\r\nw1\rw7\rw14\nw19\fw15\u2028w2\nw15",
+"b": "w14\u0085w16\fw6\nw5\nw11\fw8\u2028w9\nw19\rw13\r\nw8\rw7\u2028w1\nw1\fw2\nw14\nw1\fw17\fw3\nw19\fw0\nw13\nw9\fw18\r\nw14\r\nw3\nw13\nw14\nw19\fw15\u2028w2\nw15",
+"from": "skills:s184/SKILL.md",
+"to": "skills:s184/SKILL.md",
+"diff": "--- skills:s184/SKILL.md\n+++ skills:s184/SKILL.md\n@@ -17,13 +17,13 @@\n w17\f w3\n w19\f-w11\u2028+w0\n w13\n w9\f w18\r\n w14\r\n-w1\r-w7\r+w3\n+w13\n w14\n w19\f w15\u2028"
+},
+{
+"a": "w4\nw16\rw0\r\nw1\u2028w19\rw2\fw3\u0085w10\nw8\nw15\rw10\u0085w11\nw15\u2028w11\r\nw4\u0085w1\nw4\nw18\u0085w5\u2028w17\rw15\nw2\nw12\nw6\nw10\fw8\fw11\nw1\u0085w19\nw16\fw5\nw2\u0085w8\u2028w9\u2028w1\nw12\u2028w4\nw6\r\nw8\rw10\nw17\u2028w10\u2028w13\rw0\nw12\rw10\rw0\r\nw9\nw8\rw7\u2028w18\u0085w7\u0085w19\nw2\nw2\nw15\u0085w16\r\nw18\rw12\nw6\rw9\u0085w8\u2028w6\nw8\nw19\nw7\rw7\nw1\nw3\u0085w0\n",
+"b": "w4\nw16\rw0\r\nw1\u2028w19\rw2\fw3\u0085w10\nw8\nw15\rw10\u0085w11\nw15\u2028w11\r\nw4\u0085w1\nw4\nw18\u0085w5\u2028w17\rw15\nw2\nw12\nw6\nw10\fw8\fw11\nw1\u0085w19\nw16\fw5\nw2\u0085w8\u2028w9\u2028w1\nw12\u2028w4\nw6\r\nw8\rw10\nw17\u2028w10\u2028w13\rw0\nw12\rw10\rw0\r\nw9\nw8\rw7\u2028w18\u0085w7\u0085w7\nw2\nw2\nw15\u0085w16\r\nw18\rw12\nw6\rw9\u0085w8\u2028w6\nw8\nw19\nw7\rw7\nw1\nw3\u0085w0\n",
+"from": "skills:s185/SKILL.md",
+"to": "skills:s185/SKILL.md",
+"diff": "--- skills:s185/SKILL.md\n+++ skills:s185/SKILL.md\n@@ -50,7 +50,7 @@\n w7\u2028 w18\u0085 w7\u0085-w19\n+w7\n w2\n w2\n w15\u0085"
+},
+{
+"a": "w4\u0085w1\r\nw4\fw3\fw3\nw4\rw1\u0085w2\nw2\rw1\nw1\r\nw2\nw0\u0085w1\fw1\u0085w2\u2028w1\nw3\u2028w1\u2028w1\rw0\u2028w1\fw1\nw2\fw4\fw4\fw2\rw3\nw2\fw1\rw3\r\nw3\u0085w1\nw1\r\nw0\nw0\r\nw0\rw4\r\nw0\nw2\nw0\nw4\fw4\u2028w2\nw2\nw0\fw0\nw2\u0085w4\r\nw2\nw3\nw1\rw2\u0085w0\nw2\u0085w4\nw2\rw2\rw3\nw0\u2028w0\fw4\r\nw2\fw1\u0085w2\nw2\nw1\u0085w0\rw4\fw4\nw0\rw0\u0085w2\r\nw2\nw1\nw1\u2028w4\nw2\nw1\u2028w1\r\nw3\fw1\u0085w1\u2028w3\rw3\nw4\nw3\u0085w4\r\nw1\nw0\u0085w4\nw1\u2028w2\fw4\u0085w1\rw3\fw2\nw0\nw4\u2028w3\rw1\u2028w0\nw0\nw4\rw4\nw3\r\nw3\rw0\fw3\nw1\r\nw2\nw2\nw1\nw1\u2028w1\u0085",
+"b": "w4\u0085w1\r\nw4\fw3\fw3\nw4\rw1\u0085w2\nw2\rw1\nw2\nw0\u0085w1\fw1\u0085w2\u2028w1\nw3\u2028w1\u2028w1\rw0\u2028w1\fw1\nw2\fw0\nw4\fw4\fw2\rw3\nw2\fw1\rw3\r\nw3\u0085w1\nw1\r\nw0\nw0\r\nw0\rw4\r\nw0\nw2\nw0\nw4\fw4\u2028w2\nw2\nw1\nw0\nw2\u0085w4\r\nw2\nw3\nw1\rw2\u0085w0\nw2\u0085w4\nw2\rw2\rw3\nw0\u2028w0\fw4\r\nw2\fw1\u0085w2\nw2\nw1\u0085w0\rw4\fw4\nw0\rw0\u0085w2\r\nw2\nw1\nw1\u2028w4\nw2\nw2\nw1\r\nw3\fw1\u0085w1\u2028w3\rw3\nw4\nw3\u0085w4\r\nw1\nw1\nw4\nw1\u2028w2\fw4\u0085w1\rw3\fw2\nw0\nw4\u2028w3\rw1\u2028w0\nw0\nw4\rw4\nw3\r\nw3\rw0\fw3\nw1\r\nw2\nw2\nw0\nw1\u2028w1\u0085",
+"from": "skills:s186/SKILL.md",
+"to": "skills:s186/SKILL.md",
+"diff": "--- skills:s186/SKILL.md\n+++ skills:s186/SKILL.md\n@@ -8,7 +8,6 @@\n w2\n w2\r w1\n-w1\r\n w2\n w0\u0085 w1\f@@ -22,6 +21,7 @@\n w1\f w1\n w2\f+w0\n w4\f w4\f w2\r@@ -43,7 +43,7 @@\n w4\u2028 w2\n w2\n-w0\f+w1\n w0\n w2\u0085 w4\r\n@@ -76,7 +76,7 @@\n w1\u2028 w4\n w2\n-w1\u2028+w2\n w1\r\n w3\f w1\u0085@@ -87,7 +87,7 @@\n w3\u0085 w4\r\n w1\n-w0\u0085+w1\n w4\n w1\u2028 w2\f@@ -110,6 +110,6 @@\n w1\r\n w2\n w2\n-w1\n+w0\n w1\u2028 w1\u0085"
+},
+{
+"a": "",
+"b": "w15\fw13\nw9\nw9\nw0\nw6\n",
+"from": "/dev/null",
+"to": "skills:s187/SKILL.md",
+"diff": "--- /dev/null\n+++ skills:s187/SKILL.md\n@@ -0,0 +1,6 @@\n+w15\f+w13\n+w9\n+w9\n+w0\n+w6\n"
+},
+{
+"a": "w1\nw0\nw1\nw0\nw0\u0085w0\r\nw0\nw1\r\nw1\fw1\u0085w0\r\nw0\u2028w0\r\nw0\u0085w1\u2028w1\u0085w1\nw0\nw0\u2028w1\nw0\nw0\u2028w1\rw1\nw0\u0085w0\fw0\rw1\nw0\r\nw0\nw0\r\nw0\u0085w0\nw0\rw1\u0085w0\fw1\nw0\nw0\nw0\fw0\r\nw0\nw0\nw1\u2028w0\u0085w1\rw1\r\nw1\u0085w0\u0085w1\rw1\nw0\u2028w1\r\nw0\nw0\nw0\u2028w0\r\nw0\rw1\nw0\fw1\rw1\fw1\nw0\nw0\rw1\nw0\nw0\nw1\rw1\u2028w0\u2028w0\rw1\r\nw1\nw1\nw0\nw0\nw0\u0085w0\r\nw1\u0085w0\nw1\u0085w1\u0085w1\u2028w1\fw1\nw1\fw1\nw0\nw1\nw0\r\nw1\nw0\rw0\u0085w1\u2028w0\fw0\r\nw1\r\nw1\nw0\nw0\fw1\r",
+"b": "w1\nw0\nw1\nw0\nw0\u0085w0\r\nw0\nw1\r\nw1\fw1\u0085w0\r\nw1\nw0\u2028w0\r\nw0\u0085w1\u2028w1\u0085w1\nw0\nw0\u2028w1\nw0\nw0\u2028w1\rw1\nw0\u0085w0\fw0\rw1\nw0\r\nw0\nw0\r\nw0\u0085w0\nw0\rw1\u0085w0\fw1\nw0\nw0\nw0\fw0\r\nw0\nw0\nw1\u2028w0\u0085w1\rw1\r\nw1\u0085w0\u0085w1\rw1\nw0\u2028w1\r\nw0\nw0\nw0\u2028w0\r\nw0\rw0\nw1\nw0\fw1\rw1\fw1\nw0\nw0\nw0\rw1\nw0\nw0\nw1\rw1\u2028w0\u2028w0\rw1\r\nw1\nw1\nw0\nw0\nw0\u0085w0\r\nw1\u0085w0\nw1\u0085w1\u0085w1\u2028w1\fw1\nw1\fw1\nw0\nw1\nw0\r\nw1\nw0\rw0\u0085w1\u2028w0\fw0\r\nw1\r\nw1\nw0\nw0\fw1\r",
+"from": "skills:s188/SKILL.md",
+"to": "skills:s188/SKILL.md",
+"diff": "--- skills:s188/SKILL.md\n+++ skills:s188/SKILL.md\n@@ -9,6 +9,7 @@\n w1\f w1\u0085 w0\r\n+w1\n w0\u2028 w0\r\n w0\u0085@@ -56,11 +57,13 @@\n w0\u2028 w0\r\n w0\r+w0\n w1\n w0\f w1\r w1\f w1\n+w0\n w0\n w0\r w1\n"
+},
+{
+"a": "w14\f",
+"b": "w14\fw326\n",
+"from": "skills:s189/SKILL.md",
+"to": "skills:s189/SKILL.md",
+"diff": "--- skills:s189/SKILL.md\n+++ skills:s189/SKILL.md\n@@ -1 +1,2 @@\n w14\f+w326\n"
+},
+{
+"a": "w26\u0085w28\nw137\nw228\nw44\nw392\nw311\r\n",
+"b": "w28\nw137\nw228\nw44\nw392\nw371\nw190\n",
+"from": "skills:s190/SKILL.md",
+"to": "skills:s190/SKILL.md",
+"diff": "--- skills:s190/SKILL.md\n+++ skills:s190/SKILL.md\n@@ -1,7 +1,7 @@\n-w26\u0085 w28\n w137\n w228\n w44\n w392\n-w311\r\n+w371\n+w190\n"
+},
+{
+"a": "w12\nw11\r\nw4\r\nw16\r\nw14\fw6\u0085w4\fw11\fw17\nw12\u2028w6\nw2\fw9\nw8\nw15\u0085w16\u2028w10\nw5\fw12\u0085w11\nw1\nw17\u0085w2\u0085w18\rw19\fw13\rw17\fw10\u2028w3\u2028w7\u0085w0\r\nw6\rw5\r\nw5\fw9\nw15\nw2\nw9\u2028w5\rw1\fw7\nw12\u0085w16\nw16\u0085w0\nw19\nw1\nw12\fw8\u2028w12\u2028w15\r\nw18\nw4\r\nw3\u2028w13\fw2\r\nw15\nw15\u0085w8\rw2\fw18\r\nw0\nw17\nw16\r\nw9\nw5\nw10\nw5\u2028w18\u2028w2\u0085w10\r\nw16\nw17\fw15\r\nw9\nw13\nw18\fw18\r\nw8\r\nw19\nw7\rw5\u0085w5\nw8\r\nw9\r\nw10\r\nw9\nw15\nw7\r\nw12\fw11\rw4\nw2\nw13\nw12\fw0\u0085w15\fw4\r\nw19\u0085w6\nw7\nw4\nw18\r\nw5\u2028w5\nw6\rw0\fw0\rw2\u0085w3\u0085w7\nw7\nw3\nw3\rw10\r\nw9\r\nw4\rw12\nw7\nw3\nw1\nw9\rw5\u0085w19\r\nw3\rw13\fw11\nw10\u0085w8\nw14\nw5\nw5\u2028w1\u0085w14\u2028w8\u2028w5\u2028w11\fw18\u2028w0\fw5\nw11\r\nw7\nw18\u2028w16\r\nw7\rw16\r\nw10\u0085w1\nw17\nw17\r\nw3\nw10\r\nw1\fw3\nw8\fw5\nw0\r\nw14\r\nw9\r\nw3\nw19\fw17\nw15\nw17\fw15\nw0\rw2\u0085w17\r\nw15\nw17\fw5\rw5\nw6\u0085",
+"b": "w12\nw11\r\nw4\r\nw16\r\nw14\fw6\u0085w4\fw11\fw17\nw12\u2028w6\nw2\fw9\nw8\nw15\u0085w16\u2028w10\nw5\fw12\u0085w11\nw1\nw17\u0085w2\u0085w18\rw19\fw13\rw17\fw10\u2028w3\u2028w7\u0085w0\r\nw6\rw5\r\nw5\fw9\nw15\nw2\nw9\u2028w5\rw1\fw7\nw12\u0085w16\nw16\u0085w0\nw19\nw1\nw12\fw8\u2028w12\u2028w15\r\nw18\nw4\r\nw3\u2028w13\fw2\r\nw15\nw15\u0085w8\rw2\fw18\r\nw0\nw17\nw16\r\nw9\nw5\nw10\nw5\u2028w18\u2028w2\u0085w10\r\nw16\nw17\fw15\r\nw9\nw13\nw18\fw18\r\nw8\r\nw19\nw7\rw5\u0085w5\nw8\r\nw9\r\nw10\r\nw9\nw15\nw7\r\nw12\fw11\rw4\nw2\nw13\nw12\fw0\u0085w15\fw4\r\nw19\u0085w6\nw7\nw4\nw18\r\nw5\u2028w5\nw6\rw0\fw0\rw2\u0085w3\u0085w7\nw7\nw3\nw3\rw10\r\nw9\r\nw4\rw12\nw7\nw3\nw1\nw9\rw5\u0085w19\r\nw3\rw13\fw11\nw10\u0085w8\nw14\nw5\nw5\u2028w1\u0085w14\u2028w8\u2028w5\u2028w11\fw18\u2028w0\fw5\nw11\r\nw7\nw18\u2028w16\r\nw7\rw16\r\nw10\u0085w1\nw17\nw17\r\nw3\nw10\r\nw1\fw3\nw8\fw5\nw0\r\nw14\r\nw9\r\nw3\nw19\fw17\nw15\nw17\fw15\nw0\rw2\u0085w17\r\nw15\nw17\fw5\rw5\nw6\u0085",
+"from": "skills:s191/SKILL.md",
+"to": "skills:s191/SKILL.md",
+"diff": ""
+},
+{
+"a": "w3\u2028w0\rw0\nw1\r\nw2\r\nw3\u2028w1\u2028w1\u0085w2\u2028w0\nw4\u0085w3\u0085w4\rw2\u0085w0\rw1\r\nw2\nw2\nw2\r\nw3\r\nw1\nw2\fw0\nw1\nw4\nw2\u2028w0\fw2\u2028w3\u0085w1\fw0\nw3\rw3\u0085w4\rw1\nw4\nw4\nw4\nw4\u0085w1\u2028w1\u2028w4\u2028w1\u0085w4\rw1\nw4\u2028w3\u0085w2\u0085w2\nw3\u0085w2\u2028w1\nw0\nw1\u2028w2\rw1\u0085w3\u2028w4\fw1\nw4\u0085w4\nw0\u2028w1\u0085w4\r\nw3\nw3\fw0\nw1\nw2\r\nw3\u0085w4\nw1\u0085w1\r\nw2\fw3\nw3\nw1\nw2\nw3\fw2\nw0\fw4\fw4\nw4\nw2\rw2\nw1\u2028w4\r\nw2\nw1\nw4\fw0\nw0\nw0\u2028w2\r\nw4\fw4\nw2\u2028w0\fw0\u0085w2\u2028w0\u0085w0\u0085w2\fw3\nw4\u0085w3\nw0\nw1\nw1\nw3\nw4\rw3\nw4\r\nw2\nw3\u0085w4\fw4\r\nw2\nw2\nw0\nw1\nw4\u2028w2\u2028w4\u0085w2\r\nw4\u2028w2\nw4\nw3\u2028w1\nw4\rw1\r\nw3\fw0\nw0\nw4\nw3\nw0\nw1\u2028w3\nw0\r\nw1\r\nw0\rw4\fw0\r\nw1\u0085w0\nw3\u2028w0\u2028w0\nw2\fw3\u0085w3\rw2\nw3\r\nw2\nw0\u0085w2\fw1\rw3\u2028w2\nw3\rw2\nw0\fw0\u2028w4\fw3\u0085w0\rw0\u0085w3\u0085w2\nw4\u0085w0\rw1\u0085w1\fw3\r\nw4\u2028w1\u2028w1\nw1\u0085w2\u0085w4\rw4\u2028w2\nw3\fw1\nw1\u2028w1\nw0\rw4\nw2\nw0\u2028w0\nw4\r\nw1\nw2\fw2\nw1\nw4\rw3\nw0\u0085w3\r\nw4\rw0\u2028w0\u2028w0\fw4\fw4\r",
+"b": "w3\u2028w0\rw0\nw1\r\nw2\r\nw3\u2028w1\u2028w1\u0085w2\u2028w0\nw4\u0085w3\u0085w4\rw2\u0085w0\rw1\r\nw2\nw2\nw2\r\nw3\r\nw1\nw2\fw0\nw1\nw4\nw2\u2028w0\fw2\u2028w3\u0085w1\fw0\nw3\rw3\u0085w4\rw1\nw4\nw4\nw4\nw4\u0085w1\u2028w1\u2028w4\u2028w1\u0085w4\rw1\nw4\u2028w3\u0085w2\u0085w2\nw3\u0085w2\u2028w1\nw0\nw1\u2028w2\rw1\u0085w3\u2028w4\fw1\nw4\u0085w4\nw0\u2028w1\u0085w4\r\nw3\nw3\fw0\nw1\nw2\r\nw3\u0085w4\nw1\u0085w1\r\nw2\fw3\nw3\nw1\nw2\nw3\fw2\nw0\fw4\fw4\nw4\nw2\rw2\nw1\u2028w4\r\nw2\nw1\nw4\fw0\nw0\nw0\u2028w2\r\nw4\fw4\nw2\u2028w0\fw0\u0085w2\u2028w0\u0085w0\u0085w2\fw3\nw4\u0085w3\nw0\nw1\nw1\nw3\nw4\rw3\nw4\r\nw2\nw3\u0085w4\fw4\r\nw2\nw2\nw0\nw1\nw4\u2028w2\u2028w4\u0085w2\r\nw4\u2028w2\nw4\nw3\u2028w1\nw4\rw1\r\nw3\fw0\nw0\nw4\nw3\nw0\nw1\u2028w3\nw0\r\nw1\r\nw0\rw4\fw0\r\nw1\u0085w0\nw3\u2028w0\u2028w0\nw2\fw3\u0085w3\rw2\nw3\r\nw2\nw0\u0085w2\fw1\rw3\u2028w2\nw3\rw2\nw0\fw0\u2028w4\fw3\u0085w0\rw0\u0085w3\u0085w2\nw4\u0085w0\rw1\u0085w1\fw3\r\nw4\u2028w1\u2028w1\nw1\u0085w2\u0085w4\rw4\u2028w2\nw3\fw1\nw1\u2028w1\nw0\rw4\nw2\nw0\u2028w0\nw4\r\nw1\nw2\fw2\nw1\nw4\rw3\nw0\u0085w3\r\nw4\rw0\u2028w0\u2028w0\fw4\fw4\r",
+"from": "skills:s192/SKILL.md",
+"to": "skills:s192/SKILL.md",
+"diff": ""
+},
+{
+"a": "w3\rw2\nw2\u2028w4\u2028w0\nw2\u0085w0\nw2\nw2\u0085w2\r\nw1\nw3\nw4\u2028w2\u0085w0\nw1\u2028w2\r\nw1\u0085w0\nw0\u2028w4\u0085w2\rw0\nw3\rw0\r\nw0\fw0\r\nw4\nw1\nw4\nw1\rw2\u2028w4\fw0\nw3\nw3\u0085w0\u2028w2\fw3\nw2\rw3\u0085w1\nw2\u0085w3\u0085w4\fw1\nw0\u0085w3\r\nw1\nw0\r\nw2\u2028w4\u0085w2\nw0\nw1\nw3\nw2\u0085w1\r\nw2\u0085w1\fw4\nw3\r\nw3\u0085w4\nw1\u2028w3\r\nw3\r\nw4\u0085w4\r\nw4\u0085w3\u0085w0\nw2\nw1\u2028w4\rw0",
+"b": "w1\u0085w3\rw1\nw0\u0085w4\rw0\nw3\nw1\fw0\rw2\nw3\nw4\rw3\nw0\u0085w1\u2028w0\rw2\fw4\rw3\nw4\u2028w3\u0085w0\nw2\fw3\u2028w1\nw4\u0085w0\nw4\nw4\u0085w3\r\nw2\u2028w2\r\nw1\nw2\rw3\nw4\nw3\fw2\nw4\nw3\r\nw4\fw2\nw4\u2028w3\nw4\r\nw2\r\nw1\fw2\u0085w3\nw4\u2028w0\u2028w3\fw2\nw4\nw2\nw2\nw1\fw0\u2028w0\fw3\nw1\r\nw1\u0085w1\nw4\u0085w0\r\nw4\nw2\r\nw3\fw1\nw0\fw2\rw0\rw1\u0085w3\rw2\nw3\fw2\u2028w3\nw0\u2028w3\u2028w2\fw0\r\nw0\nw2\nw0\u2028w1\nw3\nw4\u0085w3\nw2\nw1\u0085w0\nw0\nw4\nw0\fw0\r\nw0\nw3\r\nw0\fw2\rw2\fw3\u0085w3\nw0\rw1\r\nw3\nw0\nw0\nw2\u0085w2\nw2\r\nw3\fw0\nw3\fw4\u0085w2\nw2\fw3\u0085w2\nw0\u2028",
+"from": "skills:s193/SKILL.md",
+"to": "skills:s193/SKILL.md",
+"diff": "--- skills:s193/SKILL.md\n+++ skills:s193/SKILL.md\n@@ -1,76 +1,120 @@\n+w1\u0085+w3\r+w1\n+w0\u0085+w4\r+w0\n+w3\n+w1\f+w0\r+w2\n+w3\n+w4\r+w3\n+w0\u0085+w1\u2028+w0\r+w2\f+w4\r+w3\n+w4\u2028+w3\u0085+w0\n+w2\f+w3\u2028+w1\n+w4\u0085+w0\n+w4\n+w4\u0085+w3\r\n+w2\u2028+w2\r\n+w1\n+w2\r+w3\n+w4\n+w3\f+w2\n+w4\n+w3\r\n+w4\f+w2\n+w4\u2028+w3\n+w4\r\n+w2\r\n+w1\f+w2\u0085+w3\n+w4\u2028+w0\u2028+w3\f+w2\n+w4\n+w2\n+w2\n+w1\f+w0\u2028+w0\f+w3\n+w1\r\n+w1\u0085+w1\n+w4\u0085+w0\r\n+w4\n+w2\r\n+w3\f+w1\n+w0\f+w2\r+w0\r+w1\u0085 w3\r w2\n+w3\f w2\u2028-w4\u2028+w3\n+w0\u2028+w3\u2028+w2\f+w0\r\n+w0\n+w2\n+w0\u2028+w1\n+w3\n+w4\u0085+w3\n+w2\n+w1\u0085+w0\n+w0\n+w4\n+w0\f+w0\r\n+w0\n+w3\r\n+w0\f+w2\r+w2\f+w3\u0085+w3\n+w0\r+w1\r\n+w3\n+w0\n w0\n w2\u0085+w2\n+w2\r\n+w3\f w0\n-w2\n-w2\u0085-w2\r\n-w1\n-w3\n-w4\u2028-w2\u0085-w0\n-w1\u2028-w2\r\n-w1\u0085-w0\n-w0\u2028-w4\u0085-w2\r-w0\n-w3\r-w0\r\n-w0\f-w0\r\n-w4\n-w1\n-w4\n-w1\r-w2\u2028-w4\f-w0\n-w3\n-w3\u0085-w0\u2028-w2\f-w3\n-w2\r-w3\u0085-w1\n-w2\u0085-w3\u0085-w4\f-w1\n-w0\u0085-w3\r\n-w1\n-w0\r\n-w2\u2028+w3\f w4\u0085 w2\n-w0\n-w1\n-w3\n-w2\u0085-w1\r\n-w2\u0085-w1\f-w4\n-w3\r\n+w2\f w3\u0085-w4\n-w1\u2028-w3\r\n-w3\r\n-w4\u0085-w4\r\n-w4\u0085-w3\u0085-w0\n w2\n-w1\u2028-w4\r-w0+w0\u2028"
+},
+{
+"a": "w324\u0085w39\rw48\nw297\fw47\u2028w15\rw344\nw156\nw277\u2028w216\rw365\u2028w394\fw357\u0085w238\u2028w343\nw191\nw13\fw370\nw297\nw57\rw351\r\nw171\fw91\u0085w97\fw131\fw139\u0085w29\nw12\rw182\u0085w369\nw279\fw224\rw289\nw54\rw38\r\nw320\fw366\fw43\r",
+"b": "w324\u0085w39\rw48\nw297\fw47\u2028w15\rw344\nw146\nw156\nw277\u2028w216\rw365\u2028w394\fw357\u0085w238\u2028w343\nw191\nw361\nw18\nw297\nw371\nw57\rw351\r\nw171\fw91\u0085w97\fw131\fw139\u0085w29\nw12\rw182\u0085w369\nw279\fw224\rw289\nw54\rw38\r\nw320\fw310\nw43\r",
+"from": "skills:s194/SKILL.md",
+"to": "skills:s194/SKILL.md",
+"diff": "--- skills:s194/SKILL.md\n+++ skills:s194/SKILL.md\n@@ -5,6 +5,7 @@\n w47\u2028 w15\r w344\n+w146\n w156\n w277\u2028 w216\r@@ -14,9 +15,10 @@\n w238\u2028 w343\n w191\n-w13\f-w370\n+w361\n+w18\n w297\n+w371\n w57\r w351\r\n w171\f@@ -34,5 +36,5 @@\n w54\r w38\r\n w320\f-w366\f+w310\n w43\r"
+},
+{
+"a": "w17\nw14\r\nw12\u0085w17\nw18\r\nw9\nw0\u2028w10\nw5\nw6\nw8\r\nw12\u0085w2\nw2\u0085w1\r\nw6\rw11\nw11\rw14\nw12\fw6\rw7\nw2\nw8\fw0\fw2\nw14\r\nw7\nw17\u0085w19\u2028w2\fw12\nw10\r\nw12\nw12\u0085w13\nw8\nw18\r\nw10\nw19\fw3\nw1\nw10\u2028w18\nw15\fw14\nw15\nw16\u2028w3\rw4\u2028w19\u0085w14\r\nw11\rw7\nw2\nw3\nw3\u2028w1\r\nw19\nw16\rw1\nw17\r\nw2\nw4\f",
+"b": "w17\nw14\r\nw12\u0085w17\nw18\r\nw9\nw0\u2028w10\nw5\nw6\nw8\r\nw12\u0085w2\nw2\u0085w1\r\nw6\rw11\nw11\rw14\nw12\fw6\rw7\nw0\nw2\nw8\fw11\nw0\fw2\nw14\r\nw7\nw17\u0085w19\u2028w2\fw12\nw10\r\nw12\nw12\u0085w13\nw8\nw18\r\nw10\nw18\nw19\fw3\nw1\nw10\u2028w18\nw3\nw15\fw14\nw16\u2028w3\rw4\u2028w19\u0085w14\r\nw11\rw7\nw2\nw3\nw3\u2028w1\r\nw4\nw19\nw16\rw1\nw17\r\nw2\nw4\f",
+"from": "skills:s195/SKILL.md",
+"to": "skills:s195/SKILL.md",
+"diff": "--- skills:s195/SKILL.md\n+++ skills:s195/SKILL.md\n@@ -20,8 +20,10 @@\n w12\f w6\r w7\n+w0\n w2\n w8\f+w11\n w0\f w2\n w14\r\n@@ -37,14 +39,15 @@\n w8\n w18\r\n w10\n+w18\n w19\f w3\n w1\n w10\u2028 w18\n+w3\n w15\f w14\n-w15\n w16\u2028 w3\r w4\u2028@@ -56,6 +59,7 @@\n w3\n w3\u2028 w1\r\n+w4\n w19\n w16\r w1\n"
+},
+{
+"a": "w1\nw1\r\nw0\nw0\nw0\nw1\nw0\nw0\r\nw1\rw1\nw0\nw1\fw0\nw0\nw0\r\nw1\fw0\fw1\fw0\r\nw0\nw0\nw1\r\nw1\u2028w1\u0085w1\u2028w0\u0085w1\nw0\nw1\nw0\r\nw0\nw1\u0085w1\r\nw1\nw0\r\nw0\u2028w1\nw0\nw0\nw1\u0085w0\rw1\nw1\u2028w0\u2028w0\fw1\fw0\u2028w0\nw1\u2028w0\u0085w1\nw0\r\nw1\rw0\r\nw1\nw1\fw0\nw0\nw1\u0085w1\rw0\u2028",
+"b": "w1\nw1\r\nw0\nw0\nw0\nw1\nw0\nw0\r\nw1\rw0\nw1\fw0\nw0\nw0\r\nw1\fw0\fw1\fw0\r\nw0\nw0\nw1\r\nw1\u2028w1\u0085w1\u2028w0\u0085w1\nw0\nw1\nw0\r\nw0\nw1\u0085w1\r\nw1\nw0\r\nw0\u2028w1\nw0\nw0\nw1\u0085w0\rw1\nw1\u2028w0\u2028w0\fw1\fw0\u2028w1\nw1\nw1\u2028w0\u0085w1\nw0\r\nw1\rw0\r\nw1\nw1\fw0\nw0\nw1\u0085w1\rw0\u2028w1\n",
+"from": "skills:s196/SKILL.md",
+"to": "skills:s196/SKILL.md",
+"diff": "--- skills:s196/SKILL.md\n+++ skills:s196/SKILL.md\n@@ -7,7 +7,6 @@\n w0\n w0\r\n w1\r-w1\n w0\n w1\f w0\n@@ -45,7 +44,8 @@\n w0\f w1\f w0\u2028-w0\n+w1\n+w1\n w1\u2028 w0\u0085 w1\n@@ -59,3 +59,4 @@\n w1\u0085 w1\r w0\u2028+w1\n"
+},
+{
+"a": "w1\nw4\u2028w0\nw4\n",
+"b": "w0\nw3\nw0\n",
+"from": "skills:s197/SKILL.md",
+"to": "skills:s197/SKILL.md",
+"diff": "--- skills:s197/SKILL.md\n+++ skills:s197/SKILL.md\n@@ -1,4 +1,3 @@\n-w1\n-w4\u2028 w0\n-w4\n+w3\n+w0\n"
+},
+{
+"a": "w0\u2028w1\rw1\u0085w0\fw0\rw1\fw1\rw1\r\nw0\r\nw0\rw1\r\nw1\r\nw0\u0085w1\r\nw0\nw1\nw1\nw0\nw1\r\nw0\nw1\nw1\nw0\fw1\nw0\r\nw1\nw1\u0085w0\u2028w0\u0085w1\u0085w0\nw0\u0085",
+"b": "w0\u2028w1\rw1\u0085w0\nw0\rw1\fw1\rw1\r\nw0\r\nw0\rw1\r\nw1\r\nw0\u0085w1\r\nw0\nw1\nw1\nw0\nw1\r\nw0\nw0\nw1\nw1\nw0\fw1\nw0\r\nw1\nw1\u0085w0\u2028w0\u0085w1\u0085w0\nw0\u0085",
+"from": "skills:s198/SKILL.md",
+"to": "skills:s198/SKILL.md",
+"diff": "--- skills:s198/SKILL.md\n+++ skills:s198/SKILL.md\n@@ -1,7 +1,7 @@\n w0\u2028 w1\r w1\u0085-w0\f+w0\n w0\r w1\f w1\r@@ -18,6 +18,7 @@\n w0\n w1\r\n w0\n+w0\n w1\n w1\n w0\f"
+},
+{
+"a": "",
+"b": "",
+"from": "skills:s199/SKILL.md",
+"to": "skills:s199/SKILL.md",
+"diff": ""
+}
+]
+}

@@ -850,74 +850,6 @@ fn publish(action: &str, temporary: &Path, destination: &Path) -> std::io::Resul
     }
 }
 
-/// A unified diff from `before` to `after` with three lines of context, as `difflib` prints it
-/// (the hunks may split differently from difflib's; only this binary compares them).
-pub fn unified_diff(before: &str, after: &str, from: &str, to: &str) -> String {
-    let a: Vec<&str> = before.split_inclusive('\n').collect();
-    let b: Vec<&str> = after.split_inclusive('\n').collect();
-    // Longest common subsequence table, then the edit script.
-    let mut lcs = vec![vec![0usize; b.len() + 1]; a.len() + 1];
-    for i in (0..a.len()).rev() {
-        for j in (0..b.len()).rev() {
-            lcs[i][j] = if a[i] == b[j] {
-                lcs[i + 1][j + 1] + 1
-            } else {
-                lcs[i + 1][j].max(lcs[i][j + 1])
-            };
-        }
-    }
-    let mut ops: Vec<(char, usize, usize)> = Vec::new(); // (kind, index in a, index in b)
-    let (mut i, mut j) = (0, 0);
-    while i < a.len() || j < b.len() {
-        if i < a.len() && j < b.len() && a[i] == b[j] {
-            ops.push((' ', i, j));
-            i += 1;
-            j += 1;
-        } else if i < a.len() && (j == b.len() || lcs[i + 1][j] >= lcs[i][j + 1]) {
-            ops.push(('-', i, j));
-            i += 1;
-        } else {
-            ops.push(('+', i, j));
-            j += 1;
-        }
-    }
-    let changed: Vec<usize> = (0..ops.len()).filter(|&k| ops[k].0 != ' ').collect();
-    if changed.is_empty() {
-        return String::new();
-    }
-    let mut hunks: Vec<(usize, usize)> = Vec::new();
-    for &k in &changed {
-        let start = k.saturating_sub(3);
-        let end = (k + 4).min(ops.len());
-        match hunks.last_mut() {
-            Some(last) if start <= last.1 => last.1 = end,
-            _ => hunks.push((start, end)),
-        }
-    }
-    let range = |start: usize, length: usize| match length {
-        1 => format!("{}", start + 1),
-        0 => format!("{start},0"),
-        _ => format!("{},{length}", start + 1),
-    };
-    let mut out = format!("--- {from}\n+++ {to}\n");
-    for (start, end) in hunks {
-        let slice = &ops[start..end];
-        let a_len = slice.iter().filter(|o| o.0 != '+').count();
-        let b_len = slice.iter().filter(|o| o.0 != '-').count();
-        out.push_str(&format!(
-            "@@ -{} +{} @@\n",
-            range(slice[0].1, a_len),
-            range(slice[0].2, b_len)
-        ));
-        for (kind, i, j) in slice {
-            let line = if *kind == '+' { b[*j] } else { a[*i] };
-            out.push(*kind);
-            out.push_str(line);
-        }
-    }
-    out
-}
-
 // ---- plugin actions ------------------------------------------------------------------------
 
 fn result(run: &Run) -> Value {
@@ -1018,7 +950,7 @@ pub fn promote(
             } else {
                 ""
             };
-            let diff = unified_diff(
+            let diff = monopole_eval::difflib::unified_text_diff(
                 before,
                 action.after["content"].as_str().unwrap_or(""),
                 if exists { &action.locator } else { "/dev/null" },

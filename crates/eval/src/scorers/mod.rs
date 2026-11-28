@@ -1,7 +1,6 @@
 //! Monopole's deterministic scorers (`scorers/`), each giving the Scores Python's gives, byte
 //! for byte once encoded. A scorer fails where Python's raises, with Python's message.
 
-pub mod difflib;
 pub mod efficiency;
 pub mod implicit;
 pub mod outcome;

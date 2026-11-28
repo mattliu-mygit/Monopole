@@ -57,7 +57,7 @@ pub trait ChatClient: Sync {
 
     fn abort(&self);
 
-    /// The client's `backend` attribute, which only the HTTP client has (`wandb`, `openai`).
+    /// The client's `backend` attribute: `wandb` or `openai` over HTTP, a local CLI's name.
     fn backend(&self) -> Option<&str> {
         None
     }
@@ -111,6 +111,11 @@ impl ChatClient for CliJudge {
 
     fn abort(&self) {
         self.cancel.store(true, Ordering::SeqCst);
+    }
+
+    /// The provider's name, as Python's `CliJudgeClient.backend`.
+    fn backend(&self) -> Option<&str> {
+        Some(self.provider.name())
     }
 }
 
