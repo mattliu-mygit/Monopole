@@ -133,7 +133,7 @@ fn selected_rubrics(rubric: Option<&str>) -> std::result::Result<Vec<Value>, Str
 
 /// The W&B entity and project for judge inference: the flags, then the adapter's project, then
 /// the default (`ces_commands.inference_project`).
-fn inference_project(entity: Option<&str>, project: Option<&str>) -> (String, String) {
+pub fn inference_project(entity: Option<&str>, project: Option<&str>) -> (String, String) {
     let (adapter_entity, adapter_project) = crate::ces::adapter_project();
     let pick = |given: Option<&str>, adapter: &str, default: &str| {
         [given.unwrap_or_default(), adapter, default]

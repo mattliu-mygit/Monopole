@@ -509,7 +509,6 @@ impl Registry {
     /// The public contract reflection pins and shows the proposal writer
     /// (`TargetRegistry.contract_manifest`): each target's kind, ID, description, allowed
     /// actions, and locator format, plus the registry's digest.
-    #[allow(dead_code)] // Until the reflection stage replaces the Python subprocess.
     pub fn contract_manifest(&self) -> Value {
         let targets: Vec<Value> = self
             .entries

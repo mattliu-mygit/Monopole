@@ -736,6 +736,48 @@ impl Queries<'_> {
         Ok(tables)
     }
 
+    /// Each config's sessions split by `outcome.session_tests_passed`, with what they spent
+    /// (`session_success_by_config`). One query groups sessions by config, depth, and that
+    /// Score's value; a measurement's sum is its mean times its count. Subagents are left out:
+    /// a session's tokens already include them.
+    pub fn session_success_by_config(&self) -> Result<Ordered<SessionSuccess>, CesError> {
+        let scorers: Vec<QueryScorer> = MEASURES
+            .iter()
+            .filter_map(|name| self.catalog().get(name).map(query_scorer))
+            .collect();
+        let groups = self.trajectory_groups(
+            "monopole session success and spend by config",
+            &[config_column(), depth_column(), score_column(SESSION_TESTS)],
+            &scorers,
+        )?;
+        let mut by_config: Ordered<Vec<(Value, Group)>> = Ordered::default();
+        for group in groups {
+            if group.values[1].as_f64() != Some(0.0) {
+                continue;
+            }
+            let passed = group.values[2].clone();
+            let found = by_config.entry_or(&config_key(&group.values[0]), Vec::new);
+            // Python's dict keys: true equals 1 and false equals 0.
+            let same = |v: &Value| match (v, &passed) {
+                (Value::Bool(a), other) | (other, Value::Bool(a)) if other.is_number() => {
+                    other.as_f64() == Some(f64::from(u8::from(*a)))
+                }
+                (a, b) => a == b,
+            };
+            match found.iter_mut().find(|(v, _)| same(v)) {
+                Some(slot) => slot.1 = group,
+                None => found.push((passed, group)),
+            }
+        }
+        Ok(Ordered(
+            by_config
+                .0
+                .into_iter()
+                .map(|(config, groups)| (config, session_success(&groups)))
+                .collect(),
+        ))
+    }
+
     /// Session Stats by config and the session's `dim.<field>` Score (`segment_stats`).
     pub fn segment_stats(
         &self,
@@ -759,6 +801,71 @@ impl Queries<'_> {
             }
         }
         Ok(segments)
+    }
+}
+
+/// Measurements session success divides by successes.
+pub const MEASURES: [&str; 3] = ["measure.turns", "measure.tokens", "measure.duration_s"];
+
+/// One config's sessions by `outcome.session_tests_passed`: passed, failed, or no test run (no
+/// Score), and each measurement summed over the sessions that ran a test (`SessionSuccess`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct SessionSuccess {
+    pub passed: i64,
+    pub failed: i64,
+    pub untested: i64,
+    pub spent: HashMap<String, f64>,
+}
+
+impl SessionSuccess {
+    pub fn rate(&self) -> Option<f64> {
+        let tested = self.passed + self.failed;
+        (tested != 0).then(|| self.passed as f64 / tested as f64)
+    }
+
+    pub fn ci(&self) -> (f64, f64) {
+        crate::stats::wilson_ci(self.passed as f64, self.passed + self.failed)
+    }
+
+    pub fn per_success(&self, measure: &str) -> Option<f64> {
+        if self.passed == 0 {
+            return None;
+        }
+        self.spent
+            .get(measure)
+            .map(|spent| spent / self.passed as f64)
+    }
+}
+
+/// `session_success`: groups by the Score's value (true, false, or null for none).
+pub fn session_success(groups: &[(Value, Group)]) -> SessionSuccess {
+    let (mut passed, mut failed, mut untested) = (0, 0, 0);
+    let mut spent: HashMap<String, f64> = HashMap::new();
+    for (value, group) in groups {
+        let side = match value {
+            Value::Null => None,
+            Value::Bool(b) => Some(*b),
+            Value::Number(n) => Some(n.as_f64() != Some(0.0)),
+            Value::String(s) => Some(!s.is_empty()),
+            Value::Array(a) => Some(!a.is_empty()),
+            Value::Object(o) => Some(!o.is_empty()),
+        };
+        match side {
+            None => untested += group.targets,
+            Some(true) => passed += group.targets,
+            Some(false) => failed += group.targets,
+        }
+        if side.is_some() {
+            for (measure, stat) in group.stats.iter() {
+                *spent.entry(measure.clone()).or_insert(0.0) += stat.mean * stat.count as f64;
+            }
+        }
+    }
+    SessionSuccess {
+        passed,
+        failed,
+        untested,
+        spent,
     }
 }
 

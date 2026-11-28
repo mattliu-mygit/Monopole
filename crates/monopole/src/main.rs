@@ -1,12 +1,13 @@
-//! Monopole's single binary. `bin/monopole` runs the plugin actions ported so far through it and
-//! the rest through Python, one action at a time, as the Monopole Rust design's phases port them.
-//! Each action prints what its Python version printed, as `json.dumps(..., ensure_ascii=False)`.
+//! Monopole's single binary: Prompting Time's plugin actions, which print JSON, the run daemon,
+//! and the terminal commands (`judge`, `inspect`, `analyze`, `reflect`, and `score`, `backfill`,
+//! and `monitor` without `--print`/`--expect`).
 
 mod analysis;
 mod cards;
 mod catalog;
 mod ces;
 mod challenges;
+mod cli;
 mod confirm;
 mod failure;
 mod judge;
@@ -37,7 +38,11 @@ use serde_json::{Value, json};
 use crate::failure::{Failure, Result, configuration, refused};
 
 #[derive(Parser, Debug)]
-#[command(name = "monopole", about = "Monopole's Prompting Time plugin actions")]
+#[command(
+    name = "monopole",
+    about = "Monopole: Prompting Time plugin actions and terminal commands over CES",
+    after_help = "Exit codes: 1 for an error, 2 for a configuration error, 3 for a CES or API error."
+)]
 struct Cli {
     #[command(subcommand)]
     action: Action,
@@ -207,27 +212,134 @@ enum Action {
     },
     /// Each tool's last run
     Tools,
-    /// Score recent turns, as `score` does
+    /// Score recent turns that lack Scores. Prompting Time passes --print or --expect; without
+    /// them it runs in the terminal with no confirmation
     Score {
-        #[arg(long, default_value_t = 24, value_parser = clap::builder::TypedValueParser::map(clap::builder::PossibleValuesParser::new(["24", "168"]), |s| s.parse::<i64>().unwrap()))]
-        hours: i64,
+        /// Hours back to score (24 or 168)
+        #[arg(long, value_parser = clap::builder::TypedValueParser::map(clap::builder::PossibleValuesParser::new(["24", "168"]), |s| s.parse::<i64>().unwrap()))]
+        hours: Option<i64>,
+        /// Terminal: score turns since this time (default: 24 hours ago)
+        #[arg(long, value_parser = judge::parse_since, conflicts_with = "hours")]
+        since: Option<monopole_ces::time::DateTime>,
+        /// Terminal: most turns to score (default: 100)
+        #[arg(long)]
+        limit: Option<usize>,
+        /// Terminal: write newer Scores even where Scores exist
+        #[arg(long)]
+        force: bool,
         #[command(flatten)]
-        confirm: confirm::Flags,
+        ces: ces::Flags,
+        #[command(flatten)]
+        confirm: confirm::OptionalFlags,
     },
-    /// Score a date range, as `backfill` does
+    /// Score a date range: each Scorer a turn, session, or subagent lacks. Prompting Time passes
+    /// --print or --expect; without them it runs in the terminal, where --start and --end are
+    /// times (YYYY-MM-DD[THH:MM:SS[Z]], UTC) and --end is when the range ends
     Backfill {
         #[arg(long, value_name = "YYYY-MM-DD")]
         start: String,
-        /// The last day included
+        /// The last day included (Prompting Time), or when the range ends (terminal)
         #[arg(long, value_name = "YYYY-MM-DD")]
         end: Option<String>,
+        /// Terminal: write newer Scores for all
+        #[arg(long)]
+        force: bool,
         #[command(flatten)]
-        confirm: confirm::Flags,
+        ces: ces::Flags,
+        #[command(flatten)]
+        confirm: confirm::OptionalFlags,
     },
-    /// Check for regressions now, as `monitor` does
+    /// Alert on significant score regressions. Prompting Time passes --print or --expect;
+    /// without them it runs in the terminal
     Monitor {
+        /// Terminal: newest turns whose Scores feed config order (default: 1000)
+        #[arg(long)]
+        limit: Option<usize>,
+        /// Terminal: POST alerts to this URL (e.g. a Slack incoming webhook)
+        #[arg(long)]
+        alert_webhook: Option<String>,
+        /// Terminal: JSON file to dedup alerts across scheduled runs
+        #[arg(long)]
+        state_file: Option<String>,
         #[command(flatten)]
-        confirm: confirm::Flags,
+        ces: ces::Flags,
+        #[command(flatten)]
+        confirm: confirm::OptionalFlags,
+    },
+    /// Inspect turns or sessions (terminal command)
+    Inspect {
+        #[arg(long)]
+        recent: Option<usize>,
+        #[arg(long)]
+        session: Option<String>,
+        /// Show each session's and turn's Scores
+        #[arg(long, alias = "feedback")]
+        scores: bool,
+        #[command(flatten)]
+        ces: ces::Flags,
+    },
+    /// Analyze scored feedback patterns (terminal command). Summaries and the A/B leaderboard
+    /// cover every Score, by config version, from CES queries, session trends every session,
+    /// and turn trends every turn with a day field, by the day it started. Coaching examples
+    /// and summary tag counts cover the Scores on the newest --limit turns and their sessions.
+    /// A trend compares a Scorer's last 7 days with data to the 7 days before; a session or turn
+    /// Scorer with no ratings in one of those windows is reported as not having enough history
+    /// yet.
+    Analyze {
+        /// Newest turns whose Scores feed coaching examples and summary tag counts
+        #[arg(long, default_value_t = 1000)]
+        limit: usize,
+        /// Show A/B leaderboard by config_version (all Scores)
+        #[arg(long)]
+        ab: bool,
+        /// Detect score regressions/improvements over every session and every turn with a day
+        /// field
+        #[arg(long)]
+        trends: bool,
+        /// Generate coaching digest
+        #[arg(long)]
+        coaching: bool,
+        /// Count each config's sessions and subagent Trajectories, and compare their session
+        /// outcome rates (every Trajectory)
+        #[arg(long)]
+        subagents: bool,
+        /// Compare each judge panel with the session outcomes, implicit.completion, and other
+        /// panels of its rubric: agreement and mean gap (every session Score)
+        #[arg(long)]
+        judges: bool,
+        /// Compare session Scores across values of a session's dim.FIELD Score within each
+        /// config (every session Score); default repo
+        #[arg(long, value_name = "FIELD", num_args = 0..=1, default_missing_value = "repo", value_parser = cli::SEGMENT_FIELDS)]
+        segments: Option<String>,
+        #[command(flatten)]
+        ces: ces::Flags,
+    },
+    /// Propose managed instruction edits from evaluation scores; preview only (terminal
+    /// command)
+    Reflect {
+        /// Max feedback records to analyze
+        #[arg(long, default_value_t = 500)]
+        limit: usize,
+        /// Proposal-writer model ID (default: catalog recommendation)
+        #[arg(long)]
+        model: Option<String>,
+        /// Proposal-evaluator model ID (default: catalog recommendation)
+        #[arg(long)]
+        proposal_evaluator_model: Option<String>,
+        /// Maximum generated reflection candidates
+        #[arg(long, default_value_t = 3, value_parser = clap::value_parser!(i64).range(1..))]
+        candidate_budget: i64,
+        /// Closed JSON registry of exact files and bounded skill collections
+        #[arg(long)]
+        target_registry: String,
+        /// W&B entity for inference (default: from the adapter's project)
+        #[arg(long)]
+        entity: Option<String>,
+        /// W&B project for inference (default: from the adapter's project)
+        #[arg(long)]
+        project: Option<String>,
+        #[command(flatten)]
+        ces: ces::Flags,
     },
     /// Run sliding-window LLM judges on sessions (terminal command)
     Judge {
@@ -373,6 +485,20 @@ fn delete(path: &Path, run_ids: &[String], flags: &confirm::Flags) -> Result<()>
     outcome?;
     println!("Deleted {}.", run_ids.join(", "));
     Ok(())
+}
+
+/// A terminal command's exit code as the action's outcome.
+fn silent(code: Result<i32>) -> Result<()> {
+    match code? {
+        0 => Ok(()),
+        code => Err(Failure::Silent(code)),
+    }
+}
+
+fn terminal_only(flags: &str) -> Failure {
+    configuration(format!(
+        "{flags} are for terminal runs, without --print or --expect"
+    ))
 }
 
 fn run(action: Action) -> Result<()> {
@@ -546,29 +672,152 @@ fn run(action: Action) -> Result<()> {
         }
         Action::StageKey { item, key } => print_json(&keys::stage_key(&item, &key)?),
         Action::Tools => print_json(&tools::last_runs()),
-        Action::Score { hours, confirm } => {
-            if let Some(found) = scoring::run_tool(scoring::Tool::Score { hours }, &confirm)? {
-                print_json(&found);
+        Action::Score {
+            hours,
+            since,
+            limit,
+            force,
+            ces,
+            confirm,
+        } => match confirm.given() {
+            Some(confirm) => {
+                if since.is_some() || limit.is_some() || force || ces.given() {
+                    return Err(terminal_only("--since, --limit, --force, and --ces-*"));
+                }
+                let tool = scoring::Tool::Score {
+                    hours: hours.unwrap_or(24),
+                };
+                if let Some(found) = scoring::run_tool(tool, &confirm)? {
+                    print_json(&found);
+                }
             }
-        }
+            None => {
+                ces.apply();
+                let since = since.or_else(|| {
+                    hours.map(|h| {
+                        monopole_ces::time::DateTime::now().plus_micros(-h * 3_600_000_000)
+                    })
+                });
+                silent(scoring::run_terminal(scoring::Terminal::Score {
+                    since,
+                    limit: limit.unwrap_or(100),
+                    force,
+                }))?;
+            }
+        },
         Action::Backfill {
             start,
             end,
+            force,
+            ces,
             confirm,
+        } => match confirm.given() {
+            Some(confirm) => {
+                if force || ces.given() {
+                    return Err(terminal_only("--force and --ces-*"));
+                }
+                let tool = scoring::Tool::Backfill { start, end };
+                if let Some(found) = scoring::run_tool(tool, &confirm)? {
+                    print_json(&found);
+                }
+            }
+            None => {
+                ces.apply();
+                let time = |text: &str, name: &str| {
+                    judge::parse_since(text)
+                        .map_err(|e| configuration(format!("argument {name}: {e}")))
+                };
+                let start = time(&start, "--start")?;
+                let end = end.as_deref().map(|e| time(e, "--end")).transpose()?;
+                silent(scoring::run_terminal(scoring::Terminal::Backfill {
+                    start,
+                    end,
+                    force,
+                }))?;
+            }
+        },
+        Action::Monitor {
+            limit,
+            alert_webhook,
+            state_file,
+            ces,
+            confirm,
+        } => match confirm.given() {
+            Some(confirm) => {
+                if limit.is_some() || alert_webhook.is_some() || state_file.is_some() || ces.given()
+                {
+                    return Err(terminal_only(
+                        "--limit, --alert-webhook, --state-file, and --ces-*",
+                    ));
+                }
+                let webhook = settings["alert_webhook"]
+                    .as_str()
+                    .unwrap_or_default()
+                    .to_string();
+                let tool = scoring::Tool::Monitor { webhook };
+                if let Some(found) = scoring::run_tool(tool, &confirm)? {
+                    print_json(&found);
+                }
+            }
+            None => {
+                ces.apply();
+                silent(scoring::run_terminal(scoring::Terminal::Monitor {
+                    limit: limit.unwrap_or(1000),
+                    webhook: alert_webhook,
+                    state_file,
+                }))?;
+            }
+        },
+        Action::Inspect {
+            recent,
+            session,
+            scores,
+            ces,
         } => {
-            let tool = scoring::Tool::Backfill { start, end };
-            if let Some(found) = scoring::run_tool(tool, &confirm)? {
-                print_json(&found);
-            }
+            ces.apply();
+            silent(cli::inspect(recent, session.as_deref(), scores))?;
         }
-        Action::Monitor { confirm } => {
-            let webhook = settings["alert_webhook"]
-                .as_str()
-                .unwrap_or_default()
-                .to_string();
-            if let Some(found) = scoring::run_tool(scoring::Tool::Monitor { webhook }, &confirm)? {
-                print_json(&found);
-            }
+        Action::Analyze {
+            limit,
+            ab,
+            trends,
+            coaching,
+            subagents,
+            judges,
+            segments,
+            ces,
+        } => {
+            ces.apply();
+            silent(cli::analyze(&cli::Analyze {
+                limit,
+                ab,
+                trends,
+                coaching,
+                subagents,
+                judges,
+                segments,
+            }))?;
+        }
+        Action::Reflect {
+            limit,
+            model,
+            proposal_evaluator_model,
+            candidate_budget,
+            target_registry,
+            entity,
+            project,
+            ces,
+        } => {
+            ces.apply();
+            silent(cli::reflect(&cli::Reflect {
+                limit,
+                model,
+                proposal_evaluator_model,
+                candidate_budget,
+                target_registry,
+                entity,
+                project,
+            }))?;
         }
         Action::Judge {
             since,

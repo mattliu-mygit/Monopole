@@ -58,13 +58,30 @@ fn short(id: &str) -> String {
     id.chars().take(12).collect()
 }
 
-/// What one tool run printed and logged, in order.
-struct Out<'a>(&'a mut String);
+/// Where a run prints: a tool's buffer, which holds what it printed and logged in order, or
+/// the terminal, where logged warnings go to stderr as Python's logging printed them.
+enum Out<'a> {
+    Buffer(&'a mut String),
+    Terminal,
+}
 
 impl Out<'_> {
     fn line(&mut self, text: impl AsRef<str>) {
-        self.0.push_str(text.as_ref());
-        self.0.push('\n');
+        match self {
+            Out::Buffer(buffer) => {
+                buffer.push_str(text.as_ref());
+                buffer.push('\n');
+            }
+            Out::Terminal => println!("{}", text.as_ref()),
+        }
+    }
+
+    /// A line Python logged at warning level.
+    fn warn(&mut self, text: impl AsRef<str>) {
+        match self {
+            Out::Buffer(_) => self.line(text),
+            Out::Terminal => eprintln!("{}", text.as_ref()),
+        }
     }
 }
 
@@ -170,7 +187,7 @@ fn score_sessions(
             Ok(found) => found,
             Err(error) => {
                 stats.errors += 1;
-                out.line(format!("Error reading session {}: {error}", short(sid)));
+                out.warn(format!("Error reading session {}: {error}", short(sid)));
                 continue;
             }
         };
@@ -183,7 +200,7 @@ fn score_sessions(
             match reads.turn_scores(sid, false) {
                 Ok(found) => found,
                 Err(error) => {
-                    out.line(format!("Could not read existing Scores for {sid}: {error}"));
+                    out.warn(format!("Could not read existing Scores for {sid}: {error}"));
                     stats.errors += 1;
                     continue;
                 }
@@ -211,7 +228,7 @@ fn score_sessions(
             });
             if let Err(error) = scored {
                 stats.errors += 1;
-                out.line(format!(
+                out.warn(format!(
                     "Error scoring turn {}: {error}",
                     short(&turn.trace_id)
                 ));
@@ -225,7 +242,7 @@ fn score_sessions(
             Ok(found) => found,
             Err(error) => {
                 stats.errors += 1;
-                out.line(format!(
+                out.warn(format!(
                     "Could not read the root Case of {}: {error}",
                     short(sid)
                 ));
@@ -283,7 +300,7 @@ fn score_sessions(
                 Ok(true) => {}
                 Err(error) => {
                     stats.errors += 1;
-                    out.line(format!(
+                    out.warn(format!(
                         "Error scoring Trajectory {}: {error}",
                         short(&view.conversation_id)
                     ));
@@ -312,14 +329,14 @@ fn top_tags(tags: &[String]) -> String {
         .join(", ")
 }
 
-fn score(since: DateTime, limit: usize, out: &mut Out) -> Result<i32> {
+fn score(since: DateTime, limit: usize, force: bool, out: &mut Out) -> Result<i32> {
     with_fresh_ces(|connection| {
         let ids = connection.reads().find_sessions(Some(since), None, None)?;
         if ids.is_empty() {
             out.line("No turns found.");
             return Ok(0);
         }
-        let stats = score_sessions(connection, &ids, since, None, false, Some(limit), out)?;
+        let stats = score_sessions(connection, &ids, since, None, force, Some(limit), out)?;
         out.line(format!(
             "Scored {} turns, {} sessions, {} subagents ({} scores). Wrote {}.",
             stats.turns, stats.sessions, stats.subagents, stats.scored, stats.written
@@ -334,14 +351,14 @@ fn score(since: DateTime, limit: usize, out: &mut Out) -> Result<i32> {
     })
 }
 
-fn backfill(start: DateTime, end: Option<DateTime>, out: &mut Out) -> Result<i32> {
+fn backfill(start: DateTime, end: Option<DateTime>, force: bool, out: &mut Out) -> Result<i32> {
     with_fresh_ces(|connection| {
         let ids = connection.reads().find_sessions(Some(start), end, None)?;
         if ids.is_empty() {
             out.line("No turns found in date range.");
             return Ok(0);
         }
-        let stats = score_sessions(connection, &ids, start, end, false, None, out)?;
+        let stats = score_sessions(connection, &ids, start, end, force, None, out)?;
         let (commands, classified) = (stats.bash_commands, stats.bash_classified);
         let pct = if commands > 0 {
             classified as f64 / commands as f64 * 100.0
@@ -369,6 +386,20 @@ fn backfill(start: DateTime, end: Option<DateTime>, out: &mut Out) -> Result<i32
 }
 
 const FEED_LIMIT: usize = 1000;
+
+const WITHOUT_DAY: &str = "This Dataset predates weave-agent-adapter's `day` field, so turn \
+                           trends can't group turns by day. Rerun `weave-agent-adapter \
+                           evaluations setup`, which declares the field on the Dataset.";
+
+/// `DatasetWithoutDay`, a `ConfigurationError`: a terminal command exits 2 with it, and a tool
+/// records it as Python printed the exception.
+pub fn dataset_without_day(terminal: bool) -> Failure {
+    if terminal {
+        Failure::Configuration(WITHOUT_DAY.into())
+    } else {
+        Failure::Exception(format!("DatasetWithoutDay: {WITHOUT_DAY}"))
+    }
+}
 const MONITOR_STATE_FILE: &str = "monitor-state.json";
 
 struct Alert {
@@ -407,7 +438,7 @@ fn save_active(path: &std::path::Path, active: &HashSet<String>, out: &mut Out) 
         .map_or(Ok(()), std::fs::create_dir_all)
         .and_then(|()| std::fs::write(path, dumps(&json!(keys), &style)));
     if let Err(error) = saved {
-        out.line(format!(
+        out.warn(format!(
             "Could not persist alert state to {}: {error}",
             path.display()
         ));
@@ -419,7 +450,7 @@ fn save_active(path: &std::path::Path, active: &HashSet<String>, out: &mut Out) 
 fn send<'a>(alerts: &[&'a Alert], webhook: Option<&str>, out: &mut Out) -> Vec<&'a Alert> {
     let mut delivered = Vec::new();
     for alert in alerts {
-        out.line(format!("ALERT {}", alert.text));
+        out.warn(format!("ALERT {}", alert.text));
         if let Some(webhook) = webhook {
             let agent: ureq::Agent = ureq::Agent::config_builder()
                 .timeout_global(Some(Duration::from_secs(10)))
@@ -427,7 +458,7 @@ fn send<'a>(alerts: &[&'a Alert], webhook: Option<&str>, out: &mut Out) -> Vec<&
                 .into();
             let body = json!({"text": format!("[weave-agent-signals] {}", alert.text)});
             if let Err(error) = agent.post(webhook).send_json(&body) {
-                out.line(format!("Alert webhook failed for {}: {error}", alert.key));
+                out.warn(format!("Alert webhook failed for {}: {error}", alert.key));
                 continue;
             }
         }
@@ -436,7 +467,13 @@ fn send<'a>(alerts: &[&'a Alert], webhook: Option<&str>, out: &mut Out) -> Vec<&
     delivered
 }
 
-fn monitor(webhook: Option<&str>, state_file: &std::path::Path, out: &mut Out) -> Result<i32> {
+fn monitor(
+    limit: usize,
+    webhook: Option<&str>,
+    state_file: Option<&std::path::Path>,
+    out: &mut Out,
+) -> Result<i32> {
+    let terminal = matches!(out, Out::Terminal);
     let (stats, feedback) = with_ces(|connection| {
         let q = Queries {
             reads: connection.reads(),
@@ -446,15 +483,10 @@ fn monitor(webhook: Option<&str>, state_file: &std::path::Path, out: &mut Out) -
         let mut stats = q.config_stats(&scorers)?;
         stats.days = Some(q.session_day_stats(&scorers)?);
         let Some(turn_days) = q.turn_day_stats()? else {
-            return Err(Failure::Exception(
-                "DatasetWithoutDay: This Dataset predates weave-agent-adapter's `day` field, so \
-                 turn trends can't group turns by day. Rerun `weave-agent-adapter evaluations \
-                 setup`, which declares the field on the Dataset."
-                    .into(),
-            ));
+            return Err(dataset_without_day(terminal));
         };
         stats.turn_days = Some(turn_days);
-        let feedback = q.reads.read_all_scores(Some(FEED_LIMIT), false)?;
+        let feedback = q.reads.read_all_scores(Some(limit), false)?;
         Ok((stats, feedback))
     })?;
     if stats.by_config.is_empty() && feedback.is_empty() {
@@ -492,7 +524,7 @@ fn monitor(webhook: Option<&str>, state_file: &std::path::Path, out: &mut Out) -
             ),
         }
     }));
-    let previously = load_active(state_file);
+    let previously = state_file.map(load_active).unwrap_or_default();
     let current: HashSet<String> = found.iter().map(|a| a.key.clone()).collect();
     let new: Vec<&Alert> = found
         .iter()
@@ -502,7 +534,9 @@ fn monitor(webhook: Option<&str>, state_file: &std::path::Path, out: &mut Out) -
         + config.iter().filter(|r| !r.significant).count();
     let ongoing: HashSet<String> = previously.intersection(&current).cloned().collect();
     if new.is_empty() {
-        save_active(state_file, &ongoing, out);
+        if let Some(state_file) = state_file {
+            save_active(state_file, &ongoing, out);
+        }
         out.line(format!(
             "No new significant regressions ({} already alerted, {tentative} \
              tentative/low-confidence).",
@@ -513,7 +547,9 @@ fn monitor(webhook: Option<&str>, state_file: &std::path::Path, out: &mut Out) -
     let delivered = send(&new, webhook, out);
     let mut active = ongoing;
     active.extend(delivered.iter().map(|a| a.key.clone()));
-    save_active(state_file, &active, out);
+    if let Some(state_file) = state_file {
+        save_active(state_file, &active, out);
+    }
     out.line(format!(
         "{} new significant regression(s) alerted.",
         delivered.len()
@@ -583,7 +619,7 @@ pub fn run_tool(tool: Tool, flags: &confirm::Flags) -> Result<Option<Value>> {
             extra = None;
             command = Box::new(move |out| {
                 let since = DateTime::now().plus_micros(-hours * 3_600_000_000);
-                score(since, 100, out)
+                score(since, 100, false, out)
             });
         }
         Tool::Backfill { start, end } => {
@@ -600,7 +636,7 @@ pub fn run_tool(tool: Tool, flags: &confirm::Flags) -> Result<Option<Value>> {
             recorded = json!({"start": start, "end": end});
             writes = "Every Scorer a turn, session, or subagent in the range lacks".into();
             extra = None;
-            command = Box::new(move |out| backfill(first, last, out));
+            command = Box::new(move |out| backfill(first, last, false, out));
         }
         Tool::Monitor { webhook } => {
             name = "monitor";
@@ -624,8 +660,9 @@ pub fn run_tool(tool: Tool, flags: &confirm::Flags) -> Result<Option<Value>> {
             let state_file = state_dir().join(MONITOR_STATE_FILE);
             command = Box::new(move |out| {
                 monitor(
+                    FEED_LIMIT,
                     Some(webhook.as_str()).filter(|w| !w.is_empty()),
-                    &state_file,
+                    Some(&state_file),
                     out,
                 )
             });
@@ -636,7 +673,56 @@ pub fn run_tool(tool: Tool, flags: &confirm::Flags) -> Result<Option<Value>> {
         return Ok(None);
     }
     crate::tools::run(name, recorded, false, |buffer| {
-        Ok((command(&mut Out(buffer))?, None))
+        Ok((command(&mut Out::Buffer(buffer))?, None))
     })
     .map(Some)
+}
+
+/// A terminal run of `score`, `backfill`, or `monitor`, with the old CLI's options: no
+/// confirmation and no tool record; it prints as it goes.
+pub enum Terminal {
+    Score {
+        since: Option<DateTime>,
+        limit: usize,
+        force: bool,
+    },
+    Backfill {
+        start: DateTime,
+        end: Option<DateTime>,
+        force: bool,
+    },
+    Monitor {
+        limit: usize,
+        webhook: Option<String>,
+        state_file: Option<String>,
+    },
+}
+
+/// Runs a terminal command; returns its exit code.
+pub fn run_terminal(command: Terminal) -> Result<i32> {
+    let out = &mut Out::Terminal;
+    match command {
+        Terminal::Score {
+            since,
+            limit,
+            force,
+        } => {
+            let since = since.unwrap_or_else(|| DateTime::now().plus_micros(-24 * 3_600_000_000));
+            score(since, limit, force, out)
+        }
+        Terminal::Backfill { start, end, force } => backfill(start, end, force, out),
+        Terminal::Monitor {
+            limit,
+            webhook,
+            state_file,
+        } => monitor(
+            limit,
+            webhook.as_deref().filter(|w| !w.is_empty()),
+            state_file
+                .as_deref()
+                .filter(|f| !f.is_empty())
+                .map(std::path::Path::new),
+            out,
+        ),
+    }
 }

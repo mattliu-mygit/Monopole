@@ -7,7 +7,6 @@ pub mod config;
 pub mod daemon;
 pub mod events;
 pub mod judging;
-#[allow(dead_code)] // Until the reflection stage replaces the Python subprocess.
 pub mod reflection;
 pub mod scoring;
 pub mod service;

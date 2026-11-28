@@ -50,6 +50,11 @@ pub struct Flags {
 }
 
 impl Flags {
+    /// Whether any flag is given.
+    pub fn given(&self) -> bool {
+        self.ces_url.is_some() || self.ces_scope_ref.is_some() || self.ces_dataset_id.is_some()
+    }
+
     /// Puts the given flags where `ces_settings` reads them.
     pub fn apply(&self) {
         for (name, value) in [

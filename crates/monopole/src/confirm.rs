@@ -25,6 +25,28 @@ pub struct Flags {
     pub expect: Option<String>,
 }
 
+/// `--print` or `--expect`, or neither for a terminal run with no confirmation.
+#[derive(clap::Args, Debug)]
+#[group(required = false, multiple = false)]
+pub struct OptionalFlags {
+    /// Save the request for Prompting Time's confirmation; nothing runs
+    #[arg(long = "print")]
+    pub print_only: bool,
+    /// Run the request confirmed with this fingerprint
+    #[arg(long, value_name = "FINGERPRINT")]
+    pub expect: Option<String>,
+}
+
+impl OptionalFlags {
+    /// The confirmation flags, or None for a terminal run.
+    pub fn given(&self) -> Option<Flags> {
+        (self.print_only || self.expect.is_some()).then(|| Flags {
+            print_only: self.print_only,
+            expect: self.expect.clone(),
+        })
+    }
+}
+
 pub fn fingerprint(text: &str) -> String {
     hex::encode(Sha256::digest(text.as_bytes()))
 }

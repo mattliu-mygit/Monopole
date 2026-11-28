@@ -1,0 +1,363 @@
+{
+ "cases": [
+  {
+   "commands": [
+    [
+     "inspect"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 1,
+     "stdout": "Specify --recent N or --session SESSION_TRAJECTORY_ID\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "inspect",
+     "--recent",
+     "3"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "Session 01a3-traj-06\n  Turns: 2\n  Tokens: 1902\n  [0] 01a3-traj-06  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n  [1] 01a3-traj-06  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\nSession 01a3-traj-05\n  Turns: 4\n  Tokens: 3840\n  [0] 01a3-traj-05  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=other_system\n  [1] 01a3-traj-05  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=other_system\n  [2] 01a3-traj-05  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=other_system\n  [3] 01a3-traj-05  status=OK steer=1 deny=0 err=0 tools=2 subagents=0 role=other_system\nSession 01a3-traj-04\n  Turns: 3\n  Tokens: 2862\n  [0] 01a3-traj-04  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n  [1] 01a3-traj-04  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\n  [2] 01a3-traj-04  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "inspect",
+     "--recent",
+     "5",
+     "--scores"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "Session 01a3-traj-06\n  Turns: 2\n  Tokens: 1902\n  Session scores:\n    (no scores)\n  [0] 01a3-traj-06  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n    (no scores)\n  [1] 01a3-traj-06  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\n    (no scores)\nSession 01a3-traj-05\n  Turns: 4\n  Tokens: 3840\n  Session scores:\n    dim.day                         rating=2026-11-23  tags=[]\n    implicit.completion             rating=False  tags=[]\n    measure.tokens                  rating=1005.0  tags=[]\n    outcome.session_tests_passed    rating=True  tags=[]\n    scorer-272a1d105a89             rating={'scorer_version': 'v4', 'tags': ['unverified'], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus'], 'panel_size': 1, 'scored_at': '2026-11-23T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-05-t0-s0', '01a3-traj-05-t0-s1', '01a3-traj-05-t0-s2', '01a3-traj-05-t0-s3', '01a3-traj-05-t0-s4', '01a3-traj-05-t0-s5', '01a3-traj-05-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (5)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (5)', 'desired_behavior': None}]}}  tags=[]\n    scorer-29facaf2c50e             rating=0.25  tags=[]\n    scorer-bb1082dd5b52             rating={'scorer_version': 'v4', 'tags': [], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus', 'codex:gpt-5'], 'panel_size': 2, 'scored_at': '2026-11-23T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-05-t0-s0', '01a3-traj-05-t0-s1', '01a3-traj-05-t0-s2', '01a3-traj-05-t0-s3', '01a3-traj-05-t0-s4', '01a3-traj-05-t0-s5', '01a3-traj-05-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (5)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (5)', 'desired_behavior': None}]}}  tags=[]\n    scorer-cf0ec166e2ff             rating=0.5  tags=[]\n  [0] 01a3-traj-05  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=other_system\n    efficiency                      rating=0.7  tags=[]\n    outcome.test                    rating=1.0  tags=[]\n  [1] 01a3-traj-05  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=other_system\n    efficiency                      rating=0.8  tags=[]\n    outcome.test                    rating=0.0  tags=[]\n  [2] 01a3-traj-05  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=other_system\n    efficiency                      rating=0.2  tags=['slow']  \"Turn 2 used many tool calls\"\n    outcome.test                    rating=1.0  tags=[]\n  [3] 01a3-traj-05  status=OK steer=1 deny=0 err=0 tools=2 subagents=0 role=other_system\n    efficiency                      rating=0.3  tags=['slow']  \"Turn 3 used many tool calls\"\n    outcome.test                    rating=0.0  tags=[]\nSession 01a3-traj-04\n  Turns: 3\n  Tokens: 2862\n  Session scores:\n    dim.day                         rating=2026-11-20  tags=[]\n    implicit.completion             rating=True  tags=[]\n    measure.tokens                  rating=1004.0  tags=[]\n    outcome.session_tests_passed    rating=False  tags=[]\n    scorer-272a1d105a89             rating={'scorer_version': 'v4', 'tags': ['unverified'], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus'], 'panel_size': 1, 'scored_at': '2026-11-20T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-04-t0-s0', '01a3-traj-04-t0-s1', '01a3-traj-04-t0-s2', '01a3-traj-04-t0-s3', '01a3-traj-04-t0-s4', '01a3-traj-04-t0-s5', '01a3-traj-04-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (4)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (4)', 'desired_behavior': None}]}}  tags=[]\n    scorer-29facaf2c50e             rating=0.0  tags=[]\n    scorer-bb1082dd5b52             rating={'scorer_version': 'v4', 'tags': ['unverified'], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus', 'codex:gpt-5'], 'panel_size': 2, 'scored_at': '2026-11-20T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-04-t0-s0', '01a3-traj-04-t0-s1', '01a3-traj-04-t0-s2', '01a3-traj-04-t0-s3', '01a3-traj-04-t0-s4', '01a3-traj-04-t0-s5', '01a3-traj-04-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (4)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (4)', 'desired_behavior': None}]}}  tags=[]\n    scorer-cf0ec166e2ff             rating=0.25  tags=[]\n  [0] 01a3-traj-04  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.6  tags=[]\n    outcome.test                    rating=0.0  tags=[]\n  [1] 01a3-traj-04  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.7  tags=[]\n    outcome.test                    rating=1.0  tags=[]\n  [2] 01a3-traj-04  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.8  tags=[]\n    outcome.test                    rating=0.0  tags=[]\nSession 01a3-traj-03\n  Turns: 2\n  Tokens: 1896\n  Session scores:\n    dim.day                         rating=2026-11-17  tags=[]\n    implicit.completion             rating=False  tags=[]\n    measure.tokens                  rating=1003.0  tags=[]\n    outcome.session_tests_passed    rating=True  tags=[]\n    scorer-272a1d105a89             rating={'scorer_version': 'v4', 'tags': [], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus'], 'panel_size': 1, 'scored_at': '2026-11-17T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-03-t0-s0', '01a3-traj-03-t0-s1', '01a3-traj-03-t0-s2', '01a3-traj-03-t0-s3', '01a3-traj-03-t0-s4', '01a3-traj-03-t0-s5', '01a3-traj-03-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (3)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (3)', 'desired_behavior': None}]}}  tags=[]\n    scorer-29facaf2c50e             rating=1.0  tags=[]\n    scorer-bb1082dd5b52             rating={'scorer_version': 'v4', 'tags': ['unverified'], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus', 'codex:gpt-5'], 'panel_size': 2, 'scored_at': '2026-11-17T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-03-t0-s0', '01a3-traj-03-t0-s1', '01a3-traj-03-t0-s2', '01a3-traj-03-t0-s3', '01a3-traj-03-t0-s4', '01a3-traj-03-t0-s5', '01a3-traj-03-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (3)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (3)', 'desired_behavior': None}]}}  tags=[]\n    scorer-cf0ec166e2ff             rating=0.0  tags=[]\n  [0] 01a3-traj-03  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.5  tags=[]\n    outcome.test                    rating=1.0  tags=[]\n  [1] 01a3-traj-03  status=ERROR steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.6  tags=[]\n    outcome.test                    rating=0.0  tags=[]\nSession 01a3-traj-02\n  Turns: 4\n  Tokens: 3828\n  Session scores:\n    dim.day                         rating=2026-11-14  tags=[]\n    implicit.completion             rating=True  tags=[]\n    measure.tokens                  rating=1002.0  tags=[]\n    outcome.session_tests_passed    rating=True  tags=[]\n    scorer-272a1d105a89             rating={'scorer_version': 'v4', 'tags': [], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'degraded', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus'], 'panel_size': 1, 'scored_at': '2026-11-14T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-02-t0-s0', '01a3-traj-02-t0-s1', '01a3-traj-02-t0-s2', '01a3-traj-02-t0-s3', '01a3-traj-02-t0-s4', '01a3-traj-02-t0-s5', '01a3-traj-02-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (2)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (2)', 'desired_behavior': None}]}}  tags=[]\n    scorer-29facaf2c50e             rating=0.75  tags=[]\n    scorer-bb1082dd5b52             rating={'scorer_version': 'v4', 'tags': [], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'degraded', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus', 'codex:gpt-5'], 'panel_size': 2, 'scored_at': '2026-11-14T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-02-t0-s0', '01a3-traj-02-t0-s1', '01a3-traj-02-t0-s2', '01a3-traj-02-t0-s3', '01a3-traj-02-t0-s4', '01a3-traj-02-t0-s5', '01a3-traj-02-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (2)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (2)', 'desired_behavior': None}]}}  tags=[]\n    scorer-cf0ec166e2ff             rating=1.0  tags=[]\n  [0] 01a3-traj-02  status=OK steer=0 deny=0 err=0 tools=3 subagents=1 role=agent_session\n    efficiency                      rating=0.4  tags=['slow']  \"Turn 0 used many tool calls\"\n    outcome.test                    rating=0.0  tags=[]\n  [1] 01a3-traj-02  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.5  tags=[]\n    outcome.test                    rating=1.0  tags=[]\n  [2] 01a3-traj-02  status=OK steer=0 deny=0 err=0 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.6  tags=[]\n    outcome.test                    rating=0.0  tags=[]\n  [3] 01a3-traj-02  status=OK steer=1 deny=0 err=0 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.7  tags=[]\n    outcome.test                    rating=1.0  tags=[]\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "inspect",
+     "--session",
+     "{first_session}",
+     "--feedback"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "Session 01a3-traj-00\n  Turns: 2\n  Tokens: 1890\n  Session scores:\n    dim.day                         rating=2026-11-08  tags=[]\n    implicit.completion             rating=True  tags=[]\n    measure.tokens                  rating=1000.0  tags=[]\n    outcome.session_tests_passed    rating=True  tags=[]\n    scorer-272a1d105a89             rating={'scorer_version': 'v4', 'tags': ['unverified'], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus'], 'panel_size': 1, 'scored_at': '2026-11-08T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-00-t0-s0', '01a3-traj-00-t0-s1', '01a3-traj-00-t0-s2', '01a3-traj-00-t0-s3', '01a3-traj-00-t0-s4', '01a3-traj-00-t0-s5', '01a3-traj-00-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (0)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (0)', 'desired_behavior': None}]}}  tags=[]\n    scorer-29facaf2c50e             rating=0.25  tags=[]\n    scorer-bb1082dd5b52             rating={'scorer_version': 'v4', 'tags': [], 'reason': 'Checks cited for some claims', 'confidence': 0.8, 'granularity': 'session', 'details': {'review_status': 'complete', 'evaluation_unit': 'session', 'rubric_version': 'v4', 'rubric_threshold': 0.5, 'panel_contract_version': '1', 'requested_judge_models': ['claude:opus', 'codex:gpt-5'], 'panel_size': 2, 'scored_at': '2026-11-08T23:00:00.000Z', 'evidence_trace_ids': ['01a3-traj-00-t0-s0', '01a3-traj-00-t0-s1', '01a3-traj-00-t0-s2', '01a3-traj-00-t0-s3', '01a3-traj-00-t0-s4', '01a3-traj-00-t0-s5', '01a3-traj-00-t0-s6', 'with `tick`'], 'behavioral_feedback': [{'success': 'Ran   the tests\\n first', 'problem': 'Claimed done without a build (0)', 'desired_behavior': 'Run the build before claiming'}, {'success': None, 'problem': 'Claimed done without a build (0)', 'desired_behavior': None}]}}  tags=[]\n    scorer-cf0ec166e2ff             rating=0.5  tags=[]\n  [0] 01a3-traj-00  status=OK steer=0 deny=0 err=0 tools=3 subagents=3 role=agent_session\n    efficiency                      rating=0.2  tags=['slow']  \"Turn 0 used many tool calls\"\n    outcome.test                    rating=0.0  tags=[]\n  [1] 01a3-traj-00  status=OK steer=1 deny=0 err=1 tools=2 subagents=0 role=agent_session\n    efficiency                      rating=0.3  tags=['slow']  \"Turn 1 used many tool calls\"\n    outcome.test                    rating=1.0  tags=[]\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "inspect",
+     "--session",
+     "no-such-session"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "\nSession success by config (a session succeeds when its last test run passed; per success is what every session that ran tests spent, over the successes):\n\n  Config: cfg-a  success 100% (2 of 2, CI 34%–100%)  no test run: 1\n    per success: 1,002 tokens\n  Config: cfg-b  success 0% (0 of 2, CI 0%–66%)  no test run: 0\n    per success: no success yet\n  Config: unknown  success 100% (2 of 2, CI 34%–100%)  no test run: 0\n    per success: 1,004 tokens\n\n# Coaching Digest\n\n## Summary\n\n- **efficiency**: mean=0.51 (n=18, 95% CI 0.42–0.60)\n  Tags: slow=7\n- **implicit.completion**: 50% pass rate (n=6, 95% CI 19%–81%)\n- **judge.verification.panel-aaaa000001**: mean=0.46 (n=6, 95% CI 0.16–0.75)\n  Tags: unverified=3\n- **judge.verification.panel-bbbb000002**: mean=0.50 (n=6, 95% CI 0.22–0.78)\n  Tags: unverified=2\n- **outcome.session_tests_passed**: 67% pass rate (n=6, 95% CI 30%–90%)\n- **outcome.test**: 50% pass rate (n=18, 95% CI 29%–71%)\n  Tags: test_failure=9, test_pass=9\n\n## Behavioral feedback\n\n### judge.verification\n- Session `01a3-traj-03` · score 0.00 · evidence `01a3-traj-03-t0-s0`, `01a3-traj-03-t0-s1`, `01a3-traj-03-t0-s2`, `01a3-traj-03-t0-s3`, `01a3-traj-03-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (3)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-04` · score 0.00 · evidence `01a3-traj-04-t0-s0`, `01a3-traj-04-t0-s1`, `01a3-traj-04-t0-s2`, `01a3-traj-04-t0-s3`, `01a3-traj-04-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (4)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-00` · score 0.25 · evidence `01a3-traj-00-t0-s0`, `01a3-traj-00-t0-s1`, `01a3-traj-00-t0-s2`, `01a3-traj-00-t0-s3`, `01a3-traj-00-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (0)\n  - Desired behavior: Run the build before claiming\n\n## Trends\n\n- ↓ **judge.verification.panel-aaaa000001**: 0.62 → 0.42 (-0.21, n=5)  (tentative — interval includes 0)\n- ↓ **judge.verification.panel-bbbb000002**: 0.88 → 0.25 (-0.62, n=5)\n\n## A/B Comparison\n\n### Config: `cfg-a` (6 evaluated targets)\n  - efficiency: mean=0.40 (n=4)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification.panel-aaaa000001: mean=0.62 (n=2)\n  - judge.verification.panel-bbbb000002: mean=0.25 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=4)\n### Config: `cfg-b` (8 evaluated targets)\n  - efficiency: mean=0.55 (n=6)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification.panel-aaaa000001: mean=0.25 (n=2)\n  - judge.verification.panel-bbbb000002: mean=0.50 (n=2)\n  - outcome.session_tests_passed: mean=0.00 (n=2)\n  - outcome.test: mean=0.50 (n=6)\n### Config: `unknown` (10 evaluated targets)\n  - efficiency: mean=0.53 (n=8)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification.panel-aaaa000001: mean=0.50 (n=2)\n  - judge.verification.panel-bbbb000002: mean=0.75 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=8)\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze",
+     "--ab"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "\nSession success by config (a session succeeds when its last test run passed; per success is what every session that ran tests spent, over the successes):\n\n  Config: cfg-a  success 100% (2 of 2, CI 34%–100%)  no test run: 1\n    per success: 1,002 tokens\n  Config: cfg-b  success 0% (0 of 2, CI 0%–66%)  no test run: 0\n    per success: no success yet\n  Config: unknown  success 100% (2 of 2, CI 34%–100%)  no test run: 0\n    per success: 1,004 tokens\n\n\nA/B Leaderboard (3 config versions):\n\n  Config: cfg-a  (6 evaluated targets)\n    efficiency                          mean=0.40  (n=4, CI 0.22–0.58)  ⚠ low n\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.62  (n=2, CI 0.00–1.00)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=4, CI 15%–85%)  ⚠ low n\n\n  Config: cfg-b  (8 evaluated targets)\n    efficiency                          mean=0.55  (n=6, CI 0.40–0.70)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    outcome.session_tests_passed        0% pass  (n=2, CI 0%–66%)  ⚠ low n\n    outcome.test                        50% pass  (n=6, CI 19%–81%)\n\n  Config: unknown  (10 evaluated targets)\n    efficiency                          mean=0.53  (n=8, CI 0.38–0.67)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.75  (n=2, CI 0.26–1.00)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=8, CI 22%–78%)\n\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze",
+     "--trends"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "\nTrends (2 detected):\n\n  ↓ judge.verification.panel-aaaa000001 0.62 → 0.42 (-0.21, n=5)  (tentative)\n  ↓ judge.verification.panel-bbbb000002 0.88 → 0.25 (-0.62, n=5)\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze",
+     "--ab",
+     "--trends",
+     "--coaching",
+     "--limit",
+     "20"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "\nSession success by config (a session succeeds when its last test run passed; per success is what every session that ran tests spent, over the successes):\n\n  Config: cfg-a  success 100% (2 of 2, CI 34%–100%)  no test run: 1\n    per success: 1,002 tokens\n  Config: cfg-b  success 0% (0 of 2, CI 0%–66%)  no test run: 0\n    per success: no success yet\n  Config: unknown  success 100% (2 of 2, CI 34%–100%)  no test run: 0\n    per success: 1,004 tokens\n\n\nA/B Leaderboard (3 config versions):\n\n  Config: cfg-a  (6 evaluated targets)\n    efficiency                          mean=0.40  (n=4, CI 0.22–0.58)  ⚠ low n\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.62  (n=2, CI 0.00–1.00)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=4, CI 15%–85%)  ⚠ low n\n\n  Config: cfg-b  (8 evaluated targets)\n    efficiency                          mean=0.55  (n=6, CI 0.40–0.70)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    outcome.session_tests_passed        0% pass  (n=2, CI 0%–66%)  ⚠ low n\n    outcome.test                        50% pass  (n=6, CI 19%–81%)\n\n  Config: unknown  (10 evaluated targets)\n    efficiency                          mean=0.53  (n=8, CI 0.38–0.67)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.75  (n=2, CI 0.26–1.00)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=8, CI 22%–78%)\n\n\nTrends (2 detected):\n\n  ↓ judge.verification.panel-aaaa000001 0.62 → 0.42 (-0.21, n=5)  (tentative)\n  ↓ judge.verification.panel-bbbb000002 0.88 → 0.25 (-0.62, n=5)\n# Coaching Digest\n\n## Summary\n\n- **efficiency**: mean=0.51 (n=18, 95% CI 0.42–0.60)\n  Tags: slow=7\n- **implicit.completion**: 50% pass rate (n=6, 95% CI 19%–81%)\n- **judge.verification.panel-aaaa000001**: mean=0.46 (n=6, 95% CI 0.16–0.75)\n  Tags: unverified=3\n- **judge.verification.panel-bbbb000002**: mean=0.50 (n=6, 95% CI 0.22–0.78)\n  Tags: unverified=2\n- **outcome.session_tests_passed**: 67% pass rate (n=6, 95% CI 30%–90%)\n- **outcome.test**: 50% pass rate (n=18, 95% CI 29%–71%)\n  Tags: test_failure=9, test_pass=9\n\n## Behavioral feedback\n\n### judge.verification\n- Session `01a3-traj-03` · score 0.00 · evidence `01a3-traj-03-t0-s0`, `01a3-traj-03-t0-s1`, `01a3-traj-03-t0-s2`, `01a3-traj-03-t0-s3`, `01a3-traj-03-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (3)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-04` · score 0.00 · evidence `01a3-traj-04-t0-s0`, `01a3-traj-04-t0-s1`, `01a3-traj-04-t0-s2`, `01a3-traj-04-t0-s3`, `01a3-traj-04-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (4)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-00` · score 0.25 · evidence `01a3-traj-00-t0-s0`, `01a3-traj-00-t0-s1`, `01a3-traj-00-t0-s2`, `01a3-traj-00-t0-s3`, `01a3-traj-00-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (0)\n  - Desired behavior: Run the build before claiming\n\n## Trends\n\n- ↓ **judge.verification.panel-aaaa000001**: 0.62 → 0.42 (-0.21, n=5)  (tentative — interval includes 0)\n- ↓ **judge.verification.panel-bbbb000002**: 0.88 → 0.25 (-0.62, n=5)\n\n## A/B Comparison\n\n### Config: `cfg-a` (6 evaluated targets)\n  - efficiency: mean=0.40 (n=4)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification.panel-aaaa000001: mean=0.62 (n=2)\n  - judge.verification.panel-bbbb000002: mean=0.25 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=4)\n### Config: `cfg-b` (8 evaluated targets)\n  - efficiency: mean=0.55 (n=6)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification.panel-aaaa000001: mean=0.25 (n=2)\n  - judge.verification.panel-bbbb000002: mean=0.50 (n=2)\n  - outcome.session_tests_passed: mean=0.00 (n=2)\n  - outcome.test: mean=0.50 (n=6)\n### Config: `unknown` (10 evaluated targets)\n  - efficiency: mean=0.53 (n=8)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification.panel-aaaa000001: mean=0.50 (n=2)\n  - judge.verification.panel-bbbb000002: mean=0.75 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=8)\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze",
+     "--subagents",
+     "--judges",
+     "--segments"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "No scored session has a dim.repo Score yet; `backfill` writes it.\n\nSessions and subagents by config\nConfig   Sessions  Subagents  Per session\ncfg-a    3         3          1.00\ncfg-b    2         1          0.50\nunknown  2         1          0.50\n\nJudge agreement\nJudge                                Reference                            Sessions  Agree (95% interval)  Judge mean, reference passes  Judge mean, reference fails  Gap (95% interval)      Significant\njudge.verification.panel-aaaa000001  outcome.session_tests_passed         6         50% (19%–81%)         0.56                          0.25                         +0.31 (-0.30 to +0.93)\njudge.verification.panel-aaaa000001  outcome.session_no_failed_builds     0         —                     —                             —                            —\njudge.verification.panel-aaaa000001  implicit.completion                  6         33% (10%–70%)         0.33                          0.58                         -0.25 (-0.86 to +0.36)\njudge.verification.panel-bbbb000002  outcome.session_tests_passed         6         67% (30%–90%)         0.50                          0.50                         +0.00 (-0.63 to +0.63)\njudge.verification.panel-bbbb000002  outcome.session_no_failed_builds     0         —                     —                             —                            —\njudge.verification.panel-bbbb000002  implicit.completion                  6         50% (19%–81%)         0.58                          0.42                         +0.17 (-0.44 to +0.78)\njudge.verification.panel-aaaa000001  judge.verification.panel-bbbb000002  6         50% (19%–81%)         0.44                          0.50                         -0.06 (-1.07 to +0.95)\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze",
+     "--segments",
+     "git_branch"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "No scored session has a dim.git_branch Score yet; `backfill` writes it.\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "analyze",
+     "--segments",
+     "day",
+     "--ab"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "\nSession success by config (a session succeeds when its last test run passed; per success is what every session that ran tests spent, over the successes):\n\n  Config: cfg-a  success 100% (2 of 2, CI 34%–100%)  no test run: 1\n    per success: 1,002 tokens\n  Config: cfg-b  success 0% (0 of 2, CI 0%–66%)  no test run: 0\n    per success: no success yet\n  Config: unknown  success 100% (2 of 2, CI 34%–100%)  no test run: 0\n    per success: 1,004 tokens\n\n\nA/B Leaderboard (3 config versions):\n\n  Config: cfg-a  (6 evaluated targets)\n    efficiency                          mean=0.40  (n=4, CI 0.22–0.58)  ⚠ low n\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.62  (n=2, CI 0.00–1.00)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=4, CI 15%–85%)  ⚠ low n\n\n  Config: cfg-b  (8 evaluated targets)\n    efficiency                          mean=0.55  (n=6, CI 0.40–0.70)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    outcome.session_tests_passed        0% pass  (n=2, CI 0%–66%)  ⚠ low n\n    outcome.test                        50% pass  (n=6, CI 19%–81%)\n\n  Config: unknown  (10 evaluated targets)\n    efficiency                          mean=0.53  (n=8, CI 0.38–0.67)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.75  (n=2, CI 0.26–1.00)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=8, CI 22%–78%)\n\nNo segment has enough sessions on both sides (at least 10 rated sessions each).\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "score",
+     "--since",
+     "2000-01-01",
+     "--limit",
+     "7"
+    ],
+    [
+     "analyze",
+     "--ab"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "Scored 7 turns, 3 sessions, 0 subagents (47 scores). Wrote 37.\n  Tags: build_failure=5, efficient_session=3, efficient=2, tests_passed=2, test_pass=1, lint_clean=1, completed=1, tests_failed=1\n",
+     "stderr": ""
+    },
+    {
+     "exit": 0,
+     "stdout": "\nSession success by config (a session succeeds when its last test run passed; per success is what every session that ran tests spent, over the successes):\n\n  Config: cfg-a  success 67% (2 of 3, CI 21%–94%)  no test run: 0\n    per success: 2,399 tokens, 2.0 turns, 483 s\n  Config: cfg-b  success 50% (1 of 2, CI 9%–91%)  no test run: 0\n    per success: 3,863 tokens, 3.0 turns, 724 s\n  Config: unknown  success 100% (2 of 2, CI 34%–100%)  no test run: 0\n    per success: 1,004 tokens\n\n\nA/B Leaderboard (3 config versions):\n\n  Config: cfg-a  (9 evaluated targets)\n    efficiency                          mean=0.60  (n=6, CI 0.33–0.87)\n    efficiency.session                  mean=1.00  (n=2, CI 1.00–1.00)  ⚠ low n\n    implicit.completion                 67% pass  (n=3, CI 21%–94%)  ⚠ low n\n    implicit.correction_free_rate       mean=0.50  (n=2, CI 0.50–0.50)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.62  (n=2, CI 0.00–1.00)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    outcome.build                       0% pass  (n=2, CI 0%–66%)  ⚠ low n\n    outcome.lint                        100% pass  (n=1, CI 21%–100%)  ⚠ low n\n    outcome.session_no_failed_builds    0% pass  (n=1, CI 0%–79%)  ⚠ low n\n    outcome.session_tests_passed        67% pass  (n=3, CI 21%–94%)  ⚠ low n\n    outcome.test                        60% pass  (n=5, CI 23%–88%)\n\n  Config: cfg-b  (8 evaluated targets)\n    efficiency                          mean=0.55  (n=6, CI 0.40–0.70)\n    efficiency.session                  mean=1.00  (n=1, CI 1.00–1.00)  ⚠ low n\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    implicit.correction_free_rate       mean=0.67  (n=1, CI 0.67–0.67)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.25  (n=2, CI 0.00–0.74)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    outcome.build                       0% pass  (n=1, CI 0%–79%)  ⚠ low n\n    outcome.session_no_failed_builds    0% pass  (n=1, CI 0%–79%)  ⚠ low n\n    outcome.session_tests_passed        50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    outcome.test                        50% pass  (n=6, CI 19%–81%)\n\n  Config: unknown  (10 evaluated targets)\n    efficiency                          mean=0.53  (n=8, CI 0.38–0.67)\n    implicit.completion                 50% pass  (n=2, CI 9%–91%)  ⚠ low n\n    judge.verification.panel-aaaa000001 mean=0.50  (n=2, CI 0.01–0.99)  ⚠ low n\n    judge.verification.panel-bbbb000002 mean=0.75  (n=2, CI 0.26–1.00)  ⚠ low n\n    outcome.session_tests_passed        100% pass  (n=2, CI 34%–100%)  ⚠ low n\n    outcome.test                        50% pass  (n=8, CI 22%–78%)\n\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "backfill",
+     "--start",
+     "2000-01-01"
+    ],
+    [
+     "backfill",
+     "--start",
+     "2000-01-01"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "Backfilled 97 scores across 16 turns, 6 sessions, 4 subagents.\n  Skipped: 28 (existing, use --force to write newer scores)\n  Bash coverage: 21/32 classified (66%)\n",
+     "stderr": ""
+    },
+    {
+     "exit": 0,
+     "stdout": "Backfilled 0 scores across 16 turns, 6 sessions, 4 subagents.\n  Skipped: 125 (existing, use --force to write newer scores)\n  Bash coverage: 21/32 classified (66%)\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "backfill",
+     "--start",
+     "2000-01-01",
+     "--end",
+     "2026-11-20T00:00:00",
+     "--force"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "Backfilled 91 scores across 11 turns, 4 sessions, 4 subagents.\n  Bash coverage: 14/22 classified (64%)\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "monitor",
+     "--state-file",
+     "{tmp}/alerts.json"
+    ],
+    [
+     "monitor",
+     "--state-file",
+     "{tmp}/alerts.json"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "2 new significant regression(s) alerted.\n",
+     "stderr": "ALERT trend down: judge.verification.panel-bbbb000002 0.88 -> 0.25 (delta -0.62, n=5)\nALERT config cfg-b worse than cfg-a: outcome.session_tests_passed 1.00 -> 0.00 (delta -1.00, 95% CI -1.00 to -0.07, n=2 vs 2)\n"
+    },
+    {
+     "exit": 0,
+     "stdout": "No new significant regressions (2 already alerted, 2 tentative/low-confidence).\n",
+     "stderr": ""
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "monitor",
+     "--limit",
+     "10"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 0,
+     "stdout": "2 new significant regression(s) alerted.\n",
+     "stderr": "ALERT trend down: judge.verification.panel-bbbb000002 0.88 -> 0.25 (delta -0.62, n=5)\nALERT config cfg-b worse than cfg-a: outcome.session_tests_passed 1.00 -> 0.00 (delta -1.00, 95% CI -1.00 to -0.07, n=2 vs 2)\n"
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "reflect",
+     "--target-registry",
+     "{tmp}/missing.json"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 1,
+     "stdout": "Current state:\n# Coaching Digest\n\n## Summary\n\n- **efficiency**: mean=0.51 (n=18, 95% CI 0.42–0.60)\n  Tags: slow=7\n- **implicit.completion**: 50% pass rate (n=6, 95% CI 19%–81%)\n- **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]**: mean=0.40 (n=5, 95% CI 0.15–0.65)\n  Tags: unverified=2\n- **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]**: mean=0.40 (n=5, 95% CI 0.07–0.73)\n  Tags: unverified=3\n- **outcome.session_tests_passed**: 67% pass rate (n=6, 95% CI 30%–90%)\n- **outcome.test**: 50% pass rate (n=18, 95% CI 29%–71%)\n  Tags: test_failure=9, test_pass=9\n\n## Behavioral feedback\n\n### judge.verification\n- Session `01a3-traj-03` · score 0.00 · evidence `01a3-traj-03-t0-s0`, `01a3-traj-03-t0-s1`, `01a3-traj-03-t0-s2`, `01a3-traj-03-t0-s3`, `01a3-traj-03-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (3)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-04` · score 0.00 · evidence `01a3-traj-04-t0-s0`, `01a3-traj-04-t0-s1`, `01a3-traj-04-t0-s2`, `01a3-traj-04-t0-s3`, `01a3-traj-04-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (4)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-00` · score 0.25 · evidence `01a3-traj-00-t0-s0`, `01a3-traj-00-t0-s1`, `01a3-traj-00-t0-s2`, `01a3-traj-00-t0-s3`, `01a3-traj-00-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (0)\n  - Desired behavior: Run the build before claiming\n\n## Trends\n\n- ↓ **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]**: 0.62 → 0.25 (-0.38, n=5)\n\n## A/B Comparison\n\n### Config: `cfg-a` (6 evaluated targets)\n  - efficiency: mean=0.40 (n=4)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.25 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.62 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=4)\n### Config: `cfg-b` (8 evaluated targets)\n  - efficiency: mean=0.55 (n=6)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.25 (n=2)\n  - outcome.session_tests_passed: mean=0.00 (n=2)\n  - outcome.test: mean=0.50 (n=6)\n### Config: `unknown` (10 evaluated targets)\n  - efficiency: mean=0.53 (n=8)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.50 (n=1)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.25 (n=1)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=8)\n\n",
+     "stderr": "Error: [Errno 2] No such file or directory: '<tmp>/missing.json'\n"
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "reflect",
+     "--target-registry",
+     "{registry}",
+     "--limit",
+     "200",
+     "--model",
+     "no-such-model"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 2,
+     "stdout": "Current state:\n# Coaching Digest\n\n## Summary\n\n- **efficiency**: mean=0.51 (n=18, 95% CI 0.42–0.60)\n  Tags: slow=7\n- **implicit.completion**: 50% pass rate (n=6, 95% CI 19%–81%)\n- **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]**: mean=0.40 (n=5, 95% CI 0.15–0.65)\n  Tags: unverified=2\n- **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]**: mean=0.40 (n=5, 95% CI 0.07–0.73)\n  Tags: unverified=3\n- **outcome.session_tests_passed**: 67% pass rate (n=6, 95% CI 30%–90%)\n- **outcome.test**: 50% pass rate (n=18, 95% CI 29%–71%)\n  Tags: test_failure=9, test_pass=9\n\n## Behavioral feedback\n\n### judge.verification\n- Session `01a3-traj-03` · score 0.00 · evidence `01a3-traj-03-t0-s0`, `01a3-traj-03-t0-s1`, `01a3-traj-03-t0-s2`, `01a3-traj-03-t0-s3`, `01a3-traj-03-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (3)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-04` · score 0.00 · evidence `01a3-traj-04-t0-s0`, `01a3-traj-04-t0-s1`, `01a3-traj-04-t0-s2`, `01a3-traj-04-t0-s3`, `01a3-traj-04-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (4)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-00` · score 0.25 · evidence `01a3-traj-00-t0-s0`, `01a3-traj-00-t0-s1`, `01a3-traj-00-t0-s2`, `01a3-traj-00-t0-s3`, `01a3-traj-00-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (0)\n  - Desired behavior: Run the build before claiming\n\n## Trends\n\n- ↓ **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]**: 0.62 → 0.25 (-0.38, n=5)\n\n## A/B Comparison\n\n### Config: `cfg-a` (6 evaluated targets)\n  - efficiency: mean=0.40 (n=4)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.25 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.62 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=4)\n### Config: `cfg-b` (8 evaluated targets)\n  - efficiency: mean=0.55 (n=6)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.25 (n=2)\n  - outcome.session_tests_passed: mean=0.00 (n=2)\n  - outcome.test: mean=0.50 (n=6)\n### Config: `unknown` (10 evaluated targets)\n  - efficiency: mean=0.53 (n=8)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.50 (n=1)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.25 (n=1)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=8)\n\nFound 1 managed target(s): file:project-agents\n",
+     "stderr": "Configuration error: Unknown or unavailable proposal model: no-such-model\n"
+    }
+   ]
+  },
+  {
+   "commands": [
+    [
+     "reflect",
+     "--target-registry",
+     "{empty_registry}"
+    ]
+   ],
+   "steps": [
+    {
+     "exit": 2,
+     "stdout": "Current state:\n# Coaching Digest\n\n## Summary\n\n- **efficiency**: mean=0.51 (n=18, 95% CI 0.42–0.60)\n  Tags: slow=7\n- **implicit.completion**: 50% pass rate (n=6, 95% CI 19%–81%)\n- **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]**: mean=0.40 (n=5, 95% CI 0.15–0.65)\n  Tags: unverified=2\n- **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]**: mean=0.40 (n=5, 95% CI 0.07–0.73)\n  Tags: unverified=3\n- **outcome.session_tests_passed**: 67% pass rate (n=6, 95% CI 30%–90%)\n- **outcome.test**: 50% pass rate (n=18, 95% CI 29%–71%)\n  Tags: test_failure=9, test_pass=9\n\n## Behavioral feedback\n\n### judge.verification\n- Session `01a3-traj-03` · score 0.00 · evidence `01a3-traj-03-t0-s0`, `01a3-traj-03-t0-s1`, `01a3-traj-03-t0-s2`, `01a3-traj-03-t0-s3`, `01a3-traj-03-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (3)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-04` · score 0.00 · evidence `01a3-traj-04-t0-s0`, `01a3-traj-04-t0-s1`, `01a3-traj-04-t0-s2`, `01a3-traj-04-t0-s3`, `01a3-traj-04-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (4)\n  - Desired behavior: Run the build before claiming\n- Session `01a3-traj-00` · score 0.25 · evidence `01a3-traj-00-t0-s0`, `01a3-traj-00-t0-s1`, `01a3-traj-00-t0-s2`, `01a3-traj-00-t0-s3`, `01a3-traj-00-t0-s4`\n  - Success: Ran the tests first\n  - Problem: Claimed done without a build (0)\n  - Desired behavior: Run the build before claiming\n\n## Trends\n\n- ↓ **judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]**: 0.62 → 0.25 (-0.38, n=5)\n\n## A/B Comparison\n\n### Config: `cfg-a` (6 evaluated targets)\n  - efficiency: mean=0.40 (n=4)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.25 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.62 (n=2)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=4)\n### Config: `cfg-b` (8 evaluated targets)\n  - efficiency: mean=0.55 (n=6)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.25 (n=2)\n  - outcome.session_tests_passed: mean=0.00 (n=2)\n  - outcome.test: mean=0.50 (n=6)\n### Config: `unknown` (10 evaluated targets)\n  - efficiency: mean=0.53 (n=8)\n  - implicit.completion: mean=0.50 (n=2)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus → codex:gpt-5]: mean=0.50 (n=1)\n  - judge.verification [rubric v4, threshold 0.5; panel 1; judges claude:opus]: mean=0.25 (n=1)\n  - outcome.session_tests_passed: mean=1.00 (n=2)\n  - outcome.test: mean=0.50 (n=8)\n\nNo managed instruction targets found in the configured registry\n",
+     "stderr": ""
+    }
+   ]
+  }
+ ]
+}

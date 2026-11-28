@@ -8,7 +8,7 @@ use monopole_eval::patterns::{
     MIN_SEGMENT_SESSIONS, agreement, coaching_digest, percent, py_str, round_to, segment_gaps,
     stat_leaderboard, stat_summaries, subagent_gaps, trends,
 };
-use monopole_eval::queries::{Queries, QueryState};
+use monopole_eval::queries::{Queries, QueryScorer, QueryState};
 use monopole_eval::stats::excludes_zero;
 use serde_json::{Map, Value, json};
 
@@ -131,16 +131,32 @@ fn table(title: &str, columns: &[&str], rows: Vec<Vec<String>>) -> Value {
     json!({"title": title, "columns": columns, "rows": rows})
 }
 
-/// One insight's tables and notes (`insight_report`).
-fn insight_report(q: &Queries, kind: &str) -> Result<(Vec<Value>, Vec<String>)> {
+/// The insights `analyze --subagents/--judges/--segments` asks for.
+pub struct Insights<'a> {
+    pub subagents: bool,
+    pub judges: bool,
+    /// The `dim.<field>` segments are grouped by.
+    pub segments: Option<&'a str>,
+}
+
+/// The asked-for insights' tables, and a note for each with nothing to show
+/// (`insight_report`): notes first, then subagents', judges', and segments' tables.
+pub fn insight_report(
+    q: &Queries,
+    asked: &Insights,
+    session_scorers: &dyn Fn() -> Result<Vec<QueryScorer>>,
+) -> Result<(Vec<Value>, Vec<String>)> {
     let (mut tables, mut notes) = (Vec::new(), Vec::new());
-    match kind {
-        "subagents" => {
-            let found = q.subagent_outcomes()?;
-            if found.is_empty() {
-                notes.push("No Trajectories found.".into());
-                return Ok((tables, notes));
-            }
+    let scorers = if asked.judges || asked.segments.is_some() {
+        session_scorers()?
+    } else {
+        Vec::new()
+    };
+    if asked.subagents {
+        let found = q.subagent_outcomes()?;
+        if found.is_empty() {
+            notes.push("No Trajectories found.".into());
+        } else {
             let mut configs: Vec<_> = found.0.iter().collect();
             configs.sort_by(|a, b| a.0.cmp(&b.0));
             let (mut counts, mut gaps) = (Vec::new(), Vec::new());
@@ -203,13 +219,12 @@ fn insight_report(q: &Queries, kind: &str) -> Result<(Vec<Value>, Vec<String>)> 
                 ));
             }
         }
-        "judges" => {
-            let scorers = q.session_scorers()?;
-            let found = q.judge_tables(&scorers)?;
-            if found.is_empty() {
-                notes.push("No judge panel Scorers found.".into());
-                return Ok((tables, notes));
-            }
+    }
+    if asked.judges {
+        let found = q.judge_tables(&scorers)?;
+        if found.is_empty() {
+            notes.push("No judge panel Scorers found.".into());
+        } else {
             let mut rows = Vec::new();
             for t in &found {
                 let item = agreement(&t.judge, &t.reference, &t.joint);
@@ -265,9 +280,9 @@ fn insight_report(q: &Queries, kind: &str) -> Result<(Vec<Value>, Vec<String>)> 
                 rows,
             ));
         }
-        _ => {
-            let field = "repo";
-            let scorers = q.session_scorers()?;
+    }
+    if let Some(field) = asked.segments {
+        {
             let segments = q.segment_stats(&scorers, field)?;
             let gaps = segment_gaps(&segments);
             if segments.is_empty() {
@@ -310,7 +325,7 @@ fn insight_report(q: &Queries, kind: &str) -> Result<(Vec<Value>, Vec<String>)> 
                     &format!("Segments by {field}, each against the rest of its config"),
                     &[
                         "Config",
-                        "Repo",
+                        &crate::text::capitalize(field),
                         "Scorer",
                         "Segment",
                         "Rest",
@@ -365,7 +380,15 @@ pub fn insights(kind: &str) -> Result<Value> {
         )));
     }
     crate::tools::run("insights", json!({"kind": kind}), true, |out| {
-        let (tables, notes) = with_ces(|connection| insight_report(&queries(connection), kind))?;
+        let asked = Insights {
+            subagents: kind == "subagents",
+            judges: kind == "judges",
+            segments: (kind == "segments").then_some("repo"),
+        };
+        let (tables, notes) = with_ces(|connection| {
+            let q = queries(connection);
+            insight_report(&q, &asked, &|| Ok(q.session_scorers()?))
+        })?;
         out.push_str(&(render(&tables, &notes) + "\n"));
         Ok((0, Some(json!(tables))))
     })

@@ -220,7 +220,7 @@ pub fn splitlines_keepends(text: &str) -> Vec<&str> {
     lines
 }
 
-fn unified_range(start: usize, stop: usize) -> String {
+pub fn unified_range(start: usize, stop: usize) -> String {
     let length = stop - start;
     match length {
         1 => format!("{}", start + 1),
