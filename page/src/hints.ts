@@ -1,5 +1,5 @@
-import { estimateModelCapacity, type CapacityRole } from "../../frontend/src/features/runs/modelCapacity";
-import { assessRunConfig } from "../../frontend/src/features/runs/runConfigState";
+import { estimateModelCapacity, type CapacityRole } from "./shared/modelCapacity";
+import { assessRunConfig } from "./shared/runConfigState";
 import type { Catalog, ModelDescriptor, SessionEstimates } from "./protocol";
 
 /** What New run has chosen. */
@@ -24,13 +24,13 @@ const ROLE_WORDS: Record<CapacityRole, string> = {
   proposal_evaluator: "evaluator",
 };
 
-/** The selected sessions' estimates in the shape the web app's capacity check reads; a session the
+/** The selected sessions' estimates in the shape the capacity check reads; a session the
  * server has no estimate for is left out. */
 export function capacitySessions(estimates: SessionEstimates | null, ids: string[]) {
   return ids.flatMap((id) => (estimates?.[id] ? [{ judging_token_estimates: estimates[id] }] : []));
 }
 
-/** Whether `model` fits the sessions in `role`, as the web app's option labels say: "fits", "does
+/** Whether `model` fits the sessions in `role`, as New run's option labels say: "fits", "does
  * not fit", or "" before any estimate. */
 export function fitWords(catalog: Catalog, model: ModelDescriptor, role: CapacityRole, sessions: ReturnType<typeof capacitySessions>): string {
   const fits = estimateModelCapacity(model, sessions, catalog.models.judging_context, role).fits;
@@ -38,9 +38,9 @@ export function fitWords(catalog: Catalog, model: ModelDescriptor, role: Capacit
 }
 
 /**
- * The web app's hints for New run's choices: each chosen model that doesn't fit the selected
- * sessions, with its estimated largest request and its limit, from the web app's capacity check
- * (frontend/src/features/runs/modelCapacity.ts), then its model-family diversity warnings
+ * The hints for New run's choices: each chosen model that doesn't fit the selected sessions,
+ * with its estimated largest request and its limit, from the capacity check
+ * (shared/modelCapacity.ts), then its model-family diversity warnings
  * (assessRunConfig in runConfigState.ts). The server still decides; these only warn.
  */
 export function runHints(catalog: Catalog, chosen: Chosen, sessions: ReturnType<typeof capacitySessions>): string[] {

@@ -68,7 +68,7 @@ def test_status_fits_prompting_times_schema_and_the_manifests_groups(state):
     assert all(item["group"] in groups for item in printed["items"])
     assert all(set(item["actions"]) <= allowed for item in printed["items"])
     by_id = {item["id"]: item for item in printed["items"]}
-    # A draft is still being set up in the web UI, so Prompting Time does not list it.
+    # A draft is still being set up by create-run, so Prompting Time does not list it.
     assert set(by_id) == {"run-failed", "run-review", "run-judging", "run-done", "run-scored"}
     assert by_id["run-failed"]["detail"].startswith("Session Outcome Quality failed:")
     assert by_id["run-review"]["detail"] == (

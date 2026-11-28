@@ -6,9 +6,9 @@ import type {
   JudgingPlan,
   JudgingProgress,
   ReviewAttempt,
-} from "../../../frontend/src/types";
+} from "../shared/types";
 import { Activity } from "./Activity";
-import { DEBUG_EVENT_PHASES } from "../../../frontend/src/features/runs/runFormat";
+import { DEBUG_EVENT_PHASES } from "../shared/runFormat";
 import { fixed, plural, turnRanges, usageText, words } from "./words";
 
 type Event = JudgingProgress["events"][number];
@@ -302,7 +302,7 @@ function Windows(props: { plan: JudgingPlan }) {
 }
 
 /**
- * Judging, rewritten from the web UI's JudgingProgress: the activity and its events, how far the
+ * Judging: the activity and its events, how far the
  * reviews got, the reviews that failed with their cause first, each session's pinned sliding
  * windows, and every rubric review with each judge's attempt.
  */

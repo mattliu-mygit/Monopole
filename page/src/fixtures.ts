@@ -1,4 +1,4 @@
-import type { JudgingAttemptSummary, JudgingPlan, JudgingProgress, ReflectingProgress, ReflectionResult, ReviewAttempt } from "../../frontend/src/types";
+import type { JudgingAttemptSummary, JudgingPlan, JudgingProgress, ReflectingProgress, ReflectionResult, ReviewAttempt } from "./shared/types";
 import type { Analysis, Card, Catalog, ModelDescriptor, ProviderCheck, RunDetail, SessionEstimates, SessionList } from "./protocol";
 
 // Invented runs in the shapes `bin/monopole runs` and `run` print, for development and tests.
@@ -375,7 +375,7 @@ function reflection(): { reflecting_progress: ReflectingProgress; reflecting_res
   };
 }
 
-/** The run `run --item` prints for a card: the card, its stage summary, and the web UI's run. */
+/** The run `run --item` prints for a card: the card, its stage summary, and the run's stages. */
 export function detail(card: Card): RunDetail {
   const failed = card.status === "failed";
   const reflected = card.status === "complete";
@@ -445,7 +445,7 @@ export function detail(card: Card): RunDetail {
   };
 }
 
-/** The web UI's analysis: tests passing fell from 0.90 to 0.70 over the last week. */
+/** The analysis: tests passing fell from 0.90 to 0.70 over the last week. */
 export function analysis(): Analysis {
   return {
     summary: [

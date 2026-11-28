@@ -202,7 +202,7 @@ describe("the Settings tab", () => {
 
   it("shows Monopole's refusal under the field it names", async () => {
     renderWithFakeHost({ openOnReady: "/settings" });
-    const port = await screen.findByRole("spinbutton", { name: "Web UI port" });
+    const port = await screen.findByRole("spinbutton", { name: "Server port" });
     fireEvent.input(port, "0");
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(port).toHaveAccessibleDescription(/port must be a whole number from 1 to 65535/));

@@ -29,9 +29,9 @@ jobs:
           node-version: 24.12.0
 
       # A file: package, such as a local @prompting-time/ui tarball, isn't on this runner.
-      - name: Check that the page's and web app's packages come from npm
+      - name: Check that the page's packages come from npm
         run: |
-          for package in page/package.json frontend/package.json; do
+          for package in page/package.json; do
             jq -e '[(.dependencies // {})[], (.devDependencies // {})[]] | all(startswith("file:") | not)' "$package" > /dev/null || {
               echo "$package installs a local package; switch it to a published version first"
               exit 1

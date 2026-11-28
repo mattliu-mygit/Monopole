@@ -497,42 +497,6 @@ class RunResponse(ResponseModel):
     error: str | None
 
 
-class RunSelectionSummary(ResponseModel):
-    session_count: int
-    since: str | None
-    until: str | None
-    timezone: str | None
-
-
-class RunSummaryResponse(ResponseModel):
-    run_id: str
-    status: Literal[
-        "created",
-        "scoring",
-        "judging",
-        "reflecting",
-        "complete",
-        "failed",
-        "cancelled",
-    ]
-    current_stage_succeeded: bool
-    created_at: str
-    selection: RunSelectionSummary | None
-    review_state: Literal[
-        "none",
-        "review-needed",
-        "promoted",
-        "partial",
-        "dismissed",
-        "no-change",
-        "no-valid-proposal",
-    ]
-
-
-class RunListResponse(ResponseModel):
-    runs: list[RunSummaryResponse]
-
-
 class SignalEvidenceResponse(ResponseModel):
     signal: str
     version: str
@@ -575,94 +539,6 @@ class SessionListResponse(ResponseModel):
     total: int
     truncated: bool
     limit: int
-
-
-class ToolCallResponse(ResponseModel):
-    span_id: str
-    tool_name: str
-    arguments: str
-    result: str
-    status_code: str
-    started_at: str | None
-    ended_at: str | None
-    exit_code: int | None = None
-    permission_decision: str | None = None
-
-
-class ChatSpanResponse(ResponseModel):
-    span_id: str
-    model: str
-    input_tokens: int
-    output_tokens: int
-    cache_read_tokens: int
-    finish_reason: str | None
-
-
-class SubagentResponse(ResponseModel):
-    span_id: str
-    agent_type: str | None
-    # None until the subagent's Cases are read; the session view defers that.
-    tool_call_count: int | None
-
-
-class TurnSubagentsResponse(ResponseModel):
-    subagents: list[SubagentResponse]
-
-
-class ScorePayloadResponse(BaseModel):
-    model_config = ConfigDict(extra="allow")
-
-    rating: float
-    tags: list[str] = []
-    details: dict[str, Any] = {}
-    reason: str | None = None
-
-
-class ScoreItemResponse(BaseModel):
-    model_config = ConfigDict(extra="allow")
-
-    id: str
-    feedback_type: str
-    payload: ScorePayloadResponse
-
-
-class TurnDetailResponse(ResponseModel):
-    trace_id: str
-    conversation_id: str
-    started_at: str
-    ended_at: str | None
-    model: str | None
-    input_tokens: int
-    output_tokens: int
-    cache_read_tokens: int
-    status_code: str
-    config_version: str | None
-    git_branch: str | None
-    effort_level: str | None
-    session_id: str | None
-    steering_count: int
-    denial_count: int
-    tool_error_count: int
-    tool_call_count: int
-    chat_span_count: int
-    subagent_count: int
-    user_input: str | None
-    assistant_output: str | None
-    tool_calls: list[ToolCallResponse]
-    chat_spans: list[ChatSpanResponse]
-    subagents: list[SubagentResponse]
-
-
-class SessionDetailResponse(ResponseModel):
-    conversation_id: str | None
-    config_version: str | None
-    git_branch: str | None
-    total_tokens: int
-    turn_count: int
-    turns: list[TurnDetailResponse]
-    session_scores: list[ScoreItemResponse]
-    turn_scores: dict[str, list[ScoreItemResponse]]
-    signal_evidence: list[SignalEvidenceResponse]
 
 
 class ScoreSummaryResponse(ResponseModel):

@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import type { DataSelection, EffectiveRunConfig } from "../../../frontend/src/types";
+import type { DataSelection, EffectiveRunConfig } from "../shared/types";
 import { shortTime } from "../format";
 import { plural } from "./words";
 
@@ -16,8 +16,7 @@ function range(selection: DataSelection): string {
 }
 
 /**
- * What the run evaluates and with what, rewritten from the web UI's PinnedSelectionAudit and
- * RunConfigAudit: the pinned sessions and turns, the judges, writer, and evaluator with their
+ * What the run evaluates and with what: the pinned sessions and turns, the judges, writer, and evaluator with their
  * budgets, the rubrics, and the catalog and pipeline versions.
  */
 export function Setup(props: { selection: DataSelection | null; cohort: Cohort; config: EffectiveRunConfig | null }) {

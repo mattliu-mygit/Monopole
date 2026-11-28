@@ -15,4 +15,4 @@ The component specs then cover the current behavioral contract:
 Specifications explain product intent, observable behavior, boundaries,
 invariants, tradeoffs, and current architecture. They do not duplicate
 class/function inventories, route tables, schemas, algorithms, or framework
-details available from source, CLI help, OpenAPI, and tests.
+details available from source, CLI help, and tests.

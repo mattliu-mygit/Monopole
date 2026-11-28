@@ -1,6 +1,5 @@
-// Small formatters the run view's stage sections share. Those the web UI also uses come from
-// frontend/src/features/runs/runFormat.ts, so the page and the web UI show a run the same way.
-export { durationLabel as duration, turnRanges, usageText, words } from "../../../frontend/src/features/runs/runFormat";
+// Small formatters the run view's stage sections share, some from shared/runFormat.ts.
+export { durationLabel as duration, turnRanges, usageText, words } from "../shared/runFormat";
 
 /** "1 turn", "3 turns". */
 export const plural = (count: number, one: string, many = `${one}s`) => `${count.toLocaleString()} ${count === 1 ? one : many}`;

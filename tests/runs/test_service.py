@@ -192,18 +192,6 @@ def _start_directly(store: RunStore, service: RunService, *, auto_run: bool = Fa
     )
 
 
-def test_list_summaries_delegates_to_store_projection(store):
-    service, _, _, _ = _service(store)
-    run = service.create()
-    service.save_selection(run.run_id, _selection())
-
-    summaries = service.list_summaries()
-
-    assert len(summaries) == 1
-    assert summaries[0].run_id == run.run_id
-    assert summaries[0].session_count == 1
-
-
 def test_delete_removes_inactive_run_and_rejects_active_run(store):
     service, _, _, _ = _service(store)
     inactive = service.create()

@@ -91,10 +91,10 @@ describe("rerunning a run", () => {
     await waitFor(() => expect(host.calls()).toContainEqual(["run", "--item", "run-new4"]));
   });
 
-  it("starts a blank New run on the web app's recommendations with no session chosen", async () => {
+  it("starts a blank New run on the catalog's recommendations with no session chosen", async () => {
     renderWithFakeHost({ openOnReady: "/new" });
     await screen.findByLabelText("Judge 1");
-    // The catalog's two recommended judges, and a third from another family, as the web app picks.
+    // The catalog's two recommended judges, and a third from another family, the most diverse panel.
     expect(select("Judge 1").value).toBe("wandb:Kimi-K2.6");
     expect(select("Judge 2").value).toBe("codex:gpt-5.6-sol");
     expect(select("Judge 3").value).toBe("wandb:DeepSeek-V4.1-Flash");
@@ -105,7 +105,7 @@ describe("rerunning a run", () => {
     expect(screen.getByRole("button", { name: "Start run" })).toBeEnabled();
   });
 
-  it("says, as the web app does, which models fit the chosen sessions and which share a family", async () => {
+  it("says which models fit the chosen sessions and which share a family", async () => {
     const host = renderWithFakeHost({ openOnReady: "/new" });
     await screen.findByLabelText("Judge 1");
     // Nothing is chosen, so nothing is estimated and no option says whether it fits.
@@ -130,7 +130,7 @@ describe("rerunning a run", () => {
 describe("New run's recommendations follow the chosen sessions", () => {
   const shown = () => ["Judge 1", "Judge 2", "Judge 3", "Proposal writer", "Evaluator"].map((label) => select(label).value);
 
-  it("recomputes the web app's fitting judges as the sessions change, and keeps showing what it will start", async () => {
+  it("recomputes the fitting judges as the sessions change, and keeps showing what it will start", async () => {
     const host = renderWithFakeHost({ openOnReady: "/new", confirm: () => true });
     await screen.findByLabelText("Judge 1");
     expect(shown()).toEqual(["wandb:Kimi-K2.6", "codex:gpt-5.6-sol", "wandb:DeepSeek-V4.1-Flash", "wandb:Kimi-K2.6", "wandb:GLM-5.3"]);

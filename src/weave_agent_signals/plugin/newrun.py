@@ -1,7 +1,7 @@
 """New runs from the plugin: Rerun, which repeats an old run's sessions and settings, and New run,
 which the page fills in, either blank or from an old run (Edit and rerun).
 
-Both start the run through the server's run routes in the order Monopole's web UI uses: create,
+Both start the run through the server's run routes in this order: create,
 save the selection, the configuration, and auto-run, then advance into scoring. A rerun reads the
 old run's sessions again, so turns added to them since join the new run, and saves the old
 configuration under the current catalog versions; a model or rubric that has left the catalog
@@ -65,7 +65,7 @@ def fit_sessions(found: dict[str, Any]) -> dict[str, Any] | None:
 
 def session_estimates(server: Server, session_ids: list[str]) -> dict[str, Any]:
     """Each named session's judging token estimates by token counter, which New run's capacity
-    hints read, as the web app's run setup asks for them; a session CES doesn't know is left
+    hints read; a session CES doesn't know is left
     out."""
 
     return server.call("POST", "/api/sessions/estimates", body={"session_ids": session_ids})

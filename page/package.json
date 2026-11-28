@@ -1,14 +1,16 @@
 {
   "name": "monopole-page",
   "private": true,
-  "description": "Monopole's page in Prompting Time: its runs, one run, and provider sign-in checks, through page protocol 2.",
+  "description": "Monopole's page in Prompting Time: its runs, one run with its proposal review, Trends, New run, Tools, and provider sign-in checks, through page protocol 2.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate:types": "../.venv/bin/python ../scripts/generate_page_types.py",
+    "check:types": "../.venv/bin/python ../scripts/generate_page_types.py --check"
   },
   "dependencies": {
     "@prompting-time/ui": "0.1.0",
@@ -20,6 +22,7 @@
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "6.10.0",
     "jsdom": "30.0.1",
+    "openapi-typescript": "7.13.0",
     "typescript": "5.9.3",
     "vite": "8.2.2",
     "vitest": "4.1.11"

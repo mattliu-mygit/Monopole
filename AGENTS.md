@@ -33,7 +33,7 @@ Python 3.11 or newer is required. Use the lockfiles rather than ad hoc installs:
 
 ```bash
 uv sync --frozen --all-extras
-cd frontend && npm ci
+cd page && npm ci
 ```
 
 The CES scope and Dataset come from the adapter's
@@ -51,22 +51,18 @@ Run backend gates from the repository root:
 .venv/bin/ruff format --check src/ tests/
 ```
 
-Run frontend gates from `frontend/`:
-
-```bash
-npm test
-npm run check:api
-npm run lint
-npm run build
-```
-
 Run the Prompting Time plugin page's gates from `page/`, whose
 `@prompting-time/ui` dependency is the npm package Prompting Time publishes:
 
 ```bash
 npm test
+npm run typecheck
 npm run build
+npm run check:types
 ```
+
+`check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
+models the actions print; `npm run generate:types` rewrites it.
 
 Tests use synthetic spans and mocked HTTP. Prefer focused tests while iterating,
 then run all gates before declaring completion.
@@ -89,13 +85,12 @@ then run all gates before declaring completion.
   promotion lifecycle
 - `src/weave_agent_signals/plugin/` and `page/` — Monopole as a Prompting Time
   plugin: its JSON actions and the page Prompting Time shows
-- `frontend/src/features/` — run and reflection product behavior
-- `tests/` and `frontend/tests/` — domain-organized backend and frontend tests
+- `tests/` — domain-organized Python tests; page tests sit beside `page/src/`
 
 Specifications describe product intent, observable behavior, boundaries,
 invariants, tradeoffs, and current architecture. Do not duplicate class/function
 inventories, schemas, route tables, algorithms, or framework details that an
-agent can read from source, CLI help, OpenAPI, or tests.
+agent can read from source, CLI help, or tests.
 
 ## Current commands
 
@@ -109,7 +104,7 @@ arguments and defaults.
 - `analyze` — summary, cohort, trend, and coaching analysis
 - `monitor` — deduplicated regression alerts
 - `reflect` — proposal preview only
-- `serve` — local API and built-SPA serving
+- `serve` — the local server that runs stages and answers the plugin's CES reads
 - `plugin` — the JSON actions Prompting Time runs, as
   `prompting-time-plugin.json` declares them through `bin/monopole`
 
@@ -138,9 +133,9 @@ a CES or API error, and 1 on any other error.
   paid, CES-writing, and destructive actions confirm.
 - A refused action prints its reason to stderr and exits 1, or 13 when a
   confirmed request changed, so Prompting Time previews it again and asks.
-- The page imports the web app's capacity check and run assessment from
-  `frontend/src/features/runs/` rather than copying them, and type-checks them
-  under its strict settings; keep those modules free of frontend-only imports.
+- Review actions name the review revision the page read (`--revision`, and
+  `--draft-revision` while a draft is saved) and exit 10 when the run store's
+  compare-and-swap refuses them, so the page reads the run again.
 - Never run a real provider login command in tests; use fake CLIs on a temporary
   `PATH`. Starting a real `codex login` deletes the user's Codex login.
 

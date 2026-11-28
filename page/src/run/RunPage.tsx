@@ -39,10 +39,10 @@ function Stage(props: { id: string; title: string; state?: keyof typeof STATE_WO
 }
 
 /**
- * One run, with the detail of each stage that the web UI's run page shows, so a failed or slow run
+ * One run, with the detail of each stage, so a failed or slow run
  * can be debugged here: why it stopped first, its proposal, then its setup, scoring, judging, and
- * reflection, which refresh as Prompting Time reports changes. Continue, Rerun, and Delete ask
- * Prompting Time, which confirms with the user first.
+ * reflection with its proposal review, which refresh as Prompting Time reports changes. Continue,
+ * Rerun, Delete, and Promote ask Prompting Time, which confirms with the user first.
  */
 export function RunPage(props: { store: PageStore; runId: string }) {
   const store = props.store;

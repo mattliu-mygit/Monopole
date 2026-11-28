@@ -9,10 +9,11 @@ improvements for human review.
 The repository, Python package, and CLI entry point are named
 `weave-agent-signals`.
 
-## Quick start: run the local web app
+## Quick start
 
-This path installs the contributor toolchain and runs the API and React UI in
-development mode.
+This path installs the contributor toolchain and runs Monopole as a
+[Prompting Time](https://github.com/mattliu-mygit/prompting-time) plugin from
+this folder.
 
 ### 1. Install prerequisites
 
@@ -37,10 +38,10 @@ From the repository root:
 
 ```bash
 uv sync --frozen --all-extras
-npm --prefix frontend ci
+npm --prefix page ci
 ```
 
-The lockfiles provide the exact Python and frontend dependency versions used by
+The lockfiles provide the exact Python and page dependency versions used by
 the project.
 
 Install and verify the local microVM runtime separately:
@@ -81,7 +82,7 @@ or credentials to it.
 
 ### 5. Configure the paired Smol Machines runtime
 
-Every web evaluation verifies its provisional instruction proposal in two local
+Every evaluation run verifies its provisional instruction proposal in two local
 microVMs. Copy the runtime example and set its workspace, image, and exact image
 digest:
 
@@ -119,35 +120,17 @@ The same runtime is used for coding and research tasks. Enable network only
 when the evaluated agent should retain network access; forwarded credentials
 are reachable by the sandboxed agent when network is enabled.
 
-### 6. Start the API and UI
+### 6. Install the plugin
 
-In one terminal, from the repository root:
+Follow [Run Monopole as a Prompting Time plugin](#run-monopole-as-a-prompting-time-plugin)
+below. To run the server without Prompting Time, for the CLI or a second run
+database:
 
 ```bash
 uv run weave-agent-signals serve \
   --target-registry targets.local.json \
   --sandbox-runtime smol-runtime.local.json
 ```
-
-In a second terminal:
-
-```bash
-npm --prefix frontend run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173). Vite proxies `/api`
-requests to the API at `http://127.0.0.1:8787`.
-
-For a one-process production-style check:
-
-```bash
-npm --prefix frontend run build
-uv run weave-agent-signals serve \
-  --target-registry targets.local.json \
-  --sandbox-runtime smol-runtime.local.json
-```
-
-Then open [http://127.0.0.1:8787](http://127.0.0.1:8787).
 
 ## Run Monopole as a Prompting Time plugin
 
@@ -160,24 +143,30 @@ page is open:
 
 - **Runs**: each run as a card, with a search over titles, run IDs, and judges and a filter per
   status group; each card's ⋯ menu opens, continues, reruns, edits and reruns, or deletes it. A
-  run's page shows each stage in the detail the web app's run page does: scoring's turns, judging's
-  activity, failed reviews and their cause, pinned windows, and each judge's attempt, and
-  reflection's proposals and A/B check. Rerun
+  run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
+  their cause, pinned windows, and each judge's attempt, and reflection's proposals and A/B
+  check. A running or waiting run offers Cancel run, which stops its stage. Rerun
   starts a new run with the old run's sessions and settings, so turns added to those sessions
   since join it; a judge that has left the catalog stops it with a message naming the judge. A
   run that waits between stages, because it doesn't continue automatically, says "Waiting to
   judge" or "Waiting to reflect", is listed under Needs you as "Waiting for you", and offers
   Continue in its card's menu, on its page, and on its row in Prompting Time; Continue starts that stage
-  through the server, as the web app's Continue does, and its confirmation refuses at once when
-  the server isn't answering.
-- **Trends** (`/trends`): the web app's analysis (recent score changes, every scorer's summary,
+  through the server, and its confirmation refuses at once when the server isn't answering.
+- **Proposal review**, on a reflected run's page: choose which proposal to promote, read each
+  changed file's diff against the current instructions, edit a draft of it, then Promote or
+  Dismiss. The page shows when a managed file changed after evaluation, and Promote then refuses.
+  Promote's confirmation lists each file it writes with its diff, and any warning: an edited draft
+  no evaluator scored, or a proposal the A/B check didn't verify. Each change names the review
+  revision the page read, so a change another window made first is refused, and the page reads
+  the run again.
+- **Trends** (`/trends`): Monopole's analysis (recent score changes, every scorer's summary,
   scores by instruction configuration, and coaching), read from CES through the server when the
   tab first opens and on Read again.
 - **New run** (`/new`, or `/new?from=<run id>` for Edit and rerun): sessions, judges, proposal
-  writer and evaluator, and Continue automatically. As in the web app, each model says whether it
+  writer and evaluator, and Continue automatically. Each model says whether it
   fits the chosen sessions, and hints name a chosen model that doesn't and models that share a
   family. Until you pick a model, a blank New run's models follow the chosen sessions with the
-  web app's recommendation: the most diverse panel that fits them. Edit and rerun keeps the old
+  catalog's recommendation: the most diverse panel that fits them. Edit and rerun keeps the old
   run's models.
 - **Providers**: the last sign-in check, Sign in for Claude, Codex, and Devin, which runs the
   CLI's own login and waits for the browser, or for Codex, a device-code sign-in that shows a link
@@ -191,13 +180,12 @@ page is open:
 - **Tools**: `score`, `backfill`, `monitor` (posting to the alert webhook in the plugin's
   settings), and `analyze`'s subagent, judge-agreement, and segment insights, shown as tables.
 
-Rerun, Continue, New run, Delete, Sign in, Score, Backfill, and Check now run only after Prompting
+Rerun, Continue, New run, Delete, Promote, Sign in, Score, Backfill, and Check now run only after Prompting
 Time's confirmation. Rerun, Continue, New run, their lists of sessions and models, and Trends need
 Monopole's server to be running. After you press one of the page's action buttons, the page
 disables them until 600 ms after the action's reply, and 600 ms more when Prompting Time opens
 another item in that time, so a second click can't act on the item Prompting Time moved on to. A
-sign-in or a tool holds them only after its reply; while it runs, only its own button waits. Proposal reviews still happen in the web app at
-http://127.0.0.1:8787.
+sign-in or a tool holds them only after its reply; while it runs, only its own button waits.
 
 To install the development folder:
 
@@ -219,7 +207,9 @@ OpenAI key, and a file it rewrites when runs change in `$XDG_STATE_HOME/monopole
 `~/.local/state/monopole`), which Prompting Time watches. Only one server may use a run database,
 so stop a `serve` you started yourself before Prompting Time starts Monopole on the same database.
 
-Page checks, from `page/`: `npm test`, `npm run typecheck`, and `npm run build`. `npm run dev` serves
+Page checks, from `page/`: `npm test`, `npm run typecheck`, `npm run build`, and `npm run
+check:types`, which checks that `src/shared/api.gen.ts` matches the Python models the actions print
+(`npm run generate:types` rewrites it). `npm run dev` serves
 the page with a fake host at http://localhost:5176/dev/index.html.
 
 ## Releases
@@ -229,11 +219,10 @@ Pushing a tag `v<version>`, where `<version>` is `prompting-time-plugin.json`'s,
 `scripts/build-release` and attaches it and its SHA-256 to the tag's GitHub release, which
 Prompting Time installs from, so the Mac needs only uv, not Node. The archive holds one folder,
 `monopole-<version>/`: what Prompting Time and uv need to run the plugin (the manifest, `bin/`,
-`src/`, `schemas/`, `pyproject.toml`, `uv.lock`, `README.md`, `LICENSE`) and two builds,
-`page/dist` (the plugin's page, with its fonts' license as `fonts-OFL.txt`) and `frontend/dist` (the web app the plugin's server serves for
-proposal reviews). Run `scripts/build-release` to build the same archive locally in `release/`.
-Neither `page/package.json` nor `frontend/package.json` may install a `file:` package, which the
-workflow checks.
+`src/`, `schemas/`, `pyproject.toml`, `uv.lock`, `README.md`, `LICENSE`) and `page/dist`, the
+plugin's page, with its fonts' license as `fonts-OFL.txt`. Run `scripts/build-release` to build
+the same archive locally in `release/`. `page/package.json` may not install a `file:` package,
+which the workflow checks.
 
 ## Model-backed features
 
@@ -249,7 +238,7 @@ reflection additionally need a usable model backend:
   stored login, so your Devin rules, config, and plugins don't reach them.
 
 One provider-qualified model catalog supplies proposal writers, judges, A/B
-verification judges, and proposal evaluators. The web UI only offers local
+verification judges, and proposal evaluators. New run only offers local
 models whose provider executable it detects. Antigravity contributes its
 Gemini/Google and open-source models; duplicate Anthropic choices remain under
 the Claude provider.
@@ -284,10 +273,10 @@ Run `uv run weave-agent-signals COMMAND --help` for arguments and defaults.
 | `analyze` | Summarize scores, cohorts, trends, and coaching |
 | `monitor` | Alert on new significant regressions |
 | `reflect` | Preview candidate instruction bundles and diffs |
-| `serve` | Run the API and serve a built frontend |
+| `serve` | Run the server the plugin's actions call |
 
-Standalone `reflect` only previews output. Use an evaluation run in the web UI
-to persist candidates, edit a proposal, promote it, or retain a receipt.
+Standalone `reflect` only previews output. Use an evaluation run in the plugin
+page to persist candidates, edit a proposal, promote it, or retain a receipt.
 Displayed reflection scores are predicted evaluator scores, not verification
 runs. The default proposal loop evaluates up to three candidate bundles, then
 runs only the selected provisional B against A. Normal session judging defaults
@@ -348,12 +337,13 @@ Run backend checks from the repository root:
 .venv/bin/ruff format --check src/ tests/
 ```
 
-Run frontend checks from the repository root:
+Run page checks from the repository root:
 
 ```bash
-npm --prefix frontend test
-npm --prefix frontend run lint
-npm --prefix frontend run build
+npm --prefix page test
+npm --prefix page run typecheck
+npm --prefix page run build
+npm --prefix page run check:types
 ```
 
 Additional contributor conventions live in [AGENTS.md](AGENTS.md). Start the
@@ -365,9 +355,9 @@ specifications:
 - [Analysis and monitoring](specs/03-analysis-monitoring.md)
 - [Evaluation runs](specs/04-evaluation-runs.md)
 
-Implementation is under `src/weave_agent_signals/`. The React SPA lives under
-`frontend/src/`; backend and frontend tests live under `tests/` and
-`frontend/tests/`.
+Implementation is under `src/weave_agent_signals/`, and the plugin page under
+`page/src/`; Python tests live under `tests/`, and page tests beside the page's
+sources.
 
 ## Local deployment safety
 
@@ -388,10 +378,11 @@ and optional webhook before loading it into `~/Library/LaunchAgents/`.
   which.
 - **`No W&B API key found`:** set `WANDB_API_KEY` or add an `api.wandb.ai`
   entry to `~/.netrc`.
-- **The UI cannot reach the API:** keep `serve` running on port `8787`; the Vite
-  development server expects that port.
+- **New run, Rerun, Continue, or Trends say the server isn't answering:** start
+  Monopole in Prompting Time, or keep your own `serve` running on the port in the
+  plugin's settings (8787 by default).
 - **No proposal-writer model is available:** install and authenticate Claude,
-  Codex, or Antigravity, then restart the API so the model catalog is rebuilt.
+  Codex, or Antigravity, then restart Monopole so the model catalog is rebuilt.
 - **Paired verification cannot start:** verify that the Smol runtime uses an
   immutable OCI `@sha256:` reference or digest-matching local `.smolmachine`,
   contains the pinned agent CLI and tools, and that every declared runtime file

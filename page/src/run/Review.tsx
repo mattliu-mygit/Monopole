@@ -1,6 +1,6 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import { Button, Diff, Textarea } from "@prompting-time/ui";
-import type { ReflectionBundleSnapshot, ReflectionReviewState, ReflectionTargetSnapshot, SuccessfulReflectionResult } from "../../../frontend/src/types";
+import type { ReflectionBundleSnapshot, ReflectionReviewState, ReflectionTargetSnapshot, SuccessfulReflectionResult } from "../shared/types";
 import type { RunDetail } from "../protocol";
 import type { PageStore } from "../store";
 import { fixed } from "./words";

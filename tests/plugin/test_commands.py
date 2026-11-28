@@ -25,7 +25,7 @@ def test_the_json_actions_print_what_the_page_reads(state, capsys):
 
     assert main(["plugin", "runs"]) == 0
     listed = json.loads(capsys.readouterr().out)
-    # The run view validates a run's stored stages as the web UI's run route does, so it reads a
+    # The run view validates a run's stored stages as the run serializer does, so it reads a
     # run in real shapes; the card fixtures above store only the fields cards read.
     add_run(state / "runs.db", "run-2", "failed", "2026-11-04T22:00:00+00:00", error="boom")
     assert main(["plugin", "run", "--item", "run-2"]) == 0

@@ -829,7 +829,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Closed JSON registry of exact files and bounded skill collections",
     )
     # serve
-    p_serve = subs.add_parser("serve", help="Start the API server and frontend")
+    p_serve = subs.add_parser(
+        "serve", help="Start the server that runs stages and answers the plugin's CES reads"
+    )
     p_serve.add_argument(
         "--host",
         type=str,
@@ -876,8 +878,10 @@ def cmd_serve(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
     print(f"Starting server on {args.host}:{args.port}")
+    from weave_agent_signals.api import create_app
+
     uvicorn.run(
-        "weave_agent_signals.api:app",
+        create_app(),
         host=args.host,
         port=args.port,
         reload=False,

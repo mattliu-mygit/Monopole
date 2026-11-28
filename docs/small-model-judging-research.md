@@ -842,8 +842,8 @@ Changes:
   pipeline (`AGENTS.md:122`). Here one reviewer uses several models: small
   question judges, a mid-size verdict writer, and a large escalation model. The
   catalog and run setup need role assignments.
-- The frontend estimate that copies the plan arithmetic
-  (`frontend/src/features/runs/modelCapacity.ts:35-94`).
+- The page estimate that copies the plan arithmetic
+  (`page/src/shared/modelCapacity.ts:35-94`).
 
 ## Experiment plan
 

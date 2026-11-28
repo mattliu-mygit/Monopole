@@ -380,25 +380,26 @@ persistence fails after a write, later reads report ordinary source drift
 rather than inferring or recovering an unrecorded transaction. Git is not
 required.
 
-## HTTP contract
+## Transported types
 
-FastAPI response models are the authority for transported run, review, catalog,
-inspection, and analysis data. The repository deterministically exports OpenAPI
-and generates the frontend transport types into `frontend/src/generated/`.
-Generated files are never edited by hand, and the freshness check fails when
-backend models and committed TypeScript output differ. Handwritten TypeScript
-types remain only where the UI needs richer local view state.
+Pydantic response models are the authority for transported run, review,
+catalog, and analysis data. `scripts/generate_page_types.py` generates the
+page's TypeScript types from them into `page/src/shared/api.gen.ts`. Generated
+files are never edited by hand, and the freshness check fails when the models
+and the committed TypeScript differ. Handwritten TypeScript types remain only
+where the page needs richer local view state.
 
 ## List and detail views
 
-The run list is a compact persisted summary used for polling. It reads only
-scalar status, selection, success, and review-summary fields and does not load
-full evidence or inspect the live repository.
+The run list is a compact summary read straight from the run database. It
+projects only the scalar status, selection, success, and review-summary fields
+with SQLite's JSON functions and does not load full evidence or inspect the
+live repository.
 
-Run detail is the authoritative full evidence view. It derives live drift by
-comparing the current registry scope with A and displays exact per-file receipt
-outcomes.
-This separation keeps list polling cheap without weakening promotion safety.
+Run detail is the authoritative full evidence view. For a pending review it
+derives live drift by comparing the current registry scope with A, and it
+displays exact per-file receipt outcomes. This separation keeps list reads
+cheap without weakening promotion safety.
 
 Runtime reads only schema epoch 11. The run database is disposable pre-release
 state, so a database from any other epoch fails closed with an error that names
@@ -416,10 +417,9 @@ started, from `serve` or by Prompting Time.
 ## Prompting Time plugin
 
 Monopole can run as a [Prompting Time](https://github.com/mattliu-mygit/prompting-time)
-plugin, so its runs appear beside the user's other agent work instead of only
-in a separate web app. Prompting Time starts Monopole's server, at most one copy
-at a time. The web app remains the place for proposal review and promotion; the
-page points a run awaiting review there.
+plugin, so its runs appear beside the user's other agent work. Prompting Time
+starts Monopole's server, at most one copy at a time. The page is Monopole's
+only interface besides the CLI, including proposal review and promotion.
 
 ### What Prompting Time shows
 
@@ -434,8 +434,8 @@ are running, and to list work:
   W&B key, which every run needs for CES, is a blocker. Blockers list first in
   Needs you and open Providers. A missing OpenAI key or local CLI blocks
   nothing, because only runs that choose those models need it.
-- A run's item offers Continue when the run waits between stages, Rerun, and
-  Delete when the run may be deleted.
+- A run's item offers Continue when the run waits between stages, Cancel when
+  it runs or waits, Rerun, and Delete when the run may be deleted.
 
 Opening an item or blocker shows Monopole's page in Prompting Time's main view,
 at that run or at Providers. Prompting Time and the page read again soon after
@@ -460,19 +460,34 @@ tab's header carries its actions as buttons and one ⋯ menu.
   Delete when all may be deleted, each confirmed once for every checked run,
   with a notice of what happened to each; and, for exactly two, a comparison of
   their rubric ratings, mean rating, and proposals' predicted current and
-  proposed scores. Run detail shows what the web app's
-  run page shows, from the same serializer: why the run stopped, its pinned
+  proposed scores. Run detail shows, from the run serializer: why the run stopped, its pinned
   sessions and settings, scoring's turns and Scores, judging's activity, failed
   reviews with their cause, pinned sliding windows, and each judge's attempt,
   and reflection's activity, proposals, evaluator reasons, A/B check, and
-  rejected attempts. Reviewing and promoting a proposal stays in the web app,
-  and the page does not recheck a pending review's managed files for drift.
+  rejected attempts, and the proposal review below. A running or waiting run
+  offers Cancel, which stops its stage through the server, or cancels it in the
+  run database when no server runs.
   Prompting Time passes a page at most 8 MiB of an action's output, and none of
   it when the output is larger. Monopole keeps a run's view near 1 MB so the
   page parses it quickly, so a larger run, usually from up to 1,000 judging
   events or long A/B transcripts, arrives with its longest texts and lists cut,
-  newest events kept, and the page says so and points to the web app.
-- **Trends** shows the web app's analysis, from the server's analysis route:
+  newest events kept, and the page says so; such a run's proposal can't be
+  edited on the page, since its file texts may be cut.
+- **Proposal review** on a reflected run's page selects the proposal to
+  promote, shows each changed file's diff against A, edits a whole-bundle draft
+  C of it, discards that draft, promotes, or dismisses. Each decision names the
+  review revision the page read, and C's revision while one is saved; the run
+  store's compare-and-swap refuses a stale one, and the action exits 10 so the
+  page reads the run again. The page shows live drift first, and Promote
+  refuses when the whole managed scope no longer matches A. Promote is a
+  confirm action: its preview lists each file with its diff from A and any
+  warning, an unevaluated C or a B the A/B check did not verify, and
+  confirming it is the acknowledgement promotion requires. Its promotion ID
+  derives from the confirmed decision, so a retry after a committed promotion
+  replays it. Promotion takes a file lock beside the target registry, so a
+  plugin process and the server never publish at once, and the server reloads
+  the registry for each use, since a promotion may add files to it.
+- **Trends** shows Monopole's analysis, from the server's analysis route:
   recent score changes, every scorer's summary, scores by instruction
   configuration, and coaching. It reads CES, which can take minutes, so it reads
   when Trends first opens and on Read again rather than on every change.
@@ -481,11 +496,11 @@ tab's header carries its actions as buttons and one ⋯ menu.
   refuses, naming the cause, when a chosen model or rubric has left the catalog.
   **Edit and rerun** opens New run filled with the old run's settings. **New
   run** chooses sessions, judges, proposal writer and evaluator, and whether
-  stages continue automatically, then starts scoring at once. It shows the web
-  app's capacity and model-family hints, from the web app's own checks; they
-  warn and do not block. Until the user picks a model, a blank New run's models
-  follow the selection with the web app's recommendation, as the web app's run
-  setup does; Edit and rerun keeps the old run's models.
+  stages continue automatically, then starts scoring at once. It shows capacity
+  and model-family hints; they warn and do not block, and the server decides.
+  Until the user picks a model, a blank New run's models follow the selection
+  with the catalog's recommendation, the most diverse panel that fits; Edit and
+  rerun keeps the old run's models.
 - **Continue** starts the stage a run that does not continue automatically waits
   for: scoring, judging, or reflection. Its confirmation refuses when the server
   is not answering.
@@ -516,16 +531,16 @@ tab's header carries its actions as buttons and one ⋯ menu.
   checks.
 
 Rerun, Continue, and New run, the session and catalog lists New run needs, and
-Trends go through Monopole's running server, so they obey the same pinning and stage
-rules as the web app.
+Trends go through Monopole's running server, so it validates them against its
+catalogs and runs the stages on its executor.
 
 ### Trust boundaries
 
 - The page runs in a scripts-only sandbox with no network and no access to
   Monopole's server. It can only ask Prompting Time to run actions the plugin's
   manifest declares, which run as local commands.
-- Paid, CES-writing, and destructive actions (Rerun, Continue, New run, Delete,
-  Sign in, and the scoring, backfill, and regression tools) run only after the
+- Paid, CES-writing, file-writing, and destructive actions (Rerun, Continue,
+  New run, Delete, Promote, Sign in, and the scoring, backfill, and regression tools) run only after the
   user confirms a preview of the request in Prompting Time. The action rebuilds
   the request and refuses when it no longer matches what the user confirmed;
   Prompting Time then shows the new request and asks again. A request that

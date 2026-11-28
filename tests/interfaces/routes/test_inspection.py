@@ -3,12 +3,10 @@ from __future__ import annotations
 from datetime import date, datetime, timedelta, timezone
 
 import httpx
-import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from weave_agent_signals.ces_client import SubagentCounts
-from weave_agent_signals.models import SessionView, SubagentSpan, ToolSpan, TraceRole, TurnSpan
+from weave_agent_signals.models import SessionView, TraceRole, TurnSpan
 from weave_agent_signals.patterns import ConfigStats
 from weave_agent_signals.routes import inspection
 from weave_agent_signals.routes.inspection import create_inspection_router
@@ -307,16 +305,6 @@ def test_session_listing_excludes_mixed_sessions_even_when_the_judge_turn_is_out
     assert [s["conversation_id"] for s in body["sessions"]] == ["session-one"]
 
 
-@pytest.mark.parametrize("conversation_id", ["synthetic", "session-gone"])
-def test_session_detail_rejects_missing_non_agent_and_mixed_sessions(conversation_id):
-    client, _backend = _client()
-
-    response = client.get(f"/api/sessions/{conversation_id}")
-
-    assert response.status_code == 404
-    assert response.json()["detail"]["code"] == "session_not_found"
-
-
 def test_low_turn_scores_with_a_reason_become_signal_evidence():
     client, backend = _client()
     backend.feedback = [
@@ -339,44 +327,6 @@ def test_low_turn_scores_with_a_reason_become_signal_evidence():
             "turn_started_at": "2026-07-14T12:00:00+00:00",
         }
     ]
-
-
-def test_session_detail_returns_children_and_splits_session_and_turn_scores():
-    client, backend = _client()
-    backend.turns[0].tool_calls.append(
-        ToolSpan(
-            span_id="tool-1",
-            tool_name="Bash",
-            arguments='{"command":"pytest"}',
-            result="1 failed",
-            status_code="ERROR",
-            started_at=datetime(2026, 7, 14, 12, tzinfo=timezone.utc),
-            ended_at=None,
-            exit_code=1,
-            permission_decision="not_approved",
-        )
-    )
-    backend.feedback = [
-        _record("trace-a", "outcome.test", 0.0, "tests failed"),
-        _record("session-one", "efficiency.session", 1.0, "no waste"),
-    ]
-
-    response = client.get("/api/sessions/session-one")
-
-    assert response.status_code == 200, response.text
-    body = response.json()
-    tool = body["turns"][0]["tool_calls"][0]
-    assert (tool["tool_name"], tool["exit_code"], tool["permission_decision"]) == (
-        "Bash",
-        1,
-        "not_approved",
-    )
-    assert [item["feedback_type"] for item in body["session_scores"]] == [
-        "weave_agent_signals.efficiency.session"
-    ]
-    assert list(body["turn_scores"]) == ["trace-a"]
-    assert [item["signal"] for item in body["signal_evidence"]] == ["outcome.test"]
-    assert "judging_token_estimates" not in body
 
 
 def _stats(monkeypatch, stats: ConfigStats, days=None, turn_days=None) -> list:
@@ -629,53 +579,3 @@ def test_session_listing_serves_the_last_list_and_rebuilds_it_in_the_background(
 
     assert second["turn_count"] == first["turn_count"]
     assert third["turn_count"] == first["turn_count"] + 1
-
-
-def test_session_detail_includes_each_turns_final_reply():
-    client, backend = _client()
-    turn = backend.turns[0]
-    turn.assistant_output = "Done: the parser handles empty input now."
-
-    detail = client.get(f"/api/sessions/{turn.conversation_id}").json()
-
-    replies = {t["trace_id"]: t["assistant_output"] for t in detail["turns"]}
-    assert replies[turn.trace_id] == "Done: the parser handles empty input now."
-
-
-def test_session_detail_names_subagents_without_their_counts():
-    client, backend = _client()
-    backend.turns[0].subagents.append(SubagentSpan(span_id="traj-sub", agent_type=None))
-
-    response = client.get("/api/sessions/session-one")
-
-    assert response.status_code == 200, response.text
-    assert response.json()["turns"][0]["subagents"] == [
-        {"span_id": "traj-sub", "agent_type": None, "tool_call_count": None}
-    ]
-    assert backend.session_reads == [("session-one", "names")]
-
-
-def test_turn_subagents_route_counts_a_turns_subagents_and_404s_for_other_cases():
-    client, backend = _client()
-    tool = ToolSpan(
-        span_id="tool-1",
-        tool_name="Bash",
-        arguments="ls",
-        result="",
-        status_code="OK",
-        started_at=None,
-        ended_at=None,
-    )
-    backend.turns[0].subagents.append(
-        SubagentSpan(span_id="traj-sub", agent_type="explorer", tool_calls=[tool])
-    )
-
-    found = client.get("/api/sessions/session-one/turns/trace-a/subagents")
-    missing = client.get("/api/sessions/session-one/turns/trace-b/subagents")
-
-    assert found.json() == {
-        "subagents": [{"span_id": "traj-sub", "agent_type": "explorer", "tool_call_count": 1}]
-    }
-    # The route shows types and counts only, so it reads subagents through counts.
-    assert all(isinstance(counts, SubagentCounts) for counts in backend.subagent_counts)
-    assert (missing.status_code, missing.json()["detail"]["code"]) == (404, "turn_not_found")

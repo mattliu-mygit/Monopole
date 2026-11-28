@@ -20,8 +20,8 @@
       "type": "string"
     },
     "port": {
-      "title": "Web UI port",
-      "description": "The port of Monopole's web UI on 127.0.0.1, where new runs start and proposals are reviewed.",
+      "title": "Server port",
+      "description": "The port of Monopole's server on 127.0.0.1, which starts new runs and reads CES for New run and Trends.",
       "type": "integer",
       "minimum": 1
     },

@@ -1061,8 +1061,8 @@ What stays the same: the verdict contract and abstention
 (`specs/02-evaluation.md:126-139`), request-keyed resume (`:284-300`), and panel
 pooling (`review.py:430-450`). What changes: new request kinds and protocol
 versions (`sliding.py:68`, `windowing.py:16`), budgets in the catalog, and the
-frontend estimate that copies the plan arithmetic
-(`frontend/src/features/runs/modelCapacity.ts:35-94`).
+page estimate that copies the plan arithmetic
+(`page/src/shared/modelCapacity.ts:35-94`).
 
 ## Experiments that would most reduce uncertainty
 

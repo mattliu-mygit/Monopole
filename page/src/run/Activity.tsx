@@ -11,7 +11,7 @@ export interface ActivityEvent {
 }
 
 /**
- * A stage's activity, after the web UI's JudgingActivity and ReflectionActivity: what the stage is
+ * A stage's activity: what the stage is
  * doing now and for how long, then its events, newest last, each with its facts. It shows the
  * newest five until "Show all"; phases in `debug` (each transport attempt, say) show only after
  * "Show debug events". A failed event's words are red.

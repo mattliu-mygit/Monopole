@@ -121,7 +121,7 @@ def _local_time(value: str) -> str:
 
 def status(path: Path, now: datetime | None = None) -> dict[str, Any]:
     """Prompting Time's status format 2: the agent row, blockers, and the newest 50 runs that
-    are not drafts. Drafts are runs still being set up in Monopole's web UI."""
+    are not drafts. Drafts are runs create-run hasn't finished setting up."""
 
     cards, truncated = list_cards(path, STATUS_ITEM_LIMIT, drafts=False)
     found = providers.blockers(now)
@@ -303,9 +303,9 @@ def continue_request(path: Path, run_id: str, server_base: str) -> dict[str, Any
 def continue_run(
     path: Path, run_ids: list[str], settings: dict[str, Any], args: argparse.Namespace
 ) -> None:
-    """Starts the stage each waiting run waits for, through the server's advance route, as
-    Continue in Monopole's web UI does, after one confirmation covering all of them. One run
-    prints its new status; several print each one's result or refusal."""
+    """Starts the stage each waiting run waits for, through the server's advance route, after
+    one confirmation covering all of them. One run prints its new status; several print each
+    one's result or refusal."""
 
     with server.open_server(settings["port"]) as monopole:
         requests = [continue_request(path, run_id, monopole.base) for run_id in run_ids]
@@ -577,8 +577,8 @@ def _run(args: argparse.Namespace) -> int:
             found = newrun.sessions(monopole, args.since, args.until, args.timezone, args.limit)
             _print_json(found)
     elif action == "trends":
-        # The web UI's analysis, from the same route: summaries, the A/B leaderboard, trends,
-        # and coaching. The route only reads CES.
+        # The server's analysis: summaries, the A/B leaderboard, trends, and coaching. The
+        # route only reads CES.
         with server.open_server(settings["port"]) as monopole:
             _print_json(monopole.call("GET", "/api/analyze", timeout=TRENDS_TIMEOUT_SECONDS))
     elif action == "session-estimates":

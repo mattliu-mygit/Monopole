@@ -115,7 +115,7 @@ function ByConfiguration(props: { entries: Analysis["ab_leaderboard"] }) {
 }
 
 /**
- * Trends, rewritten from the web UI's Analysis and Dashboard: which scores moved recently, every
+ * Trends: which scores moved recently, every
  * scorer's mean, pass rate, and interval, the scores by instruction configuration, and coaching.
  * The server reads every Score's statistics from CES, which can take minutes, so the page reads
  * when Trends first opens and on Read again.

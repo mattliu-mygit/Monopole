@@ -28,10 +28,8 @@ from weave_agent_signals.patterns import (
 from weave_agent_signals.routes._time import DateFilterError, parse_selection_bounds
 from weave_agent_signals.routes.models import (
     AnalysisResponse,
-    SessionDetailResponse,
     SessionEstimatesResponse,
     SessionListResponse,
-    TurnSubagentsResponse,
 )
 
 _SIGNAL_THRESHOLD = 0.5
@@ -88,73 +86,6 @@ def _signal_evidence(
             item["turn_id"],
         ),
     )
-
-
-def _subagent_json(item, *, read: bool = True) -> dict:
-    return {
-        "span_id": item.span_id,
-        "agent_type": item.agent_type,
-        "tool_call_count": item.tool_call_count if read else None,
-    }
-
-
-def _turn_json(turn: TurnSpan, *, include_children: bool = False) -> dict:
-    value = {
-        "trace_id": turn.trace_id,
-        "conversation_id": turn.conversation_id,
-        "started_at": turn.started_at.isoformat(),
-        "ended_at": turn.ended_at.isoformat() if turn.ended_at else None,
-        "model": turn.model,
-        "input_tokens": turn.input_tokens,
-        "output_tokens": turn.output_tokens,
-        "cache_read_tokens": turn.cache_read_tokens,
-        "status_code": turn.status_code,
-        "config_version": turn.config_version,
-        "git_branch": turn.git_branch,
-        "effort_level": turn.effort_level,
-        "session_id": turn.session_id,
-        "steering_count": turn.steering_count,
-        "denial_count": turn.denial_count,
-        "tool_error_count": turn.tool_error_count,
-        "tool_call_count": len(turn.tool_calls),
-        "chat_span_count": len(turn.chat_spans),
-        "subagent_count": len(turn.subagents),
-        "user_input": turn.user_input,
-    }
-    if include_children:
-        value.update(
-            {
-                "assistant_output": turn.assistant_output,
-                "tool_calls": [
-                    {
-                        "span_id": item.span_id,
-                        "tool_name": item.tool_name,
-                        "arguments": item.arguments or "",
-                        "result": item.result or "",
-                        "status_code": item.status_code,
-                        "started_at": (item.started_at.isoformat() if item.started_at else None),
-                        "ended_at": item.ended_at.isoformat() if item.ended_at else None,
-                        "exit_code": item.exit_code,
-                        "permission_decision": item.permission_decision,
-                    }
-                    for item in turn.tool_calls
-                ],
-                "chat_spans": [
-                    {
-                        "span_id": item.span_id,
-                        "model": item.model,
-                        "input_tokens": item.input_tokens,
-                        "output_tokens": item.output_tokens,
-                        "cache_read_tokens": item.cache_read_tokens,
-                        "finish_reason": item.finish_reason,
-                    }
-                    for item in turn.chat_spans
-                ],
-                # The session view doesn't read subagents; a turn's are read on request.
-                "subagents": [_subagent_json(item, read=False) for item in turn.subagents],
-            }
-        )
-    return value
 
 
 def _judging_token_estimates(turns: list[TurnSpan]) -> dict:
@@ -356,54 +287,6 @@ def create_inspection_router(ces_factory: Callable[[], CesSession]) -> APIRouter
                     estimates.update({sid: known})
                 found[sid] = known[1]
         return SessionEstimatesResponse.model_validate(found)
-
-    @router.get("/sessions/{conversation_id}")
-    def get_session(conversation_id: str) -> SessionDetailResponse:
-        with ces_factory() as ces:
-            session = session_or_none(ces.client, conversation_id, subagents=False)
-            if session is None or not session_is_evaluable(session.turns):
-                message = (
-                    "session not found"
-                    if session is None
-                    else "session is not an evaluable agent session"
-                )
-                raise HTTPException(
-                    status_code=404,
-                    detail={"code": "session_not_found", "message": message},
-                )
-            feedback = _by_target(ces.client.cohort_scores(ces.catalog, [conversation_id]))
-        return SessionDetailResponse.model_validate(
-            {
-                "conversation_id": session.conversation_id,
-                "config_version": session.config_version,
-                "git_branch": session.git_branch,
-                "total_tokens": session.total_tokens,
-                "turn_count": len(session.turns),
-                "turns": [_turn_json(turn, include_children=True) for turn in session.turns],
-                "session_scores": feedback.get(conversation_id, []),
-                "turn_scores": {
-                    turn.trace_id: feedback[turn.trace_id]
-                    for turn in session.turns
-                    if feedback.get(turn.trace_id)
-                },
-                "signal_evidence": _signal_evidence(session.turns, feedback),
-            }
-        )
-
-    @router.get("/sessions/{conversation_id}/turns/{trace_id}/subagents")
-    def get_turn_subagents(conversation_id: str, trace_id: str) -> TurnSubagentsResponse:
-        with ces_factory() as ces:
-            # The page shows each subagent's type and tool-call count, and no more.
-            counts = SubagentCounts(ces.client, ces.catalog)
-            subagents = ces.client.turn_subagents(conversation_id, trace_id, counts)
-        if subagents is None:
-            raise HTTPException(
-                status_code=404,
-                detail={"code": "turn_not_found", "message": "turn not found"},
-            )
-        return TurnSubagentsResponse.model_validate(
-            {"subagents": [_subagent_json(item) for item in subagents]}
-        )
 
     @router.get("/analyze")
     def get_analysis(limit: int = Query(default=1000, ge=1, le=5000)) -> AnalysisResponse:

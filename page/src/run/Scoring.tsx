@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import type { ScoringProgress, ScoringResult, ScoringTurnDetail } from "../../../frontend/src/types";
+import type { ScoringProgress, ScoringResult, ScoringTurnDetail } from "../shared/types";
 import { plural } from "./words";
 
 function Turn(props: { detail: ScoringTurnDetail }) {
@@ -31,7 +31,7 @@ function Turn(props: { detail: ScoringTurnDetail }) {
   );
 }
 
-/** Scoring, rewritten from the web UI's ScoringProgress: how far it got or what it wrote, and each
+/** Scoring: how far it got or what it wrote, and each
  * scored turn with its Scores. */
 export function Scoring(props: { progress: ScoringProgress | null; result: ScoringResult | null }) {
   const details = () => props.result?.turn_details ?? props.progress?.turn_details ?? [];

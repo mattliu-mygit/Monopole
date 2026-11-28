@@ -94,7 +94,7 @@ export interface PageState {
   /** The plugin's settings as get-settings prints them, the values Prompting Time's own Settings
    * tab shows. */
   settings: Settings | null;
-  /** The web UI's analysis, kept across tabs since it takes up to minutes to read, and when it was read. */
+  /** Monopole's analysis, kept across tabs since it takes up to minutes to read, and when it was read. */
   trends: Analysis | null;
   trendsReadAt: string | null;
   /** Whether trends reads now. */
@@ -130,7 +130,7 @@ export type PageStore = ReturnType<typeof createPageStore>;
 export function runIn(printed: unknown, runId: string): RunDetail {
   const run = typeof printed === "object" && printed !== null ? (printed as { run?: unknown }).run : undefined;
   if (typeof run === "object" && run !== null && (run as { run_id?: unknown }).run_id === runId) return run as RunDetail;
-  throw new Error(`Monopole printed ${runId} in a form the page can't read; open it in Monopole's web UI.`);
+  throw new Error(`Monopole printed ${runId} in a form the page can't read.`);
 }
 
 /** How long the action buttons stay disabled after an action's reply, or after an open that arrives

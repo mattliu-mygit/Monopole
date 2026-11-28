@@ -6,7 +6,7 @@ import type {
   ReflectionCandidate,
   ReflectionResult,
   SuccessfulReflectionResult,
-} from "../../../frontend/src/types";
+} from "../shared/types";
 import { signed } from "../format";
 import { Activity } from "./Activity";
 import { fixed, plural, usageText, words } from "./words";

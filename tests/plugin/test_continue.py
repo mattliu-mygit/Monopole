@@ -120,7 +120,7 @@ def test_continue_refuses_when_the_run_changed_after_the_confirmation(state, req
     db = state / "runs.db"
     add_run(db, "run-1", "scoring", CREATED_AT, **started(), auto_run=0)
     _, fingerprint = _print(capsys)
-    # Continued from Monopole's web UI meanwhile.
+    # Continued from another window meanwhile.
     with sqlite3.connect(db) as connection:
         connection.execute("UPDATE runs SET status = 'judging' WHERE run_id = 'run-1'")
 

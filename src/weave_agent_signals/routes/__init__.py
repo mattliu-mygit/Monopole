@@ -9,7 +9,7 @@ from weave_agent_signals.routes.run_views import (
     reflection_result_view,
 )
 from weave_agent_signals.runs.reflection import NO_VALID_PROPOSAL_REASON
-from weave_agent_signals.runs.store import Run, RunStore, RunSummarySource
+from weave_agent_signals.runs.store import Run, RunStore
 
 
 def serialize_run(run: Run, store: RunStore | None = None) -> dict:
@@ -68,30 +68,3 @@ def review_state(
         if baseline_won is True:
             return "no-change"
     return "none"
-
-
-def serialize_run_summary(summary: RunSummarySource) -> dict:
-    """Serialize only the stable fields needed by the polling run list."""
-
-    return {
-        "run_id": summary.run_id,
-        "status": summary.status.value,
-        "current_stage_succeeded": summary.current_stage_succeeded,
-        "created_at": summary.created_at,
-        "selection": (
-            {
-                "session_count": summary.session_count,
-                "since": summary.selection_since,
-                "until": summary.selection_until,
-                "timezone": summary.selection_timezone,
-            }
-            if summary.session_count is not None
-            else None
-        ),
-        "review_state": review_state(
-            summary.status.value,
-            summary.review_status,
-            summary.reflection_reason,
-            summary.baseline_won,
-        ),
-    }

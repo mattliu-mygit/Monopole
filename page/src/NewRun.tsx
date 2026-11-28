@@ -1,6 +1,6 @@
 import { createSignal, For, onSettled, Repeat, Show } from "solid-js";
 import { Button, Checkbox, Select, type SelectOption } from "@prompting-time/ui";
-import { initializeRunConfigState, transitionRunConfig } from "../../frontend/src/features/runs/runConfigState";
+import { initializeRunConfigState, transitionRunConfig } from "./shared/runConfigState";
 import { capacitySessions, fitWords, runHints } from "./hints";
 import type { ModelDescriptor, SessionEstimates, SessionSummary } from "./protocol";
 import { PageHeader } from "./PageHeader";
@@ -12,11 +12,11 @@ const NONE = "";
 /**
  * New run: sessions, up to three judges, the proposal writer and evaluator, and Continue
  * automatically. Edit and rerun opens it at /new?from=<run id>, filled in with that run's
- * settings; a model that left the catalog is dropped and named. As the web app does, each model
+ * settings; a model that left the catalog is dropped and named. Each model
  * option says whether it fits the selected sessions, and hints name a chosen model that doesn't
- * and models that share a family. A blank New run starts on the web app's recommendations and,
+ * and models that share a family. A blank New run starts on the catalog's recommendations and,
  * until the user picks a model, follows the selection: each time every selected session has its
- * estimates, the models become the web app's most diverse panel that fits them
+ * estimates, the models become the most diverse panel that fits them
  * (runConfigState.ts). Edit and rerun keeps the old run's models. Start run asks Prompting Time,
  * which confirms first, and opens the new run. The server checks the rest of the settings and its
  * refusal shows here.
@@ -75,7 +75,7 @@ function NewRunForm(props: { store: PageStore; data: NewRunData }) {
     }),
   ];
 
-  // The web app's starting recommendations, before any session is sized.
+  // The catalog's starting recommendations, before any session is sized.
   const blankState = initializeRunConfigState(models, catalog.rubrics, null);
   const slots = (ids: string[]) => Array.from({ length: MAX_JUDGES }, (_, index) => ids[index] ?? NONE);
 
@@ -99,7 +99,7 @@ function NewRunForm(props: { store: PageStore; data: NewRunData }) {
       ? ifKnown(saved.proposal_evaluator_model, blankState.proposalEvaluatorModel.value)
       : blankState.proposalEvaluatorModel.value,
   );
-  // As in the web app, the models follow the selection until the user picks one; Edit and rerun
+  // The models follow the selection until the user picks one; Edit and rerun
   // starts picked, so the old run's models stay.
   let picked = saved !== null;
   function follow(ids: string[], found: SessionEstimates) {

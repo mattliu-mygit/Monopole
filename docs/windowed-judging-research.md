@@ -746,8 +746,8 @@ converts token counts into dollars.
 - Pinning. The thread tree and each thread's window plan join the pinned plan
   and are recomputed before work (`specs/02-evaluation.md:40-48`,
   `sliding.py:275-300`). The protocol and plan versions change (`sliding.py:68`,
-  `windowing.py:16`), and so must the frontend estimate that copies the plan
-  arithmetic (`frontend/src/features/runs/modelCapacity.ts:47-89`).
+  `windowing.py:16`), and so must the page estimate that copies the plan
+  arithmetic (`page/src/shared/modelCapacity.ts:47-89`).
 - Panel pooling (`review.py:430-450`). The run database is disposable, so no
   migration is needed (`AGENTS.md:176-177`).
 

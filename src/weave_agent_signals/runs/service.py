@@ -24,7 +24,6 @@ from weave_agent_signals.runs.store import (
     RunStatus,
     RunStore,
     RunStoreConflictError,
-    RunSummarySource,
 )
 
 log = logging.getLogger(__name__)
@@ -151,9 +150,6 @@ class RunService:
         if run is None:
             raise RunNotFoundError(run_id)
         return run
-
-    def list_summaries(self, limit: int = 50) -> list[RunSummarySource]:
-        return self.store.list_summaries(limit)
 
     def delete(self, run_id: str) -> None:
         self.get(run_id)

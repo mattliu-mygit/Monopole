@@ -23,9 +23,9 @@
 //
 // The actions the page calls (bin/monopole <action>); those marked * confirm first:
 //   runs                       the newest runs, as cards
-//   run --item <run id>        one run's detail: the card, and the web UI's run with each stage's
+//   run --item <run id>        one run's detail: the card, and the run with each stage's
 //                              evidence and the settings Edit and rerun fills in
-//   trends                     the web UI's analysis: score summaries, trends, A/B leaderboard, coaching
+//   trends                     Monopole's analysis: score summaries, trends, A/B leaderboard, coaching
 //   delete* --item <run id>    deletes a run
 //   rerun* --item <run id>     starts a new run with that run's sessions and settings
 //   continue* --item <run id>  starts the stage a waiting run waits for (Card.next_stage)
@@ -52,11 +52,11 @@
 //   score* --hours 24|168, backfill* --start <day> --end <day>, monitor*, insights --kind <kind>
 //   tools                      each tool's last run
 
-import type { AnalysisResponse, ModelCatalog, ModelDescriptor, RubricCatalog, Run, SessionEstimates } from "../../frontend/src/types";
+import type { AnalysisResponse, ModelCatalog, ModelDescriptor, RubricCatalog, Run, SessionEstimates } from "./shared/types";
 
 export type { ModelDescriptor, SessionEstimates };
 
-/** `trends`: the web UI's analysis, from the server's GET /api/analyze. */
+/** `trends`: Monopole's analysis, from the server's GET /api/analyze. */
 export type Analysis = AnalysisResponse;
 
 export const PROTOCOL_VERSION = 2;
@@ -140,7 +140,7 @@ export interface RunConfig {
 }
 
 /** `run --item <id>`: the card, a summary of its stages, rubric ratings, and models
- * (src/weave_agent_signals/plugin/runs.py run_detail), and the fields of the web UI's run, from the
+ * (src/weave_agent_signals/plugin/runs.py run_detail), and the run's fields, from the
  * serializer GET /api/runs/{id} uses (run_page), fitted into about 1 MB, well under the 8 MiB of output
  * Prompting Time passes a page, so the page parses it quickly (fit_run_view): a finished stage's progress is null, the cohort has only its counts, and
  * `shortened` says long texts and lists were cut. */
@@ -178,7 +178,7 @@ export interface ProviderCheck {
   sign_in?: SignIn | null;
 }
 
-/** `catalog`: the server's model and rubric catalogs, as the web app reads them. */
+/** `catalog`: the server's model and rubric catalogs. */
 export interface Catalog {
   format: 1;
   models: ModelCatalog;

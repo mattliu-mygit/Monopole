@@ -220,7 +220,7 @@ def test_create_run_refuses_settings_without_a_session(state, fake, capsys):
 
 def test_catalog_and_sessions_give_new_run_its_choices(state, fake, capsys):
     # Edit and rerun fills New run from `run`'s run_config and data_selection, which
-    # test_run_page checks against the web UI's run route.
+    # test_run_page checks against the run serializer.
     assert main(["plugin", "catalog"]) == 0
     found = json.loads(capsys.readouterr().out)
     assert main(["plugin", "sessions", "--since", "2026-11-01", "--limit", "20"]) == 0

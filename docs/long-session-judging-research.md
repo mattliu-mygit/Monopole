@@ -66,7 +66,7 @@ A turn is never split. A reviewer is skipped with
   11,000 tokens per chunk (`windowing.py:373-377`).
 
 The run UI repeats the same arithmetic to grey out models
-(`frontend/src/features/runs/modelCapacity.ts:35-94`).
+(`page/src/shared/modelCapacity.ts:35-94`).
 
 Worked example with the code's numbers, for the 225,000-token turn with 285
 tool calls described in the request:
@@ -298,7 +298,7 @@ Fit with Monopole:
   window request returns the verdict.
 - Both changes need new pinned protocol and plan versions (`sliding.py:68`,
   `windowing.py:16`).
-- The frontend estimate (`modelCapacity.ts`) copies the plan arithmetic and
+- The page estimate (`modelCapacity.ts`) copies the plan arithmetic and
   must change with it.
 
 Cost per reviewer for a 600,000-token session with six rubrics. Assumptions:

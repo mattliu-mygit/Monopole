@@ -42,26 +42,6 @@ jobs:
     - name: Test
       run: .venv/bin/python -m pytest -q
 
-  frontend:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-      with:
-        node-version: "24"
-        cache: npm
-        cache-dependency-path: frontend/package-lock.json
-    - run: npm ci
-      working-directory: frontend
-    - run: npm test
-      working-directory: frontend
-    - run: npm run check:api
-      working-directory: frontend
-    - run: npm run lint
-      working-directory: frontend
-    - run: npm run build
-      working-directory: frontend
-
   page:
     runs-on: ubuntu-latest
     steps:
@@ -77,5 +57,10 @@ jobs:
       working-directory: page
     - run: npm run typecheck
       working-directory: page
+    - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      with:
+        enable-cache: true
+    - name: Page types match the Python models
+      run: uv sync --frozen --all-extras && (cd page && npm run check:types)
     - run: npm run build
       working-directory: page

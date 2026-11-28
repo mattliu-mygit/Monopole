@@ -172,34 +172,6 @@ def _current_stage_succeeded(
 
 
 @dataclass(frozen=True)
-class RunSummarySource:
-    """Scalar run-list fields projected without hydrating full evidence."""
-
-    run_id: str
-    status: RunStatus
-    created_at: str
-    scoring_succeeded: bool
-    judging_succeeded: bool
-    reflecting_succeeded: bool
-    session_count: int | None
-    selection_since: str | None
-    selection_until: str | None
-    selection_timezone: str | None
-    review_status: str | None
-    baseline_won: bool | None
-    reflection_reason: str | None
-
-    @property
-    def current_stage_succeeded(self) -> bool:
-        return _current_stage_succeeded(
-            self.status,
-            scoring=self.scoring_succeeded,
-            judging=self.judging_succeeded,
-            reflecting=self.reflecting_succeeded,
-        )
-
-
-@dataclass(frozen=True)
 class Run:
     run_id: str
     status: RunStatus
@@ -543,55 +515,6 @@ class RunStore:
                 (run_id,),
             ).fetchone()
         return self._row_to_run(row) if row is not None else None
-
-    def list_summaries(self, limit: int = 50) -> list[RunSummarySource]:
-        """Project scalar list fields without loading full run payloads."""
-
-        if type(limit) is not int or limit < 1:
-            raise ValueError("limit must be a positive integer")
-        with self._lock:
-            rows = self._conn.execute(
-                """
-                SELECT
-                    run_id,
-                    status,
-                    created_at,
-                    scoring_succeeded,
-                    judging_succeeded,
-                    reflecting_succeeded,
-                    json_array_length(data_selection, '$.session_ids') AS session_count,
-                    json_extract(data_selection, '$.since') AS selection_since,
-                    json_extract(data_selection, '$.until') AS selection_until,
-                    json_extract(data_selection, '$.timezone') AS selection_timezone,
-                    json_extract(reflection_review, '$.status') AS review_status,
-                    json_extract(reflecting_result, '$.baseline_won') AS baseline_won,
-                    json_extract(reflecting_result, '$.reason') AS reflection_reason
-                FROM runs
-                ORDER BY created_at DESC
-                LIMIT ?
-                """,
-                (limit,),
-            ).fetchall()
-        return [
-            RunSummarySource(
-                run_id=row["run_id"],
-                status=RunStatus(row["status"]),
-                created_at=row["created_at"],
-                scoring_succeeded=bool(row["scoring_succeeded"]),
-                judging_succeeded=bool(row["judging_succeeded"]),
-                reflecting_succeeded=bool(row["reflecting_succeeded"]),
-                session_count=row["session_count"],
-                selection_since=row["selection_since"],
-                selection_until=row["selection_until"],
-                selection_timezone=row["selection_timezone"],
-                review_status=row["review_status"],
-                baseline_won=(
-                    bool(row["baseline_won"]) if row["baseline_won"] is not None else None
-                ),
-                reflection_reason=row["reflection_reason"],
-            )
-            for row in rows
-        ]
 
     def list_active(self) -> list[Run]:
         """Return every run whose pipeline stage has not reached a terminal state."""

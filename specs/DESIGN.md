@@ -31,19 +31,16 @@ Three systems hold different kinds of authority:
   target.
 
 The CLI provides direct scoring, judging, analysis, monitoring, inspection, and
-proposal preview. The local web product owns durable evaluation runs, proposal
-editing, promotion, and audit receipts.
-
-Monopole can also run as a Prompting Time plugin: Prompting Time starts the same
-server, lists failed runs, runs awaiting review or Continue, and provider
-blockers in its Needs you inbox, and hosts a page for runs, providers, and tools, while proposal
-review stays in the web app.
+proposal preview. Durable evaluation runs, proposal editing, promotion, and
+audit receipts belong to Monopole as a Prompting Time plugin: Prompting Time
+starts Monopole's server, lists failed runs, runs awaiting review or Continue,
+and provider blockers in its Needs you inbox, and hosts Monopole's page for
+runs, proposal review, trends, providers, and tools.
 
 The implementation follows those product boundaries. External trace access,
 evaluation, analysis, and the durable run lifecycle are separate backend areas;
-HTTP routes translate requests into them rather than owning their rules. The
-frontend likewise keeps run execution and reflection review as feature areas,
-while pages compose those features into user workflows.
+plugin actions and the server's HTTP routes translate requests into them rather
+than owning their rules.
 
 ## Evaluation model
 
@@ -141,17 +138,18 @@ are not.
 - Prepared public repositories are fetched at pinned commits before the fork;
   bootstrap tasks instead give both network-enabled arms the same pinned source
   specification.
-- The frontend polls persisted state; there is no raw-log or streaming endpoint.
+- The page reads persisted state again when the run database changes; there is no
+  raw-log or streaming endpoint.
 - Standalone `reflect` previews proposals and never mutates managed files.
 
 ## Current-contract policy
 
 This is a pre-release, current-contract-only product. Removed routes, payloads,
-frontend surfaces, SQLite schemas, and stored local run rows are not supported.
+page surfaces, SQLite schemas, and stored local run rows are not supported.
 The local run database is disposable, and discarding it also discards local run
 and receipt history. Optional Git metadata is supporting context, not a required
 or complete archive.
 
 These specifications define product intent, observable behavior, boundaries,
-invariants, tradeoffs, and current architecture. Source, CLI help, OpenAPI, and
+invariants, tradeoffs, and current architecture. Source, CLI help, and
 tests remain the authority for lower-level implementation and interface detail.

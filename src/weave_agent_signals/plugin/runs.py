@@ -414,10 +414,10 @@ def fit_run_view(run: dict[str, Any]) -> dict[str, Any] | None:
 
 
 def run_page(path: Path, run_id: str) -> dict[str, Any] | None:
-    """What the page's run view shows: `run_detail`, plus the fields Monopole's web UI reads
-    from GET /api/runs/{run_id}, serialized by the same code and fitted by `fit_run_view`, so the
-    page can show each stage's progress, events, judge attempts, and reflection evidence. Unlike
-    that route, a pending review carries a live drift check of its managed files. None when
+    """What the page's run view shows: `run_detail`, plus the run as the server's run routes
+    serialize it, fitted by `fit_run_view`, so the page can show each stage's progress, events,
+    judge attempts, and reflection evidence; a pending review carries a live drift check of its
+    managed files. None when
     there is no such run."""
 
     detail = run_detail(path, run_id)

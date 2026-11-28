@@ -1,4 +1,5 @@
-"""FastAPI composition root for evaluation runs and read-only inspection."""
+"""FastAPI composition root for the server that runs evaluation stages and answers the plugin's
+CES reads."""
 
 from __future__ import annotations
 
@@ -10,14 +11,11 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import AbstractContextManager, asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import IO, Any, cast
+from typing import IO
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi import FastAPI
 
 from weave_agent_signals import ces_commands
 from weave_agent_signals.catalogs import build_model_catalog, build_rubric_catalog
@@ -30,7 +28,6 @@ from weave_agent_signals.models import ConfigurationError
 from weave_agent_signals.patterns import coaching_digest
 from weave_agent_signals.routes.catalogs import create_catalogs_router
 from weave_agent_signals.routes.inspection import create_inspection_router
-from weave_agent_signals.routes.reviews import create_reviews_router
 from weave_agent_signals.routes.runs import create_runs_router
 from weave_agent_signals.run_config import EffectiveRunConfig, ModelDescriptor
 from weave_agent_signals.runs.challenges.runtime import (
@@ -39,7 +36,6 @@ from weave_agent_signals.runs.challenges.runtime import (
 )
 from weave_agent_signals.runs.cohort import discover_turn_cohort, hydrate_turn_cohort
 from weave_agent_signals.runs.promotion import TargetPromoter
-from weave_agent_signals.runs.review import ReviewService
 from weave_agent_signals.runs.service import RunService
 from weave_agent_signals.runs.stages.judging import JudgingDependencies, run_judging_stage
 from weave_agent_signals.runs.stages.reflection import (
@@ -52,35 +48,14 @@ from weave_agent_signals.runs.targets import load_target_registry
 
 load_dotenv()
 
-_DEFAULT_FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
-
 
 @dataclass(frozen=True)
 class ApiDependencies:
     """Application-owned services and their shared CES session factory."""
 
     run_service: RunService
-    review_service: ReviewService
     ces_factory: Callable[[], CesSession]
     close: Callable[[], None]
-
-
-class _LazyReference:
-    """Bind default services at startup so module import does not touch SQLite."""
-
-    def __init__(self) -> None:
-        self._value: object | None = None
-
-    def bind(self, value: object) -> None:
-        self._value = value
-
-    def clear(self) -> None:
-        self._value = None
-
-    def __getattr__(self, name: str) -> Any:
-        if self._value is None:
-            raise RuntimeError("API dependencies are not initialized")
-        return getattr(self._value, name)
 
 
 def _chat_client(
@@ -251,10 +226,6 @@ def _build_default_dependencies(
         reflection_stage=reflection_stage,
         executor=executor,
     )
-    review_service = ReviewService(
-        store=store,
-        adapter_factory=promoter,
-    )
 
     def close() -> None:
         executor.shutdown(wait=True, cancel_futures=True)
@@ -265,33 +236,9 @@ def _build_default_dependencies(
 
     return ApiDependencies(
         run_service=run_service,
-        review_service=review_service,
         ces_factory=ces_factory,
         close=close,
     )
-
-
-def _register_frontend(application: FastAPI, frontend_dist: Path) -> None:
-    if not frontend_dist.is_dir():
-        return
-    resolved_dist = frontend_dist.resolve()
-    assets = resolved_dist / "assets"
-    if assets.is_dir():
-        application.mount("/assets", StaticFiles(directory=assets), name="assets")
-
-    @application.get("/{full_path:path}", include_in_schema=False)
-    def serve_spa(full_path: str) -> FileResponse:
-        if full_path == "api" or full_path.startswith("api/"):
-            # An unknown API path is an error, not the app shell with a 200.
-            raise HTTPException(status_code=404, detail="Not Found")
-        requested = (resolved_dist / full_path).resolve()
-        try:
-            requested.relative_to(resolved_dist)
-        except ValueError:
-            requested = resolved_dist / "index.html"
-        if requested.is_file():
-            return FileResponse(requested)
-        return FileResponse(resolved_dist / "index.html")
 
 
 def create_app(
@@ -302,86 +249,40 @@ def create_app(
     target_registry: str | Path | None = None,
     sandbox_runtime: str | Path | None = None,
     db_path: str | Path | None = None,
-    frontend_dist: str | Path | None = None,
 ) -> FastAPI:
-    """Create an app with injected services or lazily built production services."""
+    """The server the plugin's actions call: given services, or production services built now
+    from the arguments and the environment. Startup recovers interrupted runs."""
 
-    resolved_entity, resolved_project = ces_commands.inference_project(
-        entity or os.environ.get("WANDB_ENTITY"), project or os.environ.get("WANDB_PROJECT")
-    )
-    registry_value = target_registry or os.environ.get("TARGET_REGISTRY")
-    resolved_registry = Path(registry_value).expanduser() if registry_value else None
-    runtime_value = sandbox_runtime or os.environ.get("SMOLMACHINES_RUNTIME")
-    resolved_runtime = Path(runtime_value).expanduser() if runtime_value else None
-    resolved_db = db_path or os.environ.get("WEAVE_AGENT_SIGNALS_RUN_DB")
-
-    run_reference = _LazyReference()
-    review_reference = _LazyReference()
-    client_reference = _LazyReference()
-    if dependencies is not None:
-        run_reference.bind(dependencies.run_service)
-        review_reference.bind(dependencies.review_service)
-        client_reference.bind(dependencies.ces_factory)
+    if dependencies is None:
+        resolved_entity, resolved_project = ces_commands.inference_project(
+            entity or os.environ.get("WANDB_ENTITY"), project or os.environ.get("WANDB_PROJECT")
+        )
+        registry_value = target_registry or os.environ.get("TARGET_REGISTRY")
+        runtime_value = sandbox_runtime or os.environ.get("SMOLMACHINES_RUNTIME")
+        dependencies = _build_default_dependencies(
+            entity=resolved_entity,
+            project=resolved_project,
+            target_registry=Path(registry_value).expanduser() if registry_value else None,
+            sandbox_runtime=Path(runtime_value).expanduser() if runtime_value else None,
+            db_path=db_path or os.environ.get("WEAVE_AGENT_SIGNALS_RUN_DB"),
+        )
+    active = dependencies
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
-        active = dependencies
-        if active is None:
-            active = _build_default_dependencies(
-                entity=resolved_entity,
-                project=resolved_project,
-                target_registry=resolved_registry,
-                sandbox_runtime=resolved_runtime,
-                db_path=resolved_db,
-            )
-            run_reference.bind(active.run_service)
-            review_reference.bind(active.review_service)
-            client_reference.bind(active.ces_factory)
-        application.state.dependencies = active
         try:
             active.run_service.recover_interrupted_runs()
             yield
         finally:
             active.close()
-            run_reference.clear()
-            review_reference.clear()
-            client_reference.clear()
 
-    application = FastAPI(
-        title="weave-agent-signals",
-        version="0.1.0",
-        lifespan=lifespan,
-    )
-    application.add_middleware(
-        CORSMiddleware,
-        allow_origins=["http://localhost:5173"],
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
+    application = FastAPI(title="weave-agent-signals", version="0.1.0", lifespan=lifespan)
     application.include_router(
         create_catalogs_router(
             build_model_catalog=build_model_catalog,
             build_rubric_catalog=build_rubric_catalog,
         )
     )
-    application.include_router(
-        create_runs_router(
-            cast(RunService, run_reference),
-            cast(ReviewService, review_reference),
-        )
-    )
-    application.include_router(create_reviews_router(cast(ReviewService, review_reference)))
-
-    def ces_factory() -> CesSession:
-        return cast(Callable[[], CesSession], client_reference._value)()
-
-    application.include_router(create_inspection_router(ces_factory))
-    _register_frontend(
-        application,
-        Path(frontend_dist) if frontend_dist is not None else _DEFAULT_FRONTEND_DIST,
-    )
+    application.include_router(create_runs_router(active.run_service))
+    application.include_router(create_inspection_router(active.ces_factory))
     return application
-
-
-# Default resources are intentionally created by the lifespan, not by import.
-app = create_app()

@@ -1,9 +1,9 @@
 """Calls to Monopole's running server, which the start command runs on 127.0.0.1.
 
-Starting a run goes through the server's own run routes, as Monopole's web UI does, so the server
-validates the request against its catalogs and runs the stages on its executor. An action process
-can't run stages itself: it exits when the action ends, and the server would fail a run it finds
-half done when it next starts.
+Starting a run goes through the server's own run routes, so the server validates the request
+against its catalogs and runs the stages on its executor. An action process can't run stages
+itself: it exits when the action ends, and the server would fail a run it finds half done when it
+next starts.
 """
 
 from __future__ import annotations

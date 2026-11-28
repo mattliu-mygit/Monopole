@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from concurrent.futures import Future
 
 import pytest
@@ -15,7 +14,6 @@ from weave_agent_signals.runs.service import RunService
 from weave_agent_signals.runs.store import (
     RunStatus,
     RunStore,
-    RunSummarySource,
 )
 
 
@@ -302,22 +300,6 @@ def test_run_routes_accept_exact_setup_contract_and_return_pinned_run(route_cont
         "status_message": "Scoring complete: 0 scores written.",
         "turn_details": [],
     }
-    assert client.get("/api/runs").json()["runs"] == [
-        {
-            "run_id": created["run_id"],
-            "status": "scoring",
-            "current_stage_succeeded": True,
-            "created_at": body["created_at"],
-            "selection": {
-                "session_count": 1,
-                "since": "2026-07-01T00:00:00+00:00",
-                "until": "2026-07-14T00:00:00+00:00",
-                "timezone": "UTC",
-            },
-            "review_state": "none",
-        }
-    ]
-    assert client.get(f"/api/runs/{created['run_id']}").json() == body
 
 
 def test_run_detail_hides_internal_recovery_state(route_context):
@@ -331,164 +313,11 @@ def test_run_detail_hides_internal_recovery_state(route_context):
         f"/api/runs/{created['run_id']}/config",
         json=_config(models, rubrics),
     )
-    client.post(f"/api/runs/{created['run_id']}/advance")
-    response = client.get(f"/api/runs/{created['run_id']}")
+    response = client.post(f"/api/runs/{created['run_id']}/advance")
 
     assert response.status_code == 200
     assert "judging_artifacts" not in response.json()
     assert "reflection_input" not in response.json()
-
-
-def test_run_list_uses_scalar_projection_without_evidence_or_live_review_overlay(
-    tmp_path,
-    monkeypatch,
-):
-    sentinel = "DO-NOT-LEAK-FULL-BUNDLE-CONTENT"
-    large_content = sentinel + ("x" * 250_000)
-    store = RunStore(tmp_path / "summary.db")
-    run = store.create()
-    store._conn.execute(
-        """
-        UPDATE runs
-        SET run_id = ?, status = ?, created_at = ?, data_selection = ?, run_config = ?,
-            reflection_input = ?, reflecting_result = ?, reflecting_succeeded = 1
-        WHERE run_id = ?
-        """,
-        (
-            "run-summary",
-            RunStatus.COMPLETE.value,
-            "2026-07-14T12:00:00+00:00",
-            json.dumps(
-                {
-                    "since": "2026-07-01T00:00:00+00:00",
-                    "until": None,
-                    "timezone": "America/Los_Angeles",
-                    "session_ids": ["session-1", "session-2"],
-                }
-            ),
-            f"invalid full config {large_content}",
-            json.dumps({"baseline": {"content": large_content}}),
-            json.dumps(
-                {
-                    "baseline": {"content": large_content},
-                    "baseline_won": True,
-                    "reason": None,
-                }
-            ),
-            run.run_id,
-        ),
-    )
-    store._conn.commit()
-    monkeypatch.setattr(
-        store,
-        "_row_to_run",
-        lambda _row: pytest.fail("list route must not hydrate a full run"),
-    )
-
-    class Runs:
-        def list_summaries(self, limit):
-            return store.list_summaries(limit)
-
-    class Reviews:
-        def overlay(self, _run):
-            raise AssertionError("list reads must not capture live review drift")
-
-    app = FastAPI()
-    app.include_router(create_runs_router(Runs(), Reviews()))
-    with TestClient(app) as client:
-        response = client.get("/api/runs")
-    store.close()
-
-    assert response.status_code == 200
-    summary = response.json()["runs"][0]
-    assert summary == {
-        "run_id": "run-summary",
-        "status": "complete",
-        "current_stage_succeeded": True,
-        "created_at": "2026-07-14T12:00:00+00:00",
-        "selection": {
-            "session_count": 2,
-            "since": "2026-07-01T00:00:00+00:00",
-            "until": None,
-            "timezone": "America/Los_Angeles",
-        },
-        "review_state": "no-change",
-    }
-    assert sentinel not in response.text
-    assert not {
-        "auto_run",
-        "data_selection",
-        "run_config",
-        "effective_config",
-        "turn_cohort",
-        "judging_plan",
-        "judging_artifacts",
-        "reflection_input",
-        "scoring_progress",
-        "scoring_result",
-        "judging_progress",
-        "judging_result",
-        "reflecting_progress",
-        "reflecting_result",
-        "reflection_review",
-        "reflection_review_revision",
-        "error",
-        "bundle",
-        "baseline",
-        "candidates",
-        "generation_attempts",
-        "attempts",
-        "draft",
-        "receipt",
-    }.intersection(summary)
-
-
-@pytest.mark.parametrize(
-    ("review_status", "baseline_won", "reason", "expected"),
-    [
-        (None, None, None, "none"),
-        ("pending", None, None, "review-needed"),
-        ("promoted", None, None, "promoted"),
-        ("dismissed", None, None, "dismissed"),
-        (None, True, None, "no-change"),
-        (None, None, "No evaluation feedback was found", "none"),
-        (None, False, None, "none"),
-        (None, False, "No valid proposal generated", "no-valid-proposal"),
-    ],
-)
-def test_run_list_derives_all_review_states(
-    review_status,
-    baseline_won,
-    reason,
-    expected,
-):
-    summary_source = RunSummarySource(
-        run_id="run-state",
-        status=RunStatus.COMPLETE,
-        created_at="2026-07-14T12:00:00+00:00",
-        scoring_succeeded=True,
-        judging_succeeded=True,
-        reflecting_succeeded=True,
-        session_count=None,
-        selection_since=None,
-        selection_until=None,
-        selection_timezone=None,
-        review_status=review_status,
-        baseline_won=baseline_won,
-        reflection_reason=reason,
-    )
-
-    class Runs:
-        def list_summaries(self, _limit):
-            return [summary_source]
-
-    app = FastAPI()
-    app.include_router(create_runs_router(Runs()))
-    with TestClient(app) as client:
-        summary = client.get("/api/runs").json()["runs"][0]
-
-    assert summary["review_state"] == expected
-    assert summary["selection"] is None
 
 
 def test_run_routes_translate_typed_conflicts(route_context):
@@ -497,7 +326,7 @@ def test_run_routes_translate_typed_conflicts(route_context):
     run_id = created["run_id"]
 
     assert client.post(f"/api/runs/{run_id}/advance").status_code == 400
-    assert client.get("/api/runs/missing").status_code == 404
+    assert client.post("/api/runs/missing/advance").status_code == 404
 
     client.put(
         f"/api/runs/{run_id}/selection",
@@ -541,7 +370,7 @@ def test_run_delete_removes_inactive_runs_and_rejects_active_runs(route_context)
 
     assert deleted.status_code == 204
     assert deleted.content == b""
-    assert client.get(f"/api/runs/{inactive['run_id']}").status_code == 404
+    assert client.delete(f"/api/runs/{inactive['run_id']}").status_code == 404
     assert client.delete("/api/runs/missing").status_code == 404
 
     active = client.post("/api/runs").json()

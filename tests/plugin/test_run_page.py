@@ -1,5 +1,5 @@
-"""The page's run view and Trends tab: `plugin run` returns what the web UI's run route returns,
-and `plugin trends` what its analysis route returns, read without writing."""
+"""The page's run view and Trends tab: `plugin run` returns what the run serializer writes, and
+`plugin trends` what the server's analysis route returns, read without writing."""
 
 from __future__ import annotations
 
@@ -15,12 +15,13 @@ from tests.interfaces.routes.test_runs import route_context as route_context  # 
 from weave_agent_signals.cli import main
 from weave_agent_signals.plugin import server
 from weave_agent_signals.plugin.runs import fit_run_view, run_page
+from weave_agent_signals.routes import run_response
 from weave_agent_signals.runs.events import RunEventDraft
 from weave_agent_signals.runs.store import RunDatabaseSchemaError, RunStore
 
 
 def _judged_run(client, service, models, rubrics) -> str:
-    """A run set up through the web UI's routes that finished scoring and judging, with one
+    """A run set up through the server's run routes that finished scoring and judging, with one
     judging event."""
 
     run_id = client.post("/api/runs").json()["run_id"]
@@ -42,10 +43,10 @@ def _judged_run(client, service, models, rubrics) -> str:
     return run_id
 
 
-def test_the_run_view_has_every_field_the_web_uis_run_route_returns(route_context, tmp_path):  # noqa: F811
+def test_the_run_view_has_every_field_the_run_serializer_writes(route_context, tmp_path):  # noqa: F811
     client, service, models, rubrics = route_context
     run_id = _judged_run(client, service, models, rubrics)
-    api = client.get(f"/api/runs/{run_id}").json()
+    api = run_response(service.store.get(run_id), service.store).model_dump(mode="json")
 
     page = run_page(tmp_path / "runs.db", run_id)
 

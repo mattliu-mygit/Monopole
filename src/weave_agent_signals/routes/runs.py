@@ -5,15 +5,13 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import TypeVar
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr, model_validator
 
-from weave_agent_signals.routes import run_response, serialize_run_summary
+from weave_agent_signals.routes import run_response
 from weave_agent_signals.routes._time import DateFilterError, parse_selection_bounds
-from weave_agent_signals.routes.models import RunListResponse, RunResponse
-from weave_agent_signals.routes.reviews import call_review
+from weave_agent_signals.routes.models import RunResponse
 from weave_agent_signals.run_config import RunConfig
-from weave_agent_signals.runs.review import ReviewService
 from weave_agent_signals.runs.service import (
     RunAdvanceError,
     RunNotFoundError,
@@ -108,10 +106,7 @@ def _call(operation: Callable[[], T]) -> T:
         ) from error
 
 
-def create_runs_router(
-    service: RunService,
-    review_service: ReviewService | None = None,
-) -> APIRouter:
+def create_runs_router(service: RunService) -> APIRouter:
     router = APIRouter(prefix="/api/runs", tags=["runs"])
 
     def response(run):
@@ -120,22 +115,6 @@ def create_runs_router(
     @router.post("")
     def create_run() -> RunResponse:
         return response(_call(service.create))
-
-    @router.get("")
-    def list_runs(limit: int = Query(default=50, ge=1, le=200)) -> RunListResponse:
-        summaries = _call(lambda: service.list_summaries(limit))
-        return RunListResponse.model_validate(
-            {"runs": [serialize_run_summary(summary) for summary in summaries]}
-        )
-
-    @router.get("/{run_id}")
-    def get_run(run_id: str) -> RunResponse:
-        run = (
-            call_review(lambda: review_service.read(run_id))
-            if review_service is not None
-            else _call(lambda: service.get(run_id))
-        )
-        return response(run)
 
     @router.delete("/{run_id}", status_code=204)
     def delete_run(run_id: str) -> None:
