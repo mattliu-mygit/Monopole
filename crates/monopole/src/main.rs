@@ -2,6 +2,7 @@
 //! the rest through Python, one action at a time, as the Monopole Rust design's phases port them.
 //! Each action prints what its Python version printed, as `json.dumps(..., ensure_ascii=False)`.
 
+mod analysis;
 mod cards;
 mod catalog;
 mod ces;
@@ -74,6 +75,13 @@ enum Action {
     SessionEstimates {
         #[arg(required = true, value_name = "SESSION_ID")]
         session_ids: Vec<String>,
+    },
+    /// Score summaries, trends, A/B leaderboard, and coaching, as Analysis shows
+    Trends,
+    /// One of analyze's insight tables
+    Insights {
+        #[arg(long, value_parser = analysis::INSIGHT_KINDS)]
+        kind: String,
     },
     /// The last provider sign-in check and sign-in
     Providers,
@@ -249,6 +257,8 @@ fn run(action: Action) -> Result<()> {
         Action::SessionEstimates { session_ids } => {
             print_json(&sessions::session_estimates(&session_ids)?)
         }
+        Action::Trends => print_json(&analysis::trends_view()?),
+        Action::Insights { kind } => print_json(&analysis::insights(&kind)?),
         Action::Providers => {
             let mut check = providers::last_check();
             if let Some(map) = check.as_object_mut() {

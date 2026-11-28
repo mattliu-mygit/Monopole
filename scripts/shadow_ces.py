@@ -23,7 +23,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FAKE = ROOT / "target" / "debug" / "ces-fake"
-SETUP = {("POST", "evaluations"), ("POST", "scorers"), ("PATCH", "scorers")}
 
 
 class Fake:
@@ -68,9 +67,57 @@ def kind(request: dict) -> tuple[str, str]:
 
 def parse(text: str):
     try:
-        return json.loads(text)
+        found = json.loads(text)
     except ValueError:
         return text
+    if isinstance(found, dict) and "tool" in found:
+        # A tool's record holds when it ran and its process.
+        for key in ("started_at", "finished_at", "pid"):
+            found[key] = "masked"
+    return found
+
+
+def without_setup(requests: list[dict]) -> list[dict]:
+    """The requests less the catalog setup's: its creates and its first two selections, and the
+    Scorer name lookups the kept names answer."""
+    kept, patches = [], 0
+    for request in requests:
+        if request["method"] == "GET" and "/versions/" in request["path"]:
+            continue
+        if kind(request) in {("POST", "evaluations"), ("POST", "scorers")}:
+            continue
+        if request["method"] == "PATCH" and patches < 2:
+            patches += 1
+            continue
+        kept.append(request)
+    return kept
+
+
+def compare(attempt, expected, python_requests, rust, rust_requests) -> list[str]:
+    problems = []
+    found = parse(rust.stdout) if rust.returncode == 0 else {"error": rust.stderr.strip()}
+    if isinstance(expected, dict) and "error" in expected:
+        if rust.returncode == 0:
+            problems.append(f"{attempt}: Python failed ({expected}) but Rust printed output")
+        return problems
+    if found != expected:
+        shown = [json.dumps(v, ensure_ascii=False, indent=1)[:4000] for v in (expected, found)]
+        problems.append(f"{attempt}: output differs\n--- python\n{shown[0]}\n--- rust\n{shown[1]}")
+    want = Counter(
+        canon(r) for r in (without_setup(python_requests) if attempt == "kept" else python_requests)
+    )
+    if attempt == "kept":
+        rust_requests = [
+            r for r in rust_requests if not (r["method"] == "GET" and "/versions/" in r["path"])
+        ]
+    got = Counter(canon(r) for r in rust_requests)
+    if want != got:
+        missing = list((want - got).elements())
+        extra = list((got - want).elements())
+        problems.append(
+            f"{attempt}: requests differ\n  python only: {missing[:8]}\n  rust only: {extra[:8]}"
+        )
+    return problems
 
 
 def run_case(args: list[str], dataset: Path, binary: Path) -> list[str]:
@@ -101,43 +148,19 @@ def run_case(args: list[str], dataset: Path, binary: Path) -> list[str]:
             if python.returncode == 0
             else {"error": python.stderr.strip().splitlines()[-1:]}
         )
-        port = 0
-        for attempt in ("first", "kept"):
-            # The same URL both times, since the kept catalog is keyed by it.
-            fake = Fake(dataset, tmp / f"rust-{attempt}.log", port)
-            port = int(fake.url.rsplit(":", 1)[1])
-            try:
+        # One fake for both Rust runs, as one CES would be: the kept catalog's selections
+        # must still be there.
+        fake = Fake(dataset, tmp / "rust.log")
+        try:
+            for attempt in ("first", "kept"):
+                seen = len(fake.requests())
                 rust = subprocess.run(
                     [str(binary), *args], env=env(fake.url, home), capture_output=True, text=True
                 )
-                rust_requests = fake.requests()
-            finally:
-                fake.close()
-            found = parse(rust.stdout) if rust.returncode == 0 else {"error": rust.stderr.strip()}
-            if isinstance(expected, dict) and "error" in expected:
-                if rust.returncode == 0:
-                    problems.append(
-                        f"{attempt}: Python failed ({expected}) but Rust printed output"
-                    )
-                continue
-            if found != expected:
-                shown = [
-                    json.dumps(v, ensure_ascii=False, indent=1)[:4000] for v in (expected, found)
-                ]
-                problems.append(
-                    f"{attempt}: output differs\n--- python\n{shown[0]}\n--- rust\n{shown[1]}"
-                )
-            want = Counter(canon(r) for r in python_requests)
-            if attempt == "kept":
-                want = Counter({k: n for k, n in want.items() if kind(json.loads(k)) not in SETUP})
-            got = Counter(canon(r) for r in rust_requests)
-            if want != got:
-                missing = list((want - got).elements())
-                extra = list((got - want).elements())
-                problems.append(
-                    f"{attempt}: requests differ\n  python only: {missing[:8]}"
-                    f"\n  rust only: {extra[:8]}"
-                )
+                rust_requests = fake.requests()[seen:]
+                problems += compare(attempt, expected, python_requests, rust, rust_requests)
+        finally:
+            fake.close()
     return problems
 
 

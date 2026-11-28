@@ -1,9 +1,12 @@
 //! Each Tools-screen tool's last run, from `<state folder>/tools.json` (`plugin/tools.py`
-//! `last_runs`). Running the tools stays in Python for now.
+//! `last_runs`), and running a tool that records itself there (`run`).
 
+use monopole_ces::canonical_json::{INDENTED_ASCII, dumps};
 use serde_json::{Value, json};
 
-use crate::state::{process_alive, read_json, state_dir};
+use crate::failure::{Failure, Result, refused};
+use crate::state::{process_alive, read_json, state_dir, write_atomic};
+use crate::text::py_strip;
 
 /// Each tool's last run. A run whose process is gone without finishing reads as stopped.
 pub fn last_runs() -> Value {
@@ -27,4 +30,81 @@ pub fn last_runs() -> Value {
         }
     }
     json!({"format": 1, "tools": tools})
+}
+
+const OUTPUT_LIMIT: usize = 64 * 1024;
+
+fn now() -> String {
+    monopole_ces::time::DateTime::now().isoformat()
+}
+
+fn record(tool: &str, entry: &Value) -> Result<()> {
+    let mut tools = last_runs()["tools"].clone();
+    tools[tool] = entry.clone();
+    write_atomic(
+        &state_dir().join("tools.json"),
+        &(dumps(&tools, &INDENTED_ASCII) + "\n"),
+    )
+}
+
+/// How a failure reads in a tool's output, as Python prints an exception: its type and text.
+fn exception(failure: &Failure) -> String {
+    match failure {
+        Failure::Configuration(text) => format!("ConfigurationError: {text}"),
+        Failure::Ces(text) | Failure::CesStatus(_, text) => format!("CesError: {text}"),
+        Failure::Refused(text) | Failure::RequestChanged(text) => format!("Refused: {text}"),
+        Failure::Other(text) => format!("Error: {text}"),
+    }
+}
+
+/// Runs a tool, recording it in tools.json when it starts and ends with what it printed, and
+/// with its tables when it makes them (`plugin/tools.py` `run`). A failure is recorded and
+/// printed as the tool's output, not as the action's.
+pub fn run(
+    tool: &str,
+    args: Value,
+    makes_tables: bool,
+    command: impl FnOnce() -> Result<(String, Option<Value>)>,
+) -> Result<Value> {
+    if last_runs()["tools"][tool]["state"] == "running" {
+        return Err(refused(format!(
+            "{tool} is already running; wait for it to finish."
+        )));
+    }
+    let mut entry = json!({
+        "state": "running",
+        "args": args,
+        "started_at": now(),
+        "finished_at": null,
+        "pid": std::process::id(),
+        "exit_code": null,
+        "output": null,
+    });
+    record(tool, &entry)?;
+    let (state, code, mut output, tables) = match command() {
+        Ok((printed, tables)) => ("done", 0, printed, tables),
+        Err(failure) => (
+            "failed",
+            1,
+            format!("\n{}\n", exception(&failure)),
+            makes_tables.then(|| json!([])),
+        ),
+    };
+    output = py_strip(&output).to_string();
+    if output.chars().count() > OUTPUT_LIMIT {
+        output = output.chars().take(OUTPUT_LIMIT).collect::<String>() + "\n…";
+    }
+    entry["state"] = json!(state);
+    entry["finished_at"] = json!(now());
+    entry["exit_code"] = json!(code);
+    entry["output"] = json!(output);
+    if let Some(tables) = tables {
+        entry["tables"] = tables;
+    }
+    record(tool, &entry)?;
+    let mut answer = json!({"format": 1, "tool": tool});
+    for (key, value) in entry.as_object().unwrap() {
+        answer[key] = value.clone();
+    }
+    Ok(answer)
 }

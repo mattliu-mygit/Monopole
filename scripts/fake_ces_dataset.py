@@ -22,6 +22,10 @@ COMMANDS = [
     ("git status", "completed", 0, "On branch main"),
     ("ls -la", "completed", 0, "total 0"),
 ]
+PANELS = [
+    ("judge.verification.panel-aaaa000001", ["claude:opus"]),
+    ("judge.verification.panel-bbbb000002", ["claude:opus", "codex:gpt-5"]),
+]
 PROMPTS = [
     "Fix the failing test in tests/test_a.py 日本語",
     "Add a --limit flag to the CLI and document it",
@@ -302,13 +306,48 @@ def main() -> None:
                     "value": 1000.0 + s,
                 }
             )
-            scores.append(
-                {
-                    "scorer": "goal_completion.panel-abcdef0123",
-                    "target": {"kind": "trajectory", "id": tid},
-                    "value": 0.25 * (s % 5),
-                }
-            )
+            for panel, judges in PANELS:
+                rating = 0.25 * ((s + len(judges)) % 5)
+                scores.append(
+                    {"scorer": panel, "target": {"kind": "trajectory", "id": tid}, "value": rating}
+                )
+                scores.append(
+                    {
+                        "scorer": panel + ".details",
+                        "target": {"kind": "trajectory", "id": tid},
+                        "value": {
+                            "scorer_version": "v4",
+                            "tags": ["unverified"] if rating < 0.5 else [],
+                            "reason": "Checks cited for some claims",
+                            "confidence": 0.8,
+                            "granularity": "session",
+                            "details": {
+                                "review_status": "complete" if s != 2 else "degraded",
+                                "evaluation_unit": "session",
+                                "rubric_version": "v4",
+                                "rubric_threshold": 0.5,
+                                "panel_contract_version": "1",
+                                "requested_judge_models": judges,
+                                "panel_size": len(judges),
+                                "scored_at": stamp(day, 23, 0),
+                                "evidence_trace_ids": [f"{tid}-t0-s{k}" for k in range(7)]
+                                + ["with `tick`"],
+                                "behavioral_feedback": [
+                                    {
+                                        "success": "Ran   the tests\n first",
+                                        "problem": f"Claimed done without a build ({s})",
+                                        "desired_behavior": "Run the build before claiming",
+                                    },
+                                    {
+                                        "success": None,
+                                        "problem": f"Claimed done without a build ({s})",
+                                        "desired_behavior": None,
+                                    },
+                                ],
+                            },
+                        },
+                    }
+                )
     turn_scorers = [
         ("efficiency", "number"),
         ("efficiency.details", "json"),
@@ -324,8 +363,11 @@ def main() -> None:
         ("outcome.session_tests_passed.details", "json"),
         ("measure.tokens", "number"),
         ("measure.tokens.details", "json"),
-        ("goal_completion.panel-abcdef0123", "number"),
-        ("goal_completion.panel-abcdef0123.details", "json"),
+        *[
+            (name, kind)
+            for panel, _ in PANELS
+            for name, kind in ((panel, "number"), (panel + ".details", "json"))
+        ],
     ]
     scorers = [
         {"name": n, "value_type": v, "target_kind": "case", "evaluations": ["turns"]}

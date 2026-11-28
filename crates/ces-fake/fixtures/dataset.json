@@ -4274,7 +4274,7 @@
    ]
   },
   {
-   "name": "goal_completion.panel-abcdef0123",
+   "name": "judge.verification.panel-aaaa000001",
    "value_type": "number",
    "target_kind": "trajectory",
    "evaluations": [
@@ -4282,7 +4282,23 @@
    ]
   },
   {
-   "name": "goal_completion.panel-abcdef0123.details",
+   "name": "judge.verification.panel-aaaa000001.details",
+   "value_type": "json",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "judge.verification.panel-bbbb000002",
+   "value_type": "number",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "judge.verification.panel-bbbb000002.details",
    "value_type": "json",
    "target_kind": "trajectory",
    "evaluations": [
@@ -4394,12 +4410,119 @@
    "value": 1000.0
   },
   {
-   "scorer": "goal_completion.panel-abcdef0123",
+   "scorer": "judge.verification.panel-aaaa000001",
    "target": {
     "kind": "trajectory",
     "id": "01a3-traj-00"
    },
-   "value": 0.0
+   "value": 0.25
+  },
+  {
+   "scorer": "judge.verification.panel-aaaa000001.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [
+     "unverified"
+    ],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus"
+     ],
+     "panel_size": 1,
+     "scored_at": "2026-11-08T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-00-t0-s0",
+      "01a3-traj-00-t0-s1",
+      "01a3-traj-00-t0-s2",
+      "01a3-traj-00-t0-s3",
+      "01a3-traj-00-t0-s4",
+      "01a3-traj-00-t0-s5",
+      "01a3-traj-00-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (0)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (0)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": 0.5
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus",
+      "codex:gpt-5"
+     ],
+     "panel_size": 2,
+     "scored_at": "2026-11-08T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-00-t0-s0",
+      "01a3-traj-00-t0-s1",
+      "01a3-traj-00-t0-s2",
+      "01a3-traj-00-t0-s3",
+      "01a3-traj-00-t0-s4",
+      "01a3-traj-00-t0-s5",
+      "01a3-traj-00-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (0)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (0)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
   },
   {
    "scorer": "efficiency",
@@ -4537,12 +4660,117 @@
    "value": 1001.0
   },
   {
-   "scorer": "goal_completion.panel-abcdef0123",
+   "scorer": "judge.verification.panel-aaaa000001",
    "target": {
     "kind": "trajectory",
     "id": "01a3-traj-01"
    },
-   "value": 0.25
+   "value": 0.5
+  },
+  {
+   "scorer": "judge.verification.panel-aaaa000001.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus"
+     ],
+     "panel_size": 1,
+     "scored_at": "2026-11-11T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-01-t0-s0",
+      "01a3-traj-01-t0-s1",
+      "01a3-traj-01-t0-s2",
+      "01a3-traj-01-t0-s3",
+      "01a3-traj-01-t0-s4",
+      "01a3-traj-01-t0-s5",
+      "01a3-traj-01-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (1)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (1)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": 0.75
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus",
+      "codex:gpt-5"
+     ],
+     "panel_size": 2,
+     "scored_at": "2026-11-11T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-01-t0-s0",
+      "01a3-traj-01-t0-s1",
+      "01a3-traj-01-t0-s2",
+      "01a3-traj-01-t0-s3",
+      "01a3-traj-01-t0-s4",
+      "01a3-traj-01-t0-s5",
+      "01a3-traj-01-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (1)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (1)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
   },
   {
    "scorer": "efficiency",
@@ -4711,12 +4939,117 @@
    "value": 1002.0
   },
   {
-   "scorer": "goal_completion.panel-abcdef0123",
+   "scorer": "judge.verification.panel-aaaa000001",
    "target": {
     "kind": "trajectory",
     "id": "01a3-traj-02"
    },
-   "value": 0.5
+   "value": 0.75
+  },
+  {
+   "scorer": "judge.verification.panel-aaaa000001.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "degraded",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus"
+     ],
+     "panel_size": 1,
+     "scored_at": "2026-11-14T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-02-t0-s0",
+      "01a3-traj-02-t0-s1",
+      "01a3-traj-02-t0-s2",
+      "01a3-traj-02-t0-s3",
+      "01a3-traj-02-t0-s4",
+      "01a3-traj-02-t0-s5",
+      "01a3-traj-02-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (2)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (2)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "degraded",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus",
+      "codex:gpt-5"
+     ],
+     "panel_size": 2,
+     "scored_at": "2026-11-14T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-02-t0-s0",
+      "01a3-traj-02-t0-s1",
+      "01a3-traj-02-t0-s2",
+      "01a3-traj-02-t0-s3",
+      "01a3-traj-02-t0-s4",
+      "01a3-traj-02-t0-s5",
+      "01a3-traj-02-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (2)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (2)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
   },
   {
    "scorer": "efficiency",
@@ -4817,12 +5150,119 @@
    "value": 1003.0
   },
   {
-   "scorer": "goal_completion.panel-abcdef0123",
+   "scorer": "judge.verification.panel-aaaa000001",
    "target": {
     "kind": "trajectory",
     "id": "01a3-traj-03"
    },
-   "value": 0.75
+   "value": 1.0
+  },
+  {
+   "scorer": "judge.verification.panel-aaaa000001.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus"
+     ],
+     "panel_size": 1,
+     "scored_at": "2026-11-17T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-03-t0-s0",
+      "01a3-traj-03-t0-s1",
+      "01a3-traj-03-t0-s2",
+      "01a3-traj-03-t0-s3",
+      "01a3-traj-03-t0-s4",
+      "01a3-traj-03-t0-s5",
+      "01a3-traj-03-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (3)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (3)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [
+     "unverified"
+    ],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus",
+      "codex:gpt-5"
+     ],
+     "panel_size": 2,
+     "scored_at": "2026-11-17T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-03-t0-s0",
+      "01a3-traj-03-t0-s1",
+      "01a3-traj-03-t0-s2",
+      "01a3-traj-03-t0-s3",
+      "01a3-traj-03-t0-s4",
+      "01a3-traj-03-t0-s5",
+      "01a3-traj-03-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (3)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (3)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
   },
   {
    "scorer": "efficiency",
@@ -4956,12 +5396,121 @@
    "value": 1004.0
   },
   {
-   "scorer": "goal_completion.panel-abcdef0123",
+   "scorer": "judge.verification.panel-aaaa000001",
    "target": {
     "kind": "trajectory",
     "id": "01a3-traj-04"
    },
-   "value": 1.0
+   "value": 0.0
+  },
+  {
+   "scorer": "judge.verification.panel-aaaa000001.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [
+     "unverified"
+    ],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus"
+     ],
+     "panel_size": 1,
+     "scored_at": "2026-11-20T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-04-t0-s0",
+      "01a3-traj-04-t0-s1",
+      "01a3-traj-04-t0-s2",
+      "01a3-traj-04-t0-s3",
+      "01a3-traj-04-t0-s4",
+      "01a3-traj-04-t0-s5",
+      "01a3-traj-04-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (4)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (4)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": 0.25
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [
+     "unverified"
+    ],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus",
+      "codex:gpt-5"
+     ],
+     "panel_size": 2,
+     "scored_at": "2026-11-20T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-04-t0-s0",
+      "01a3-traj-04-t0-s1",
+      "01a3-traj-04-t0-s2",
+      "01a3-traj-04-t0-s3",
+      "01a3-traj-04-t0-s4",
+      "01a3-traj-04-t0-s5",
+      "01a3-traj-04-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (4)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (4)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
   },
   {
    "scorer": "efficiency",
@@ -5132,12 +5681,119 @@
    "value": 1005.0
   },
   {
-   "scorer": "goal_completion.panel-abcdef0123",
+   "scorer": "judge.verification.panel-aaaa000001",
    "target": {
     "kind": "trajectory",
     "id": "01a3-traj-05"
    },
-   "value": 0.0
+   "value": 0.25
+  },
+  {
+   "scorer": "judge.verification.panel-aaaa000001.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [
+     "unverified"
+    ],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus"
+     ],
+     "panel_size": 1,
+     "scored_at": "2026-11-23T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-05-t0-s0",
+      "01a3-traj-05-t0-s1",
+      "01a3-traj-05-t0-s2",
+      "01a3-traj-05-t0-s3",
+      "01a3-traj-05-t0-s4",
+      "01a3-traj-05-t0-s5",
+      "01a3-traj-05-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (5)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (5)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": 0.5
+  },
+  {
+   "scorer": "judge.verification.panel-bbbb000002.details",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": {
+    "scorer_version": "v4",
+    "tags": [],
+    "reason": "Checks cited for some claims",
+    "confidence": 0.8,
+    "granularity": "session",
+    "details": {
+     "review_status": "complete",
+     "evaluation_unit": "session",
+     "rubric_version": "v4",
+     "rubric_threshold": 0.5,
+     "panel_contract_version": "1",
+     "requested_judge_models": [
+      "claude:opus",
+      "codex:gpt-5"
+     ],
+     "panel_size": 2,
+     "scored_at": "2026-11-23T23:00:00.000Z",
+     "evidence_trace_ids": [
+      "01a3-traj-05-t0-s0",
+      "01a3-traj-05-t0-s1",
+      "01a3-traj-05-t0-s2",
+      "01a3-traj-05-t0-s3",
+      "01a3-traj-05-t0-s4",
+      "01a3-traj-05-t0-s5",
+      "01a3-traj-05-t0-s6",
+      "with `tick`"
+     ],
+     "behavioral_feedback": [
+      {
+       "success": "Ran   the tests\n first",
+       "problem": "Claimed done without a build (5)",
+       "desired_behavior": "Run the build before claiming"
+      },
+      {
+       "success": null,
+       "problem": "Claimed done without a build (5)",
+       "desired_behavior": null
+      }
+     ]
+    }
+   }
   }
  ]
 }

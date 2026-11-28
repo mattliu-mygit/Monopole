@@ -12,8 +12,6 @@ trends; insights KIND. CES settings come from the environment, as the plugin rea
 from __future__ import annotations
 
 import argparse
-import contextlib
-import io
 import json
 import sys
 
@@ -50,7 +48,7 @@ def main() -> None:
     sizes.add_argument("ids", nargs="+")
     sub.add_parser("trends")
     insight = sub.add_parser("insights")
-    insight.add_argument("kind")
+    insight.add_argument("--kind", required=True)
     args = parser.parse_args()
     if args.case == "sessions":
         params = {
@@ -72,10 +70,7 @@ def main() -> None:
         out = detail(response) if response.status_code >= 400 else response.json()
     else:
         command, tables = tools.insights_command(args.kind)
-        printed = io.StringIO()
-        with contextlib.redirect_stdout(printed):
-            command()
-        out = {"output": printed.getvalue().strip(), "tables": tables}
+        out = tools.run("insights", {"kind": args.kind}, command, tables)
     json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
     print()
 
