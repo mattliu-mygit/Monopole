@@ -56,6 +56,11 @@ pub trait ChatClient: Sync {
     ) -> Result<(Map<String, Value>, JudgeResponse), InferenceError>;
 
     fn abort(&self);
+
+    /// The client's `backend` attribute, which only the HTTP client has (`wandb`, `openai`).
+    fn backend(&self) -> Option<&str> {
+        None
+    }
 }
 
 impl ChatClient for HttpJudge {
@@ -83,6 +88,10 @@ impl ChatClient for HttpJudge {
 
     fn abort(&self) {
         self.cancel_flag().store(true, Ordering::SeqCst);
+    }
+
+    fn backend(&self) -> Option<&str> {
+        Some(self.backend)
     }
 }
 
@@ -113,9 +122,9 @@ fn cli_error(error: CliError) -> InferenceError {
             InferenceError::new(ErrorKind::Other("_SchemaOutputUnsupported"), request_count)
         }
         CliError::Process {
+            message,
             provider_issue,
             request_count,
-            ..
         } => {
             let text = |key: &str| {
                 provider_issue
@@ -126,9 +135,14 @@ fn cli_error(error: CliError) -> InferenceError {
             let mut found = InferenceError::new(ErrorKind::Other("RuntimeError"), request_count);
             found.provider_error_code = text("provider_error_code");
             found.provider_error_message = text("provider_error_message");
+            found.message = Some(message);
             found
         }
-        CliError::Io(name, _) => InferenceError::new(ErrorKind::Other(name), 1),
+        CliError::Io(name, text) => {
+            let mut found = InferenceError::new(ErrorKind::Other(name), 1);
+            found.message = Some(text);
+            found
+        }
     }
 }
 

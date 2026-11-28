@@ -74,6 +74,9 @@ pub struct InferenceError {
     pub provider_error_message: Option<String>,
     /// The earlier answer an output-limit retry kept, or the exhausted answer itself.
     pub response: Option<Box<JudgeResponse>>,
+    /// The Python exception's text (`str(exc)`) when the type name alone doesn't carry it, such
+    /// as a local CLI's exit message.
+    pub message: Option<String>,
 }
 
 impl InferenceError {
@@ -84,6 +87,7 @@ impl InferenceError {
             provider_error_code: None,
             provider_error_message: None,
             response: None,
+            message: None,
         }
     }
 

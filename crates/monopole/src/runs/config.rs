@@ -8,7 +8,7 @@ use serde_json::{Map, Value, json};
 
 /// The pipeline version runs pin; a stage refuses a run pinned under another.
 pub const PIPELINE_VERSION: &str = "9";
-const MAX_CANDIDATE_BUDGET: i64 = 10;
+pub const MAX_CANDIDATE_BUDGET: i64 = 10;
 const CONFIG_FIELDS: [&str; 9] = [
     "model_catalog_version",
     "rubric_catalog_version",

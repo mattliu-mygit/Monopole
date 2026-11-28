@@ -134,6 +134,7 @@ enum Entry {
         id: String,
         root: String,
         files: Vec<String>,
+        allow_create: bool,
     },
 }
 
@@ -149,7 +150,18 @@ impl Entry {
 pub struct Registry {
     base: PathBuf,
     entries: Vec<Entry>,
+    /// Each entry as `model_dump(exclude_none=True)` gives it.
+    #[allow(dead_code)] // Until the reflection stage replaces the Python subprocess.
+    public: Vec<Value>,
     digest: String,
+}
+
+/// Why `resolve_locator` refused a locator: Python raises `KeyError(locator)` for one no entry
+/// admits and `ValueError` for a malformed or already existing one.
+#[derive(Debug, Clone, PartialEq)]
+pub enum LocatorError {
+    Key(String),
+    Value(String),
 }
 
 fn stable_id(value: &str) -> bool {
@@ -263,7 +275,12 @@ fn parse_entry(value: &Value) -> Result<(Entry, Value), String> {
             public.insert("root".into(), json!(root));
             public.insert("files".into(), json!(files));
             public.insert("allow_create".into(), json!(allow_create));
-            Entry::Markdown { id, root, files }
+            Entry::Markdown {
+                id,
+                root,
+                files,
+                allow_create,
+            }
         }
     };
     match object.get("description") {
@@ -404,6 +421,7 @@ impl Registry {
         Ok(Registry {
             base,
             entries,
+            public,
             digest,
         })
     }
@@ -429,7 +447,9 @@ impl Registry {
                         self.capture_path(&format!("file:{id}"), &resolve(&self.base, path))?,
                     );
                 }
-                Entry::Markdown { id, root, files } => {
+                Entry::Markdown {
+                    id, root, files, ..
+                } => {
                     let root = resolve(&self.base, root);
                     reject_symlinks(&root)?;
                     if root.exists() && !root.is_dir() {
@@ -483,40 +503,109 @@ impl Registry {
         ))
     }
 
-    /// Whether the registry still admits `locator` (`resolve_locator` without creating).
-    fn admits(&self, locator: &str) -> bool {
+    /// The public contract reflection pins and shows the proposal writer
+    /// (`TargetRegistry.contract_manifest`): each target's kind, ID, description, allowed
+    /// actions, and locator format, plus the registry's digest.
+    #[allow(dead_code)] // Until the reflection stage replaces the Python subprocess.
+    pub fn contract_manifest(&self) -> Value {
+        let targets: Vec<Value> = self
+            .entries
+            .iter()
+            .zip(&self.public)
+            .map(|(entry, public)| {
+                let mut profile = Map::new();
+                profile.insert("kind".into(), public["kind"].clone());
+                profile.insert("id".into(), json!(entry.id()));
+                if let Some(description) = public.get("description") {
+                    profile.insert("description".into(), description.clone());
+                }
+                let (actions, format) = match entry {
+                    Entry::File { id, .. } => (json!(["update", "create"]), format!("file:{id}")),
+                    Entry::Skills { id, .. } => (
+                        json!(["update", "create"]),
+                        format!("skills:{id}/<skill-name>/SKILL.md"),
+                    ),
+                    Entry::Markdown {
+                        id, allow_create, ..
+                    } => (
+                        if *allow_create {
+                            json!(["update", "create"])
+                        } else {
+                            json!(["update"])
+                        },
+                        format!("markdown:{id}/<relative-path.md>"),
+                    ),
+                };
+                profile.insert("allowed_actions".into(), actions);
+                profile.insert("locator_format".into(), json!(format));
+                Value::Object(profile)
+            })
+            .collect();
+        json!({"schema_version": "1", "targets": targets, "digest": self.digest})
+    }
+
+    /// The file `locator` names (`TargetRegistry.resolve_locator`). With
+    /// `require_absent_for_create`, a Markdown root must allow creates (any safe path in it),
+    /// and the file must not exist yet.
+    pub fn resolve_locator(
+        &self,
+        locator: &str,
+        require_absent_for_create: bool,
+    ) -> Result<PathBuf, LocatorError> {
+        let key = || LocatorError::Key(locator.to_string());
+        let mut found = None;
         for entry in &self.entries {
-            let path = match entry {
+            match entry {
                 Entry::File { id, path } if locator == format!("file:{id}") => {
-                    resolve(&self.base, path)
+                    found = Some(resolve(&self.base, path));
                 }
                 Entry::Skills { id, root } if locator.starts_with(&format!("skills:{id}/")) => {
                     let relative = &locator[format!("skills:{id}/").len()..];
                     let parts: Vec<&str> = relative
                         .split('/')
-                        .filter(|part| !part.is_empty())
+                        .filter(|part| !part.is_empty() && *part != ".")
                         .collect();
                     if parts.len() != 2 || parts[1] != "SKILL.md" || !stable_id(parts[0]) {
-                        return false;
+                        return Err(LocatorError::Value(
+                            "skill locators must be <skill>/SKILL.md".into(),
+                        ));
                     }
-                    resolve(&self.base, root).join(parts[0]).join("SKILL.md")
+                    found = Some(resolve(&self.base, root).join(parts[0]).join("SKILL.md"));
                 }
-                Entry::Markdown { id, root, files }
-                    if locator.starts_with(&format!("markdown:{id}/")) =>
-                {
-                    let relative = &locator[format!("markdown:{id}/").len()..];
-                    match markdown_relative(relative) {
-                        Ok(relative) if files.contains(&relative) => {
-                            resolve(&self.base, root).join(relative)
+                Entry::Markdown {
+                    id,
+                    root,
+                    files,
+                    allow_create,
+                } if locator.starts_with(&format!("markdown:{id}/")) => {
+                    let relative = markdown_relative(&locator[format!("markdown:{id}/").len()..])
+                        .map_err(LocatorError::Value)?;
+                    if require_absent_for_create {
+                        if !allow_create {
+                            return Err(key());
                         }
-                        _ => return false,
+                    } else if !files.contains(&relative) {
+                        return Err(key());
                     }
+                    found = Some(resolve(&self.base, root).join(relative));
                 }
                 _ => continue,
-            };
-            return reject_symlinks(&path).is_ok();
+            }
+            break;
         }
-        false
+        let path = found.ok_or_else(key)?;
+        reject_symlinks(&path).map_err(LocatorError::Value)?;
+        if require_absent_for_create && path.exists() {
+            return Err(LocatorError::Value(format!(
+                "create target already exists: {locator}"
+            )));
+        }
+        Ok(path)
+    }
+
+    /// Whether the registry still admits `locator` (`resolve_locator` without creating).
+    fn admits(&self, locator: &str) -> bool {
+        self.resolve_locator(locator, false).is_ok()
     }
 
     /// The capture plus an explicit missing target for each of `include_missing` the capture
