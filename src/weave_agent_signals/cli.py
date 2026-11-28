@@ -203,14 +203,14 @@ def _judge_sessions(
     for session in sessions:
         conv_id = session.conversation_id
         run_time = session.turns[0].started_at if session.turns else None
-        try:
-            # Fresh clients per session: a failed panel aborts its clients for good, which
-            # must not cancel the sessions after it.
-            with ExitStack() as stack:
-                inference = {
-                    judge.id: stack.enter_context(_make_model_client(args, judge.model))
-                    for judge in judges
-                }
+        # Fresh clients per session: a failed panel aborts its clients for good, which must not
+        # cancel the sessions after it. A client that can't be made (no key) stops the command.
+        with ExitStack() as stack:
+            inference = {
+                judge.id: stack.enter_context(_make_model_client(args, judge.model))
+                for judge in judges
+            }
+            try:
                 scores = judge_session(
                     session,
                     inference,
@@ -221,21 +221,21 @@ def _judge_sessions(
                     call_loader=calls.get,
                     call_recorder=record_call,
                 )
-        except JudgeExecutionError as error:
-            if error.failures:
+            except JudgeExecutionError as error:
+                if error.failures:
+                    errors += 1
+                    log.warning("Error judging session %s: %s", conv_id[:12], error)
+                    continue
+                scores = list(error.scores)
+                log.info(
+                    "Session %s had %d not-evaluable rubric(s)",
+                    conv_id[:12],
+                    len(error.not_evaluable),
+                )
+            except Exception as error:
                 errors += 1
                 log.warning("Error judging session %s: %s", conv_id[:12], error)
                 continue
-            scores = list(error.scores)
-            log.info(
-                "Session %s had %d not-evaluable rubric(s)",
-                conv_id[:12],
-                len(error.not_evaluable),
-            )
-        except Exception as error:
-            errors += 1
-            log.warning("Error judging session %s: %s", conv_id[:12], error)
-            continue
         for score in scores:
             score.stamp(
                 config_version=session.config_version,

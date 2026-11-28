@@ -9,7 +9,7 @@ import pytest
 from weave_agent_signals import ces_commands, cli
 from weave_agent_signals.catalogs import build_model_catalog, build_rubric_catalog
 from weave_agent_signals.ces_client import CesSession, SubagentCounts
-from weave_agent_signals.models import Score, SessionView, TraceRole
+from weave_agent_signals.models import ConfigurationError, Score, SessionView, TraceRole
 
 
 def _catalog():
@@ -214,3 +214,19 @@ def test_a_failed_review_does_not_cancel_later_sessions(ces, monkeypatch):
     assert cli.cmd_judge(_args(rubric="judge.session_outcome")) == 1
     pending = write.call_args.args[2]
     assert [session.conversation_id for _score, session in pending] == ["session-2"]
+
+
+def test_a_judge_client_that_cannot_be_made_stops_the_command(ces, monkeypatch):
+    def make_client(*_args):
+        raise ConfigurationError("OPENAI_API_KEY not set")
+
+    monkeypatch.setattr(
+        ces_commands, "sessions_to_judge", lambda *_args, **_kwargs: [_session(1), _session(2)]
+    )
+    monkeypatch.setattr(cli, "build_model_catalog", _catalog)
+    monkeypatch.setattr(cli, "build_canonical_judging_plan", lambda *_args, **_kwargs: _plan(2))
+    monkeypatch.setattr(cli, "_make_model_client", make_client)
+    monkeypatch.setattr(cli, "judge_session", MagicMock())
+
+    with pytest.raises(ConfigurationError):
+        cli.cmd_judge(_args(rubric="judge.session_outcome"))
