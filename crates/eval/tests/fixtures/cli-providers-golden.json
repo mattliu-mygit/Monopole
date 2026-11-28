@@ -68,6 +68,7 @@
     "transport_request_count": 1,
     "raw_output_digest": "79314273bb30c8035aa3c47bde22d9e03c19ef972c80e4ea892892d42ddd1586"
    },
+   "events": [],
    "calls": [
     {
      "name": "claude\n",
@@ -157,6 +158,7 @@
     "transport_request_count": 1,
     "raw_output_digest": "df5f93e172f8fdfcee25f9deed420f9334f0ba9b8ac1ac1d9ade0f7fde38c306"
    },
+   "events": [],
    "calls": [
     {
      "name": "claude\n",
@@ -240,6 +242,7 @@
     "transport_request_count": 1,
     "raw_output_digest": "fac1e97f54d4e93f78f43578284870824d5b3f288fce6f66e8d0206714f1b0e2"
    },
+   "events": [],
    "calls": [
     {
      "name": "claude\n",
@@ -330,6 +333,7 @@
     "transport_request_count": 1,
     "raw_output_digest": "203723bcd88d4dcc95f6b9a4d07fc69eb70c9f7b2ef90e21dda75a26d43d85e1"
    },
+   "events": [],
    "calls": [
     {
      "name": "codex\n",
@@ -427,6 +431,7 @@
     "transport_request_count": 1,
     "raw_output_digest": "1c218c93ad616dd060b750b5562a1924fdf9f740b5b2541f4377aaf7ea4dfa07"
    },
+   "events": [],
    "calls": [
     {
      "name": "codex\n",
@@ -530,6 +535,7 @@
     "transport_request_count": 2,
     "raw_output_digest": "e64c61c81f2f37e1872a2d3d8a1d2a58701533161001d760485902453aa83de9"
    },
+   "events": [],
    "calls": [
     {
      "name": "codex\n",
@@ -668,6 +674,26 @@
     },
     "transport_request_count": 1
    },
+   "events": [
+    {
+     "phase": "transport_failed",
+     "message": "gpt-5.5 failed after 1 request attempt",
+     "model": "gpt-5.5",
+     "request_attempt": 1,
+     "max_attempts": 3,
+     "stdout_chars": 37,
+     "stderr_chars": 86,
+     "prompt_characters": 37,
+     "output_mode": "json_object",
+     "output_sha256": "55ed3b94518bd3cbc8b4eb3c78859d22ac3c31644be9941b7704a3aa84d4fb49",
+     "error_category": "process_error",
+     "retry_reason": null,
+     "exit_code": 1,
+     "provider_status": 401,
+     "provider_error_code": "unauthorized",
+     "provider_error_message": "bad token=[REDACTED] here"
+    }
+   ],
    "calls": [
     {
      "name": "codex\n",
@@ -766,6 +792,7 @@
     "transport_request_count": 1,
     "raw_output_digest": "b910b3ff2912ec775146c2829de1f281172698a39a8c2ada336753494de0552a"
    },
+   "events": [],
    "calls": [
     {
      "name": "devin\n",
@@ -888,6 +915,35 @@
     "transport_request_count": 2,
     "raw_output_digest": "91c806ac5847abbd804bf0ea27c255cd4cabbaa58fbde0971cdc585cf568ecee"
    },
+   "events": [
+    {
+     "phase": "transport_retry",
+     "message": "claude-opus-5 request failed after Ns; retrying attempt 2 of 3",
+     "model": "claude-opus-5",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "stdout_chars": 0,
+     "stderr_chars": 31,
+     "prompt_characters": 37,
+     "output_mode": "json_object",
+     "output_sha256": "2601cf35b71aa0756c939e3f2497335f79dcecf246e4ec0c8da10534053472fb",
+     "error_category": "retryable_process_error",
+     "retry_reason": "rate_limit",
+     "exit_code": 1
+    },
+    {
+     "phase": "transport_recovered",
+     "message": "claude-opus-5 recovered on request attempt 2 of 3",
+     "model": "claude-opus-5",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "stdout_chars": 26,
+     "stderr_chars": 0,
+     "prompt_characters": 37,
+     "output_mode": "json_object",
+     "output_sha256": "91c806ac5847abbd804bf0ea27c255cd4cabbaa58fbde0971cdc585cf568ecee"
+    }
+   ],
    "calls": [
     {
      "name": "devin\n",
@@ -1067,6 +1123,59 @@
     },
     "transport_request_count": 3
    },
+   "events": [
+    {
+     "phase": "transport_retry",
+     "message": "claude-opus-5 request failed after Ns; retrying attempt 2 of 3",
+     "model": "claude-opus-5",
+     "request_attempt": 2,
+     "max_attempts": 3,
+     "stdout_chars": 83,
+     "stderr_chars": 0,
+     "prompt_characters": 37,
+     "output_mode": "json_schema",
+     "output_sha256": "cf31c98815610e86683778c154130f349b24a5708471d74f0506a3546029a03c",
+     "error_category": "structured_output_retry_exhausted",
+     "retry_reason": "structured_output",
+     "exit_code": 1,
+     "provider_error_code": "error_max_structured_output_retries",
+     "provider_error_message": "Provider could not produce schema-valid output."
+    },
+    {
+     "phase": "transport_retry",
+     "message": "claude-opus-5 request failed after Ns; retrying attempt 3 of 3",
+     "model": "claude-opus-5",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "stdout_chars": 83,
+     "stderr_chars": 0,
+     "prompt_characters": 37,
+     "output_mode": "json_schema",
+     "output_sha256": "cf31c98815610e86683778c154130f349b24a5708471d74f0506a3546029a03c",
+     "error_category": "structured_output_retry_exhausted",
+     "retry_reason": "structured_output",
+     "exit_code": 1,
+     "provider_error_code": "error_max_structured_output_retries",
+     "provider_error_message": "Provider could not produce schema-valid output."
+    },
+    {
+     "phase": "transport_failed",
+     "message": "claude-opus-5 failed after 3 request attempts",
+     "model": "claude-opus-5",
+     "request_attempt": 3,
+     "max_attempts": 3,
+     "stdout_chars": 83,
+     "stderr_chars": 0,
+     "prompt_characters": 37,
+     "output_mode": "json_schema",
+     "output_sha256": "cf31c98815610e86683778c154130f349b24a5708471d74f0506a3546029a03c",
+     "error_category": "structured_output_retry_exhausted",
+     "retry_reason": "structured_output",
+     "exit_code": 1,
+     "provider_error_code": "error_max_structured_output_retries",
+     "provider_error_message": "Provider could not produce schema-valid output."
+    }
+   ],
    "calls": [
     {
      "name": "claude\n",

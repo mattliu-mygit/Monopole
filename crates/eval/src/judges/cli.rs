@@ -21,6 +21,7 @@ use std::time::{Duration, Instant};
 use monopole_ces::canonical_json::{Style, dumps};
 use serde_json::{Map, Value, json};
 
+use super::http::Activity;
 use super::inference::{
     JsonSchemaSpec, JudgeResponse, Message, explicit_schema_rejection_reason,
     json_output_contract_messages, parse_exact_json_object, raw_output_digest, safe_provider_text,
@@ -459,6 +460,38 @@ fn is_retryable(output: &str) -> bool {
     RETRYABLE_PATTERNS.iter().any(|p| lower.contains(p))
 }
 
+/// Why a failed attempt is worth retrying, for its transport event (`_retry_reason`).
+fn retry_reason(output: &str) -> Option<&'static str> {
+    let lower = tail(output).to_lowercase();
+    const REASONS: [(&str, &[&str]); 7] = [
+        (
+            "structured_output",
+            &["error_max_structured_output_retries"],
+        ),
+        ("rate_limit", &["rate limit", "too many requests", "429"]),
+        ("capacity", &["at capacity"]),
+        ("overloaded", &["overloaded"]),
+        ("timeout", &["timed out", "timeout"]),
+        (
+            "connection",
+            &[
+                "connection error",
+                "connection reset",
+                "network error",
+                "econnreset",
+            ],
+        ),
+        (
+            "server_error",
+            &["internal server error", " 500", " 502", "503", " 504"],
+        ),
+    ];
+    REASONS
+        .iter()
+        .find(|(_, patterns)| patterns.iter().any(|p| lower.contains(p)))
+        .map(|(reason, _)| *reason)
+}
+
 fn process_error_category(output: &str, schema: bool) -> &'static str {
     let diagnostic = tail(output);
     let lower = diagnostic.to_lowercase();
@@ -814,6 +847,7 @@ impl CliJudge {
         model: &str,
         messages: &[Message],
         schema: Option<&JsonSchemaSpec>,
+        activity: Activity,
     ) -> Result<(Map<String, Value>, JudgeResponse), CliError> {
         let messages = match schema {
             Some(spec) => json_output_contract_messages(messages, spec),
@@ -840,7 +874,7 @@ impl CliJudge {
             schema: schema.cloned(),
             schema_path,
         };
-        let found = match self.invoke(&call) {
+        let found = match self.invoke(&call, activity) {
             Ok((parsed, content, raw, count)) => Ok((
                 parsed,
                 content,
@@ -859,7 +893,7 @@ impl CliJudge {
                     schema_path: None,
                     ..call
                 };
-                match self.invoke(&plain) {
+                match self.invoke(&plain, activity) {
                     Ok((parsed, content, raw, count)) => Ok((
                         parsed,
                         content,
@@ -910,22 +944,60 @@ impl CliJudge {
         Ok(path)
     }
 
-    fn invoke(&self, call: &Call) -> Result<(Map<String, Value>, String, String, u32), CliError> {
-        let result = self.attempts(call);
+    fn invoke(
+        &self,
+        call: &Call,
+        activity: Activity,
+    ) -> Result<(Map<String, Value>, String, String, u32), CliError> {
+        let result = self.attempts(call, activity);
         if let Some(path) = &call.schema_path {
             let _ = std::fs::remove_file(path);
         }
         result
     }
 
-    fn attempts(&self, call: &Call) -> Result<(Map<String, Value>, String, String, u32), CliError> {
+    fn attempts(
+        &self,
+        call: &Call,
+        activity: Activity,
+    ) -> Result<(Map<String, Value>, String, String, u32), CliError> {
         let sent = match self.provider {
             Provider::Claude => call.user.clone(),
             _ => call.prompt(),
         };
         let schema = call.schema.is_some();
+        let output_mode = if schema { "json_schema" } else { "json_object" };
+        // One transport event (`_emit_transport`); `details` follow the common fields.
+        let emit = |phase: &str,
+                    message: String,
+                    request_attempt: u32,
+                    elapsed: Duration,
+                    stdout: &str,
+                    stderr: &str,
+                    output_sha256: String,
+                    details: Map<String, Value>| {
+            let mut event = Map::new();
+            event.insert("phase".into(), json!(phase));
+            event.insert("message".into(), json!(message));
+            event.insert("model".into(), json!(call.model));
+            event.insert("request_attempt".into(), json!(request_attempt));
+            event.insert("max_attempts".into(), json!(MAX_CLI_RETRIES + 1));
+            event.insert(
+                "elapsed_seconds".into(),
+                json!((elapsed.as_secs_f64() * 1000.0).round() / 1000.0),
+            );
+            event.insert("stdout_chars".into(), json!(stdout.chars().count()));
+            event.insert("stderr_chars".into(), json!(stderr.chars().count()));
+            event.insert("prompt_characters".into(), json!(sent.chars().count()));
+            event.insert("output_mode".into(), json!(output_mode));
+            event.insert("output_sha256".into(), json!(output_sha256));
+            event.extend(details);
+            activity(Value::Object(event));
+        };
+        let invocation_started = Instant::now();
         let mut last: Option<CliError> = None;
         for index in 0..=MAX_CLI_RETRIES {
+            let started = Instant::now();
             let attempt = attempt(&self.paths, self.provider, call)?;
             let ran = run_process(
                 &attempt.argv,
@@ -937,8 +1009,26 @@ impl CliJudge {
             );
             finish_attempt(&attempt, &call.env);
             let (stdout, stderr, code) = ran?;
+            let elapsed = started.elapsed();
             if code == 0 {
                 let (parsed, content) = self.decode_output(&stdout, schema);
+                if index > 0 {
+                    emit(
+                        "transport_recovered",
+                        format!(
+                            "{} recovered on request attempt {} of {}",
+                            call.model,
+                            index + 1,
+                            MAX_CLI_RETRIES + 1
+                        ),
+                        index + 1,
+                        invocation_started.elapsed(),
+                        &stdout,
+                        &stderr,
+                        raw_output_digest(&stdout),
+                        Map::new(),
+                    );
+                }
                 return Ok((parsed, content, stdout, index + 1));
             }
             let diagnostic = failure_diagnostic(&stdout, &stderr, &sent);
@@ -957,10 +1047,50 @@ impl CliJudge {
                 provider_issue: provider_issue(&tail(&diagnostic)),
                 request_count: index + 1,
             });
+            let mut issue = Map::new();
+            issue.insert(
+                "error_category".into(),
+                json!(process_error_category(&diagnostic, schema)),
+            );
+            issue.insert("retry_reason".into(), json!(retry_reason(&diagnostic)));
+            issue.insert("exit_code".into(), json!(code));
+            issue.extend(provider_issue(&tail(&diagnostic)));
+            let digest = raw_output_digest(&diagnostic);
             if index < MAX_CLI_RETRIES && is_retryable(&diagnostic) {
+                emit(
+                    "transport_retry",
+                    format!(
+                        "{} request failed after {:.1}s; retrying attempt {} of {}",
+                        call.model,
+                        elapsed.as_secs_f64(),
+                        index + 2,
+                        MAX_CLI_RETRIES + 1
+                    ),
+                    index + 2,
+                    elapsed,
+                    &stdout,
+                    &stderr,
+                    digest,
+                    issue,
+                );
                 self.wait_before_retry(self.retry_base_delay * 2u32.pow(index))?;
                 continue;
             }
+            emit(
+                "transport_failed",
+                format!(
+                    "{} failed after {} request attempt{}",
+                    call.model,
+                    index + 1,
+                    if index > 0 { "s" } else { "" }
+                ),
+                index + 1,
+                invocation_started.elapsed(),
+                &stdout,
+                &stderr,
+                digest,
+                issue,
+            );
             break;
         }
         Err(last.expect("an attempt ran"))

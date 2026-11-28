@@ -166,6 +166,7 @@ fn every_provider_gets_what_python_gives_it() {
         schema: golden["schema"].clone(),
         examples: golden["examples"].as_array().unwrap().clone(),
     };
+    let elapsed = Regex::new(r"after \d+\.\ds").unwrap();
     for scenario in golden["scenarios"].as_array().unwrap() {
         let name = scenario["name"].as_str().unwrap();
         let folder = tempfile::tempdir().unwrap();
@@ -189,7 +190,15 @@ fn every_provider_gets_what_python_gives_it() {
             .map(|m| Message::new(m["role"].as_str().unwrap(), m["content"].as_str().unwrap()))
             .collect();
         let schema = scenario["schema"].as_bool().unwrap().then_some(&spec);
-        let result = match judge.chat_json(scenario["model"].as_str().unwrap(), &messages, schema) {
+        let events = std::sync::Mutex::new(Vec::new());
+        let record = |event: Value| events.lock().unwrap().push(event);
+        let found = judge.chat_json(
+            scenario["model"].as_str().unwrap(),
+            &messages,
+            schema,
+            &record,
+        );
+        let result = match found {
             Ok((parsed, response)) => json!({
                 "parsed": parsed,
                 "content": response.content,
@@ -211,6 +220,20 @@ fn every_provider_gets_what_python_gives_it() {
             Err(other) => panic!("{name}: {other}"),
         };
         assert_eq!(result, scenario["result"], "{name}: result");
+        let events: Vec<Value> = events
+            .into_inner()
+            .unwrap()
+            .into_iter()
+            .map(|mut event| {
+                let event_map = event.as_object_mut().unwrap();
+                assert!(event_map.remove("elapsed_seconds").unwrap().is_f64());
+                let message = event_map["message"].as_str().unwrap();
+                let message = elapsed.replace(message, "after Ns").into_owned();
+                event_map.insert("message".into(), json!(message));
+                event
+            })
+            .collect();
+        assert_eq!(json!(events), scenario["events"], "{name}: events");
         let calls = dumps(&bin, tmp);
         let want = scenario["calls"].as_array().unwrap();
         assert_eq!(calls.len(), want.len(), "{name}: calls");
@@ -261,7 +284,12 @@ fn cancelling_stops_the_cli_and_its_children_at_once() {
     });
     let started = std::time::Instant::now();
 
-    let found = judge.chat_json("claude-opus-5", &[Message::new("user", "hi")], None);
+    let found = judge.chat_json(
+        "claude-opus-5",
+        &[Message::new("user", "hi")],
+        None,
+        &|_| {},
+    );
 
     assert!(matches!(found, Err(CliError::Cancelled)), "{found:?}");
     assert!(

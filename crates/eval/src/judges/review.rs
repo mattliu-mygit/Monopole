@@ -95,9 +95,9 @@ impl ChatClient for CliJudge {
         _max_tokens: i64,
         schema: &JsonSchemaSpec,
         _reasoning: &str,
-        _activity: Activity,
+        activity: Activity,
     ) -> Result<(Map<String, Value>, JudgeResponse), InferenceError> {
-        CliJudge::chat_json(self, model, messages, Some(schema)).map_err(cli_error)
+        CliJudge::chat_json(self, model, messages, Some(schema), activity).map_err(cli_error)
     }
 
     fn abort(&self) {

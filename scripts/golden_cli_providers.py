@@ -1,6 +1,6 @@
 """Write crates/eval/tests/fixtures/cli-providers-golden.json: what the claude, codex, and devin
 CLIs receive from Python's confined CLI judge (`judges/cli_backend.py`) for a set of calls, and
-what the judge makes of their answers. A stand-in CLI (crates/eval/tests/fixtures/fake-judge-cli)
+what the judge makes of their answers and the transport events it emits. A stand-in CLI (crates/eval/tests/fixtures/fake-judge-cli)
 records each call's argv, environment, working folder, stdin, prompt/schema/config files, and its
 HOME's tree, from a parent environment holding secrets and proxies the child must not get. The
 Rust port must give each CLI the same, temp paths masked. Every value is synthetic. Temporary: it
@@ -223,6 +223,8 @@ def run(scenario: dict) -> dict:
             cli_backend = importlib.reload(cli_backend)
             cli_backend.RETRY_BASE_DELAY = 0.0
             client = cli_backend.CliJudgeClient(scenario["provider"], timeout=30)
+            events: list[dict] = []
+            client.set_activity(events.append)
             schema = (
                 inference.JsonSchemaSpec("judge", SCHEMA, tuple(EXAMPLES))
                 if scenario["schema"]
@@ -262,7 +264,17 @@ def run(scenario: dict) -> dict:
                 for p in tmp.rglob("*")
                 if "dump" not in p.parts and "answers" not in p.parts
             )
-            return {**scenario, "result": result, "calls": dumps(bin_dir, tmp), "left": left}
+            # Elapsed time is the only part of an event that varies between runs.
+            for event in events:
+                event.pop("elapsed_seconds")
+                event["message"] = re.sub(r"after \d+\.\ds", "after Ns", event["message"])
+            return {
+                **scenario,
+                "result": result,
+                "events": events,
+                "calls": dumps(bin_dir, tmp),
+                "left": left,
+            }
         finally:
             os.environ.clear()
             os.environ.update(saved)

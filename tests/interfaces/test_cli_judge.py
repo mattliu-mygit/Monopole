@@ -173,3 +173,44 @@ def test_sessions_to_judge_keeps_only_agent_sessions_with_turns():
         isinstance(call.kwargs["counts"], SubagentCounts)
         for call in client.read_session.call_args_list
     )
+
+
+def test_a_failed_review_does_not_cancel_later_sessions(ces, monkeypatch):
+    """A failed panel aborts its clients; the next session must start with fresh ones."""
+
+    class AbortableClient:
+        def __init__(self):
+            self.aborted = False
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            self.aborted = True
+
+        def abort(self):
+            self.aborted = True
+
+    def judge(_session, clients, **_kwargs):
+        if any(client.aborted for client in clients.values()):
+            raise RuntimeError("cancelled")
+        if _session.conversation_id == "session-1":
+            for client in clients.values():
+                client.abort()
+            raise RuntimeError("review failed")
+        return [Score("judge.session_outcome", 0.75, [], {}, "session")]
+
+    write = MagicMock(return_value=1)
+    monkeypatch.setattr(
+        ces_commands, "sessions_to_judge", lambda *_args, **_kwargs: [_session(1), _session(2)]
+    )
+    monkeypatch.setattr(ces_commands, "write_judge_scores", write)
+    monkeypatch.setattr(cli, "build_model_catalog", _catalog)
+    monkeypatch.setattr(cli, "build_canonical_judging_plan", lambda *_args, **_kwargs: _plan(2))
+    monkeypatch.setattr(cli, "judging_plan_totals", lambda value: value["totals"])
+    monkeypatch.setattr(cli, "_make_model_client", lambda *_args: AbortableClient())
+    monkeypatch.setattr(cli, "judge_session", judge)
+
+    assert cli.cmd_judge(_args(rubric="judge.session_outcome")) == 1
+    pending = write.call_args.args[2]
+    assert [session.conversation_id for _score, session in pending] == ["session-2"]
