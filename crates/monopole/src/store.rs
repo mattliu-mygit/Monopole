@@ -109,6 +109,25 @@ pub fn delete(path: &Path, run_id: &str) -> Result<std::result::Result<(), Strin
     Ok(Ok(()))
 }
 
+/// `value`, JSON that SQLite built from extracted reals (`json_object`, `json_group_array`),
+/// with every float as the SQLite Python links renders it: 15 significant digits (`%!.15g`).
+/// Python reads the text that SQLite printed, so its floats are these.
+pub fn sqlite_rendered(value: Value) -> Value {
+    match value {
+        Value::Number(number) if number.is_f64() => {
+            let real = number.as_f64().unwrap_or_default();
+            crate::text::float(format!("{real:.14e}").parse().unwrap_or(real))
+        }
+        Value::Array(items) => Value::Array(items.into_iter().map(sqlite_rendered).collect()),
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .map(|(key, item)| (key, sqlite_rendered(item)))
+                .collect(),
+        ),
+        other => other,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

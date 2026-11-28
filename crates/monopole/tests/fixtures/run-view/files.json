@@ -1,0 +1,5 @@
+{
+ "CLAUDE.md": "past\r\nline\n",
+ "skills/audit/SKILL.md": "audit past\n",
+ "targets.json": "{\"schema_version\": \"1\", \"targets\": [{\"kind\": \"file\", \"id\": \"claude\", \"path\": \"CLAUDE.md\", \"description\": \" Main \"}, {\"kind\": \"skill_collection\", \"id\": \"skills\", \"root\": \"skills\"}, {\"kind\": \"markdown_root\", \"id\": \"docs\", \"root\": \"docs\", \"files\": [\"b.md\", \"a.md\"], \"allow_create\": true}]}"
+}

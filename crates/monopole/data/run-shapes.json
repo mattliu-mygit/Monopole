@@ -1,0 +1,4052 @@
+{
+ "root": {
+  "model": "RunResponse"
+ },
+ "models": {
+  "RunResponse": [
+   [
+    "run_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "current_stage_succeeded",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "created_at",
+    "str",
+    false,
+    null
+   ],
+   [
+    "auto_run",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "data_selection",
+    {
+     "union": [
+      {
+       "model": "DataSelectionResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "run_config",
+    {
+     "union": [
+      {
+       "model": "RunConfig"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "effective_config",
+    {
+     "union": [
+      {
+       "model": "EffectiveRunConfig"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "turn_cohort",
+    {
+     "union": [
+      {
+       "dict": "any"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "judging_plan",
+    {
+     "union": [
+      {
+       "model": "JudgingPlanResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "scoring_progress",
+    {
+     "union": [
+      {
+       "model": "ScoringProgressResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "scoring_result",
+    {
+     "union": [
+      {
+       "model": "ScoringResultResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "judging_progress",
+    {
+     "union": [
+      {
+       "model": "JudgingProgressResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "judging_result",
+    {
+     "union": [
+      {
+       "model": "JudgingProgressResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "reflecting_progress",
+    {
+     "union": [
+      {
+       "model": "ReflectingProgressResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "reflecting_result",
+    {
+     "union": [
+      {
+       "union": [
+        {
+         "model": "SuccessfulReflectionResultResponse"
+        },
+        {
+         "model": "EmptyReflectionResultResponse"
+        }
+       ],
+       "null": false
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "reflection_review",
+    {
+     "union": [
+      {
+       "model": "ReflectionReviewResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "reflection_review_revision",
+    "int",
+    false,
+    null
+   ],
+   [
+    "error",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ]
+  ],
+  "DataSelectionResponse": [
+   [
+    "since",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "until",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "timezone",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "session_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ]
+  ],
+  "RunConfig": [
+   [
+    "model_catalog_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "rubric_catalog_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "judge_models",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "challenge_judge_models",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "proposal_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "proposal_evaluator_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "rubrics",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "candidate_budget",
+    "int",
+    false,
+    null
+   ],
+   [
+    "force",
+    "bool",
+    false,
+    null
+   ]
+  ],
+  "EffectiveRunConfig": [
+   [
+    "schema_version",
+    "any",
+    true,
+    "5"
+   ],
+   [
+    "pipeline_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "model_catalog_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "rubric_catalog_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "models",
+    {
+     "model": "EffectiveModelSelection"
+    },
+    false,
+    null
+   ],
+   [
+    "rubrics",
+    {
+     "list": {
+      "model": "RubricDescriptor"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "selection_warnings",
+    {
+     "list": {
+      "model": "SelectionWarning"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "judging_context",
+    {
+     "model": "JudgingContextPolicy"
+    },
+    false,
+    null
+   ],
+   [
+    "candidate_budget",
+    "int",
+    false,
+    null
+   ],
+   [
+    "force",
+    "bool",
+    false,
+    null
+   ]
+  ],
+  "EffectiveModelSelection": [
+   [
+    "proposal_writer",
+    {
+     "model": "ModelDescriptor"
+    },
+    false,
+    null
+   ],
+   [
+    "judges",
+    {
+     "list": {
+      "model": "PositionedJudge"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "challenge_judges",
+    {
+     "list": {
+      "model": "PositionedJudge"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "proposal_evaluator",
+    {
+     "model": "ModelDescriptor"
+    },
+    false,
+    null
+   ]
+  ],
+  "ModelDescriptor": [
+   [
+    "id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "label",
+    "str",
+    false,
+    null
+   ],
+   [
+    "provider",
+    "str",
+    false,
+    null
+   ],
+   [
+    "provider_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "supported_roles",
+    {
+     "list": "any"
+    },
+    false,
+    null
+   ],
+   [
+    "max_input_tokens",
+    "int",
+    true,
+    128000
+   ],
+   [
+    "token_counter",
+    "any",
+    true,
+    "utf8_bytes_div_3"
+   ],
+   [
+    "question_budget_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "window_budget_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "whole_budget_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "merge_budget_tokens",
+    "int",
+    false,
+    null
+   ]
+  ],
+  "PositionedJudge": [
+   [
+    "id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "label",
+    "str",
+    false,
+    null
+   ],
+   [
+    "provider",
+    "str",
+    false,
+    null
+   ],
+   [
+    "provider_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "supported_roles",
+    {
+     "list": "any"
+    },
+    false,
+    null
+   ],
+   [
+    "max_input_tokens",
+    "int",
+    true,
+    128000
+   ],
+   [
+    "token_counter",
+    "any",
+    true,
+    "utf8_bytes_div_3"
+   ],
+   [
+    "question_budget_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "window_budget_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "whole_budget_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "merge_budget_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "role",
+    "any",
+    true,
+    "judge"
+   ],
+   [
+    "position",
+    "int",
+    false,
+    null
+   ]
+  ],
+  "RubricDescriptor": [
+   [
+    "id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "label",
+    "str",
+    false,
+    null
+   ],
+   [
+    "evaluation_unit",
+    "any",
+    false,
+    null
+   ],
+   [
+    "version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "content_digest",
+    "str",
+    false,
+    null
+   ],
+   [
+    "pass_threshold",
+    "float",
+    false,
+    null
+   ]
+  ],
+  "SelectionWarning": [
+   [
+    "code",
+    "str",
+    false,
+    null
+   ],
+   [
+    "message",
+    "str",
+    false,
+    null
+   ],
+   [
+    "affected_roles",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "selected_model_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "compared_families",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingContextPolicy": [
+   [
+    "contract_version",
+    "any",
+    true,
+    "4"
+   ],
+   [
+    "large_model_threshold_tokens",
+    "any",
+    true,
+    200000
+   ],
+   [
+    "digest_max_tokens",
+    "int",
+    true,
+    1000
+   ],
+   [
+    "finding_max_tokens",
+    "int",
+    true,
+    10000
+   ],
+   [
+    "overlap_turns",
+    "any",
+    true,
+    1
+   ],
+   [
+    "max_chunks",
+    "int",
+    true,
+    40
+   ]
+  ],
+  "JudgingPlanResponse": [
+   [
+    "plan_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "schema_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "cohort_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "panel_size",
+    "int",
+    false,
+    null
+   ],
+   [
+    "requested_rubrics",
+    {
+     "list": {
+      "model": "RubricDescriptor"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "input_policy",
+    {
+     "model": "JudgingContextPolicy"
+    },
+    false,
+    null
+   ],
+   [
+    "protocol",
+    {
+     "dict": "any"
+    },
+    false,
+    null
+   ],
+   [
+    "totals",
+    {
+     "model": "JudgingPlanTotalsResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "sessions",
+    {
+     "list": {
+      "model": "JudgingPlanSessionResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingPlanTotalsResponse": [
+   [
+    "sessions_planned",
+    "int",
+    false,
+    null
+   ],
+   [
+    "turns_considered",
+    "int",
+    false,
+    null
+   ],
+   [
+    "windows_planned",
+    "int",
+    false,
+    null
+   ],
+   [
+    "planned_rubrics",
+    "int",
+    false,
+    null
+   ],
+   [
+    "minimum_reviewer_attempts",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_reviewer_attempts",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_digest_calls",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_window_calls",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_merge_calls",
+    "int",
+    false,
+    null
+   ]
+  ],
+  "JudgingPlanSessionResponse": [
+   [
+    "conversation_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "turn_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "raw_coverage_trace_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "rubrics",
+    {
+     "list": {
+      "model": "JudgingPlanRubricResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "reviewers",
+    {
+     "list": {
+      "model": "JudgingReviewerPlanResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingPlanRubricResponse": [
+   [
+    "id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "label",
+    "str",
+    false,
+    null
+   ],
+   [
+    "evaluation_unit",
+    "any",
+    false,
+    null
+   ],
+   [
+    "version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "content_digest",
+    "str",
+    false,
+    null
+   ],
+   [
+    "pass_threshold",
+    "float",
+    false,
+    null
+   ],
+   [
+    "minimum_reviewer_attempts",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_reviewer_attempts",
+    "int",
+    false,
+    null
+   ]
+  ],
+  "JudgingReviewerPlanResponse": [
+   [
+    "ordinal",
+    "int",
+    false,
+    null
+   ],
+   [
+    "judge",
+    {
+     "model": "PositionedJudge"
+    },
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "skip_reason",
+    {
+     "union": [
+      "any"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "window_plan",
+    {
+     "union": [
+      {
+       "model": "JudgingWindowPlanResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "work_bounds",
+    {
+     "model": "JudgingWorkBoundsResponse"
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingWindowPlanResponse": [
+   [
+    "plan_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "contract_version",
+    "any",
+    false,
+    null
+   ],
+   [
+    "conversation_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "input_cap_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "raw_budget_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "target_raw_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "chunk_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "overlap_turns",
+    "int",
+    false,
+    null
+   ],
+   [
+    "token_counter",
+    "any",
+    false,
+    null
+   ],
+   [
+    "capacity_reserve_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "merge_input_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "raw_turns",
+    {
+     "list": {
+      "model": "JudgingRawTurnResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "raw_coverage_trace_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "windows",
+    {
+     "list": {
+      "model": "JudgingWindowResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingRawTurnResponse": [
+   [
+    "trace_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "position",
+    "int",
+    false,
+    null
+   ],
+   [
+    "estimated_tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "raw_digest",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "JudgingWindowResponse": [
+   [
+    "window_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "index",
+    "int",
+    false,
+    null
+   ],
+   [
+    "core_trace_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "raw_trace_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "raw_turn_digests",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "raw_tokens",
+    "int",
+    false,
+    null
+   ]
+  ],
+  "JudgingWorkBoundsResponse": [
+   [
+    "digest_calls",
+    "int",
+    false,
+    null
+   ],
+   [
+    "window_calls_per_rubric",
+    "int",
+    false,
+    null
+   ],
+   [
+    "merge_calls_per_rubric",
+    "int",
+    false,
+    null
+   ]
+  ],
+  "ScoringProgressResponse": [
+   [
+    "total",
+    "int",
+    false,
+    null
+   ],
+   [
+    "scored",
+    "int",
+    false,
+    null
+   ],
+   [
+    "written",
+    "int",
+    false,
+    null
+   ],
+   [
+    "status_message",
+    "str",
+    false,
+    null
+   ],
+   [
+    "turn_details",
+    {
+     "list": {
+      "model": "ScoringTurnDetailResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "ScoringTurnDetailResponse": [
+   [
+    "trace_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "conversation_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "model",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "user_input",
+    "str",
+    false,
+    null
+   ],
+   [
+    "tokens",
+    "int",
+    false,
+    null
+   ],
+   [
+    "tool_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "tools_used",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "errors",
+    "int",
+    false,
+    null
+   ],
+   [
+    "steering",
+    "int",
+    false,
+    null
+   ],
+   [
+    "denials",
+    "int",
+    false,
+    null
+   ],
+   [
+    "scores",
+    {
+     "dict": "float"
+    },
+    false,
+    null
+   ]
+  ],
+  "ScoringResultResponse": [
+   [
+    "turns_scored",
+    "int",
+    false,
+    null
+   ],
+   [
+    "sessions_scored",
+    "int",
+    false,
+    null
+   ],
+   [
+    "scores_written",
+    "int",
+    false,
+    null
+   ],
+   [
+    "errors",
+    "int",
+    false,
+    null
+   ],
+   [
+    "status_message",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "turn_details",
+    {
+     "list": {
+      "model": "ScoringTurnDetailResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingProgressResponse": [
+   [
+    "plan_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "planned_rubrics",
+    "int",
+    false,
+    null
+   ],
+   [
+    "rubrics_completed",
+    "int",
+    false,
+    null
+   ],
+   [
+    "rated_rubrics",
+    "int",
+    false,
+    null
+   ],
+   [
+    "not_evaluable_rubrics",
+    "int",
+    false,
+    null
+   ],
+   [
+    "minimum_reviewer_attempts",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_reviewer_attempts",
+    "int",
+    false,
+    null
+   ],
+   [
+    "reviewer_attempts_completed",
+    "int",
+    false,
+    null
+   ],
+   [
+    "digest_steps_completed",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_digest_steps",
+    "int",
+    false,
+    null
+   ],
+   [
+    "window_steps_completed",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_window_steps",
+    "int",
+    false,
+    null
+   ],
+   [
+    "merge_steps_completed",
+    "int",
+    false,
+    null
+   ],
+   [
+    "maximum_merge_steps",
+    "int",
+    false,
+    null
+   ],
+   [
+    "scores_written",
+    "int",
+    false,
+    null
+   ],
+   [
+    "failure_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "write_failure_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "coverage_complete",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "phase",
+    "str",
+    false,
+    null
+   ],
+   [
+    "status_message",
+    "str",
+    false,
+    null
+   ],
+   [
+    "started_at",
+    "str",
+    false,
+    null
+   ],
+   [
+    "events",
+    {
+     "list": {
+      "model": "JudgingActivityEventResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "attempt_summary_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "attempt_summaries_truncated",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "attempt_summaries",
+    {
+     "list": {
+      "model": "JudgingAttemptSummaryResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "failure_detail_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "failure_details_truncated",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "failure_details",
+    {
+     "list": {
+      "model": "JudgingFailureDetailResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "JudgingActivityEventResponse": [
+   [
+    "id",
+    "int",
+    false,
+    null
+   ],
+   [
+    "at",
+    "str",
+    false,
+    null
+   ],
+   [
+    "phase",
+    "str",
+    false,
+    null
+   ],
+   [
+    "message",
+    "str",
+    false,
+    null
+   ],
+   [
+    "model",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "conversation_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "rubric",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "artifact_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "item_index",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "item_total",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "request_attempt",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "max_attempts",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "elapsed_seconds",
+    {
+     "union": [
+      "float"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "error_category",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "retry_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "provider_status",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "provider_error_code",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "provider_error_message",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "finish_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "completion_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "reasoning_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "output_sha256",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "exit_code",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "stdout_chars",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "stderr_chars",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "prompt_characters",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "output_mode",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "estimated_input_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "max_output_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "model_context_tokens",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "status",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ]
+  ],
+  "JudgingAttemptSummaryResponse": [
+   [
+    "scope",
+    "any",
+    false,
+    null
+   ],
+   [
+    "rubric",
+    "str",
+    false,
+    null
+   ],
+   [
+    "review_status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "rating",
+    {
+     "union": [
+      "float"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "attempt_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "successful_reviewer_count",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "attempts",
+    {
+     "list": {
+      "model": "ReviewAttemptResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "conversation_id",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "ReviewAttemptResponse": [
+   [
+    "position",
+    "int",
+    false,
+    null
+   ],
+   [
+    "role",
+    "str",
+    false,
+    null
+   ],
+   [
+    "trigger",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_backend",
+    "str",
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "skip_reason",
+    {
+     "union": [
+      "any"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "resolved_model",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "resolved_family",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "score",
+    {
+     "union": [
+      "float"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "rationale",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "evidence_ids",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "usage",
+    {
+     "dict": "any"
+    },
+    false,
+    null
+   ],
+   [
+    "output_mode",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "schema_name",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "schema_fallback_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "transport_request_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "verdict_schema_version",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "raw_output_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "error_type",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "message",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "behavioral_feedback",
+    {
+     "union": [
+      {
+       "model": "BehavioralFeedbackResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "steps",
+    {
+     "list": {
+      "model": "InferenceStepAuditResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "BehavioralFeedbackResponse": [
+   [
+    "success",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "problem",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "desired_behavior",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ]
+  ],
+  "InferenceStepAuditResponse": [
+   [
+    "phase",
+    "any",
+    false,
+    null
+   ],
+   [
+    "artifact_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_model",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "usage",
+    {
+     "dict": "int"
+    },
+    false,
+    null
+   ],
+   [
+    "output_mode",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "schema_name",
+    "str",
+    false,
+    null
+   ],
+   [
+    "schema_fallback_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "transport_request_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "raw_output_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "response_diagnostics",
+    {
+     "list": {
+      "model": "InferenceResponseDiagnosticResponse"
+     }
+    },
+    true,
+    []
+   ],
+   [
+    "reused",
+    "bool",
+    false,
+    null
+   ]
+  ],
+  "InferenceResponseDiagnosticResponse": [
+   [
+    "finish_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "usage",
+    {
+     "dict": "int"
+    },
+    true,
+    {}
+   ],
+   [
+    "completion_details",
+    {
+     "dict": "int"
+    },
+    true,
+    {}
+   ],
+   [
+    "content_characters",
+    "int",
+    true,
+    0
+   ]
+  ],
+  "JudgingFailureDetailResponse": [
+   [
+    "scope",
+    "any",
+    false,
+    null
+   ],
+   [
+    "rubric",
+    "str",
+    false,
+    null
+   ],
+   [
+    "error_type",
+    "str",
+    false,
+    null
+   ],
+   [
+    "message",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "attempt_count",
+    "int",
+    false,
+    null
+   ],
+   [
+    "attempts",
+    {
+     "list": {
+      "model": "ReviewAttemptResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "conversation_id",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "ReflectingProgressResponse": [
+   [
+    "phase",
+    "str",
+    false,
+    null
+   ],
+   [
+    "status_message",
+    "str",
+    false,
+    null
+   ],
+   [
+    "started_at",
+    "str",
+    false,
+    null
+   ],
+   [
+    "proposal_writer",
+    "str",
+    false,
+    null
+   ],
+   [
+    "proposal_evaluator",
+    "str",
+    false,
+    null
+   ],
+   [
+    "no_improvement_patience",
+    "int",
+    false,
+    null
+   ],
+   [
+    "attempted",
+    "int",
+    false,
+    null
+   ],
+   [
+    "valid",
+    "int",
+    false,
+    null
+   ],
+   [
+    "rejected",
+    "int",
+    false,
+    null
+   ],
+   [
+    "scored",
+    "int",
+    false,
+    null
+   ],
+   [
+    "total_attempts",
+    "int",
+    false,
+    null
+   ],
+   [
+    "events",
+    {
+     "list": {
+      "model": "ReflectionActivityEventResponse"
+     }
+    },
+    false,
+    null
+   ]
+  ],
+  "ReflectionActivityEventResponse": [
+   [
+    "id",
+    "int",
+    false,
+    null
+   ],
+   [
+    "at",
+    "str",
+    false,
+    null
+   ],
+   [
+    "phase",
+    "str",
+    false,
+    null
+   ],
+   [
+    "message",
+    "str",
+    false,
+    null
+   ],
+   [
+    "candidate",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "model",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "acting_role",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "attempt_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "evaluation_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "score",
+    {
+     "union": [
+      "float"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "status",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "error_type",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "error",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "changed_paths",
+    {
+     "union": [
+      {
+       "list": "str"
+      }
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "response_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "response_excerpt",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ]
+  ],
+  "SuccessfulReflectionResultResponse": [
+   [
+    "baseline",
+    {
+     "model": "BundleSnapshotResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "baseline_score",
+    "float",
+    false,
+    null
+   ],
+   [
+    "baseline_evaluation",
+    {
+     "model": "EvaluatorRecordResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "candidates",
+    {
+     "list": {
+      "model": "ReflectionCandidateResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "generation_attempts",
+    {
+     "list": {
+      "model": "GenerationAttemptResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "recommended_candidate_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "provisional_candidate_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "baseline_won",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "score_basis",
+    "any",
+    false,
+    null
+   ],
+   [
+    "challenge",
+    {
+     "union": [
+      {
+       "model": "ChallengeResult"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ]
+  ],
+  "BundleSnapshotResponse": [
+   [
+    "scope",
+    {
+     "union": [
+      {
+       "model": "ScopeDescriptorResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "targets",
+    {
+     "list": {
+      "model": "TargetSnapshotResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "revision",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "ScopeDescriptorResponse": [
+   [
+    "kind",
+    "str",
+    false,
+    null
+   ],
+   [
+    "target_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "patterns",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ]
+  ],
+  "TargetSnapshotResponse": [
+   [
+    "kind",
+    "str",
+    false,
+    null
+   ],
+   [
+    "locator",
+    "str",
+    false,
+    null
+   ],
+   [
+    "display_name",
+    "str",
+    false,
+    null
+   ],
+   [
+    "path",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "exists",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "content",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "revision",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "EvaluatorRecordResponse": [
+   [
+    "evaluation_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "target_revision",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_backend",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_backend",
+    "str",
+    false,
+    null
+   ],
+   [
+    "score",
+    "float",
+    false,
+    null
+   ],
+   [
+    "rationale",
+    "str",
+    false,
+    null
+   ],
+   [
+    "usage",
+    {
+     "dict": "int"
+    },
+    false,
+    null
+   ]
+  ],
+  "ReflectionCandidateResponse": [
+   [
+    "candidate_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "bundle",
+    {
+     "model": "BundleSnapshotResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "score",
+    "float",
+    false,
+    null
+   ],
+   [
+    "score_delta",
+    "float",
+    false,
+    null
+   ],
+   [
+    "rationale",
+    "str",
+    false,
+    null
+   ],
+   [
+    "generation_attempt_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "requested_writer",
+    {
+     "model": "ModelDescriptor"
+    },
+    false,
+    null
+   ],
+   [
+    "resolved_writer_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_writer_family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_writer_backend",
+    "str",
+    false,
+    null
+   ],
+   [
+    "evaluation",
+    {
+     "model": "EvaluatorRecordResponse"
+    },
+    false,
+    null
+   ]
+  ],
+  "GenerationAttemptResponse": [
+   [
+    "attempt_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "number",
+    "int",
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "requested_writer",
+    {
+     "model": "ModelDescriptor"
+    },
+    false,
+    null
+   ],
+   [
+    "resolved_model",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "resolved_family",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "resolved_backend",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "usage",
+    {
+     "dict": "int"
+    },
+    false,
+    null
+   ],
+   [
+    "candidate_revision",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "changed_paths",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "response_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "response_excerpt",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "error_type",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "error",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ]
+  ],
+  "ChallengeResult": [
+   [
+    "schema_version",
+    "any",
+    true,
+    "1"
+   ],
+   [
+    "challenge_id",
+    "str",
+    true,
+    "pending"
+   ],
+   [
+    "candidate_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "winner",
+    "any",
+    false,
+    null
+   ],
+   [
+    "reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "task",
+    {
+     "union": [
+      {
+       "model": "AuthoredTask"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "execution",
+    {
+     "model": "ExecutionIdentity"
+    },
+    false,
+    null
+   ],
+   [
+    "baseline",
+    {
+     "union": [
+      {
+       "model": "ArmResult"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "candidate",
+    {
+     "union": [
+      {
+       "model": "ArmResult"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "judges",
+    {
+     "list": {
+      "model": "JudgeVerdict"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "ces_record",
+    {
+     "union": [
+      {
+       "model": "ChallengeCesRecord"
+      }
+     ],
+     "null": true
+    },
+    true,
+    null
+   ]
+  ],
+  "AuthoredTask": [
+   [
+    "schema_version",
+    "any",
+    true,
+    "3"
+   ],
+   [
+    "task_id",
+    "str",
+    true,
+    "pending"
+   ],
+   [
+    "prompt",
+    "str",
+    false,
+    null
+   ],
+   [
+    "goal",
+    "str",
+    false,
+    null
+   ],
+   [
+    "setup_mode",
+    "any",
+    true,
+    "agent_bootstrap"
+   ],
+   [
+    "materials",
+    {
+     "list": {
+      "model": "TaskMaterial"
+     }
+    },
+    true,
+    []
+   ],
+   [
+    "judging_criteria",
+    {
+     "list": "str"
+    },
+    true,
+    [
+     "The stated goal is achieved."
+    ]
+   ],
+   [
+    "start_checks",
+    {
+     "list": "str"
+    },
+    true,
+    [
+     "The supplied workspace is available."
+    ]
+   ],
+   [
+    "required_files",
+    {
+     "list": "str"
+    },
+    true,
+    []
+   ],
+   [
+    "required_executables",
+    {
+     "list": "str"
+    },
+    true,
+    []
+   ],
+   [
+    "requires_git_metadata",
+    "bool",
+    true,
+    false
+   ],
+   [
+    "workspace_digest",
+    "str",
+    false,
+    null
+   ],
+   [
+    "author_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "author_backend",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "TaskMaterial": [
+   [
+    "kind",
+    "any",
+    true,
+    "git_repository"
+   ],
+   [
+    "url",
+    "str",
+    false,
+    null
+   ],
+   [
+    "revision",
+    "str",
+    false,
+    null
+   ],
+   [
+    "destination",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "ExecutionIdentity": [
+   [
+    "schema_version",
+    "any",
+    true,
+    "1"
+   ],
+   [
+    "execution_id",
+    "str",
+    true,
+    "pending"
+   ],
+   [
+    "model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "model_family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "harness",
+    "any",
+    false,
+    null
+   ],
+   [
+    "harness_version",
+    "str",
+    false,
+    null
+   ],
+   [
+    "effort",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "image",
+    "str",
+    false,
+    null
+   ],
+   [
+    "image_digest",
+    "str",
+    false,
+    null
+   ],
+   [
+    "command",
+    {
+     "list": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "timeout_seconds",
+    "int",
+    false,
+    null
+   ],
+   [
+    "network_enabled",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "environment",
+    {
+     "list": {
+      "model": "NamedDigest"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "runtime_files",
+    {
+     "list": {
+      "model": "NamedDigest"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "workspace_digest",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "NamedDigest": [
+   [
+    "name",
+    "str",
+    false,
+    null
+   ],
+   [
+    "digest",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "ArmResult": [
+   [
+    "arm",
+    "any",
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "exit_code",
+    {
+     "union": [
+      "int"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "duration_seconds",
+    "float",
+    false,
+    null
+   ],
+   [
+    "initial_workspace_digest",
+    "str",
+    false,
+    null
+   ],
+   [
+    "final_workspace_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "transcript",
+    "str",
+    false,
+    null
+   ],
+   [
+    "transcript_digest",
+    "str",
+    false,
+    null
+   ],
+   [
+    "artifact_digests",
+    {
+     "dict": "str"
+    },
+    false,
+    null
+   ],
+   [
+    "artifact_changes",
+    {
+     "list": {
+      "model": "ArtifactChange"
+     }
+    },
+    true,
+    []
+   ],
+   [
+    "infrastructure_error",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "session_transcript",
+    "excluded",
+    true,
+    null
+   ]
+  ],
+  "ArtifactChange": [
+   [
+    "path",
+    "str",
+    false,
+    null
+   ],
+   [
+    "action",
+    "any",
+    false,
+    null
+   ],
+   [
+    "before_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "after_digest",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "diff",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "JudgeVerdict": [
+   [
+    "position",
+    "int",
+    false,
+    null
+   ],
+   [
+    "requested_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "resolved_model",
+    "str",
+    false,
+    null
+   ],
+   [
+    "family",
+    "str",
+    false,
+    null
+   ],
+   [
+    "backend",
+    "str",
+    false,
+    null
+   ],
+   [
+    "baseline_label",
+    "str",
+    false,
+    null
+   ],
+   [
+    "candidate_label",
+    "str",
+    false,
+    null
+   ],
+   [
+    "task_valid",
+    "bool",
+    true,
+    true
+   ],
+   [
+    "task_invalid_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "winner",
+    "any",
+    false,
+    null
+   ],
+   [
+    "rationale",
+    "str",
+    false,
+    null
+   ],
+   [
+    "rubrics",
+    {
+     "list": {
+      "model": "RubricVerdict"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "usage",
+    {
+     "dict": "int"
+    },
+    false,
+    null
+   ]
+  ],
+  "RubricVerdict": [
+   [
+    "rubric_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "baseline_score",
+    "float",
+    false,
+    null
+   ],
+   [
+    "candidate_score",
+    "float",
+    false,
+    null
+   ],
+   [
+    "winner",
+    "any",
+    false,
+    null
+   ],
+   [
+    "rationale",
+    "str",
+    false,
+    null
+   ],
+   [
+    "delta",
+    {
+     "union": [
+      "float"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ]
+  ],
+  "ChallengeCesRecord": [
+   [
+    "baseline_case_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "candidate_case_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "comparison_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "verdict_score_id",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "EmptyReflectionResultResponse": [
+   [
+    "candidates",
+    {
+     "list": {
+      "model": "ReflectionCandidateResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "reason",
+    "str",
+    false,
+    null
+   ]
+  ],
+  "ReflectionReviewResponse": [
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "selected_candidate_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "draft",
+    {
+     "union": [
+      {
+       "model": "ReflectionDraftResponse"
+      }
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "stale",
+    {
+     "union": [
+      "bool"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "changed_targets",
+    {
+     "union": [
+      {
+       "list": "str"
+      }
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "current",
+    {
+     "union": [
+      {
+       "model": "BundleSnapshotResponse"
+      }
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "stale_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "receipt",
+    {
+     "union": [
+      {
+       "model": "PromotionReceiptResponse"
+      }
+     ],
+     "null": true
+    },
+    true,
+    null
+   ],
+   [
+    "dismissed_at",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
+   ]
+  ],
+  "ReflectionDraftResponse": [
+   [
+    "candidate_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "revision",
+    "str",
+    false,
+    null
+   ],
+   [
+    "bundle",
+    {
+     "model": "BundleSnapshotResponse"
+    },
+    false,
+    null
+   ]
+  ],
+  "PromotionReceiptResponse": [
+   [
+    "promotion_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "run_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "candidate_id",
+    "str",
+    false,
+    null
+   ],
+   [
+    "past",
+    {
+     "model": "BundleSnapshotResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "evaluated_candidate",
+    {
+     "model": "BundleSnapshotResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "promoted",
+    {
+     "model": "BundleSnapshotResponse"
+    },
+    false,
+    null
+   ],
+   [
+    "review_revision",
+    "int",
+    false,
+    null
+   ],
+   [
+    "outcomes",
+    {
+     "list": {
+      "model": "PromotionTargetOutcomeResponse"
+     }
+    },
+    false,
+    null
+   ],
+   [
+    "decided_at",
+    "str",
+    false,
+    null
+   ],
+   [
+    "promoted_was_evaluated",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "unevaluated_d_acknowledged",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "sandbox_verified",
+    "bool",
+    false,
+    null
+   ],
+   [
+    "challenge_id",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "challenge_status",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "challenge_reason",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "unverified_b_acknowledged",
+    "bool",
+    false,
+    null
+   ]
+  ],
+  "PromotionTargetOutcomeResponse": [
+   [
+    "locator",
+    "str",
+    false,
+    null
+   ],
+   [
+    "action",
+    "any",
+    false,
+    null
+   ],
+   [
+    "status",
+    "any",
+    false,
+    null
+   ],
+   [
+    "reason",
+    {
+     "union": [
+      "any"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ],
+   [
+    "message",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    false,
+    null
+   ]
+  ]
+ }
+}

@@ -72,6 +72,11 @@ impl Plugin {
     }
 
     pub fn run(&self, args: &[&str]) -> Ran {
+        self.run_with(args, &[])
+    }
+
+    /// `run` with more environment variables.
+    pub fn run_with(&self, args: &[&str], env: &[(&str, &str)]) -> Ran {
         let output: Output = Command::new(env!("CARGO_BIN_EXE_monopole"))
             .args(args)
             .env_clear()
@@ -80,6 +85,7 @@ impl Plugin {
             .env("XDG_STATE_HOME", self.folder.path().join("state"))
             .env("WEAVE_AGENT_SIGNALS_RUN_DB", self.db())
             .env("TZ", "UTC")
+            .envs(env.iter().copied())
             .output()
             .unwrap();
         Ran {

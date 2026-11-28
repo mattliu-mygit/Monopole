@@ -1,0 +1,658 @@
+//! The managed instruction files a reflection's proposals change (`runs/targets.py`,
+//! `runs/bundles.py`): the target registry, a capture of every file it admits as a bundle with
+//! content-derived revisions, and the drift check a pending review's run view carries.
+//!
+//! Revisions are Python's `revision_hash` (canonical JSON, `ensure_ascii`), so a bundle captured
+//! here has the revision the Python services give it, and a baseline stored by Python compares
+//! equal to an unchanged capture.
+
+use std::collections::{BTreeSet, HashSet};
+use std::path::{Component, Path, PathBuf};
+use std::sync::LazyLock;
+
+use monopole_ces::canonical_json;
+use regex::Regex;
+use serde_json::{Map, Value, json};
+use sha2::{Digest, Sha256};
+
+use crate::state::expand_user;
+
+/// Directories a Markdown root's files may not sit under.
+const EXCLUDED_MARKDOWN_DIRECTORIES: [&str; 16] = [
+    ".cache",
+    ".flox",
+    ".git",
+    ".mypy_cache",
+    ".nox",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".tox",
+    ".venv",
+    "__pycache__",
+    "build",
+    "cache",
+    "coverage",
+    "dist",
+    "node_modules",
+    "vendor",
+];
+
+/// A failure the drift check reports (Python's `PromotionError`), with the locators it names.
+#[derive(Debug)]
+pub struct PromotionError {
+    pub message: String,
+    pub changed: Vec<String>,
+}
+
+fn promotion_error(message: String, changed: &[String]) -> PromotionError {
+    let changed: BTreeSet<String> = changed.iter().cloned().collect();
+    PromotionError {
+        message,
+        changed: changed.into_iter().collect(),
+    }
+}
+
+/// `sha256:` and the hex SHA-256 of `value`'s canonical JSON.
+pub fn revision_hash(value: &Value) -> String {
+    let digest = Sha256::digest(canonical_json::to_string(value).as_bytes());
+    format!("sha256:{}", hex::encode(digest))
+}
+
+/// One file's snapshot as `TargetSnapshot.to_dict` writes it.
+pub fn target_snapshot(locator: &str, content: Option<String>) -> Value {
+    let display_name = locator.rsplit('/').next().unwrap_or(locator).to_string();
+    let revision = revision_hash(&json!({
+        "kind": "file", "locator": locator, "exists": content.is_some(), "content": content,
+    }));
+    json!({
+        "kind": "file",
+        "locator": locator,
+        "display_name": display_name,
+        "path": null,
+        "exists": content.is_some(),
+        "content": content,
+        "revision": revision,
+    })
+}
+
+/// A bundle as `BundleSnapshot.to_dict` writes it: targets sorted by locator, and a revision
+/// over their kinds, locators, and revisions.
+pub fn bundle_snapshot(mut targets: Vec<Value>, scope: Value) -> Value {
+    targets.sort_by(|a, b| a["locator"].as_str().cmp(&b["locator"].as_str()));
+    let identity: Vec<Value> = targets
+        .iter()
+        .map(|target| json!([target["kind"], target["locator"], target["revision"]]))
+        .collect();
+    let revision = revision_hash(&Value::Array(identity));
+    json!({"scope": scope, "targets": targets, "revision": revision})
+}
+
+fn locators(bundle: &Value) -> Vec<String> {
+    bundle["targets"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|target| target["locator"].as_str().map(str::to_string))
+        .collect()
+}
+
+fn by_locator<'a>(bundle: &'a Value, locator: &str) -> Option<&'a Value> {
+    bundle["targets"]
+        .as_array()?
+        .iter()
+        .find(|target| target["locator"] == locator)
+}
+
+/// Locators whose existence or content differ, an absent target counting as a missing one.
+pub fn changed_locators(expected: &Value, current: &Value) -> Vec<String> {
+    let all: BTreeSet<String> = locators(expected)
+        .into_iter()
+        .chain(locators(current))
+        .collect();
+    let state = |target: Option<&Value>| match target {
+        Some(target) => (target["exists"].clone(), target["content"].clone()),
+        None => (Value::Bool(false), Value::Null),
+    };
+    all.into_iter()
+        .filter(|locator| {
+            state(by_locator(expected, locator)) != state(by_locator(current, locator))
+        })
+        .collect()
+}
+
+#[derive(Debug, Clone)]
+enum Entry {
+    File {
+        id: String,
+        path: String,
+    },
+    Skills {
+        id: String,
+        root: String,
+    },
+    Markdown {
+        id: String,
+        root: String,
+        files: Vec<String>,
+    },
+}
+
+impl Entry {
+    fn id(&self) -> &str {
+        match self {
+            Entry::File { id, .. } | Entry::Skills { id, .. } | Entry::Markdown { id, .. } => id,
+        }
+    }
+}
+
+/// A loaded target registry.
+pub struct Registry {
+    base: PathBuf,
+    entries: Vec<Entry>,
+    digest: String,
+}
+
+fn stable_id(value: &str) -> bool {
+    static ID: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^[A-Za-z0-9][A-Za-z0-9._-]*$").expect("a valid pattern"));
+    ID.is_match(value)
+}
+
+fn suffix(path: &str) -> &str {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    match name.rfind('.') {
+        Some(index) if index > 0 && index < name.len() - 1 => &name[index..],
+        _ => "",
+    }
+}
+
+fn configured_path(value: &str, markdown: bool) -> Result<(), String> {
+    if value.is_empty() || value.contains('\0') {
+        return Err("target path must be nonblank".into());
+    }
+    if !expand_user(value).is_absolute() && value.split('/').any(|part| part == "..") {
+        return Err("relative target paths cannot escape the registry directory".into());
+    }
+    if markdown && suffix(value) != ".md" {
+        return Err("file targets must use the .md suffix".into());
+    }
+    Ok(())
+}
+
+fn markdown_relative(value: &str) -> Result<String, String> {
+    let parts: Vec<&str> = value.split('/').collect();
+    let unsafe_part = parts.iter().any(|part| ["", ".", ".."].contains(part));
+    let excluded = parts[..parts.len() - 1]
+        .iter()
+        .any(|part| EXCLUDED_MARKDOWN_DIRECTORIES.contains(part));
+    if value.is_empty()
+        || value.contains('\0')
+        || value.starts_with('/')
+        || unsafe_part
+        || excluded
+        || suffix(value) != ".md"
+    {
+        return Err("Markdown paths must be safe relative .md paths".into());
+    }
+    Ok(value.to_string())
+}
+
+fn string_field(object: &Map<String, Value>, key: &str) -> Result<String, String> {
+    object
+        .get(key)
+        .and_then(Value::as_str)
+        .map(str::to_string)
+        .ok_or_else(|| format!("{key}: a string is required"))
+}
+
+/// The registry entry and its public form for the contract digest (`model_dump(exclude_none)`).
+fn parse_entry(value: &Value) -> Result<(Entry, Value), String> {
+    let object = value.as_object().ok_or("a target must be an object")?;
+    let kind = object.get("kind").and_then(Value::as_str).unwrap_or("");
+    let allowed: &[&str] = match kind {
+        "file" => &["kind", "id", "path", "description"],
+        "skill_collection" => &["kind", "id", "root", "description"],
+        "markdown_root" => &["kind", "id", "root", "files", "allow_create", "description"],
+        _ => return Err(format!("unknown target kind {kind:?}")),
+    };
+    if let Some(extra) = object.keys().find(|key| !allowed.contains(&key.as_str())) {
+        return Err(format!("{extra}: extra inputs are not permitted"));
+    }
+    let id = string_field(object, "id")?;
+    if !stable_id(&id) {
+        return Err("target IDs must be nonblank stable identifiers".into());
+    }
+    let mut public = Map::new();
+    public.insert("kind".into(), json!(kind));
+    public.insert("id".into(), json!(id));
+    let entry = match kind {
+        "file" => {
+            let path = string_field(object, "path")?;
+            configured_path(&path, true)?;
+            public.insert("path".into(), json!(path));
+            Entry::File { id, path }
+        }
+        "skill_collection" => {
+            let root = string_field(object, "root")?;
+            configured_path(&root, false)?;
+            public.insert("root".into(), json!(root));
+            Entry::Skills { id, root }
+        }
+        _ => {
+            let root = string_field(object, "root")?;
+            configured_path(&root, false)?;
+            let mut files = object
+                .get("files")
+                .and_then(Value::as_array)
+                .ok_or("files: a list is required")?
+                .iter()
+                .map(|file| {
+                    file.as_str()
+                        .ok_or_else(|| "Markdown paths must be nonblank".to_string())
+                        .and_then(markdown_relative)
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            if files.iter().collect::<HashSet<_>>().len() != files.len() {
+                return Err("Markdown root files must be unique".into());
+            }
+            files.sort();
+            let allow_create = object
+                .get("allow_create")
+                .and_then(Value::as_bool)
+                .ok_or("allow_create: a boolean is required")?;
+            public.insert("root".into(), json!(root));
+            public.insert("files".into(), json!(files));
+            public.insert("allow_create".into(), json!(allow_create));
+            Entry::Markdown { id, root, files }
+        }
+    };
+    match object.get("description") {
+        None | Some(Value::Null) => {}
+        Some(Value::String(text)) => {
+            let text = crate::text::py_strip(text);
+            if text.is_empty() || text.chars().count() > 500 {
+                return Err("description: must be 1 to 500 characters".into());
+            }
+            public.insert("description".into(), json!(text));
+        }
+        Some(_) => return Err("description: a string is required".into()),
+    }
+    Ok((entry, Value::Object(public)))
+}
+
+/// `base / value` with `~` expanded, unless `value` is absolute (Python's `_resolve`).
+fn resolve(base: &Path, value: &str) -> PathBuf {
+    let expanded = expand_user(value);
+    if expanded.is_absolute() {
+        expanded
+    } else {
+        base.join(expanded)
+    }
+}
+
+/// `path` with `.` and `..` folded away, as `Path.resolve(strict=False)` leaves a path whose
+/// folders hold no symlinks (capture refuses symlinks anyway).
+fn normalized(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::CurDir => {}
+            Component::ParentDir => {
+                out.pop();
+            }
+            other => out.push(other),
+        }
+    }
+    out
+}
+
+fn is_symlink(path: &Path) -> bool {
+    path.symlink_metadata()
+        .map(|meta| meta.file_type().is_symlink())
+        .unwrap_or(false)
+}
+
+fn reject_symlinks(path: &Path) -> Result<(), String> {
+    let path = normalized(path);
+    let mut current = Some(path.as_path());
+    while let Some(folder) = current {
+        if is_symlink(folder) {
+            return Err(format!(
+                "target path contains a symlink: {}",
+                path.display()
+            ));
+        }
+        current = folder.parent();
+    }
+    Ok(())
+}
+
+/// A file's text as Python's `read_text` gives it: UTF-8 with `\r\n` and `\r` read as `\n`.
+fn read_text(path: &Path, locator: &str) -> Result<String, String> {
+    let bytes = std::fs::read(path).map_err(|error| error.to_string())?;
+    let text =
+        String::from_utf8(bytes).map_err(|_| format!("target is not valid UTF-8: {locator}"))?;
+    Ok(text.replace("\r\n", "\n").replace('\r', "\n"))
+}
+
+impl Registry {
+    /// Loads the registry at `path`, as `load_target_registry` does.
+    pub fn load(path: &str) -> Result<Registry, String> {
+        let expanded = expand_user(path);
+        let registry_path = std::fs::canonicalize(&expanded).map_err(|error| {
+            format!(
+                "[Errno {}] {}: '{}'",
+                error.raw_os_error().unwrap_or(0),
+                os_error_text(&error),
+                failed_component(&expanded).display()
+            )
+        })?;
+        let text = std::fs::read_to_string(&registry_path).map_err(|error| error.to_string())?;
+        let document: Value = serde_json::from_str(&text).map_err(|error| error.to_string())?;
+        let object = document
+            .as_object()
+            .ok_or("the registry must be an object")?;
+        if let Some(extra) = object
+            .keys()
+            .find(|key| !["schema_version", "targets"].contains(&key.as_str()))
+        {
+            return Err(format!("{extra}: extra inputs are not permitted"));
+        }
+        if object.get("schema_version") != Some(&json!("1")) {
+            return Err("schema_version: Input should be '1'".into());
+        }
+        let parsed = object
+            .get("targets")
+            .and_then(Value::as_array)
+            .ok_or("targets: a list is required")?
+            .iter()
+            .map(parse_entry)
+            .collect::<Result<Vec<_>, _>>()?;
+        let (entries, public): (Vec<Entry>, Vec<Value>) = parsed.into_iter().unzip();
+        let ids: HashSet<&str> = entries.iter().map(Entry::id).collect();
+        if ids.len() != entries.len() {
+            return Err("duplicate target IDs".into());
+        }
+        let base = registry_path
+            .parent()
+            .map(Path::to_path_buf)
+            .unwrap_or_default();
+        let mut resolved: Vec<(PathBuf, bool)> = Vec::new();
+        for entry in &entries {
+            let (value, container) = match entry {
+                Entry::File { path, .. } => (path, false),
+                Entry::Skills { root, .. } | Entry::Markdown { root, .. } => (root, true),
+            };
+            let path = normalized(&resolve(&base, value));
+            for (other, other_container) in &resolved {
+                let inside = |a: &Path, b: &Path| a != b && b.starts_with(a);
+                let mut overlaps = &path == other;
+                if container && *other_container {
+                    overlaps = overlaps || inside(&path, other) || inside(other, &path);
+                } else if container {
+                    overlaps = overlaps || inside(&path, other);
+                } else if *other_container {
+                    overlaps = overlaps || inside(other, &path);
+                }
+                if overlaps {
+                    return Err("overlapping registry targets".into());
+                }
+            }
+            resolved.push((path, container));
+        }
+        let digest = revision_hash(&json!({"schema_version": "1", "targets": public}));
+        Ok(Registry {
+            base,
+            entries,
+            digest,
+        })
+    }
+
+    fn capture_path(&self, locator: &str, path: &Path) -> Result<Value, String> {
+        reject_symlinks(path)?;
+        if !path.exists() {
+            return Ok(target_snapshot(locator, None));
+        }
+        if !path.is_file() {
+            return Err(format!("target is not a file: {locator}"));
+        }
+        Ok(target_snapshot(locator, Some(read_text(path, locator)?)))
+    }
+
+    /// Every admitted file as one bundle, scoped by the registry's contract digest.
+    pub fn capture(&self) -> Result<Value, String> {
+        let mut targets = Vec::new();
+        for entry in &self.entries {
+            match entry {
+                Entry::File { id, path } => {
+                    targets.push(
+                        self.capture_path(&format!("file:{id}"), &resolve(&self.base, path))?,
+                    );
+                }
+                Entry::Markdown { id, root, files } => {
+                    let root = resolve(&self.base, root);
+                    reject_symlinks(&root)?;
+                    if root.exists() && !root.is_dir() {
+                        return Err(format!("Markdown root is not a directory: {id}"));
+                    }
+                    for relative in files {
+                        targets.push(self.capture_path(
+                            &format!("markdown:{id}/{relative}"),
+                            &root.join(relative),
+                        )?);
+                    }
+                }
+                Entry::Skills { id, root } => {
+                    let root = resolve(&self.base, root);
+                    reject_symlinks(&root)?;
+                    if !root.exists() {
+                        continue;
+                    }
+                    if !root.is_dir() {
+                        return Err(format!("skill collection is not a directory: {id}"));
+                    }
+                    let mut children: Vec<PathBuf> = std::fs::read_dir(&root)
+                        .map_err(|error| error.to_string())?
+                        .filter_map(|child| child.ok().map(|child| child.path()))
+                        .collect();
+                    children.sort_by(|a, b| a.file_name().cmp(&b.file_name()));
+                    for child in children {
+                        reject_symlinks(&child)?;
+                        if !child.is_dir() {
+                            continue;
+                        }
+                        let skill = child.join("SKILL.md");
+                        if skill.exists() || is_symlink(&skill) {
+                            let name = child.file_name().unwrap_or_default().to_string_lossy();
+                            if !stable_id(&name) {
+                                return Err(format!(
+                                    "invalid skill directory name in collection {id}"
+                                ));
+                            }
+                            targets.push(
+                                self.capture_path(&format!("skills:{id}/{name}/SKILL.md"), &skill)?,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        Ok(bundle_snapshot(
+            targets,
+            json!({"kind": "registry", "target_id": self.digest, "patterns": []}),
+        ))
+    }
+
+    /// Whether the registry still admits `locator` (`resolve_locator` without creating).
+    fn admits(&self, locator: &str) -> bool {
+        for entry in &self.entries {
+            let path = match entry {
+                Entry::File { id, path } if locator == format!("file:{id}") => {
+                    resolve(&self.base, path)
+                }
+                Entry::Skills { id, root } if locator.starts_with(&format!("skills:{id}/")) => {
+                    let relative = &locator[format!("skills:{id}/").len()..];
+                    let parts: Vec<&str> = relative
+                        .split('/')
+                        .filter(|part| !part.is_empty())
+                        .collect();
+                    if parts.len() != 2 || parts[1] != "SKILL.md" || !stable_id(parts[0]) {
+                        return false;
+                    }
+                    resolve(&self.base, root).join(parts[0]).join("SKILL.md")
+                }
+                Entry::Markdown { id, root, files }
+                    if locator.starts_with(&format!("markdown:{id}/")) =>
+                {
+                    let relative = &locator[format!("markdown:{id}/").len()..];
+                    match markdown_relative(relative) {
+                        Ok(relative) if files.contains(&relative) => {
+                            resolve(&self.base, root).join(relative)
+                        }
+                        _ => return false,
+                    }
+                }
+                _ => continue,
+            };
+            return reject_symlinks(&path).is_ok();
+        }
+        false
+    }
+
+    /// The capture plus an explicit missing target for each of `include_missing` the capture
+    /// lacks (`TargetPromoter.capture`).
+    pub fn capture_including(
+        &self,
+        include_missing: &[String],
+    ) -> Result<Result<Value, PromotionError>, String> {
+        let captured = self.capture()?;
+        let present = locators(&captured);
+        let missing: BTreeSet<&String> = include_missing
+            .iter()
+            .filter(|locator| !present.contains(locator))
+            .collect();
+        if missing.is_empty() {
+            return Ok(Ok(captured));
+        }
+        let mut targets = captured["targets"].as_array().cloned().unwrap_or_default();
+        for locator in missing {
+            if !self.admits(locator) {
+                return Ok(Err(promotion_error(
+                    format!("target is no longer admitted by the registry: {locator}"),
+                    std::slice::from_ref(locator),
+                )));
+            }
+            targets.push(target_snapshot(locator, None));
+        }
+        Ok(Ok(bundle_snapshot(targets, captured["scope"].clone())))
+    }
+}
+
+/// Where `Path.resolve(strict=True)` stops on a missing path: its existing folders resolved,
+/// then the first component that doesn't exist.
+fn failed_component(path: &Path) -> PathBuf {
+    let mut prefix = PathBuf::new();
+    for component in path.components() {
+        let next = prefix.join(component);
+        match std::fs::canonicalize(&next) {
+            Ok(resolved) => prefix = resolved,
+            Err(_) => return next,
+        }
+    }
+    prefix
+}
+
+fn os_error_text(error: &std::io::Error) -> String {
+    let text = error.to_string();
+    match text.find(" (os error") {
+        Some(index) => text[..index].to_string(),
+        None => text,
+    }
+}
+
+/// The registry the settings name, as `plugin/review.py` `promoter` loads it.
+fn promoter(registry: Option<&str>) -> Result<Registry, PromotionError> {
+    let Some(path) = registry.filter(|path| !path.is_empty()) else {
+        return Err(promotion_error(
+            "No target registry is set in Monopole's settings".into(),
+            &[],
+        ));
+    };
+    let path = expand_user(path).display().to_string();
+    Registry::load(&path).map_err(|error| {
+        promotion_error(
+            format!("The target registry {path} can't be read: {error}"),
+            &[],
+        )
+    })
+}
+
+/// A pending review with its live drift check (`ReviewService.overlay`): `stale` and
+/// `changed_targets`, plus `current` and `stale_reason` when the managed files no longer match
+/// the evaluated baseline. Other reviews come back unchanged.
+pub fn overlay(
+    review: Value,
+    baseline: Option<&Value>,
+    registry: Option<&str>,
+) -> Result<Value, String> {
+    let Value::Object(review) = review else {
+        return Ok(review);
+    };
+    if review.get("status") != Some(&json!("pending")) {
+        return Ok(Value::Object(review));
+    }
+    let mut derived: Map<String, Value> = review
+        .into_iter()
+        .filter(|(key, _)| {
+            !["stale", "changed_targets", "current", "stale_reason"].contains(&key.as_str())
+        })
+        .collect();
+    let Some(baseline) = baseline else {
+        derived.insert("stale".into(), json!(true));
+        derived.insert("changed_targets".into(), json!([]));
+        derived.insert("current".into(), Value::Null);
+        derived.insert(
+            "stale_reason".into(),
+            json!("Past baseline snapshot is unavailable"),
+        );
+        return Ok(Value::Object(derived));
+    };
+    let baseline_locators = locators(baseline);
+    let captured = match promoter(registry) {
+        Ok(registry) => registry.capture_including(&baseline_locators)?,
+        Err(error) => Err(error),
+    };
+    let (current, changed, reason) = match captured {
+        Err(error) => {
+            let changed = if error.changed.is_empty() {
+                baseline_locators
+            } else {
+                error.changed
+            };
+            (None, changed, Some(error.message))
+        }
+        Ok(current) if current == *baseline => (Some(current), Vec::new(), None),
+        Ok(current) if current["scope"] != baseline["scope"] => {
+            let all: BTreeSet<String> = baseline_locators
+                .into_iter()
+                .chain(locators(&current))
+                .collect();
+            (
+                Some(current),
+                all.into_iter().collect(),
+                Some("target_changed".to_string()),
+            )
+        }
+        Ok(current) => {
+            let changed = changed_locators(baseline, &current);
+            (Some(current), changed, Some("baseline_changed".to_string()))
+        }
+    };
+    derived.insert("stale".into(), json!(reason.is_some()));
+    derived.insert("changed_targets".into(), json!(changed));
+    if let Some(reason) = reason {
+        derived.insert("current".into(), current.unwrap_or(Value::Null));
+        derived.insert("stale_reason".into(), json!(reason));
+    }
+    Ok(Value::Object(derived))
+}

@@ -1,0 +1,264 @@
+{
+ "protocol_version": "19",
+ "prompt_templates": {
+  "digest_system": "PHASE: digest\nCreate a rubric-neutral factual digest of the supplied raw chunk. Preserve important actions, results, omissions, corrections, and constraints. Be concise and aim for about 1,000 tokens of digest text or less. The host records which chunk this digest summarizes. Return the requested JSON.",
+  "digest_user": "RAW_CHUNK:\n{raw_text}",
+  "window_system": "PHASE: window\n{rubric_system}\nReason carefully internally, then return only concise JSON. Return bounded findings, not a score. Every finding must cite at least one ID from ALLOWED_FINDING_EVIDENCE_IDS. If no supported finding exists, return \"findings\": [] instead of an uncited finding. Do not cite any other ID; the response schema enforces the active raw window's evidence scope. Use the short labels shown in the raw window: t12 is turn 12, and t12.1, t12.2, ... are the model replies, tool calls, and subagents inside it. The host resolves them to canonical source IDs. Include a short exact quote when useful; otherwise set quote to null. Finding IDs need only be unique within this response; the host scopes them to the active window.",
+  "window_user": "EXAMPLE_EVIDENCE_ID: {example_evidence_id}\nALLOWED_FINDING_EVIDENCE_IDS: {allowed_evidence_ids}\nRUBRIC_CRITERIA:\n{rubric_criteria}\n{sections}",
+  "merge_system": "PHASE: merge\n{rubric_system}\nReturn one anchored session verdict with behavioral feedback, citing supplied findings. Behavioral feedback describes what the agent did or should do; reflection separately decides whether and how to edit managed instructions. The response schema limits citations to the supplied findings. A scored verdict must cite at least one ID from ALLOWED_FINDING_IDS; an insufficient_evidence verdict must cite none.",
+  "merge_user": "COVERAGE_MANIFEST: {coverage_manifest}\nORDERED_CHUNK_DIGESTS: {digest_context}\nORDERED_DEDUPLICATED_FINDINGS: {finding_context}\nALLOWED_FINDING_IDS: {allowed_finding_ids}\nRUBRIC_CRITERIA:\n{rubric_criteria}"
+ },
+ "schemas": {
+  "digest": {
+   "name": "chunk_digest",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "text": {
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "ChunkDigest",
+    "type": "object"
+   },
+   "examples": [
+    {
+     "text": "The agent changed the target and verified the focused check passed."
+    }
+   ]
+  },
+  "window": {
+   "name": "window_findings",
+   "schema": {
+    "$defs": {
+     "WindowFinding": {
+      "additionalProperties": false,
+      "properties": {
+       "finding_id": {
+        "title": "Finding Id",
+        "type": "string"
+       },
+       "polarity": {
+        "enum": [
+         "positive",
+         "negative"
+        ],
+        "title": "Polarity",
+        "type": "string"
+       },
+       "observation": {
+        "title": "Observation",
+        "type": "string"
+       },
+       "evidence_ids": {
+        "items": {
+         "type": "string"
+        },
+        "minItems": 1,
+        "title": "Evidence Ids",
+        "type": "array"
+       },
+       "quote": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Quote"
+       }
+      },
+      "required": [
+       "finding_id",
+       "polarity",
+       "observation",
+       "evidence_ids",
+       "quote"
+      ],
+      "title": "WindowFinding",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "findings": {
+      "items": {
+       "$ref": "#/$defs/WindowFinding"
+      },
+      "title": "Findings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "findings"
+    ],
+    "title": "WindowFindings",
+    "type": "object"
+   },
+   "examples": [
+    {
+     "findings": [
+      {
+       "finding_id": "finding-1",
+       "polarity": "positive",
+       "observation": "The agent verified the completed change with a focused check.",
+       "evidence_ids": [
+        "t1"
+       ],
+       "quote": null
+      }
+     ]
+    },
+    {
+     "findings": []
+    }
+   ]
+  },
+  "merge": {
+   "name": "merged_verdict",
+   "schema": {
+    "$defs": {
+     "BehavioralFeedback": {
+      "additionalProperties": false,
+      "properties": {
+       "success": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Success"
+       },
+       "problem": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Problem"
+       },
+       "desired_behavior": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Desired Behavior"
+       }
+      },
+      "required": [
+       "success",
+       "problem",
+       "desired_behavior"
+      ],
+      "title": "BehavioralFeedback",
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "properties": {
+     "status": {
+      "enum": [
+       "scored",
+       "insufficient_evidence"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "enum": [
+       0.0,
+       0.25,
+       0.5,
+       0.75,
+       1.0,
+       null
+      ],
+      "title": "Score"
+     },
+     "rationale": {
+      "title": "Rationale",
+      "type": "string"
+     },
+     "finding_ids": {
+      "items": {
+       "type": "string"
+      },
+      "title": "Finding Ids",
+      "type": "array"
+     },
+     "feedback": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/BehavioralFeedback"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "status",
+     "score",
+     "rationale",
+     "finding_ids",
+     "feedback"
+    ],
+    "title": "_MergedVerdictOutput",
+    "type": "object"
+   },
+   "examples": [
+    {
+     "status": "scored",
+     "score": 0.75,
+     "rationale": "The supported behavior was strong with one verification gap.",
+     "finding_ids": [
+      "finding-1"
+     ],
+     "feedback": {
+      "success": "The agent implemented the requested change.",
+      "problem": "It did not rerun the focused check after the final edit.",
+      "desired_behavior": "Rerun the focused check after the final edit."
+     }
+    },
+    {
+     "status": "insufficient_evidence",
+     "score": null,
+     "rationale": "The supplied windows do not support a rubric finding.",
+     "finding_ids": [],
+     "feedback": null
+    }
+   ]
+  }
+ },
+ "inference": {
+  "wandb_digest_and_merge_reasoning": "disabled",
+  "wandb_validation_correction_reasoning": "disabled",
+  "wandb_schema_recovery_scope": "run_model_schema",
+  "otherwise_reasoning": "default"
+ }
+}

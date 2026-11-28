@@ -113,7 +113,9 @@ fn first_text<'a>(row: &'a Row, columns: &[&str]) -> Option<&'a str> {
 }
 
 fn parsed(row: &Row, column: &str, empty: &str) -> Value {
-    serde_json::from_str(text(row, column).unwrap_or(empty)).unwrap_or(Value::Null)
+    store::sqlite_rendered(
+        serde_json::from_str(text(row, column).unwrap_or(empty)).unwrap_or(Value::Null),
+    )
 }
 
 pub fn failed_stage(row: &Row) -> &'static str {

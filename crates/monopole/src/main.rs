@@ -8,10 +8,13 @@ mod confirm;
 mod failure;
 mod keys;
 mod providers;
+mod run_view;
 mod settings;
+mod shapes;
 mod state;
 mod status;
 mod store;
+mod targets;
 mod text;
 mod tools;
 
@@ -39,6 +42,11 @@ enum Action {
     Runs {
         #[arg(long, default_value_t = 100, allow_negative_numbers = true)]
         limit: i64,
+    },
+    /// One run's detail
+    Run {
+        #[arg(long = "item", value_name = "RUN_ID")]
+        item: String,
     },
     /// Delete runs after Prompting Time's confirmation
     Delete {
@@ -186,6 +194,20 @@ fn run(action: Action) -> Result<()> {
             }
             let (cards, truncated) = cards::list(&run_db, limit as usize, true)?;
             print_json(&json!({"format": 1, "runs": cards, "truncated": truncated}));
+        }
+        Action::Run { item } => {
+            // The target registry the drift check reads: the setting, else TARGET_REGISTRY.
+            let registry = match settings["target_registry"].as_str() {
+                Some(path) if !path.is_empty() => Some(path.to_string()),
+                _ => std::env::var("TARGET_REGISTRY").ok(),
+            };
+            let Some(detail) = run_view::run_page(&run_db, &item, registry.as_deref())? else {
+                return Err(refused(format!("There is no run {item}.")));
+            };
+            let Some(view) = run_view::fit_run_view(detail) else {
+                return Err(refused(format!("{item} is too large to show here.")));
+            };
+            print_json(&json!({"format": 1, "run": view}));
         }
         Action::Delete { items, confirm } => {
             delete(&run_db, distinct_items(&items)?, &confirm)?;
