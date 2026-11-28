@@ -184,6 +184,26 @@ fn a_new_run_is_scored_judged_and_handed_to_reflection_by_the_daemon() {
 }
 
 #[test]
+fn stopping_the_daemon_mid_reflection_leaves_the_run_for_recovery() {
+    let world = World::new();
+    let run_id = world.create(&["01a3-traj-00"], true);
+    let daemon = world.daemon();
+    world.wait_for("reflection to start", || {
+        world
+            .reflection_log()
+            .contains(&format!("started {run_id}"))
+    });
+    stop(daemon);
+    assert!(world.reflection_log().contains("terminated"));
+    assert_eq!(
+        world.status(&run_id),
+        "reflecting",
+        "not failed by the shutdown"
+    );
+    assert_eq!(world.column(&run_id, "error"), Value::Null);
+}
+
+#[test]
 fn without_auto_run_each_stage_waits_for_continue() {
     let world = World::new();
     let run_id = world.create(&["01a3-traj-00"], false);

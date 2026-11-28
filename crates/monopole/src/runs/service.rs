@@ -203,7 +203,7 @@ pub fn execute_stage(
         return;
     }
     if stage == "reflecting" {
-        run_reflection(store, run_id, reflection, on_child);
+        run_reflection(store, run_id, reflection, cancel, on_child);
         return;
     }
     let config = run.effective_config.clone().unwrap_or_default();
@@ -263,11 +263,13 @@ fn failure_text(failure: &crate::failure::Failure) -> String {
 /// TEMPORARY until reflection is ported: the Python reflection stage in its own process,
 /// which writes the run's progress, result, review, and status itself. A cancel reaches it as
 /// SIGTERM (see the daemon). A process that ends with the run still reflecting and unfinalized
-/// fails the run with its last stderr line.
+/// fails the run with its last stderr line, unless the daemon stopped it (`cancel` set by a
+/// cancel or a daemon shutdown): a shutdown leaves the run to the next daemon's recovery.
 fn run_reflection(
     store: &Store,
     run_id: &str,
     reflection: &Reflection,
+    cancel: &AtomicBool,
     on_child: &dyn Fn(Option<u32>),
 ) {
     use std::os::unix::process::CommandExt;
@@ -304,6 +306,9 @@ fn run_reflection(
     let status = child.wait();
     on_child(None);
     eprint!("{stderr}");
+    if cancel.load(std::sync::atomic::Ordering::SeqCst) {
+        return;
+    }
     let still_open = matches!(store.get(run_id), Ok(Some(run)) if run.status == "reflecting" && !run.succeeded[2]);
     if still_open {
         let last = stderr

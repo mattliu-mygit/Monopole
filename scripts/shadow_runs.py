@@ -235,7 +235,12 @@ def run_side(side: str, binary: Path, base: str) -> tuple[dict, Counter, str]:
                     text=True,
                 )
                 log = created.stdout + created.stderr
-                env["MONOPOLE_REFLECTION_COMMAND"] = "sleep 600"
+                # A stand-in reflection that runs until stopped. It is given the run ID, so a
+                # bare `sleep 600` would exit at once and fail the run, racing the poll below.
+                reflection = tmp / "reflection"
+                reflection.write_text("#!/bin/sh\nexec sleep 600\n")
+                reflection.chmod(0o755)
+                env["MONOPOLE_REFLECTION_COMMAND"] = str(reflection)
                 daemon = subprocess.Popen(
                     [str(binary), "daemon"], env=env, stderr=subprocess.PIPE, text=True
                 )
