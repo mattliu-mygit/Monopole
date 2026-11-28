@@ -29,6 +29,11 @@ export interface FakeHostOptions {
   runDetail?: (card: Card) => unknown;
   /** Why Monopole's server refuses to rerun or continue a run, by run ID, once confirmed. */
   serverRefuses?: Record<string, string>;
+  /** Another window changes each run's review before the page's first review action, so that
+   * action is refused with exit 10 as the run store's compare-and-swap refuses it. */
+  reviewMovedOn?: boolean;
+  /** Promotion writes the first file and fails the others, as a write failure partway does. */
+  partialPromotion?: boolean;
 }
 
 /** Prompting Time passes a page at most 8 MiB of what an action prints, and none of it when the
@@ -66,8 +71,15 @@ const DECLARED = new Set([
   "tools",
   "get-settings",
   "save-settings",
+  "cancel",
+  "select-candidate",
+  "save-draft",
+  "reset-draft",
+  "promote",
+  "dismiss",
 ]);
-const CONFIRM = new Set(["delete", "rerun", "continue", "create-run", "sign-in", "score", "backfill", "monitor"]);
+const CONFIRM = new Set(["delete", "rerun", "continue", "create-run", "sign-in", "score", "backfill", "monitor", "promote"]);
+const REVIEW_ACTIONS = new Set(["select-candidate", "save-draft", "reset-draft", "promote", "dismiss"]);
 
 /** A refusal at a confirm action's --print, as Prompting Time reports it: Monopole printed reason
  * on stderr and exited 1, and the confirmation showed it. */
@@ -89,6 +101,8 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
   /** Codes the page typed into a waiting sign-in, and the setups New run started. */
   const codes: string[] = [];
   const setups: unknown[] = [];
+  /** Each run's review after the page changed it, with its revision, by run ID. */
+  const reviews = new Map<string, { review: Record<string, unknown>; revision: number }>();
   const post = (update: HostUpdate) => send({ ...update, version: PROTOCOL_VERSION });
   const changed = (file: string) => queueMicrotask(() => post({ type: "changed", files: [file] }));
 
@@ -128,7 +142,44 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
     return { tool, ...run };
   }
 
+  /** A review action as src/weave_agent_signals/plugin/review.py runs it: refused with exit 10
+   * when --revision isn't the review's revision, else one change and the next revision. */
+  function decide(action: string, args: string[]): unknown {
+    const id = item(args);
+    const found = runs.find((card) => card.run_id === id);
+    if (!found) throw new Error(`There is no run ${id}.`);
+    const shown = fixtures.detail(found);
+    const current = reviews.get(id) ?? { review: shown.reflection_review as Record<string, unknown>, revision: shown.reflection_review_revision };
+    if (Number(flag(args, "--revision")) !== current.revision) {
+      const reason = "Reflection review revision is stale. Read the run again and retry.";
+      throw new CallError(reason, { stage: action === "promote" ? "preview" : "run", exit_code: 10, stderr: `${reason}\n` });
+    }
+    let review = current.review;
+    if (action === "select-candidate") review = { ...review, selected_candidate_id: flag(args, "--candidate"), draft: null };
+    else if (action === "save-draft") {
+      const contents = JSON.parse(args[args.length - 1]) as Record<string, string | null>;
+      const result = shown.reflecting_result as { baseline: { targets: { locator: string }[] } };
+      const targets = result.baseline.targets.map((target) => ({ ...target, content: contents[target.locator] ?? null, exists: contents[target.locator] != null }));
+      review = { ...review, draft: { candidate_id: review.selected_candidate_id, revision: `draft-${current.revision}`, bundle: { revision: `draft-${current.revision}`, scope: null, targets } } };
+    } else if (action === "reset-draft") review = { ...review, draft: null };
+    else if (action === "dismiss") review = { ...review, status: "dismissed" };
+    else {
+      const outcomes = [
+        { locator: "outcome/CLAUDE.md", action: "update", status: "applied", reason: null, message: null },
+        ...(options.partialPromotion ? [{ locator: "outcome/AGENTS.md", action: "update", status: "not_applied", reason: "write_failed", message: "disk full" }] : []),
+      ];
+      review = { ...review, status: options.partialPromotion ? "partial" : "promoted", receipt: { outcomes } };
+    }
+    reviews.set(id, { review, revision: current.revision + 1 });
+    changed("runs-changed");
+    return { format: 1, run_id: id, revision: current.revision + 1, review };
+  }
+
   async function run(action: string, args: string[]): Promise<unknown> {
+    if (options.reviewMovedOn && REVIEW_ACTIONS.has(action) && !reviews.has(item(args))) {
+      const shown = fixtures.detail(runs.find((card) => card.run_id === item(args))!);
+      reviews.set(item(args), { review: shown.reflection_review as Record<string, unknown>, revision: shown.reflection_review_revision + 1 });
+    }
     if (!DECLARED.has(action)) throw new Error(`Monopole declares no ${action} action.`);
     if (CONFIRM.has(action)) {
       if (args.some((arg) => arg === "--print" || arg === "--expect")) {
@@ -151,8 +202,22 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
         const id = item(args);
         const found = runs.find((card) => card.run_id === id);
         if (!found) throw new Error(`There is no run ${id}.`);
-        return { format: 1, run: options.runDetail ? options.runDetail(found) : fixtures.detail(found) };
+        const shown = options.runDetail ? options.runDetail(found) : fixtures.detail(found);
+        const changedReview = reviews.get(id);
+        return { format: 1, run: changedReview ? { ...(shown as object), reflection_review: changedReview.review, reflection_review_revision: changedReview.revision } : shown };
       }
+      case "cancel":
+        return each(items(args), (id) => {
+          runs = runs.map((card) => (card.run_id === id ? { ...card, status: "cancelled", label: "Cancelled", dot: "idle", group: "done", next_stage: null, deletable: true } : card));
+          changed("runs-changed");
+          return { format: 1, run_id: id, status: "cancelled" };
+        });
+      case "select-candidate":
+      case "save-draft":
+      case "reset-draft":
+      case "promote":
+      case "dismiss":
+        return decide(action, args);
       case "delete": {
         const ids = items(args);
         runs = runs.filter((card) => !ids.includes(card.run_id));

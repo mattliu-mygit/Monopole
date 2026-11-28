@@ -9,8 +9,16 @@ import { runActions } from "../RunList";
 import type { PageStore } from "../store";
 import { Judging } from "./Judging";
 import { Reflection } from "./Reflection";
+import { Review } from "./Review";
 import { Scoring } from "./Scoring";
 import { Setup } from "./Setup";
+
+/** The run's proposal review and the reflection it reviews, when reflection evaluated proposals. */
+function reviewOf(run: RunDetail) {
+  const result = run.reflecting_result;
+  const review = run.reflection_review;
+  return result && "baseline" in result && review ? { result, review } : null;
+}
 
 const STATE_WORDS = { done: "Done", running: "Running", failed: "Failed", not_started: "Not started" } as const;
 
@@ -101,6 +109,11 @@ function RunBody(props: { store: PageStore; run: RunDetail }) {
             Continue
           </Button>
         </Show>
+        <Show when={run().group === "running" || run().group === "waiting"}>
+          <Button onClick={busyWhile(actions.cancel)} disabled={busy() || actions.held()}>
+            Cancel run
+          </Button>
+        </Show>
         <Button onClick={busyWhile(actions.rerun)} disabled={busy() || actions.held()}>
           Rerun
         </Button>
@@ -117,10 +130,7 @@ function RunBody(props: { store: PageStore; run: RunDetail }) {
           )}
         </Show>
         <Show when={run().shortened}>
-          <p class="m-hint">This run is too large to show whole here, so long texts and lists are cut. Monopole's web UI shows all of it.</p>
-        </Show>
-        <Show when={run().review_state === "review-needed"}>
-          <p class="m-hint">Review and promote the proposal in Monopole's web UI.</p>
+          <p class="m-hint">This run is too large to show whole here, so long texts and lists are cut.</p>
         </Show>
         <Show when={run().proposal}>{(proposal) => <ProposalRow proposal={proposal()} note />}</Show>
         <Stage id="setup" title="Sessions and settings">
@@ -140,6 +150,7 @@ function RunBody(props: { store: PageStore; run: RunDetail }) {
         </Stage>
         <Stage id="reflecting" title="Reflection" state={stage("reflecting")?.state}>
           <Reflection progress={run().reflecting_progress} result={run().reflecting_result} active={run().status === "reflecting"} />
+          <Show when={reviewOf(run())}>{(found) => <Review store={props.store} run={run()} result={found().result} review={found().review} />}</Show>
         </Stage>
       </div>
     </article>

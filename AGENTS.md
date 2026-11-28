@@ -113,8 +113,9 @@ arguments and defaults.
 - `plugin` — the JSON actions Prompting Time runs, as
   `prompting-time-plugin.json` declares them through `bin/monopole`
 
-Evaluation-run persistence, proposal editing, promotion, and receipts are web
-product behavior; standalone reflection does not mutate managed files.
+Evaluation-run persistence, proposal editing, promotion, and receipts are
+plugin-page behavior (`plugin` actions); standalone reflection does not mutate
+managed files.
 
 Commands exit 2 on a configuration error (`ConfigurationError`: missing CES
 settings or credentials, an unknown model choice, a Dataset without `day`), 3 on

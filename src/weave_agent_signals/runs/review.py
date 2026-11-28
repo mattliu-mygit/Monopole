@@ -72,6 +72,19 @@ def _operation(
     )
 
 
+@dataclass(frozen=True)
+class PromotionPlan:
+    """The pending review's decision: candidate B, its bundle, and the bundle promotion writes,
+    which is edited draft C when one is saved."""
+
+    candidate_id: str
+    past: BundleSnapshot
+    candidate: BundleSnapshot
+    promoted: BundleSnapshot
+    edited: bool
+    sandbox_verified: bool
+
+
 @dataclass
 class ReviewService:
     """Own mutable review state while adapters own target transactions."""
@@ -186,12 +199,10 @@ class ReviewService:
             return run
 
         run, review = self._pending_run(run, expected_revision)
-        self._check_draft_revision(run, review, expected_draft_revision)
-        baseline, candidate_id, candidate = self._decision_candidate(run, review)
-        promoted = self._draft_bundle(review, candidate_id) or candidate
-        edited = promoted != candidate
+        plan = self._plan(run, review, expected_draft_revision)
+        baseline, candidate_id, candidate = plan.past, plan.candidate_id, plan.candidate
+        promoted, edited, sandbox_verified = plan.promoted, plan.edited, plan.sandbox_verified
         self._check_acknowledgement(edited, acknowledge_unevaluated)
-        sandbox_verified = candidate_id == run.reflecting_result.recommended_candidate_id
         self._check_verification_acknowledgement(
             sandbox_verified,
             acknowledge_unverified,
@@ -250,6 +261,32 @@ class ReviewService:
                 receipt.not_applied_locators,
             )
         return self._persist_receipt(run, review, receipt, adapter)
+
+    def plan_promotion(
+        self, run_id: str, *, expected_revision: int, expected_draft_revision: str | None
+    ) -> PromotionPlan:
+        """What `promote` would write for this pending review, after the same revision checks
+        and a drift check over the whole managed scope; nothing is written."""
+
+        run, review = self._pending(run_id, expected_revision)
+        plan = self._plan(run, review, expected_draft_revision)
+        self._assert_fresh(run, plan.past)
+        return plan
+
+    def _plan(
+        self, run: Run, review: Mapping[str, Any], expected_draft_revision: str | None
+    ) -> PromotionPlan:
+        self._check_draft_revision(run, review, expected_draft_revision)
+        baseline, candidate_id, candidate = self._decision_candidate(run, review)
+        promoted = self._draft_bundle(review, candidate_id) or candidate
+        return PromotionPlan(
+            candidate_id=candidate_id,
+            past=baseline,
+            candidate=candidate,
+            promoted=promoted,
+            edited=promoted != candidate,
+            sandbox_verified=candidate_id == run.reflecting_result.recommended_candidate_id,
+        )
 
     def read(self, run_id: str) -> Run:
         """Load one run and derive live target drift for pending review."""

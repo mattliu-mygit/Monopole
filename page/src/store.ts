@@ -453,6 +453,25 @@ export function createPageStore(link: HostLink) {
       const advanced = (await holding(() => call("continue", ["--item", runId]))) as { route: string };
       open(advanced.route);
     },
+    /** Runs a review action on the run's pending proposal: select-candidate, save-draft,
+     * reset-draft, dismiss, or promote, which Prompting Time confirms first. Reads the run again
+     * after it, and also when the review changed since the page read it (exit 10). */
+    reviewAction: async (action: string, runId: string, args: string[]) => {
+      try {
+        await holding(() => call(action, ["--item", runId, ...args]));
+      } finally {
+        void readPlace();
+      }
+    },
+    /** Cancels the run, and the stage it runs, and reads it again. */
+    cancelRun: async (runId: string) => {
+      try {
+        await holding(() => call("cancel", ["--item", runId]));
+      } finally {
+        void readSidebar();
+        void readPlace();
+      }
+    },
     /** Starts New run's settings after Prompting Time's confirmation, and opens the new run. */
     startRun: async (setup: RunSetup) => {
       const started = (await holding(() => call("create-run", [JSON.stringify(setup)]))) as { route: string };

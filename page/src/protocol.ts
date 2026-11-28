@@ -44,6 +44,11 @@
 //   sign-in-cancel --item <cli>               stops the waiting sign-in
 //   stage-key --item wandb|openai --key <key> holds a key for set-key, and exits at once
 //   set-key --item wandb|openai               checks the held key with GET /v1/models, then saves it
+//   cancel --item <run id>     cancels a run and stops the stage it runs
+//   select-candidate, save-draft, reset-draft, dismiss, promote* --item <run id> --revision <n>
+//                              the proposal review; each names the review revision the page read
+//                              (and --draft-revision while a draft is saved) and exits 10 when the
+//                              review changed since, so the page reads the run again
 //   score* --hours 24|168, backfill* --start <day> --end <day>, monitor*, insights --kind <kind>
 //   tools                      each tool's last run
 

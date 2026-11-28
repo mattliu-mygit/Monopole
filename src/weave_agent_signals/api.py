@@ -211,12 +211,18 @@ def _build_default_dependencies(
         raise ConfigurationError("TARGET_REGISTRY is required to start the server")
     if sandbox_runtime is None:
         raise ConfigurationError("SMOLMACHINES_RUNTIME is required to start the server")
-    registry = load_target_registry(target_registry)
+    # Loaded here to fail at startup on a bad registry, then again for each use, because
+    # plugin actions promote in their own process and may add files to the registry.
+    load_target_registry(target_registry)
+
+    def promoter() -> TargetPromoter:
+        return TargetPromoter(load_target_registry(target_registry))
+
     runtime = load_sandbox_runtime(sandbox_runtime)
     reflection_dependencies = ReflectionDependencies(
         store=store,
         ces_factory=ces_factory,
-        adapter_factory=lambda: TargetPromoter(registry),
+        adapter_factory=promoter,
         writer_client_factory=model_client,
         evaluator_client_factory=model_client,
         coaching_digest=coaching_digest,
@@ -247,7 +253,7 @@ def _build_default_dependencies(
     )
     review_service = ReviewService(
         store=store,
-        adapter_factory=lambda: TargetPromoter(registry),
+        adapter_factory=promoter,
     )
 
     def close() -> None:

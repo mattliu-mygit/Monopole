@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
 import tempfile
 import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path, PurePosixPath
 from typing import Annotated, Literal
 
@@ -230,10 +233,15 @@ class TargetRegistry:
             ),
         }
 
-    def promotion_guard(self) -> threading.RLock:
-        """Serialize drift checks and publication for this loaded registry."""
+    @contextmanager
+    def promotion_guard(self) -> Iterator[None]:
+        """Serialize drift checks and publication for this registry across threads and
+        processes: plugin actions promote in their own process while the server may promote or
+        capture in another. The OS drops the file lock when the process ends."""
 
-        return self._promotion_lock
+        with self._promotion_lock, open(f"{self._registry_path}.promotion-lock", "a") as handle:
+            fcntl.flock(handle, fcntl.LOCK_EX)
+            yield
 
     def capture(self) -> BundleSnapshot:
         targets: list[TargetSnapshot] = []

@@ -19,8 +19,10 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+import httpx
+
 from weave_agent_signals.models import ConfigurationError
-from weave_agent_signals.plugin import keys, newrun, providers, server, signin, tools
+from weave_agent_signals.plugin import keys, newrun, providers, review, server, signin, tools
 from weave_agent_signals.plugin.confirm import (
     Refused,
     RequestChanged,
@@ -46,7 +48,7 @@ from weave_agent_signals.plugin.settings import (
     state_dir,
     write_atomic,
 )
-from weave_agent_signals.runs.store import RunStore
+from weave_agent_signals.runs.store import RunCancellationConflictError, RunStore
 
 STATUS_ITEM_LIMIT = 50
 # How long `trends` waits for the server's analysis, which reads every Score's statistics and
@@ -145,6 +147,7 @@ def status(path: Path, now: datetime | None = None) -> dict[str, Any]:
             "route": f"/runs/{card['run_id']}",
             "actions": [
                 *(["continue"] if card["next_stage"] else []),
+                *(["cancel"] if card["group"] in ("running", "waiting") else []),
                 "rerun",
                 *(["delete"] if card["deletable"] else []),
             ],
@@ -322,6 +325,28 @@ def continue_run(
         _print_json(advance(run_ids[0]) if len(run_ids) == 1 else each_run(run_ids, advance))
 
 
+def cancel_run(run_id: str, port: int) -> dict[str, Any]:
+    """Cancel a run through Monopole's server, which also stops the stage it runs. When the
+    server isn't running, no stage runs either, so the run is cancelled in the database."""
+
+    with server.open_server(port) as monopole:
+        try:
+            status = monopole.call("POST", f"/api/runs/{run_id}/cancel")["status"]
+        except Refused as refusal:
+            if not isinstance(refusal.__cause__, httpx.TransportError):
+                raise
+            store = RunStore(run_db_path())
+            try:
+                if store.get(run_id) is None:
+                    raise Refused(f"There is no run {run_id}.") from None
+                status = store.cancel_if_safe(run_id).status.value
+            except RunCancellationConflictError as exc:
+                raise Refused(str(exc)) from exc
+            finally:
+                store.close()
+    return {"format": 1, "run_id": run_id, "status": status}
+
+
 def create_run(settings: dict[str, Any], args: argparse.Namespace) -> None:
     setup = newrun.parse_setup(args.setup)
     with server.open_server(settings["port"]) as monopole:
@@ -439,6 +464,22 @@ def add_parser(subs: argparse._SubParsersAction) -> None:
         "session-estimates", help="Judging token estimates for the sessions New run selects"
     )
     sizes.add_argument("session_ids", nargs="+", metavar="SESSION_ID")
+    stop_runs = actions.add_parser("cancel", help="Cancel runs and stop the stage each runs")
+    stop_runs.add_argument("--item", required=True, action="append", metavar="RUN_ID")
+    select = actions.add_parser("select-candidate", help="Select the proposal to review")
+    select.add_argument("--candidate", required=True, metavar="CANDIDATE_ID")
+    select.add_argument("--discard-draft", action="store_true")
+    draft = actions.add_parser("save-draft", help="Save an edited draft of the proposal")
+    draft.add_argument("contents", help="Each file's locator and its text, or null, as JSON")
+    reset = actions.add_parser("reset-draft", help="Discard the edited draft")
+    dismiss = actions.add_parser("dismiss", help="Dismiss the proposal")
+    promote = actions.add_parser("promote", help="Write the proposal to the managed files")
+    add_confirm_flags(promote)
+    for decision in (select, draft, reset, dismiss, promote):
+        decision.add_argument("--item", required=True, metavar="RUN_ID")
+        decision.add_argument("--revision", required=True, type=int, help="The review revision")
+    for decision in (draft, reset, promote):
+        decision.add_argument("--draft-revision", help="The saved draft's revision, if any")
     actions.add_parser("providers", help="The last provider sign-in check and sign-in")
     actions.add_parser("check-providers", help="Check every provider's sign-in now")
     login = actions.add_parser("sign-in", help="Run a provider CLI's login command")
@@ -493,6 +534,8 @@ def run_plugin_action(args: argparse.Namespace) -> int:
         return _run(args)
     except Refused as refusal:
         print(refusal, file=sys.stderr)
+        if isinstance(refusal, review.ReviewConflict):
+            return review.REVIEW_CONFLICT_EXIT
         return REQUEST_CHANGED_EXIT if isinstance(refusal, RequestChanged) else 1
 
 
@@ -515,7 +558,7 @@ def _run(args: argparse.Namespace) -> int:
             raise Refused(f"There is no run {args.item}.")
         view = fit_run_view(detail)
         if view is None:
-            raise Refused(f"{args.item} is too large to show here; open it in Monopole's web UI.")
+            raise Refused(f"{args.item} is too large to show here.")
         _print_json({"format": 1, "run": view})
     elif action == "delete":
         run_ids = distinct_items(args.item)
@@ -541,6 +584,25 @@ def _run(args: argparse.Namespace) -> int:
     elif action == "session-estimates":
         with server.open_server(settings["port"]) as monopole:
             _print_json(newrun.session_estimates(monopole, args.session_ids))
+    elif action == "cancel":
+        run_ids = distinct_items(args.item)
+        try:
+            _print_json(
+                cancel_run(run_ids[0], settings["port"])
+                if len(run_ids) == 1
+                else each_run(run_ids, lambda run_id: cancel_run(run_id, settings["port"]))
+            )
+        finally:
+            notify_runs_changed()
+    elif action in ("select-candidate", "save-draft", "reset-draft", "dismiss"):
+        _print_json(review.decide(action, args.item, args))
+        notify_runs_changed()
+    elif action == "promote":
+        try:
+            review.promote(args.item, args)
+        finally:
+            if not args.print_only:
+                notify_runs_changed()
     elif action == "providers":
         _print_json({**providers.last_check(), "sign_in": signin.current()})
     elif action == "check-providers":

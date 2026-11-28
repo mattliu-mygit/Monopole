@@ -241,9 +241,8 @@ function AbCheck(props: { challenge: Challenge }) {
 }
 
 /**
- * Reflection, rewritten from the web UI's ReflectionActivity and ReflectionReview without its
- * editing and promotion: the activity, the proposals with the evaluator's predicted scores and
- * reasons, the A/B check, and the rejected attempts. Reviewing and promoting stays in the web UI.
+ * Reflection: the activity, the proposals with the evaluator's predicted scores and reasons, the
+ * A/B check, and the rejected attempts. Review.tsx reviews and promotes the proposal.
  */
 export function Reflection(props: { progress: ReflectingProgress | null; result: ReflectionResult | null; active: boolean }) {
   const success = () => {

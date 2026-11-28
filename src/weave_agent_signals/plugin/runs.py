@@ -15,6 +15,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
+from weave_agent_signals.plugin.review import with_drift
 from weave_agent_signals.routes import review_state, run_response
 from weave_agent_signals.runs.store import RUN_DB_SCHEMA_VERSION, RunDatabaseSchemaError, RunStore
 
@@ -416,8 +417,8 @@ def run_page(path: Path, run_id: str) -> dict[str, Any] | None:
     """What the page's run view shows: `run_detail`, plus the fields Monopole's web UI reads
     from GET /api/runs/{run_id}, serialized by the same code and fitted by `fit_run_view`, so the
     page can show each stage's progress, events, judge attempts, and reflection evidence. Unlike
-    that route, it doesn't check a pending review's managed files for drift; reviewing stays in
-    the web UI. None when there is no such run."""
+    that route, a pending review carries a live drift check of its managed files. None when
+    there is no such run."""
 
     detail = run_detail(path, run_id)
     if detail is None:
@@ -425,6 +426,8 @@ def run_page(path: Path, run_id: str) -> dict[str, Any] | None:
     store = RunStore(path, read_only=True)
     try:
         run = store.get(run_id)
+        if run is not None:
+            run = with_drift(store, run)
         full = run_response(run, store).model_dump(mode="json") if run is not None else None
     finally:
         store.close()

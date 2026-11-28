@@ -831,3 +831,11 @@ ol {
 .m-notice {
   color: var(--s-text-secondary);
 }
+
+.m-candidates {
+  display: grid;
+  gap: var(--s-space-4);
+  margin: 0;
+  padding: 0;
+  border: none;
+}

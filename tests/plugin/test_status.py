@@ -83,7 +83,7 @@ def test_status_fits_prompting_times_schema_and_the_manifests_groups(state):
         "project": None,
         "updated_at": "2026-11-05T20:00:00+00:00",
         "route": "/runs/run-judging",
-        "actions": ["rerun"],
+        "actions": ["cancel", "rerun"],
     }
     assert by_id["run-judging"]["detail"] == "Judging 2 of 6 rubrics"
     assert (by_id["run-done"]["actions"], by_id["run-done"]["dot"]) == (
@@ -99,7 +99,7 @@ def test_status_fits_prompting_times_schema_and_the_manifests_groups(state):
     )
     waiting = next(g for g in MANIFEST["status"]["groups"] if g["id"] == "waiting")
     assert waiting["needs_you"] is True
-    assert scored["actions"] == ["continue", "rerun"]
+    assert scored["actions"] == ["continue", "cancel", "rerun"]
     # A waiting run isn't counted as running.
     assert printed["agent"] == {"words": "Running 1 run", "dot": "running"}
     assert printed["blockers"] == []

@@ -24,6 +24,7 @@ export function runActions(store: PageStore, setError: (error: string | null) =>
     rerun: (runId: string) => attempt(() => store.rerun(runId))(),
     editAndRerun: (runId: string) => store.open(`/new?from=${encodeURIComponent(runId)}`),
     remove: (runId: string) => attempt(() => store.deleteRun(runId))(),
+    cancel: (runId: string) => attempt(() => store.cancelRun(runId))(),
   };
 }
 
