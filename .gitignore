@@ -17,3 +17,4 @@ smol-runtime.local.json
 node_modules/
 .pnpm-store/
 release/
+/target/

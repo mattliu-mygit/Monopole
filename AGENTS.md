@@ -61,6 +61,21 @@ npm run build
 npm run check:types
 ```
 
+Run the Rust port's gates from the repository root (the workspace in `crates/`
+serves no action yet; Python runs them all until each phase cuts over):
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+```
+
+`crates/ces/tests/fixtures/golden.json` is Python's canonical JSON, digests, and
+Idempotency-Keys (`scripts/golden_ces.py`); the Rust port must match it byte for
+byte. Live CES fixtures are recorded from read-only GETs into a private file
+outside the repository and replayed with `MONOPOLE_CES_RECORDED=<file> cargo
+test -- --ignored`.
+
 `check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
 models the actions print; `npm run generate:types` rewrites it.
 

@@ -1,0 +1,10 @@
+[package]
+name = "monopole"
+version = "0.1.0"
+description = "Monopole's single binary; it serves no action yet, while Python runs them all."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+monopole-ces = { path = "../ces" }

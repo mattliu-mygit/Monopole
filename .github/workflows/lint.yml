@@ -64,3 +64,11 @@ jobs:
       run: uv sync --frozen --all-extras && (cd page && npm run check:types)
     - run: npm run build
       working-directory: page
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+    - run: cargo fmt --check
+    - run: cargo clippy --all-targets --locked -- -D warnings
+    - run: cargo test --locked

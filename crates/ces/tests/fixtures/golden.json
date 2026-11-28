@@ -1,0 +1,1733 @@
+{
+ "canonical": [
+  {
+   "input": "0.0",
+   "canonical": "0.0",
+   "digest": "8aed642bf5118b9d"
+  },
+  {
+   "input": "-0.0",
+   "canonical": "-0.0",
+   "digest": "c26617c7ccbcaa66"
+  },
+  {
+   "input": "1.0",
+   "canonical": "1.0",
+   "digest": "d0ff5974b6aa52cf"
+  },
+  {
+   "input": "0.1",
+   "canonical": "0.1",
+   "digest": "14be4b45f18e0d8c"
+  },
+  {
+   "input": "0.5",
+   "canonical": "0.5",
+   "digest": "d2cbad71ff333de6"
+  },
+  {
+   "input": "0.3333333333333333",
+   "canonical": "0.3333333333333333",
+   "digest": "e965f1b975608cb0"
+  },
+  {
+   "input": "0.6666666666666666",
+   "canonical": "0.6666666666666666",
+   "digest": "7b4391e97f7baf4e"
+  },
+  {
+   "input": "1e-05",
+   "canonical": "1e-05",
+   "digest": "5a9530d3c6d5faad"
+  },
+  {
+   "input": "0.0001",
+   "canonical": "0.0001",
+   "digest": "e539aebac7fd2ed8"
+  },
+  {
+   "input": "0.0001234",
+   "canonical": "0.0001234",
+   "digest": "6fc38238ef00c3e0"
+  },
+  {
+   "input": "1000000000000000.0",
+   "canonical": "1000000000000000.0",
+   "digest": "c02731631f61648f"
+  },
+  {
+   "input": "1e+16",
+   "canonical": "1e+16",
+   "digest": "a144838520595009"
+  },
+  {
+   "input": "1.5e+16",
+   "canonical": "1.5e+16",
+   "digest": "97892138738eac40"
+  },
+  {
+   "input": "123456789.123",
+   "canonical": "123456789.123",
+   "digest": "6905a10bd05a60b8"
+  },
+  {
+   "input": "9007199254740992.0",
+   "canonical": "9007199254740992.0",
+   "digest": "0ad10bbdda8db207"
+  },
+  {
+   "input": "1e+300",
+   "canonical": "1e+300",
+   "digest": "2b0de494c41db4c1"
+  },
+  {
+   "input": "5e-324",
+   "canonical": "5e-324",
+   "digest": "c46e7ca1be4c8734"
+  },
+  {
+   "input": "2.2250738585072014e-308",
+   "canonical": "2.2250738585072014e-308",
+   "digest": "8d51a73768cb59d1"
+  },
+  {
+   "input": "0.875",
+   "canonical": "0.875",
+   "digest": "ef4426b63bfc6c32"
+  },
+  {
+   "input": "100.0",
+   "canonical": "100.0",
+   "digest": "43b87f618caab482"
+  },
+  {
+   "input": "1e+22",
+   "canonical": "1e+22",
+   "digest": "814a97daeb45416e"
+  },
+  {
+   "input": "1.2345678901234567e+19",
+   "canonical": "1.2345678901234567e+19",
+   "digest": "db45f81ba08560c7"
+  },
+  {
+   "input": "-42.25",
+   "canonical": "-42.25",
+   "digest": "2aea046532c905c7"
+  },
+  {
+   "input": "3.141592653589793",
+   "canonical": "3.141592653589793",
+   "digest": "f0a1b7875844c3ae"
+  },
+  {
+   "input": "\"\"",
+   "canonical": "\"\"",
+   "digest": "12ae32cb1ec02d01"
+  },
+  {
+   "input": "\"plain\"",
+   "canonical": "\"plain\"",
+   "digest": "945603a8f587786b"
+  },
+  {
+   "input": "\"quote \\\" backslash \\\\ slash /\"",
+   "canonical": "\"quote \\\" backslash \\\\ slash /\"",
+   "digest": "0bf8d8cac25a2ba3"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "\"\\u0000\\u0001\\u001f\"",
+   "canonical": "\"\\u0000\\u0001\\u001f\\u007f\"",
+   "digest": "f7835e7c41bf113b"
+  },
+  {
+   "input": "\"é ü ß\"",
+   "canonical": "\"\\u00e9 \\u00fc \\u00df\"",
+   "digest": "b87f56510446a8bf"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "\"😀 emoji\"",
+   "canonical": "\"\\ud83d\\ude00 emoji\"",
+   "digest": "9e450eb1d7255ef0"
+  },
+  {
+   "input": "\"퟿￿\"",
+   "canonical": "\"\\ud7ff\\ue000\\uffff\"",
+   "digest": "11e8d0ebfd7283e8"
+  },
+  {
+   "input": "\"𝄞 clef\"",
+   "canonical": "\"\\ud834\\udd1e clef\"",
+   "digest": "9cfc3c557548a920"
+  },
+  {
+   "input": "{\"b\": 1, \"a\": 2, \"B\": 3}",
+   "canonical": "{\"B\":3,\"a\":2,\"b\":1}",
+   "digest": "dc90221191d2b22a"
+  },
+  {
+   "input": "[1, 1.0, true, null]",
+   "canonical": "[1,1.0,true,null]",
+   "digest": "739f2abd110de58e"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "9223372036854775807",
+   "canonical": "9223372036854775807",
+   "digest": "b34a1c30a715f6bf"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "0.6666666666666666",
+   "canonical": "0.6666666666666666",
+   "digest": "7b4391e97f7baf4e"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[{}, null, 9223372036854775807, true]",
+   "canonical": "[{},null,9223372036854775807,true]",
+   "digest": "5d353950ca9fb00b"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "1.5e+16",
+   "canonical": "1.5e+16",
+   "digest": "97892138738eac40"
+  },
+  {
+   "input": "\"퟿￿\"",
+   "canonical": "\"\\ud7ff\\ue000\\uffff\"",
+   "digest": "11e8d0ebfd7283e8"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "1",
+   "canonical": "1",
+   "digest": "6b86b273ff34fce1"
+  },
+  {
+   "input": "1",
+   "canonical": "1",
+   "digest": "6b86b273ff34fce1"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"\\u0000\\u0001\\u001f\"",
+   "canonical": "\"\\u0000\\u0001\\u001f\\u007f\"",
+   "digest": "f7835e7c41bf113b"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "\"plain\"",
+   "canonical": "\"plain\"",
+   "digest": "945603a8f587786b"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "100.0",
+   "canonical": "100.0",
+   "digest": "43b87f618caab482"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "{\"0\": [], \"Z1\": {\"😀 emoji0\": 0.0001234, \"a1\": null, \"𝄞 clef2\": [false, \"plain\"]}, \"a2\": {\"퟿￿0\": true}}",
+   "canonical": "{\"0\":[],\"Z1\":{\"a1\":null,\"\\ud834\\udd1e clef2\":[false,\"plain\"],\"\\ud83d\\ude00 emoji0\":0.0001234},\"a2\":{\"\\ud7ff\\ue000\\uffff0\":true}}",
+   "digest": "069339d3a23e345f"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "-42.25",
+   "canonical": "-42.25",
+   "digest": "2aea046532c905c7"
+  },
+  {
+   "input": "-9007199254740992",
+   "canonical": "-9007199254740992",
+   "digest": "83e109bfd7fb4984"
+  },
+  {
+   "input": "{\"퟿￿0\": 0.875, \"1\": 103060, \"quote \\\" backslash \\\\ slash /2\": true}",
+   "canonical": "{\"1\":103060,\"quote \\\" backslash \\\\ slash /2\":true,\"\\ud7ff\\ue000\\uffff0\":0.875}",
+   "digest": "74cd0998424d5ea6"
+  },
+  {
+   "input": "\"plain\"",
+   "canonical": "\"plain\"",
+   "digest": "945603a8f587786b"
+  },
+  {
+   "input": "1",
+   "canonical": "1",
+   "digest": "6b86b273ff34fce1"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"😀 emoji0\": {}, \"中文1\": 1e-05, \"😀 emoji2\": [\"new\\nline\\ttab\\rret\\bbs\\ffeed\"]}",
+   "canonical": "{\"\\u4e2d\\u65871\":1e-05,\"\\ud83d\\ude00 emoji0\":{},\"\\ud83d\\ude00 emoji2\":[\"new\\nline\\ttab\\rret\\bbs\\ffeed\"]}",
+   "digest": "80c9957eea5bf03e"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"quote \\\" backslash \\\\ slash /\"",
+   "canonical": "\"quote \\\" backslash \\\\ slash /\"",
+   "digest": "0bf8d8cac25a2ba3"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "2.2250738585072014e-308",
+   "canonical": "2.2250738585072014e-308",
+   "digest": "8d51a73768cb59d1"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "0.3333333333333333",
+   "canonical": "0.3333333333333333",
+   "digest": "e965f1b975608cb0"
+  },
+  {
+   "input": "\"plain\"",
+   "canonical": "\"plain\"",
+   "digest": "945603a8f587786b"
+  },
+  {
+   "input": "0.0001234",
+   "canonical": "0.0001234",
+   "digest": "6fc38238ef00c3e0"
+  },
+  {
+   "input": "[[123456789.123, null, \"new\\nline\\ttab\\rret\\bbs\\ffeed\", -981515], -1, \"\\u0000\\u0001\\u001f\", [{\"𝄞 clef0\": true, \"é ü ß1\": -9007199254740992, \"plain2\": null}]]",
+   "canonical": "[[123456789.123,null,\"new\\nline\\ttab\\rret\\bbs\\ffeed\",-981515],-1,\"\\u0000\\u0001\\u001f\\u007f\",[{\"plain2\":null,\"\\u00e9 \\u00fc \\u00df1\":-9007199254740992,\"\\ud834\\udd1e clef0\":true}]]",
+   "digest": "d7fae31de3e6fdc3"
+  },
+  {
+   "input": "0.5",
+   "canonical": "0.5",
+   "digest": "d2cbad71ff333de6"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "0.875",
+   "canonical": "0.875",
+   "digest": "ef4426b63bfc6c32"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "9223372036854775807",
+   "canonical": "9223372036854775807",
+   "digest": "b34a1c30a715f6bf"
+  },
+  {
+   "input": "{\"é0\": null}",
+   "canonical": "{\"\\u00e90\":null}",
+   "digest": "821688ec33e0155b"
+  },
+  {
+   "input": "\"ᛵₓ៖༊ಣ\"",
+   "canonical": "\"\\u16f5\\u2093\\u17d6\\u0f0a\\u0ca3\"",
+   "digest": "21210f7c18947467"
+  },
+  {
+   "input": "{\"0\": 9223372036854775807, \"plain1\": 0.0001, \"new\\nline\\ttab\\rret\\bbs\\ffeed2\": 2147483648, \"k3\": null}",
+   "canonical": "{\"0\":9223372036854775807,\"k3\":null,\"new\\nline\\ttab\\rret\\bbs\\ffeed2\":2147483648,\"plain1\":0.0001}",
+   "digest": "58505e2c1070f8ae"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "674956",
+   "canonical": "674956",
+   "digest": "a470eab0c8c22746"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "[true]",
+   "canonical": "[true]",
+   "digest": "1c28f2eb0958c3d1"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "\"ᛚᮠṢഗ༭\"",
+   "canonical": "\"\\u16da\\u1ba0\\u1e62\\u0d17\\u0f2d\"",
+   "digest": "05066ec3fa2a5504"
+  },
+  {
+   "input": "1.2345678901234567e+19",
+   "canonical": "1.2345678901234567e+19",
+   "digest": "db45f81ba08560c7"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "1e+22",
+   "canonical": "1e+22",
+   "digest": "814a97daeb45416e"
+  },
+  {
+   "input": "[9223372036854775807, -525489, [-260744, 1], []]",
+   "canonical": "[9223372036854775807,-525489,[-260744,1],[]]",
+   "digest": "bf6d7fbfe799f7ac"
+  },
+  {
+   "input": "123456789.123",
+   "canonical": "123456789.123",
+   "digest": "6905a10bd05a60b8"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"中文0\": 9223372036854775807}",
+   "canonical": "{\"\\u4e2d\\u65870\":9223372036854775807}",
+   "digest": "b09842826eb0c29d"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "[]",
+   "canonical": "[]",
+   "digest": "4f53cda18c2baa0c"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "{\"quote \\\" backslash \\\\ slash /0\": {\"é0\": -9007199254740992, \"1\": \"\\u0000\\u0001\\u001f\", \"퟿￿2\": {\"0\": \"plain\", \"\\u0000\\u0001\\u001f1\": \"中文\"}, \"a3\": -42.25}, \"퟿￿1\": 1, \"퟿￿2\": [], \"quote \\\" backslash \\\\ slash /3\": -0.0}",
+   "canonical": "{\"quote \\\" backslash \\\\ slash /0\":{\"1\":\"\\u0000\\u0001\\u001f\\u007f\",\"a3\":-42.25,\"\\u00e90\":-9007199254740992,\"\\ud7ff\\ue000\\uffff2\":{\"\\u0000\\u0001\\u001f\\u007f1\":\"\\u4e2d\\u6587\",\"0\":\"plain\"}},\"quote \\\" backslash \\\\ slash /3\":-0.0,\"\\ud7ff\\ue000\\uffff1\":1,\"\\ud7ff\\ue000\\uffff2\":[]}",
+   "digest": "36f1eeba878e386a"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "[{}, 0.875, 1, 0.6666666666666666]",
+   "canonical": "[{},0.875,1,0.6666666666666666]",
+   "digest": "449125451b84d886"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[]",
+   "canonical": "[]",
+   "digest": "4f53cda18c2baa0c"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "0.1",
+   "canonical": "0.1",
+   "digest": "14be4b45f18e0d8c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "[\"\"]",
+   "canonical": "[\"\"]",
+   "digest": "055539df4a0b804c"
+  },
+  {
+   "input": "1.5e+16",
+   "canonical": "1.5e+16",
+   "digest": "97892138738eac40"
+  },
+  {
+   "input": "[null, 0.6666666666666666, 0.6666666666666666]",
+   "canonical": "[null,0.6666666666666666,0.6666666666666666]",
+   "digest": "52a6bd8dd4238e8a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"é0\": []}",
+   "canonical": "{\"\\u00e90\":[]}",
+   "digest": "0052ee3c7f24c569"
+  },
+  {
+   "input": "5e-324",
+   "canonical": "5e-324",
+   "digest": "c46e7ca1be4c8734"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[{\"中文0\": false, \"中文1\": -1, \"new\\nline\\ttab\\rret\\bbs\\ffeed2\": [-9007199254740992, false, -134720]}, true, -42.25, 796733]",
+   "canonical": "[{\"new\\nline\\ttab\\rret\\bbs\\ffeed2\":[-9007199254740992,false,-134720],\"\\u4e2d\\u65870\":false,\"\\u4e2d\\u65871\":-1},true,-42.25,796733]",
+   "digest": "55cdd1fb619b7dab"
+  },
+  {
+   "input": "{\"quote \\\" backslash \\\\ slash /0\": 5e-324}",
+   "canonical": "{\"quote \\\" backslash \\\\ slash /0\":5e-324}",
+   "digest": "a80271a8eedcfe96"
+  },
+  {
+   "input": "[null, \"𝄞 clef\", 4.010517040163981e-08]",
+   "canonical": "[null,\"\\ud834\\udd1e clef\",4.010517040163981e-08]",
+   "digest": "3b448dd07222eeeb"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "1e+22",
+   "canonical": "1e+22",
+   "digest": "814a97daeb45416e"
+  },
+  {
+   "input": "9223372036854775807",
+   "canonical": "9223372036854775807",
+   "digest": "b34a1c30a715f6bf"
+  },
+  {
+   "input": "1.0",
+   "canonical": "1.0",
+   "digest": "d0ff5974b6aa52cf"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "-1",
+   "canonical": "-1",
+   "digest": "1bad6b8cf97131fc"
+  },
+  {
+   "input": "\"quote \\\" backslash \\\\ slash /\"",
+   "canonical": "\"quote \\\" backslash \\\\ slash /\"",
+   "digest": "0bf8d8cac25a2ba3"
+  },
+  {
+   "input": "\"\"",
+   "canonical": "\"\"",
+   "digest": "12ae32cb1ec02d01"
+  },
+  {
+   "input": "\"퟿￿\"",
+   "canonical": "\"\\ud7ff\\ue000\\uffff\"",
+   "digest": "11e8d0ebfd7283e8"
+  },
+  {
+   "input": "{\"😀 emoji0\": \"quote \\\" backslash \\\\ slash /\", \"1\": false, \"Z2\": {\"k0\": true, \"plain1\": 7, \"new\\nline\\ttab\\rret\\bbs\\ffeed2\": 0.3333333333333333}}",
+   "canonical": "{\"1\":false,\"Z2\":{\"k0\":true,\"new\\nline\\ttab\\rret\\bbs\\ffeed2\":0.3333333333333333,\"plain1\":7},\"\\ud83d\\ude00 emoji0\":\"quote \\\" backslash \\\\ slash /\"}",
+   "digest": "f9e567ea12736b9b"
+  },
+  {
+   "input": "\"\\u0000\\u0001\\u001f\"",
+   "canonical": "\"\\u0000\\u0001\\u001f\\u007f\"",
+   "digest": "f7835e7c41bf113b"
+  },
+  {
+   "input": "\"quote \\\" backslash \\\\ slash /\"",
+   "canonical": "\"quote \\\" backslash \\\\ slash /\"",
+   "digest": "0bf8d8cac25a2ba3"
+  },
+  {
+   "input": "0",
+   "canonical": "0",
+   "digest": "5feceb66ffc86f38"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "1e-05",
+   "canonical": "1e-05",
+   "digest": "5a9530d3c6d5faad"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "{\"😀 emoji0\": 0, \"a1\": true, \"Z2\": [null, {\"a0\": true, \"𝄞 clef1\": \"𝄞 clef\", \"é ü ß2\": false, \"new\\nline\\ttab\\rret\\bbs\\ffeed3\": null}, [], 1e-05]}",
+   "canonical": "{\"Z2\":[null,{\"a0\":true,\"new\\nline\\ttab\\rret\\bbs\\ffeed3\":null,\"\\u00e9 \\u00fc \\u00df2\":false,\"\\ud834\\udd1e clef1\":\"\\ud834\\udd1e clef\"},[],1e-05],\"a1\":true,\"\\ud83d\\ude00 emoji0\":0}",
+   "digest": "3c9b915793b570f0"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "\"퟿￿\"",
+   "canonical": "\"\\ud7ff\\ue000\\uffff\"",
+   "digest": "11e8d0ebfd7283e8"
+  },
+  {
+   "input": "{\"a0\": 695.4909784551044, \"퟿￿1\": 1.5e+16}",
+   "canonical": "{\"a0\":695.4909784551044,\"\\ud7ff\\ue000\\uffff1\":1.5e+16}",
+   "digest": "8a934f3204f3f55d"
+  },
+  {
+   "input": "[[\"퟿￿\", {\"é0\": 2147483648, \"😀 emoji1\": \"中文\", \"中文2\": \"⦮⋄ҾᐨЎ\", \"\\u0000\\u0001\\u001f3\": \"中文\"}, [123456789.123], [2147483648, false]]]",
+   "canonical": "[[\"\\ud7ff\\ue000\\uffff\",{\"\\u0000\\u0001\\u001f\\u007f3\":\"\\u4e2d\\u6587\",\"\\u00e90\":2147483648,\"\\u4e2d\\u65872\":\"\\u29ae\\u22c4\\u04be\\u1428\\u040e\",\"\\ud83d\\ude00 emoji1\":\"\\u4e2d\\u6587\"},[123456789.123],[2147483648,false]]]",
+   "digest": "78666c3885da6609"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "2.2250738585072014e-308",
+   "canonical": "2.2250738585072014e-308",
+   "digest": "8d51a73768cb59d1"
+  },
+  {
+   "input": "{\"😀 emoji0\": 2147483648, \"\\u0000\\u0001\\u001f1\": 380351, \"quote \\\" backslash \\\\ slash /2\": \"𝄞 clef\"}",
+   "canonical": "{\"\\u0000\\u0001\\u001f\\u007f1\":380351,\"quote \\\" backslash \\\\ slash /2\":\"\\ud834\\udd1e clef\",\"\\ud83d\\ude00 emoji0\":2147483648}",
+   "digest": "48fd661cdf6e2e24"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "2.2250738585072014e-308",
+   "canonical": "2.2250738585072014e-308",
+   "digest": "8d51a73768cb59d1"
+  },
+  {
+   "input": "1000000000000000.0",
+   "canonical": "1000000000000000.0",
+   "digest": "c02731631f61648f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "\"\"",
+   "canonical": "\"\"",
+   "digest": "12ae32cb1ec02d01"
+  },
+  {
+   "input": "{\"中文0\": null, \"中文1\": {\"a0\": false, \"\\u0000\\u0001\\u001f1\": 0.5}, \"k2\": false, \"𝄞 clef3\": {\"\\u0000\\u0001\\u001f0\": \"\", \"plain1\": 0.0}}",
+   "canonical": "{\"k2\":false,\"\\u4e2d\\u65870\":null,\"\\u4e2d\\u65871\":{\"\\u0000\\u0001\\u001f\\u007f1\":0.5,\"a0\":false},\"\\ud834\\udd1e clef3\":{\"\\u0000\\u0001\\u001f\\u007f0\":\"\",\"plain1\":0.0}}",
+   "digest": "8c27d9dd1faa8b6e"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "0.0",
+   "canonical": "0.0",
+   "digest": "8aed642bf5118b9d"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[-9007199254740992, [{\"k0\": \"plain\", \"1\": null, \"2\": null}, [null, 0.0]], -0.0, 7]",
+   "canonical": "[-9007199254740992,[{\"1\":null,\"2\":null,\"k0\":\"plain\"},[null,0.0]],-0.0,7]",
+   "digest": "6ad4f870f33058b0"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "-1",
+   "canonical": "-1",
+   "digest": "1bad6b8cf97131fc"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "[[{\"plain0\": 0.0001234, \"中文1\": 2.2250738585072014e-308, \"k2\": -363401}, false, \"new\\nline\\ttab\\rret\\bbs\\ffeed\", [2.2250738585072014e-308, 1.0, true, false]], {\"k0\": -1}]",
+   "canonical": "[[{\"k2\":-363401,\"plain0\":0.0001234,\"\\u4e2d\\u65871\":2.2250738585072014e-308},false,\"new\\nline\\ttab\\rret\\bbs\\ffeed\",[2.2250738585072014e-308,1.0,true,false]],{\"k0\":-1}]",
+   "digest": "5a9358cf3b63b997"
+  },
+  {
+   "input": "\"quote \\\" backslash \\\\ slash /\"",
+   "canonical": "\"quote \\\" backslash \\\\ slash /\"",
+   "digest": "0bf8d8cac25a2ba3"
+  },
+  {
+   "input": "-1",
+   "canonical": "-1",
+   "digest": "1bad6b8cf97131fc"
+  },
+  {
+   "input": "\"é ü ß\"",
+   "canonical": "\"\\u00e9 \\u00fc \\u00df\"",
+   "digest": "b87f56510446a8bf"
+  },
+  {
+   "input": "0.5",
+   "canonical": "0.5",
+   "digest": "d2cbad71ff333de6"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "\"😀 emoji\"",
+   "canonical": "\"\\ud83d\\ude00 emoji\"",
+   "digest": "9e450eb1d7255ef0"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"😀 emoji0\": [[null], null]}",
+   "canonical": "{\"\\ud83d\\ude00 emoji0\":[[null],null]}",
+   "digest": "d37ecd100f28a7c0"
+  },
+  {
+   "input": "0.0001",
+   "canonical": "0.0001",
+   "digest": "e539aebac7fd2ed8"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[-1, -9007199254740992, -0.0, []]",
+   "canonical": "[-1,-9007199254740992,-0.0,[]]",
+   "digest": "90df4e0faab9aaf9"
+  },
+  {
+   "input": "[]",
+   "canonical": "[]",
+   "digest": "4f53cda18c2baa0c"
+  },
+  {
+   "input": "0",
+   "canonical": "0",
+   "digest": "5feceb66ffc86f38"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "1e+22",
+   "canonical": "1e+22",
+   "digest": "814a97daeb45416e"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "[null, [\"é ü ß\", 0]]",
+   "canonical": "[null,[\"\\u00e9 \\u00fc \\u00df\",0]]",
+   "digest": "050068d0cdeae05b"
+  },
+  {
+   "input": "\"퟿￿\"",
+   "canonical": "\"\\ud7ff\\ue000\\uffff\"",
+   "digest": "11e8d0ebfd7283e8"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "-1",
+   "canonical": "-1",
+   "digest": "1bad6b8cf97131fc"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[2147483648]",
+   "canonical": "[2147483648]",
+   "digest": "b2e2c82e23ff8b12"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "[0, {\"0\": -9007199254740992, \"é1\": [null, -42.25, null], \"k2\": null}, \"😀 emoji\"]",
+   "canonical": "[0,{\"0\":-9007199254740992,\"k2\":null,\"\\u00e91\":[null,-42.25,null]},\"\\ud83d\\ude00 emoji\"]",
+   "digest": "d8d1608150d208d5"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"\"",
+   "canonical": "\"\"",
+   "digest": "12ae32cb1ec02d01"
+  },
+  {
+   "input": "[0.6666666666666666, {\"k0\": null, \"Z1\": 2.2250738585072014e-308, \"é ü ß2\": 1}, 1e+16, [[false, 9007199254740992.0, null, \"中文\"], \"૏ርܺ⛝⽻\"]]",
+   "canonical": "[0.6666666666666666,{\"Z1\":2.2250738585072014e-308,\"k0\":null,\"\\u00e9 \\u00fc \\u00df2\":1},1e+16,[[false,9007199254740992.0,null,\"\\u4e2d\\u6587\"],\"\\u0acf\\u122d\\u073a\\u26dd\\u2f7b\"]]",
+   "digest": "f611fb22e8060bc1"
+  },
+  {
+   "input": "[]",
+   "canonical": "[]",
+   "digest": "4f53cda18c2baa0c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "1e+22",
+   "canonical": "1e+22",
+   "digest": "814a97daeb45416e"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "123456789.123",
+   "canonical": "123456789.123",
+   "digest": "6905a10bd05a60b8"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"a0\": [null, \"new\\nline\\ttab\\rret\\bbs\\ffeed\"], \"\\u0000\\u0001\\u001f1\": null}",
+   "canonical": "{\"\\u0000\\u0001\\u001f\\u007f1\":null,\"a0\":[null,\"new\\nline\\ttab\\rret\\bbs\\ffeed\"]}",
+   "digest": "12900d77cd63f25d"
+  },
+  {
+   "input": "{\"0\": null, \"a1\": -519091, \"퟿￿2\": {}}",
+   "canonical": "{\"0\":null,\"a1\":-519091,\"\\ud7ff\\ue000\\uffff2\":{}}",
+   "digest": "20123d1f25a68920"
+  },
+  {
+   "input": "0.5",
+   "canonical": "0.5",
+   "digest": "d2cbad71ff333de6"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "[[false, 9223372036854775807, true, 9223372036854775807], null, \"plain\", {}]",
+   "canonical": "[[false,9223372036854775807,true,9223372036854775807],null,\"plain\",{}]",
+   "digest": "50600b80e2cf3960"
+  },
+  {
+   "input": "0.3333333333333333",
+   "canonical": "0.3333333333333333",
+   "digest": "e965f1b975608cb0"
+  },
+  {
+   "input": "1.2345678901234567e+19",
+   "canonical": "1.2345678901234567e+19",
+   "digest": "db45f81ba08560c7"
+  },
+  {
+   "input": "{\"plain0\": [true, [], {\"k0\": \"😀 emoji\", \"quote \\\" backslash \\\\ slash /1\": false, \"𝄞 clef2\": 2147483648}], \"😀 emoji1\": []}",
+   "canonical": "{\"plain0\":[true,[],{\"k0\":\"\\ud83d\\ude00 emoji\",\"quote \\\" backslash \\\\ slash /1\":false,\"\\ud834\\udd1e clef2\":2147483648}],\"\\ud83d\\ude00 emoji1\":[]}",
+   "digest": "54f2eb4e56101030"
+  },
+  {
+   "input": "{\"中文0\": -9007199254740992, \"😀 emoji1\": -1}",
+   "canonical": "{\"\\u4e2d\\u65870\":-9007199254740992,\"\\ud83d\\ude00 emoji1\":-1}",
+   "digest": "2ba1666778cc9d6c"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "[\"é ü ß\"]",
+   "canonical": "[\"\\u00e9 \\u00fc \\u00df\"]",
+   "digest": "69762168a146b93b"
+  },
+  {
+   "input": "[-1]",
+   "canonical": "[-1]",
+   "digest": "d124b23c696a8517"
+  },
+  {
+   "input": "-1",
+   "canonical": "-1",
+   "digest": "1bad6b8cf97131fc"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "1e-05",
+   "canonical": "1e-05",
+   "digest": "5a9530d3c6d5faad"
+  },
+  {
+   "input": "\"𝄞 clef\"",
+   "canonical": "\"\\ud834\\udd1e clef\"",
+   "digest": "9cfc3c557548a920"
+  },
+  {
+   "input": "9223372036854775807",
+   "canonical": "9223372036854775807",
+   "digest": "b34a1c30a715f6bf"
+  },
+  {
+   "input": "[]",
+   "canonical": "[]",
+   "digest": "4f53cda18c2baa0c"
+  },
+  {
+   "input": "123456789.123",
+   "canonical": "123456789.123",
+   "digest": "6905a10bd05a60b8"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"😀 emoji\"",
+   "canonical": "\"\\ud83d\\ude00 emoji\"",
+   "digest": "9e450eb1d7255ef0"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "2.61018000000659e-13",
+   "canonical": "2.61018000000659e-13",
+   "digest": "913b739f6ff2bea1"
+  },
+  {
+   "input": "{\"中文0\": \"ɡС➨ᢡ⼑\"}",
+   "canonical": "{\"\\u4e2d\\u65870\":\"\\u0261\\u0421\\u27a8\\u18a1\\u2f11\"}",
+   "digest": "b0725bb107729973"
+  },
+  {
+   "input": "1.0",
+   "canonical": "1.0",
+   "digest": "d0ff5974b6aa52cf"
+  },
+  {
+   "input": "[]",
+   "canonical": "[]",
+   "digest": "4f53cda18c2baa0c"
+  },
+  {
+   "input": "\"\"",
+   "canonical": "\"\"",
+   "digest": "12ae32cb1ec02d01"
+  },
+  {
+   "input": "9223372036854775807",
+   "canonical": "9223372036854775807",
+   "digest": "b34a1c30a715f6bf"
+  },
+  {
+   "input": "-42.25",
+   "canonical": "-42.25",
+   "digest": "2aea046532c905c7"
+  },
+  {
+   "input": "{\"Z0\": null}",
+   "canonical": "{\"Z0\":null}",
+   "digest": "8397c39e00cc8427"
+  },
+  {
+   "input": "\"quote \\\" backslash \\\\ slash /\"",
+   "canonical": "\"quote \\\" backslash \\\\ slash /\"",
+   "digest": "0bf8d8cac25a2ba3"
+  },
+  {
+   "input": "[1, \"😀 emoji\", -9007199254740992]",
+   "canonical": "[1,\"\\ud83d\\ude00 emoji\",-9007199254740992]",
+   "digest": "aa712f35d9184e31"
+  },
+  {
+   "input": "1.2345678901234567e+19",
+   "canonical": "1.2345678901234567e+19",
+   "digest": "db45f81ba08560c7"
+  },
+  {
+   "input": "-9007199254740992",
+   "canonical": "-9007199254740992",
+   "digest": "83e109bfd7fb4984"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "1e+22",
+   "canonical": "1e+22",
+   "digest": "814a97daeb45416e"
+  },
+  {
+   "input": "\"plain\"",
+   "canonical": "\"plain\"",
+   "digest": "945603a8f587786b"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "{\"퟿￿0\": 2147483648, \"中文1\": 1e+22, \"\\u0000\\u0001\\u001f2\": true, \"𝄞 clef3\": \"퟿￿\"}",
+   "canonical": "{\"\\u0000\\u0001\\u001f\\u007f2\":true,\"\\u4e2d\\u65871\":1e+22,\"\\ud7ff\\ue000\\uffff0\":2147483648,\"\\ud834\\udd1e clef3\":\"\\ud7ff\\ue000\\uffff\"}",
+   "digest": "0b4eef36850841c4"
+  },
+  {
+   "input": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "canonical": "\"new\\nline\\ttab\\rret\\bbs\\ffeed\"",
+   "digest": "d82789678ffdb3e4"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "123456789.123",
+   "canonical": "123456789.123",
+   "digest": "6905a10bd05a60b8"
+  },
+  {
+   "input": "849664",
+   "canonical": "849664",
+   "digest": "f617bffef7990456"
+  },
+  {
+   "input": "0.3333333333333333",
+   "canonical": "0.3333333333333333",
+   "digest": "e965f1b975608cb0"
+  },
+  {
+   "input": "[null, {\"𝄞 clef0\": \"⏝ᣙ⃽νⰇ\", \"中文1\": true}, [[], false, {\"中文0\": 0.0001234, \"é ü ß1\": 1e-05, \"\\u0000\\u0001\\u001f2\": 872551, \"é3\": null}, 0]]",
+   "canonical": "[null,{\"\\u4e2d\\u65871\":true,\"\\ud834\\udd1e clef0\":\"\\u23dd\\u18d9\\u20fd\\u03bd\\u2c07\"},[[],false,{\"\\u0000\\u0001\\u001f\\u007f2\":872551,\"\\u00e9 \\u00fc \\u00df1\":1e-05,\"\\u00e93\":null,\"\\u4e2d\\u65870\":0.0001234},0]]",
+   "digest": "fb24dcb0d0e1c9ae"
+  },
+  {
+   "input": "-9007199254740992",
+   "canonical": "-9007199254740992",
+   "digest": "83e109bfd7fb4984"
+  },
+  {
+   "input": "9007199254740992.0",
+   "canonical": "9007199254740992.0",
+   "digest": "0ad10bbdda8db207"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "90506746.14837165",
+   "canonical": "90506746.14837165",
+   "digest": "4d91d6be9a46b74a"
+  },
+  {
+   "input": "\"\"",
+   "canonical": "\"\"",
+   "digest": "12ae32cb1ec02d01"
+  },
+  {
+   "input": "{\"Z0\": null, \"中文1\": -9007199254740992, \"new\\nline\\ttab\\rret\\bbs\\ffeed2\": 9223372036854775807}",
+   "canonical": "{\"Z0\":null,\"new\\nline\\ttab\\rret\\bbs\\ffeed2\":9223372036854775807,\"\\u4e2d\\u65871\":-9007199254740992}",
+   "digest": "e4b3c6a2d71c2d1e"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "-9007199254740992",
+   "canonical": "-9007199254740992",
+   "digest": "83e109bfd7fb4984"
+  },
+  {
+   "input": "2147483648",
+   "canonical": "2147483648",
+   "digest": "39f8d58187887b48"
+  },
+  {
+   "input": "7",
+   "canonical": "7",
+   "digest": "7902699be42c8a8e"
+  },
+  {
+   "input": "[[null, 370134.413635263], 7, 1]",
+   "canonical": "[[null,370134.413635263],7,1]",
+   "digest": "d8de00b64e44fabe"
+  },
+  {
+   "input": "7",
+   "canonical": "7",
+   "digest": "7902699be42c8a8e"
+  },
+  {
+   "input": "{}",
+   "canonical": "{}",
+   "digest": "44136fa355b3678a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"Z0\": -9007199254740992}",
+   "canonical": "{\"Z0\":-9007199254740992}",
+   "digest": "54c3a0a5f26752b8"
+  },
+  {
+   "input": "[null, 0.875, null]",
+   "canonical": "[null,0.875,null]",
+   "digest": "08a43e5dc7cb2bda"
+  },
+  {
+   "input": "{\"é0\": [[], {\"a0\": null, \"é ü ß1\": 2147483648, \"new\\nline\\ttab\\rret\\bbs\\ffeed2\": \"中文\"}, true, [\"\", \"😀 emoji\", false]], \"k1\": [], \"\\u0000\\u0001\\u001f2\": [], \"😀 emoji3\": \"𝄞 clef\"}",
+   "canonical": "{\"\\u0000\\u0001\\u001f\\u007f2\":[],\"k1\":[],\"\\u00e90\":[[],{\"a0\":null,\"new\\nline\\ttab\\rret\\bbs\\ffeed2\":\"\\u4e2d\\u6587\",\"\\u00e9 \\u00fc \\u00df1\":2147483648},true,[\"\",\"\\ud83d\\ude00 emoji\",false]],\"\\ud83d\\ude00 emoji3\":\"\\ud834\\udd1e clef\"}",
+   "digest": "dedf6067ce02ad1a"
+  },
+  {
+   "input": "{\"é0\": \"quote \\\" backslash \\\\ slash /\", \"1\": 5e-324, \"2\": 1e+16}",
+   "canonical": "{\"1\":5e-324,\"2\":1e+16,\"\\u00e90\":\"quote \\\" backslash \\\\ slash /\"}",
+   "digest": "f7514b2e1a090b6b"
+  },
+  {
+   "input": "[false, -9007199254740992]",
+   "canonical": "[false,-9007199254740992]",
+   "digest": "0c8e889b85325001"
+  },
+  {
+   "input": "[\"new\\nline\\ttab\\rret\\bbs\\ffeed\", -1]",
+   "canonical": "[\"new\\nline\\ttab\\rret\\bbs\\ffeed\",-1]",
+   "digest": "4eeb3b884df7e31f"
+  },
+  {
+   "input": "\"𝄞 clef\"",
+   "canonical": "\"\\ud834\\udd1e clef\"",
+   "digest": "9cfc3c557548a920"
+  },
+  {
+   "input": "9007199254740992.0",
+   "canonical": "9007199254740992.0",
+   "digest": "0ad10bbdda8db207"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "{\"é0\": null}",
+   "canonical": "{\"\\u00e90\":null}",
+   "digest": "821688ec33e0155b"
+  },
+  {
+   "input": "-42.25",
+   "canonical": "-42.25",
+   "digest": "2aea046532c905c7"
+  },
+  {
+   "input": "[[\"plain\", [0.875], false]]",
+   "canonical": "[[\"plain\",[0.875],false]]",
+   "digest": "1ab47fce286f61a4"
+  },
+  {
+   "input": "9223372036854775807",
+   "canonical": "9223372036854775807",
+   "digest": "b34a1c30a715f6bf"
+  },
+  {
+   "input": "\"é ü ß\"",
+   "canonical": "\"\\u00e9 \\u00fc \\u00df\"",
+   "digest": "b87f56510446a8bf"
+  },
+  {
+   "input": "1e+300",
+   "canonical": "1e+300",
+   "digest": "2b0de494c41db4c1"
+  },
+  {
+   "input": "{\"é ü ß0\": true}",
+   "canonical": "{\"\\u00e9 \\u00fc \\u00df0\":true}",
+   "digest": "77baf17b2b614211"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "{\"new\\nline\\ttab\\rret\\bbs\\ffeed0\": 2147483648, \"\\u0000\\u0001\\u001f1\": 0.0, \"中文2\": 0.6666666666666666, \"quote \\\" backslash \\\\ slash /3\": {\"中文0\": true, \"quote \\\" backslash \\\\ slash /1\": null, \"é ü ß2\": {\"𝄞 clef0\": \"new\\nline\\ttab\\rret\\bbs\\ffeed\"}}}",
+   "canonical": "{\"\\u0000\\u0001\\u001f\\u007f1\":0.0,\"new\\nline\\ttab\\rret\\bbs\\ffeed0\":2147483648,\"quote \\\" backslash \\\\ slash /3\":{\"quote \\\" backslash \\\\ slash /1\":null,\"\\u00e9 \\u00fc \\u00df2\":{\"\\ud834\\udd1e clef0\":\"new\\nline\\ttab\\rret\\bbs\\ffeed\"},\"\\u4e2d\\u65870\":true},\"\\u4e2d\\u65872\":0.6666666666666666}",
+   "digest": "acb4b79703f2d641"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "\"\\u0000\\u0001\\u001f\"",
+   "canonical": "\"\\u0000\\u0001\\u001f\\u007f\"",
+   "digest": "f7835e7c41bf113b"
+  },
+  {
+   "input": "-9007199254740992",
+   "canonical": "-9007199254740992",
+   "digest": "83e109bfd7fb4984"
+  },
+  {
+   "input": "false",
+   "canonical": "false",
+   "digest": "fcbcf165908dd18a"
+  },
+  {
+   "input": "\"中文\"",
+   "canonical": "\"\\u4e2d\\u6587\"",
+   "digest": "bd1c3f2541766530"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "0.875",
+   "canonical": "0.875",
+   "digest": "ef4426b63bfc6c32"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "[{}, null, \"é ü ß\", \"𝄞 clef\"]",
+   "canonical": "[{},null,\"\\u00e9 \\u00fc \\u00df\",\"\\ud834\\udd1e clef\"]",
+   "digest": "36f2ba68f9585e99"
+  },
+  {
+   "input": "{\"0\": \"plain\", \"😀 emoji1\": -35758, \"quote \\\" backslash \\\\ slash /2\": 9223372036854775807, \"3\": true}",
+   "canonical": "{\"0\":\"plain\",\"3\":true,\"quote \\\" backslash \\\\ slash /2\":9223372036854775807,\"\\ud83d\\ude00 emoji1\":-35758}",
+   "digest": "b6fba59ac555bb07"
+  },
+  {
+   "input": "[{\"plain0\": null, \"é1\": \"new\\nline\\ttab\\rret\\bbs\\ffeed\"}, [1e-05]]",
+   "canonical": "[{\"plain0\":null,\"\\u00e91\":\"new\\nline\\ttab\\rret\\bbs\\ffeed\"},[1e-05]]",
+   "digest": "324158684a49704d"
+  },
+  {
+   "input": "true",
+   "canonical": "true",
+   "digest": "b5bea41b6c623f7c"
+  },
+  {
+   "input": "{\"quote \\\" backslash \\\\ slash /0\": 1.0, \"\\u0000\\u0001\\u001f1\": 5e-324}",
+   "canonical": "{\"\\u0000\\u0001\\u001f\\u007f1\":5e-324,\"quote \\\" backslash \\\\ slash /0\":1.0}",
+   "digest": "8af57c2a8c808e1a"
+  },
+  {
+   "input": "null",
+   "canonical": "null",
+   "digest": "74234e98afe7498f"
+  },
+  {
+   "input": "-0.0",
+   "canonical": "-0.0",
+   "digest": "c26617c7ccbcaa66"
+  }
+ ],
+ "keys": {
+  "score": {
+   "pass_id": "pass-1",
+   "target_kind": "case",
+   "target_id": "c-1",
+   "scores": [
+    {
+     "scorer_id": "s-1",
+     "scorer_version_id": "v-1",
+     "target": {
+      "case_id": "c-1"
+     },
+     "value": 0.75
+    },
+    {
+     "scorer_id": "s-2",
+     "scorer_version_id": "v-2",
+     "target": {
+      "case_id": "c-1"
+     },
+     "value": {
+      "reason": "ran tests ✓",
+      "tags": [
+       "outcome.test"
+      ],
+      "scored_at": "2026-11-28 12:00:00+00:00"
+     }
+    }
+   ],
+   "key": "score-v2:pass-1:case:c-1:3b9ae09ca780aa57"
+  },
+  "query": {
+   "evaluation_id": "ev-1",
+   "body": {
+    "name": "config-stats",
+    "definition": {
+     "group_by": [
+      "i.config_version"
+     ],
+     "aggregations": [
+      {
+       "op": "mean"
+      }
+     ]
+    }
+   },
+   "key": "monopole-query-v1:ev-1:75fcd2461c4b88a2"
+  }
+ }
+}
