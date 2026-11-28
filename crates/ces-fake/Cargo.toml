@@ -1,0 +1,12 @@
+[package]
+name = "monopole-ces-fake"
+version = "0.1.0"
+description = "A stand-in for CES over HTTP, for black-box tests and Python-vs-Rust parity: no real CES is read or written."
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true

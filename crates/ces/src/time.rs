@@ -113,6 +113,12 @@ impl DateTime {
     /// `models.parse_utc`: an ISO 8601 text as `datetime.fromisoformat` reads it, UTC when it
     /// has no offset; None when it isn't one.
     pub fn parse(text: &str) -> Option<DateTime> {
+        DateTime::parse_zoned(text).map(|(parsed, _)| parsed)
+    }
+
+    /// `parse`, and whether the text gave an offset (`Z` or `±HH:MM`): `fromisoformat` reads a
+    /// text without one as a naive datetime.
+    pub fn parse_zoned(text: &str) -> Option<(DateTime, bool)> {
         if !text.is_ascii() {
             return None;
         }
@@ -140,11 +146,13 @@ impl DateTime {
         let mut seconds = 0;
         let mut micros = 0;
         let mut offset = 0;
+        let mut zoned = false;
         if !rest.is_empty() {
             let time = &rest[1..];
             let split = time.find(['Z', '+', '-']).unwrap_or(time.len());
             let (clock, zone) = time.split_at(split);
             (seconds, micros) = parse_clock(clock, true)?;
+            zoned = !zone.is_empty();
             if zone == "Z" {
             } else if let Some(sign) = zone.chars().next() {
                 let (zone_seconds, zone_micros) = parse_clock(&zone[1..], true)?;
@@ -159,10 +167,13 @@ impl DateTime {
             }
         }
         let local = days_from_civil(year, month, day) * 86_400 + seconds;
-        Some(DateTime {
-            micros: (local - i64::from(offset)) * 1_000_000 + micros,
-            offset_seconds: offset,
-        })
+        Some((
+            DateTime {
+                micros: (local - i64::from(offset)) * 1_000_000 + micros,
+                offset_seconds: offset,
+            },
+            zoned,
+        ))
     }
 
     /// This instant plus `micros` microseconds, in the same offset.

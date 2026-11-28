@@ -535,7 +535,7 @@ pub fn run_page(path: &Path, run_id: &str, registry: Option<&str>) -> Result<Opt
     Ok(Some(Value::Object(detail)))
 }
 
-fn printed_bytes(value: &Value) -> usize {
+pub fn printed_bytes(value: &Value) -> usize {
     canonical_json::dumps(value, &PRINTED).len()
 }
 
@@ -554,7 +554,7 @@ fn thousands(number: usize) -> String {
 
 /// `value` with every text cut to `text_limit` characters and every list to `list_limit`
 /// items: the newest events, which come last, and the first items of any other list.
-fn shorten(value: &Value, text_limit: usize, list_limit: usize, key: Option<&str>) -> Value {
+pub fn shorten(value: &Value, text_limit: usize, list_limit: usize, key: Option<&str>) -> Value {
     match value {
         Value::String(text) => {
             let length = text.chars().count();

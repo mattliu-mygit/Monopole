@@ -11,6 +11,10 @@ pub enum Failure {
     RequestChanged(String),
     /// Missing or invalid settings (`ConfigurationError`): exit 2.
     Configuration(String),
+    /// CES didn't answer or answered an error (`cli.py`'s API error): exit 3.
+    Ces(String),
+    /// CES answered this HTTP status: exit 3.
+    CesStatus(u16, String),
     /// Anything else: exit 1.
     Other(String),
 }
@@ -23,6 +27,7 @@ impl Failure {
             Failure::Refused(_) | Failure::Other(_) => 1,
             Failure::RequestChanged(_) => 13,
             Failure::Configuration(_) => 2,
+            Failure::Ces(_) | Failure::CesStatus(..) => 3,
         }
     }
 }
@@ -33,6 +38,7 @@ impl fmt::Display for Failure {
             Failure::Refused(text) | Failure::RequestChanged(text) => f.write_str(text),
             Failure::Configuration(text) => write!(f, "Configuration error: {text}"),
             Failure::Other(text) => write!(f, "Error: {text}"),
+            Failure::Ces(text) | Failure::CesStatus(_, text) => write!(f, "API error: {text}"),
         }
     }
 }

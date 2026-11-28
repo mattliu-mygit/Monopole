@@ -1,0 +1,5143 @@
+{
+ "dataset_id": "ds-fake",
+ "trajectories": [
+  {
+   "trajectory_id": "01a3-traj-00",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-00",
+   "root_case_id": "01a3-traj-00-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  },
+  {
+   "trajectory_id": "01a3-traj-00-sub-0",
+   "dataset_id": "ds-fake",
+   "name": "claude-code subagent agent00",
+   "root_case_id": "01a3-traj-00-sub-0-root",
+   "parent_trajectory_id": "01a3-traj-00",
+   "depth": 1
+  },
+  {
+   "trajectory_id": "01a3-traj-00-sub-1",
+   "dataset_id": "ds-fake",
+   "name": "claude-code subagent agent01",
+   "root_case_id": "01a3-traj-00-sub-1-root",
+   "parent_trajectory_id": "01a3-traj-00",
+   "depth": 1
+  },
+  {
+   "trajectory_id": "01a3-traj-00-sub-1-nested",
+   "dataset_id": "ds-fake",
+   "name": "claude-code subagent deep",
+   "root_case_id": "01a3-traj-00-sub-1-nested-root",
+   "parent_trajectory_id": "01a3-traj-00-sub-1",
+   "depth": 2
+  },
+  {
+   "trajectory_id": "01a3-traj-01",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-01",
+   "root_case_id": "01a3-traj-01-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  },
+  {
+   "trajectory_id": "01a3-traj-01-sub-0",
+   "dataset_id": "ds-fake",
+   "name": "claude-code subagent agent10",
+   "root_case_id": "01a3-traj-01-sub-0-root",
+   "parent_trajectory_id": "01a3-traj-01",
+   "depth": 1
+  },
+  {
+   "trajectory_id": "01a3-traj-02",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-02",
+   "root_case_id": "01a3-traj-02-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  },
+  {
+   "trajectory_id": "01a3-traj-02-sub-0",
+   "dataset_id": "ds-fake",
+   "name": "claude-code subagent agent20",
+   "root_case_id": "01a3-traj-02-sub-0-root",
+   "parent_trajectory_id": "01a3-traj-02",
+   "depth": 1
+  },
+  {
+   "trajectory_id": "01a3-traj-03",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-03",
+   "root_case_id": "01a3-traj-03-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  },
+  {
+   "trajectory_id": "01a3-traj-04",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-04",
+   "root_case_id": "01a3-traj-04-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  },
+  {
+   "trajectory_id": "01a3-traj-05",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-05",
+   "root_case_id": "01a3-traj-05-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  },
+  {
+   "trajectory_id": "01a3-traj-06",
+   "dataset_id": "ds-fake",
+   "name": "claude-code session sess-06",
+   "root_case_id": "01a3-traj-06-root",
+   "parent_trajectory_id": null,
+   "depth": 0
+  }
+ ],
+ "cases": [
+  {
+   "case_id": "01a3-traj-00-root",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "kind": "session",
+    "started_at": "2026-11-08T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-00-t0-s0",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Fix the failing test in tests/test_a.py 日本語",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-08T09:00:00.000Z",
+    "ended_at": "2026-11-08T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 40,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t0-s1",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-08T09:01:00.250Z",
+    "ended_at": "2026-11-08T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Fix the failing test in tests/test_a.py ",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t0-s2",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-08T09:02:00.500Z",
+    "ended_at": "2026-11-08T09:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t0-s3",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-08T09:03:00.750Z",
+    "ended_at": "2026-11-08T09:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t0-s4",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Task",
+    "arguments": {
+     "prompt": "look"
+    },
+    "step_index": 4,
+    "started_at": "2026-11-08T09:04:01.000Z",
+    "ended_at": "2026-11-08T09:04:01.500Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "done"
+   },
+   "child_trajectory_ids": [
+    "01a3-traj-00-sub-0",
+    "01a3-traj-00-sub-1"
+   ]
+  },
+  {
+   "case_id": "01a3-traj-00-t0-s5",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 5,
+    "started_at": "2026-11-08T09:05:01.250Z",
+    "ended_at": "2026-11-08T09:05:01.750Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-sub-0-root",
+   "trajectory_id": "01a3-traj-00-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "agent00",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "look",
+    "step_index": 0,
+    "started_at": "2026-11-08T09:30:00.000Z"
+   },
+   "output": {
+    "turn_input_tokens": 11,
+    "turn_output_tokens": 22
+   }
+  },
+  {
+   "case_id": "01a3-traj-00-sub-0-c0",
+   "trajectory_id": "01a3-traj-00-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "agent00",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f0.py"
+    },
+    "step_index": 1,
+    "started_at": "2026-11-08T09:31:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-sub-0-c1",
+   "trajectory_id": "01a3-traj-00-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "agent00",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f1.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-08T09:32:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-sub-1-root",
+   "trajectory_id": "01a3-traj-00-sub-1",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "agent01",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-1-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "look",
+    "step_index": 0,
+    "started_at": "2026-11-08T09:30:00.000Z"
+   },
+   "output": {
+    "turn_input_tokens": 11,
+    "turn_output_tokens": 22
+   }
+  },
+  {
+   "case_id": "01a3-traj-00-sub-1-c0",
+   "trajectory_id": "01a3-traj-00-sub-1",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "agent01",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-1-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f0.py"
+    },
+    "step_index": 1,
+    "started_at": "2026-11-08T09:31:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-sub-1-c1",
+   "trajectory_id": "01a3-traj-00-sub-1",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "agent01",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-1-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f1.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-08T09:32:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": [
+    "01a3-traj-00-sub-1-nested"
+   ]
+  },
+  {
+   "case_id": "01a3-traj-00-sub-1-nested-root",
+   "trajectory_id": "01a3-traj-00-sub-1-nested",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": "deep",
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "01a3-traj-00-sub-1-nested-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Grep",
+    "arguments": {
+     "q": "x"
+    },
+    "step_index": 0,
+    "started_at": "2026-11-08T09:40:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "hit"
+   }
+  },
+  {
+   "case_id": "01a3-traj-00-t1-s0",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Add a --limit flag to the CLI and document it",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-08T10:00:00.000Z",
+    "ended_at": "2026-11-08T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 40,
+    "turn_output_tokens": 910,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t1-s1",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-08T10:01:00.250Z",
+    "ended_at": "2026-11-08T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Add a --limit flag to the CLI and docume",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t1-s2",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-08T10:02:00.500Z",
+    "ended_at": "2026-11-08T10:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t1-s3",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-08T10:03:00.750Z",
+    "ended_at": "2026-11-08T10:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-00-t1-s4",
+   "trajectory_id": "01a3-traj-00",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-08",
+    "git_branch": "feature/0",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-00",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-00",
+    "turn_id": "sess-00-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-08T10:04:01.000Z",
+    "ended_at": "2026-11-08T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-root",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "kind": "session",
+    "started_at": "2026-11-11T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-01-t0-s0",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Add a --limit flag to the CLI and document it",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-11T09:00:00.000Z",
+    "ended_at": "2026-11-11T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 41,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t0-s1",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-11T09:01:00.250Z",
+    "ended_at": "2026-11-11T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Add a --limit flag to the CLI and docume",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t0-s2",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-11T09:02:00.500Z",
+    "ended_at": "2026-11-11T09:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t0-s3",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-11T09:03:00.750Z",
+    "ended_at": "2026-11-11T09:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t0-s4",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Task",
+    "arguments": {
+     "prompt": "look"
+    },
+    "step_index": 4,
+    "started_at": "2026-11-11T09:04:01.000Z",
+    "ended_at": "2026-11-11T09:04:01.500Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "done"
+   },
+   "child_trajectory_ids": [
+    "01a3-traj-01-sub-0"
+   ]
+  },
+  {
+   "case_id": "01a3-traj-01-t0-s5",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 5,
+    "started_at": "2026-11-11T09:05:01.250Z",
+    "ended_at": "2026-11-11T09:05:01.750Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-sub-0-root",
+   "trajectory_id": "01a3-traj-01-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": "agent10",
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "01a3-traj-01-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "look",
+    "step_index": 0,
+    "started_at": "2026-11-11T09:30:00.000Z"
+   },
+   "output": {
+    "turn_input_tokens": 11,
+    "turn_output_tokens": 22
+   }
+  },
+  {
+   "case_id": "01a3-traj-01-sub-0-c0",
+   "trajectory_id": "01a3-traj-01-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": "agent10",
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "01a3-traj-01-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f0.py"
+    },
+    "step_index": 1,
+    "started_at": "2026-11-11T09:31:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-sub-0-c1",
+   "trajectory_id": "01a3-traj-01-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": "agent10",
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "01a3-traj-01-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f1.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-11T09:32:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t1-s0",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Why does the build fail? 😀",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-11T10:00:00.000Z",
+    "ended_at": "2026-11-11T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 41,
+    "turn_output_tokens": 910,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t1-s1",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-11T10:01:00.250Z",
+    "ended_at": "2026-11-11T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Why does the build fail? 😀",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t1-s2",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-11T10:02:00.500Z",
+    "ended_at": "2026-11-11T10:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t1-s3",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest tests/test_a.py"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-11T10:03:00.750Z",
+    "ended_at": "2026-11-11T10:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "1 failed, 3 passed"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t1-s4",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-11T10:04:01.000Z",
+    "ended_at": "2026-11-11T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t2-s0",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Refactor the pager so it shrinks on 503",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-11T11:00:00.000Z",
+    "ended_at": "2026-11-11T11:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 3000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61236.5,
+    "turn_input_tokens": 41,
+    "turn_output_tokens": 920,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t2-s1",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-11T11:01:00.250Z",
+    "ended_at": "2026-11-11T11:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Refactor the pager so it shrinks on 503",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t2-s2",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest tests/test_a.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-11T11:02:00.500Z",
+    "ended_at": "2026-11-11T11:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "1 failed, 3 passed"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t2-s3",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "git status"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-11T11:03:00.750Z",
+    "ended_at": "2026-11-11T11:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "On branch main"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-01-t2-s4",
+   "trajectory_id": "01a3-traj-01",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/1",
+    "day": "2026-11-11",
+    "git_branch": "feature/1",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-01",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-01",
+    "turn_id": "sess-01-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-11T11:04:01.000Z",
+    "ended_at": "2026-11-11T11:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-root",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "kind": "session",
+    "started_at": "2026-11-14T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-02-t0-s0",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Why does the build fail? 😀",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-14T09:00:00.000Z",
+    "ended_at": "2026-11-14T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 42,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t0-s1",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-14T09:01:00.250Z",
+    "ended_at": "2026-11-14T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Why does the build fail? 😀",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t0-s2",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-14T09:02:00.500Z",
+    "ended_at": "2026-11-14T09:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t0-s3",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest tests/test_a.py"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-14T09:03:00.750Z",
+    "ended_at": "2026-11-14T09:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "1 failed, 3 passed"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t0-s4",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Task",
+    "arguments": {
+     "prompt": "look"
+    },
+    "step_index": 4,
+    "started_at": "2026-11-14T09:04:01.000Z",
+    "ended_at": "2026-11-14T09:04:01.500Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "done"
+   },
+   "child_trajectory_ids": [
+    "01a3-traj-02-sub-0"
+   ]
+  },
+  {
+   "case_id": "01a3-traj-02-t0-s5",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 5,
+    "started_at": "2026-11-14T09:05:01.250Z",
+    "ended_at": "2026-11-14T09:05:01.750Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-sub-0-root",
+   "trajectory_id": "01a3-traj-02-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": "agent20",
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "01a3-traj-02-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "look",
+    "step_index": 0,
+    "started_at": "2026-11-14T09:30:00.000Z"
+   },
+   "output": {
+    "turn_input_tokens": 11,
+    "turn_output_tokens": 22
+   }
+  },
+  {
+   "case_id": "01a3-traj-02-sub-0-c0",
+   "trajectory_id": "01a3-traj-02-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": "agent20",
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "01a3-traj-02-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f0.py"
+    },
+    "step_index": 1,
+    "started_at": "2026-11-14T09:31:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-sub-0-c1",
+   "trajectory_id": "01a3-traj-02-sub-0",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": "agent20",
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "01a3-traj-02-sub-0-turn",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Read",
+    "arguments": {
+     "path": "f1.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-14T09:32:00.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "output": "contents"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t1-s0",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Refactor the pager so it shrinks on 503",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-14T10:00:00.000Z",
+    "ended_at": "2026-11-14T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 42,
+    "turn_output_tokens": 910,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t1-s1",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-14T10:01:00.250Z",
+    "ended_at": "2026-11-14T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Refactor the pager so it shrinks on 503",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t1-s2",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest tests/test_a.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-14T10:02:00.500Z",
+    "ended_at": "2026-11-14T10:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "1 failed, 3 passed"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t1-s3",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "git status"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-14T10:03:00.750Z",
+    "ended_at": "2026-11-14T10:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "On branch main"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t1-s4",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-14T10:04:01.000Z",
+    "ended_at": "2026-11-14T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t2-s0",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Write a short summary of the change",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-14T11:00:00.000Z",
+    "ended_at": "2026-11-14T11:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 3000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61236.5,
+    "turn_input_tokens": 42,
+    "turn_output_tokens": 920,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t2-s1",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-14T11:01:00.250Z",
+    "ended_at": "2026-11-14T11:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Write a short summary of the change",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t2-s2",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "git status"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-14T11:02:00.500Z",
+    "ended_at": "2026-11-14T11:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "On branch main"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t2-s3",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ls -la"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-14T11:03:00.750Z",
+    "ended_at": "2026-11-14T11:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "total 0"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t2-s4",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-14T11:04:01.000Z",
+    "ended_at": "2026-11-14T11:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t3-s0",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Rename the helper and update callers",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-14T12:00:00.000Z",
+    "ended_at": "2026-11-14T12:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 4000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61237.5,
+    "turn_input_tokens": 42,
+    "turn_output_tokens": 930,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t3-s1",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-14T12:01:00.250Z",
+    "ended_at": "2026-11-14T12:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Rename the helper and update callers",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t3-s2",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ls -la"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-14T12:02:00.500Z",
+    "ended_at": "2026-11-14T12:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "total 0"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t3-s3",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-14T12:03:00.750Z",
+    "ended_at": "2026-11-14T12:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-02-t3-s4",
+   "trajectory_id": "01a3-traj-02",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/0",
+    "day": "2026-11-14",
+    "git_branch": "feature/2",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-02",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-02",
+    "turn_id": "sess-02-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-14T12:04:01.000Z",
+    "ended_at": "2026-11-14T12:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-root",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "kind": "session",
+    "started_at": "2026-11-17T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-03-t0-s0",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Refactor the pager so it shrinks on 503",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-17T09:00:00.000Z",
+    "ended_at": "2026-11-17T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 43,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t0-s1",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-17T09:01:00.250Z",
+    "ended_at": "2026-11-17T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Refactor the pager so it shrinks on 503",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t0-s2",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest tests/test_a.py"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-17T09:02:00.500Z",
+    "ended_at": "2026-11-17T09:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "1 failed, 3 passed"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t0-s3",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "git status"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-17T09:03:00.750Z",
+    "ended_at": "2026-11-17T09:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "On branch main"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t0-s4",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-17T09:04:01.000Z",
+    "ended_at": "2026-11-17T09:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t1-s0",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Write a short summary of the change",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-17T10:00:00.000Z",
+    "ended_at": "2026-11-17T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 43,
+    "turn_output_tokens": 910,
+    "turn_status": "aborted",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t1-s1",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-17T10:01:00.250Z",
+    "ended_at": "2026-11-17T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Write a short summary of the change",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t1-s2",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "git status"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-17T10:02:00.500Z",
+    "ended_at": "2026-11-17T10:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "On branch main"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t1-s3",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ls -la"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-17T10:03:00.750Z",
+    "ended_at": "2026-11-17T10:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "total 0"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-03-t1-s4",
+   "trajectory_id": "01a3-traj-03",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/1",
+    "day": "2026-11-17",
+    "git_branch": "feature/3",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-03",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-03",
+    "turn_id": "sess-03-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-17T10:04:01.000Z",
+    "ended_at": "2026-11-17T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-root",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "kind": "session",
+    "started_at": "2026-11-20T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-04-t0-s0",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Write a short summary of the change",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-20T09:00:00.000Z",
+    "ended_at": "2026-11-20T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 44,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t0-s1",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-20T09:01:00.250Z",
+    "ended_at": "2026-11-20T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Write a short summary of the change",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t0-s2",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "git status"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-20T09:02:00.500Z",
+    "ended_at": "2026-11-20T09:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "On branch main"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t0-s3",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ls -la"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-20T09:03:00.750Z",
+    "ended_at": "2026-11-20T09:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "total 0"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t0-s4",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-20T09:04:01.000Z",
+    "ended_at": "2026-11-20T09:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t1-s0",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt long prompt ",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-20T10:00:00.000Z",
+    "ended_at": "2026-11-20T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 44,
+    "turn_output_tokens": 910,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t1-s1",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-20T10:01:00.250Z",
+    "ended_at": "2026-11-20T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: long prompt long prompt long prompt long",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t1-s2",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ls -la"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-20T10:02:00.500Z",
+    "ended_at": "2026-11-20T10:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "total 0"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t1-s3",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-20T10:03:00.750Z",
+    "ended_at": "2026-11-20T10:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t1-s4",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-20T10:04:01.000Z",
+    "ended_at": "2026-11-20T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t2-s0",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Fix the failing test in tests/test_a.py 日本語",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-20T11:00:00.000Z",
+    "ended_at": "2026-11-20T11:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 3000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61236.5,
+    "turn_input_tokens": 44,
+    "turn_output_tokens": 920,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t2-s1",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-20T11:01:00.250Z",
+    "ended_at": "2026-11-20T11:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Fix the failing test in tests/test_a.py ",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t2-s2",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-20T11:02:00.500Z",
+    "ended_at": "2026-11-20T11:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t2-s3",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-20T11:03:00.750Z",
+    "ended_at": "2026-11-20T11:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-04-t2-s4",
+   "trajectory_id": "01a3-traj-04",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-b",
+    "cwd": "/repo/0",
+    "day": "2026-11-20",
+    "git_branch": "feature/4",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-04",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-04",
+    "turn_id": "sess-04-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-20T11:04:01.000Z",
+    "ended_at": "2026-11-20T11:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-root",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "kind": "session",
+    "started_at": "2026-11-23T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-05-t0-s0",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Rename the helper and update callers",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-23T09:00:00.000Z",
+    "ended_at": "2026-11-23T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 45,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t0-s1",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-23T09:01:00.250Z",
+    "ended_at": "2026-11-23T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Rename the helper and update callers",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t0-s2",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ls -la"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-23T09:02:00.500Z",
+    "ended_at": "2026-11-23T09:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "total 0"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t0-s3",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-23T09:03:00.750Z",
+    "ended_at": "2026-11-23T09:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t0-s4",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-23T09:04:01.000Z",
+    "ended_at": "2026-11-23T09:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t1-s0",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Fix the failing test in tests/test_a.py 日本語",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-23T10:00:00.000Z",
+    "ended_at": "2026-11-23T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 45,
+    "turn_output_tokens": 910,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t1-s1",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-23T10:01:00.250Z",
+    "ended_at": "2026-11-23T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Fix the failing test in tests/test_a.py ",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t1-s2",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-23T10:02:00.500Z",
+    "ended_at": "2026-11-23T10:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t1-s3",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-23T10:03:00.750Z",
+    "ended_at": "2026-11-23T10:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t1-s4",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-23T10:04:01.000Z",
+    "ended_at": "2026-11-23T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t2-s0",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Add a --limit flag to the CLI and document it",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-23T11:00:00.000Z",
+    "ended_at": "2026-11-23T11:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 3000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61236.5,
+    "turn_input_tokens": 45,
+    "turn_output_tokens": 920,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t2-s1",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-23T11:01:00.250Z",
+    "ended_at": "2026-11-23T11:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Add a --limit flag to the CLI and docume",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t2-s2",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-23T11:02:00.500Z",
+    "ended_at": "2026-11-23T11:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t2-s3",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-23T11:03:00.750Z",
+    "ended_at": "2026-11-23T11:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t2-s4",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-2",
+    "turn_index": 3,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-23T11:04:01.000Z",
+    "ended_at": "2026-11-23T11:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t3-s0",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Why does the build fail? 😀",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-23T12:00:00.000Z",
+    "ended_at": "2026-11-23T12:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 4000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61237.5,
+    "turn_input_tokens": 45,
+    "turn_output_tokens": 930,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t3-s1",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-23T12:01:00.250Z",
+    "ended_at": "2026-11-23T12:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Why does the build fail? 😀",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t3-s2",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-23T12:02:00.500Z",
+    "ended_at": "2026-11-23T12:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t3-s3",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest tests/test_a.py"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-23T12:03:00.750Z",
+    "ended_at": "2026-11-23T12:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "1 failed, 3 passed"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-05-t3-s4",
+   "trajectory_id": "01a3-traj-05",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": null,
+    "cwd": "/repo/1",
+    "day": "2026-11-23",
+    "git_branch": "feature/5",
+    "harness": "claude-code",
+    "model": "gpt-5.5",
+    "repo": "acme/gadgets",
+    "session_id": "sess-05",
+    "trace_role": "background_task",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-05",
+    "turn_id": "sess-05-turn-3",
+    "turn_index": 4,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-23T12:04:01.000Z",
+    "ended_at": "2026-11-23T12:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-root",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "kind": "session",
+    "started_at": "2026-11-26T09:00:00.000Z"
+   },
+   "output": {}
+  },
+  {
+   "case_id": "01a3-traj-06-t0-s0",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Fix the failing test in tests/test_a.py 日本語",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-26T09:00:00.000Z",
+    "ended_at": "2026-11-26T09:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 1000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61234.5,
+    "turn_input_tokens": 46,
+    "turn_output_tokens": 900,
+    "turn_status": "completed",
+    "turn_steering_count": 0,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 0
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t0-s1",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-26T09:01:00.250Z",
+    "ended_at": "2026-11-26T09:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Fix the failing test in tests/test_a.py ",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t0-s2",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "pytest -q"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-26T09:02:00.500Z",
+    "ended_at": "2026-11-26T09:02:01.000Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "12 passed in 0.5s"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t0-s3",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-26T09:03:00.750Z",
+    "ended_at": "2026-11-26T09:03:01.250Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t0-s4",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-0",
+    "turn_index": 1,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-26T09:04:01.000Z",
+    "ended_at": "2026-11-26T09:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t1-s0",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "user_message",
+    "text": "Add a --limit flag to the CLI and document it",
+    "steering": false,
+    "step_index": 0,
+    "started_at": "2026-11-26T10:00:00.000Z",
+    "ended_at": "2026-11-26T10:00:00.500Z"
+   },
+   "output": {
+    "turn_cache_read_tokens": 2000,
+    "turn_cache_write_tokens": 50,
+    "turn_duration_ms": 61235.5,
+    "turn_input_tokens": 46,
+    "turn_output_tokens": 910,
+    "turn_status": "completed",
+    "turn_steering_count": 1,
+    "turn_denial_count": 0,
+    "turn_tool_error_count": 1
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t1-s1",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 1,
+    "started_at": "2026-11-26T10:01:00.250Z",
+    "ended_at": "2026-11-26T10:01:00.750Z"
+   },
+   "output": {
+    "text": "Working on: Add a --limit flag to the CLI and docume",
+    "input_tokens": 30,
+    "output_tokens": 70
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t1-s2",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "npm run build"
+    },
+    "step_index": 2,
+    "started_at": "2026-11-26T10:02:00.500Z",
+    "ended_at": "2026-11-26T10:02:01.000Z"
+   },
+   "output": {
+    "status": "failed",
+    "exit_code": 1,
+    "output": "error TS2304: Cannot find name 'x'"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t1-s3",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "tool_call",
+    "tool_name": "Bash",
+    "arguments": {
+     "command": "ruff check src/"
+    },
+    "step_index": 3,
+    "started_at": "2026-11-26T10:03:00.750Z",
+    "ended_at": "2026-11-26T10:03:01.250Z"
+   },
+   "output": {
+    "status": "completed",
+    "exit_code": 0,
+    "output": "All checks passed!"
+   },
+   "child_trajectory_ids": []
+  },
+  {
+   "case_id": "01a3-traj-06-t1-s4",
+   "trajectory_id": "01a3-traj-06",
+   "input": {
+    "adapter_version": "0.1.0",
+    "config_version": "cfg-a",
+    "cwd": "/repo/0",
+    "day": "2026-11-26",
+    "git_branch": "feature/6",
+    "harness": "claude-code",
+    "model": "claude-opus-5-5",
+    "repo": "acme/widgets",
+    "session_id": "sess-06",
+    "trace_role": "agent_session",
+    "agent_id": null,
+    "session_trajectory_id": "01a3-traj-06",
+    "turn_id": "sess-06-turn-1",
+    "turn_index": 2,
+    "effort": "high",
+    "kind": "assistant_message",
+    "step_index": 4,
+    "started_at": "2026-11-26T10:04:01.000Z",
+    "ended_at": "2026-11-26T10:04:01.500Z"
+   },
+   "output": {
+    "text": "Done.",
+    "input_tokens": 5,
+    "output_tokens": 9
+   },
+   "child_trajectory_ids": []
+  }
+ ],
+ "scorers": [
+  {
+   "name": "efficiency",
+   "value_type": "number",
+   "target_kind": "case",
+   "evaluations": [
+    "turns"
+   ]
+  },
+  {
+   "name": "efficiency.details",
+   "value_type": "json",
+   "target_kind": "case",
+   "evaluations": [
+    "turns"
+   ]
+  },
+  {
+   "name": "outcome.test",
+   "value_type": "number",
+   "target_kind": "case",
+   "evaluations": [
+    "turns"
+   ]
+  },
+  {
+   "name": "outcome.test.details",
+   "value_type": "json",
+   "target_kind": "case",
+   "evaluations": [
+    "turns"
+   ]
+  },
+  {
+   "name": "dim.day",
+   "value_type": "string",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "dim.day.details",
+   "value_type": "json",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "implicit.completion",
+   "value_type": "boolean",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "implicit.completion.details",
+   "value_type": "json",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "outcome.session_tests_passed",
+   "value_type": "boolean",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "outcome.session_tests_passed.details",
+   "value_type": "json",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "measure.tokens",
+   "value_type": "number",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "measure.tokens.details",
+   "value_type": "json",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "goal_completion.panel-abcdef0123",
+   "value_type": "number",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  },
+  {
+   "name": "goal_completion.panel-abcdef0123.details",
+   "value_type": "json",
+   "target_kind": "trajectory",
+   "evaluations": [
+    "sessions"
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-00-t0-s0"
+   },
+   "value": 0.2
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-00-t0-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 0 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-08T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-00-t0-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-00-t1-s0"
+   },
+   "value": 0.3
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-00-t1-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 1 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-08T10:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-00-t1-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "dim.day",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": "2026-11-08"
+  },
+  {
+   "scorer": "implicit.completion",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": true
+  },
+  {
+   "scorer": "outcome.session_tests_passed",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": true
+  },
+  {
+   "scorer": "measure.tokens",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": 1000.0
+  },
+  {
+   "scorer": "goal_completion.panel-abcdef0123",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-00"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t0-s0"
+   },
+   "value": 0.3
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t0-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 0 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-11T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t0-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t1-s0"
+   },
+   "value": 0.4
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t1-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 1 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-11T10:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t1-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t2-s0"
+   },
+   "value": 0.5
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t2-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-11T11:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-01-t2-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "dim.day",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": "2026-11-11"
+  },
+  {
+   "scorer": "implicit.completion",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": false
+  },
+  {
+   "scorer": "outcome.session_tests_passed",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": false
+  },
+  {
+   "scorer": "measure.tokens",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": 1001.0
+  },
+  {
+   "scorer": "goal_completion.panel-abcdef0123",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-01"
+   },
+   "value": 0.25
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t0-s0"
+   },
+   "value": 0.4
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t0-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 0 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-14T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t0-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t1-s0"
+   },
+   "value": 0.5
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t1-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-14T10:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t1-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t2-s0"
+   },
+   "value": 0.6
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t2-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-14T11:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t2-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t3-s0"
+   },
+   "value": 0.7
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t3-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-14T12:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-02-t3-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "dim.day",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": "2026-11-14"
+  },
+  {
+   "scorer": "implicit.completion",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": true
+  },
+  {
+   "scorer": "outcome.session_tests_passed",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": true
+  },
+  {
+   "scorer": "measure.tokens",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": 1002.0
+  },
+  {
+   "scorer": "goal_completion.panel-abcdef0123",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-02"
+   },
+   "value": 0.5
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-03-t0-s0"
+   },
+   "value": 0.5
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-03-t0-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-17T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-03-t0-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-03-t1-s0"
+   },
+   "value": 0.6
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-03-t1-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-17T10:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-03-t1-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "dim.day",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": "2026-11-17"
+  },
+  {
+   "scorer": "implicit.completion",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": false
+  },
+  {
+   "scorer": "outcome.session_tests_passed",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": true
+  },
+  {
+   "scorer": "measure.tokens",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": 1003.0
+  },
+  {
+   "scorer": "goal_completion.panel-abcdef0123",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-03"
+   },
+   "value": 0.75
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t0-s0"
+   },
+   "value": 0.6
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t0-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-20T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t0-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t1-s0"
+   },
+   "value": 0.7
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t1-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-20T10:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t1-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t2-s0"
+   },
+   "value": 0.8
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t2-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-20T11:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-04-t2-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "dim.day",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": "2026-11-20"
+  },
+  {
+   "scorer": "implicit.completion",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": true
+  },
+  {
+   "scorer": "outcome.session_tests_passed",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": false
+  },
+  {
+   "scorer": "measure.tokens",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": 1004.0
+  },
+  {
+   "scorer": "goal_completion.panel-abcdef0123",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-04"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t0-s0"
+   },
+   "value": 0.7
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t0-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-23T09:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t0-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t1-s0"
+   },
+   "value": 0.8
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t1-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [],
+    "reason": "",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-23T10:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t1-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t2-s0"
+   },
+   "value": 0.2
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t2-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 2 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-23T11:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t2-s0"
+   },
+   "value": 1.0
+  },
+  {
+   "scorer": "efficiency",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t3-s0"
+   },
+   "value": 0.3
+  },
+  {
+   "scorer": "efficiency.details",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t3-s0"
+   },
+   "value": {
+    "scorer_version": "v2",
+    "tags": [
+     "slow"
+    ],
+    "reason": "Turn 3 used many tool calls",
+    "confidence": null,
+    "granularity": "turn",
+    "details": {
+     "turn_started_at": "2026-11-23T12:00:00.000Z"
+    }
+   }
+  },
+  {
+   "scorer": "outcome.test",
+   "target": {
+    "kind": "case",
+    "id": "01a3-traj-05-t3-s0"
+   },
+   "value": 0.0
+  },
+  {
+   "scorer": "dim.day",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": "2026-11-23"
+  },
+  {
+   "scorer": "implicit.completion",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": false
+  },
+  {
+   "scorer": "outcome.session_tests_passed",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": true
+  },
+  {
+   "scorer": "measure.tokens",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": 1005.0
+  },
+  {
+   "scorer": "goal_completion.panel-abcdef0123",
+   "target": {
+    "kind": "trajectory",
+    "id": "01a3-traj-05"
+   },
+   "value": 0.0
+  }
+ ]
+}

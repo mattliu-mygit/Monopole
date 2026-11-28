@@ -80,6 +80,12 @@ byte. Live CES fixtures are recorded from read-only GETs into a private file
 outside the repository and replayed with `MONOPOLE_CES_RECORDED=<file> cargo
 test -- --ignored`.
 
+`crates/ces-fake` is a stand-in for CES over HTTP serving a synthetic Dataset
+(`crates/ces-fake/fixtures/dataset.json`, from `scripts/fake_ces_dataset.py`);
+Rust tests run actions against it. `scripts/shadow_ces.py -- <action args>`
+runs a CES-reading action through Python and Rust, each against its own fake,
+and compares output and the request sets, idempotency keys included.
+
 `check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
 models the actions print; `npm run generate:types` rewrites it.
 

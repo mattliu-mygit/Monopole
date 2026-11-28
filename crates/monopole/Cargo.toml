@@ -8,6 +8,7 @@ publish.workspace = true
 
 [dependencies]
 monopole-ces = { path = "../ces" }
+monopole-eval = { path = "../eval" }
 serde_json.workspace = true
 sha2.workspace = true
 hex.workspace = true
@@ -24,3 +25,5 @@ rusqlite = { version = "0.43", features = ["bundled"] }
 jiff = "1"
 sha2.workspace = true
 hex.workspace = true
+monopole-ces-fake = { path = "../ces-fake" }
+serde_json.workspace = true

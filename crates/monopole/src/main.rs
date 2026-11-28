@@ -4,11 +4,13 @@
 
 mod cards;
 mod catalog;
+mod ces;
 mod confirm;
 mod failure;
 mod keys;
 mod providers;
 mod run_view;
+mod sessions;
 mod settings;
 mod shapes;
 mod state;
@@ -57,6 +59,22 @@ enum Action {
     },
     /// The models and rubrics a new run can choose
     Catalog,
+    /// Sessions a new run can choose
+    Sessions {
+        #[arg(long)]
+        since: Option<String>,
+        #[arg(long)]
+        until: Option<String>,
+        #[arg(long)]
+        timezone: Option<String>,
+        #[arg(long, default_value_t = 50, allow_negative_numbers = true)]
+        limit: i64,
+    },
+    /// Judging token estimates for the sessions New run selects
+    SessionEstimates {
+        #[arg(required = true, value_name = "SESSION_ID")]
+        session_ids: Vec<String>,
+    },
     /// The last provider sign-in check and sign-in
     Providers,
     /// Hold an API key for the set-key that follows
@@ -216,6 +234,20 @@ fn run(action: Action) -> Result<()> {
             print_json(&catalog::catalog(
                 &std::env::var("PATH").unwrap_or_default(),
             ));
+        }
+        Action::Sessions {
+            since,
+            until,
+            timezone,
+            limit,
+        } => print_json(&sessions::sessions(
+            since.as_deref(),
+            until.as_deref(),
+            timezone.as_deref(),
+            limit,
+        )?),
+        Action::SessionEstimates { session_ids } => {
+            print_json(&sessions::session_estimates(&session_ids)?)
         }
         Action::Providers => {
             let mut check = providers::last_check();

@@ -650,6 +650,8 @@ dependencies = [
  "jiff",
  "libc",
  "monopole-ces",
+ "monopole-ces-fake",
+ "monopole-eval",
  "regex",
  "rusqlite",
  "serde_json",
@@ -667,6 +669,15 @@ dependencies = [
  "serde_json",
  "sha2",
  "ureq",
+]
+
+[[package]]
+name = "monopole-ces-fake"
+version = "0.1.0"
+dependencies = [
+ "hex",
+ "serde_json",
+ "sha2",
 ]
 
 [[package]]
