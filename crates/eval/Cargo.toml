@@ -13,3 +13,6 @@ sha2.workspace = true
 hex.workspace = true
 regex = "1"
 tiktoken-rs = "0.12"
+fancy-regex = "0.14"
+libc = "0.2"
+tempfile = "3"

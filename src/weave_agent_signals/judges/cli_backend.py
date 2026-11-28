@@ -107,6 +107,7 @@ def _delete_devin_session(export: str, env: Mapping[str, str]) -> None:
         subprocess.run(
             ["devin", "rm", session_id, "--force"],
             env=env,
+            cwd=os.path.dirname(export),
             capture_output=True,
             timeout=30,
             check=True,

@@ -88,7 +88,10 @@ compares output and the request sets, idempotency keys included; `score` and
 `backfill` write under the fixed pass `WEAVE_AGENT_SIGNALS_PASS_ID` (for tests
 only), so their Score bodies and keys must match. `scripts/golden_scorers.py`
 records every scorer regex on a shared corpus and the Scores of synthetic
-sessions, which the Rust scorers must reproduce.
+sessions, which the Rust scorers must reproduce. `scripts/golden_cli_providers.py`
+records what a stand-in claude/codex/devin CLI (`crates/eval/tests/fixtures/fake-judge-cli`)
+receives from the confined CLI judge (argv, environment, working folder, stdin,
+prompt/schema/config files, HOME), which `crates/eval/src/judges/cli.rs` must match.
 
 `check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
 models the actions print; `npm run generate:types` rewrites it.
