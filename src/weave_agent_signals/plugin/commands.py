@@ -214,19 +214,29 @@ def delete_request(path: Path, run_id: str) -> dict[str, Any]:
 
 def delete(path: Path, run_ids: list[str], *, print_only: bool, expect: str | None) -> None:
     """Deletes the runs after one confirmation covering all of them; any run that can't be
-    deleted refuses the whole request before anything is saved."""
+    deleted refuses the whole request before anything is saved. A run that became active or
+    disappeared after the confirmation stops the deletes there and says which runs went."""
 
     text = request_text("delete", [delete_request(path, run_id) for run_id in run_ids])
     what = _what("delete", run_ids)
     if not confirmed("delete", text, print_only=print_only, expect=expect, what=what):
         return
     store = RunStore(path)
+    deleted: list[str] = []
     try:
         for run_id in run_ids:
-            store.delete(run_id)
+            try:
+                store.delete(run_id)
+            except ValueError as exc:
+                gone = f"Deleted {', '.join(deleted)}; " if deleted else ""
+                raise Refused(
+                    f"{gone}{run_id} wasn't deleted ({exc}), nor any run after it."
+                ) from exc
+            deleted.append(run_id)
     finally:
         store.close()
-    notify_runs_changed()
+        if deleted:
+            notify_runs_changed()
     print(f"Deleted {', '.join(run_ids)}.")
 
 

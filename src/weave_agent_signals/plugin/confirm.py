@@ -21,6 +21,11 @@ class Refused(Exception):
     """The action did nothing, for the reason in its message."""
 
 
+# Prompting Time shows a confirmation from a request file of at most 1 MiB, and fails without one
+# when it is larger; this leaves room under that.
+REQUEST_LIMIT_BYTES = 1_000_000
+
+
 class RequestChanged(Refused):
     """The request built now has another fingerprint than the one the user confirmed."""
 
@@ -40,8 +45,15 @@ def request_text(action: str, requests: list[dict[str, Any]]) -> str:
 def confirmed(action: str, text: str, *, print_only: bool, expect: str | None, what: str) -> bool:
     """With `print_only`, save `text` for the user to confirm and return False. Otherwise return
     True when `text` still has the fingerprint the user confirmed, and refuse when it does not.
-    `what` names the request in messages, such as "delete run-1"."""
+    `what` names the request in messages, such as "delete run-1". Refuses a request too large for
+    Prompting Time to show."""
 
+    size = len(text.encode())
+    if size > REQUEST_LIMIT_BYTES:
+        raise Refused(
+            f"The request to {what} is {size:,} bytes, more than the 1 MiB Prompting Time shows "
+            "in a confirmation; check fewer runs or sessions. Nothing ran."
+        )
     request_file = state_dir() / f"{action}-request.json"
     if print_only:
         write_atomic(request_file, text)

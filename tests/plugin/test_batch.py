@@ -13,8 +13,10 @@ import pytest
 from tests.plugin.fixtures import add_run, started
 from tests.plugin.test_newrun import CONFIG, FakeServer
 from weave_agent_signals.cli import main
-from weave_agent_signals.plugin import server
+from weave_agent_signals.plugin import confirm, server
+from weave_agent_signals.plugin.commands import RUNS_CHANGED_FILE
 from weave_agent_signals.plugin.settings import state_dir
+from weave_agent_signals.runs.store import RunStore
 
 CREATED_AT = "2026-11-05T22:00:00+00:00"
 
@@ -190,3 +192,51 @@ def test_continue_refuses_with_every_reason_when_every_run_was_refused(state, ad
     err = capsys.readouterr().err
     assert "run-1: POST /api/runs/run-1/advance: run-1 is already running" in err
     assert "run-2: POST /api/runs/run-2/advance: run-2 is already running" in err
+
+
+def test_a_run_that_became_active_after_the_confirmation_stops_the_deletes_and_says_so(
+    state, monkeypatch, capsys
+):
+    db = state / "runs.db"
+    for run_id in ("run-1", "run-2", "run-3"):
+        add_run(db, run_id, "failed", CREATED_AT, **started())
+    _, fingerprint = _print(capsys, "delete", "run-1", "run-2", "run-3")
+    real_delete = RunStore.delete
+
+    def delete_then_start_run_2(store, run_id):
+        real_delete(store, run_id)
+        # run-2 starts in the moment after the fingerprint check.
+        with sqlite3.connect(db) as connection:
+            connection.execute("UPDATE runs SET status = 'judging' WHERE run_id = 'run-2'")
+
+    monkeypatch.setattr(RunStore, "delete", delete_then_start_run_2)
+    changed = state_dir() / RUNS_CHANGED_FILE
+    changed.unlink(missing_ok=True)
+
+    items = _items("run-1", "run-2", "run-3")
+    assert main(["plugin", "delete", *items, "--expect", fingerprint]) == 1
+
+    err = capsys.readouterr().err
+    assert "Deleted run-1; run-2 wasn't deleted" in err and "nor any run after it" in err
+    assert _runs(db) == ["run-2", "run-3"]
+    # The page hears that run-1 went.
+    assert changed.exists()
+
+
+def test_a_request_too_large_for_prompting_time_to_show_is_refused(state, monkeypatch, capsys):
+    db = state / "runs.db"
+    for run_id in ("run-1", "run-2"):
+        add_run(db, run_id, "failed", CREATED_AT, **started())
+    _, fingerprint = _print(capsys, "delete", "run-1", "run-2")
+    request_file = state_dir() / "delete-request.json"
+    monkeypatch.setattr(confirm, "REQUEST_LIMIT_BYTES", len(request_file.read_bytes()) - 1)
+    request_file.unlink()
+
+    assert main(["plugin", "delete", *_items("run-1", "run-2"), "--print"]) == 1
+    assert main(["plugin", "delete", *_items("run-1", "run-2"), "--expect", fingerprint]) == 1
+
+    err = capsys.readouterr().err
+    assert "more than the 1 MiB Prompting Time shows in a confirmation" in err
+    assert "check fewer runs" in err
+    assert not request_file.exists()
+    assert _runs(db) == ["run-1", "run-2"]

@@ -467,10 +467,11 @@ tab's header carries its actions as buttons and one ⋯ menu.
   and reflection's activity, proposals, evaluator reasons, A/B check, and
   rejected attempts. Reviewing and promoting a proposal stays in the web app,
   and the page does not recheck a pending review's managed files for drift.
-  Prompting Time reads only the first MiB of an action's output, so a run too
-  large for that, usually from up to 1,000 judging events or long A/B
-  transcripts, arrives with its longest texts and lists cut, newest events kept,
-  and the page says so and points to the web app.
+  Prompting Time passes a page at most 8 MiB of an action's output, and none of
+  it when the output is larger. Monopole keeps a run's view near 1 MB so the
+  page parses it quickly, so a larger run, usually from up to 1,000 judging
+  events or long A/B transcripts, arrives with its longest texts and lists cut,
+  newest events kept, and the page says so and points to the web app.
 - **Trends** shows the web app's analysis, from the server's analysis route:
   recent score changes, every scorer's summary, scores by instruction
   configuration, and coaching. It reads CES, which can take minutes, so it reads
@@ -492,9 +493,12 @@ tab's header carries its actions as buttons and one ⋯ menu.
   after confirmation. Its Scores in CES stay.
 - Delete, Rerun, and Continue take several runs in one request whose single
   preview and fingerprint cover all of them, so a change to any run asks
-  again. Delete refuses the whole request when any run can't be deleted;
-  Rerun and Continue go on past a run the server refuses and report each
-  run's result, failing only when every run was refused.
+  again. Delete refuses the whole request when any run can't be deleted, and a
+  run that turns active after the confirmation stops the deletes there and
+  names the runs already deleted; Rerun and Continue go on past a run the
+  server refuses and report each run's result, failing only when every run was
+  refused. A request over about 1 MB, more than Prompting Time shows in a
+  confirmation, is refused with a request to check fewer runs.
 - **Providers** shows the last sign-in check and offers Check, Sign in for the
   Claude, Codex, and Devin CLIs, Codex's device-code sign-in, and fields for the
   W&B and OpenAI keys.
@@ -537,13 +541,18 @@ rules as the web app.
   user's password. A code the browser shows is relayed to the waiting login.
   Starting Codex's login removes the current Codex login, even if cancelled.
 - A key is checked with the provider's free model list before it is saved,
-  W&B's in `~/.netrc` and OpenAI's in the plugin's state folder. Keys are
+  W&B's in `~/.netrc` and OpenAI's in the plugin's state folder. Only the
+  `api.wandb.ai` entry's password changes in `~/.netrc`, and nothing is saved
+  unless Python's netrc module, which Monopole and wandb read the file with,
+  reads the new file and finds only that change; otherwise the user edits the
+  file by hand. Keys are
   write-only: no action prints a saved key or returns it to the page.
   Prompting Time passes actions only arguments, so a key is briefly visible in
   the process list: the page hands it to an action that holds it in a file only
   the user can read and exits, and a second action, given no key, checks and
-  saves it. A held key the page abandons is deleted after five minutes, never
-  used. Keeping it out entirely needs Prompting Time to pass secrets on stdin.
+  saves it. A held key the page abandons is never used once five minutes old;
+  the next key or status action deletes it, so it stays on disk until one runs.
+  Keeping it out entirely needs Prompting Time to pass secrets on stdin.
 - Saving an OpenAI key restarts the plugin's own server, the one holding the
   state folder's run lock, so it reads the key; it does not restart while a
   run's stage executes, since the restarted server would fail that run.
