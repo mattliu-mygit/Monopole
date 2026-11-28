@@ -123,14 +123,7 @@ are reachable by the sandboxed agent when network is enabled.
 ### 6. Install the plugin
 
 Follow [Run Monopole as a Prompting Time plugin](#run-monopole-as-a-prompting-time-plugin)
-below. To run the server without Prompting Time, for the CLI or a second run
-database:
-
-```bash
-uv run weave-agent-signals serve \
-  --target-registry targets.local.json \
-  --sandbox-runtime smol-runtime.local.json
-```
+below.
 
 ## Run Monopole as a Prompting Time plugin
 
@@ -212,7 +205,8 @@ To install the development folder:
 The plugin keeps its settings, the last provider check and sign-in, each tool's last run, the
 OpenAI key, and a file it rewrites when runs change in `$XDG_STATE_HOME/monopole` (default
 `~/.local/state/monopole`), which Prompting Time watches. Only one daemon may use a run database,
-so stop a `serve` you started yourself before Prompting Time starts Monopole on the same database.
+so stop a `libexec/monopole daemon` you started yourself before Prompting Time starts Monopole on
+the same database.
 
 Page checks, from `page/`: `npm test`, `npm run typecheck`, `npm run build`, and `npm run
 check:types`, which checks that `src/shared/api.gen.ts` matches the Python models the actions print
@@ -278,7 +272,6 @@ Run `uv run weave-agent-signals COMMAND --help` for arguments and defaults.
 | `analyze` | Summarize scores, cohorts, trends, and coaching |
 | `monitor` | Alert on new significant regressions |
 | `reflect` | Preview candidate instruction bundles and diffs |
-| `serve` | Run the server the plugin's actions call |
 
 Standalone `reflect` only previews output. Use an evaluation run in the plugin
 page to persist candidates, edit a proposal, promote it, or retain a receipt.
@@ -363,13 +356,6 @@ specifications:
 Implementation is under `src/weave_agent_signals/`, and the plugin page under
 `page/src/`; Python tests live under `tests/`, and page tests beside the page's
 sources.
-
-## Local deployment safety
-
-The API is unauthenticated and intended for a trusted local, single-user
-environment. It binds to `127.0.0.1` by default and inherits credentials from
-the server process. Passing a non-loopback `--host` explicitly exposes that API
-and its configured credentials to the reachable network.
 
 ## Troubleshooting
 

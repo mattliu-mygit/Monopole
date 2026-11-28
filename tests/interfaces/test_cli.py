@@ -60,20 +60,6 @@ def test_reflect_parser_exposes_explicit_evaluator_and_rejects_zero_budget():
         )
 
 
-def test_serve_defaults_to_the_local_trust_boundary():
-    args = cli.build_parser().parse_args(
-        [
-            "serve",
-            "--target-registry",
-            "targets.json",
-            "--sandbox-runtime",
-            "runtime.json",
-        ]
-    )
-
-    assert args.host == "127.0.0.1"
-
-
 def test_reflection_model_defaults_come_from_the_unified_catalog(monkeypatch):
     catalog = build_model_catalog(which=lambda _executable: "/bin/fake")
     monkeypatch.setattr(cli, "build_model_catalog", lambda: catalog)

@@ -43,7 +43,7 @@ import json, sys
 from weave_agent_signals.judges import inference
 inference.INFERENCE_BASE = sys.argv[1]
 from weave_agent_signals import ces_commands
-from weave_agent_signals.api import _chat_client
+from weave_agent_signals.judges.inference import chat_client as _chat_client
 from weave_agent_signals.catalogs import build_model_catalog, build_rubric_catalog
 from weave_agent_signals.ces_client import CesClient, CesSession, ces_http
 from weave_agent_signals.run_config import RunConfig

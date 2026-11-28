@@ -12,7 +12,7 @@ import threading
 import time
 import weakref
 from collections.abc import Callable, Mapping
-from contextlib import suppress
+from contextlib import AbstractContextManager, suppress
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol, runtime_checkable
 
@@ -1114,3 +1114,14 @@ class InferenceClient:
 
     def __exit__(self, *args: Any) -> None:
         self.close()
+
+
+def chat_client(provider: str, *, entity: str, project: str) -> AbstractContextManager[ChatClient]:
+    """A judge client for one provider: a local CLI's, or the HTTP client for the rest."""
+
+    from weave_agent_signals.judges.cli_backend import CliJudgeClient
+    from weave_agent_signals.judges.process import LOCAL_CLI_PROVIDERS
+
+    if provider in LOCAL_CLI_PROVIDERS:
+        return CliJudgeClient(provider=provider)
+    return InferenceClient(entity=entity, project=project, backend=provider)

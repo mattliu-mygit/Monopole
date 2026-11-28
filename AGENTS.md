@@ -148,7 +148,6 @@ arguments and defaults.
 - `analyze` — summary, cohort, trend, and coaching analysis
 - `monitor` — deduplicated regression alerts
 - `reflect` — proposal preview only
-- `serve` — the legacy Python server (superseded by `monopole daemon`; to be removed)
 - `plugin` — the JSON actions Prompting Time runs, as
   `prompting-time-plugin.json` declares them through `bin/monopole`
 
@@ -165,7 +164,7 @@ a CES or API error, and 1 on any other error.
 - `prompting-time-plugin.json` must fit Prompting Time's manifest schema, which
   rejects unknown keys. `schemas/prompting-time-*.json` are exact copies of
   Prompting Time's schemas; recopy them rather than editing them.
-- Only one daemon (or legacy server) may use a run database: each holds an
+- Only one daemon may use a run database: each holds an
   exclusive lock on `<db>.daemon-lock`, and `bin/monopole-run` allows one daemon
   per state folder. Run actions hand stages to the daemon through
   `runs.stage_claim` (NULL = waiting); never run paid stage work in an action.

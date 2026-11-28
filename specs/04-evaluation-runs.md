@@ -126,7 +126,7 @@ across refreshes.
 
 ## Managed instruction targets
 
-`serve` and standalone `reflect` require one closed, versioned JSON target
+Reflection runs and standalone `reflect` require one closed, versioned JSON target
 registry. Exact file entries admit one Markdown file and may point inside or
 outside Git. Skill collection entries admit only direct
 `<validated-skill-name>/SKILL.md` children beneath one configured root; they do

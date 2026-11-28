@@ -2,9 +2,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
-import ipaddress
 import logging
-import os
 import sys
 from contextlib import ExitStack
 from datetime import datetime, timedelta, timezone
@@ -746,65 +744,10 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         help="Closed JSON registry of exact files and bounded skill collections",
     )
-    # serve
-    p_serve = subs.add_parser(
-        "serve", help="Start the server that runs stages and answers the plugin's CES reads"
-    )
-    p_serve.add_argument(
-        "--host",
-        type=str,
-        default="127.0.0.1",
-        help=(
-            "Bind address (default: 127.0.0.1; non-loopback addresses expose the "
-            "unauthenticated API)"
-        ),
-    )
-    p_serve.add_argument("--port", type=int, default=8787)
-    p_serve.add_argument(
-        "--target-registry",
-        type=str,
-        required=True,
-        help="Closed JSON registry of exact files and bounded skill collections",
-    )
-    p_serve.add_argument(
-        "--sandbox-runtime",
-        type=str,
-        required=True,
-        help="Closed JSON runtime for identical local Smol Machines comparison arms",
-    )
+
     plugin_commands.add_parser(subs)
 
     return parser
-
-
-def cmd_serve(args: argparse.Namespace) -> int:
-    import uvicorn
-
-    os.environ["TARGET_REGISTRY"] = args.target_registry
-    os.environ["SMOLMACHINES_RUNTIME"] = args.sandbox_runtime
-    os.environ.setdefault("WANDB_ENTITY", args.entity)
-    os.environ.setdefault("WANDB_PROJECT", args.project)
-
-    try:
-        is_loopback = ipaddress.ip_address(args.host).is_loopback
-    except ValueError:
-        is_loopback = args.host.casefold() == "localhost"
-    if not is_loopback:
-        print(
-            "WARNING: this non-loopback bind exposes an unauthenticated API and its "
-            "configured project access to the reachable network.",
-            file=sys.stderr,
-        )
-    print(f"Starting server on {args.host}:{args.port}")
-    from weave_agent_signals.api import create_app
-
-    uvicorn.run(
-        create_app(),
-        host=args.host,
-        port=args.port,
-        reload=False,
-    )
-    return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -833,7 +776,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         "analyze": cmd_analyze,
         "monitor": cmd_monitor,
         "reflect": cmd_reflect,
-        "serve": cmd_serve,
         "plugin": plugin_commands.run_plugin_action,
     }
     handler = handlers.get(args.command)
