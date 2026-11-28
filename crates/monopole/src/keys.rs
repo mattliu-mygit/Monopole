@@ -11,8 +11,8 @@
 //! W&B goes in the `api.wandb.ai` entry of `~/.netrc`, changing only that entry's password and
 //! refusing unless Python's netrc reading of the old and new text agrees that nothing else
 //! changed (`monopole_ces::netrc::checked_with_key`). OpenAI goes to `<state folder>/openai-key`,
-//! which every action exports as OPENAI_API_KEY; saving it restarts Monopole's server unless a
-//! run is mid-stage.
+//! which every action exports as OPENAI_API_KEY; saving it asks Monopole's daemon to restart
+//! once no stage runs.
 
 use std::io::{IsTerminal, Read};
 use std::path::{Path, PathBuf};
@@ -169,25 +169,25 @@ fn save_wandb(key: &str) -> Result<String> {
     Ok(format!("Saved in the {NETRC_MACHINE} entry of ~/.netrc."))
 }
 
-fn save_openai(key: &str, run_db: &Path) -> Result<String> {
+fn save_openai(key: &str) -> Result<String> {
     use std::os::unix::fs::PermissionsExt;
     let path = state_dir().join(OPENAI_KEY_FILE);
     write_atomic(&path, &format!("{key}\n"))?;
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o600))?;
     Ok(format!(
         "Saved in Monopole's state folder. {}",
-        restart_for_new_key(run_db)?
+        restart_for_new_key()?
     ))
 }
 
 /// Checks the key, saves it, and checks every provider again. The result names where the key
 /// went, never the key.
-pub fn set_key(provider: &str, key: &str, run_db: &Path) -> Result<Value> {
+pub fn set_key(provider: &str, key: &str) -> Result<Value> {
     check(provider, key)?;
     let mut saved = if provider == "wandb" {
         save_wandb(key)?
     } else {
-        save_openai(key, run_db)?
+        save_openai(key)?
     };
     if provider == "wandb" && std::env::var("WANDB_API_KEY").is_ok_and(|v| !v.is_empty()) {
         saved.push_str(
@@ -239,21 +239,13 @@ pub fn lock_holder(state: &Path) -> Option<i32> {
         .then_some(pid as i32)
 }
 
-/// Asks the monopole-run holding the state folder's lock to restart its server, which reads
-/// saved keys when it starts, and says what happened. A restart would interrupt a run mid-stage,
-/// so then it only says a restart is needed.
-pub fn restart_for_new_key(run_db: &Path) -> Result<String> {
-    if crate::cards::stage_running(run_db)? {
-        return Ok(
-            "A run is mid-stage, so Monopole's server wasn't restarted; restart Monopole in \
-                   Prompting Time after the current run so it uses the key."
-                .into(),
-        );
-    }
+/// Asks the daemon holding the state folder's lock to restart, which it does once no stage
+/// runs, so it reads saved keys again; says what happened.
+pub fn restart_for_new_key() -> Result<String> {
     let Some(pid) = lock_holder(&state_dir()) else {
-        return Ok("Monopole's server isn't running; it uses the key when it starts.".into());
+        return Ok("Monopole isn't running; it uses the key when it starts.".into());
     };
-    // SAFETY: SIGUSR1 to the lock holder, which restarts its server on it.
+    // SAFETY: SIGUSR1 to the lock holder, which restarts once idle.
     unsafe { libc::kill(pid, libc::SIGUSR1) };
-    Ok("Restarted Monopole's server so it uses the key.".into())
+    Ok("Monopole restarts to use the key once no run stage is running.".into())
 }

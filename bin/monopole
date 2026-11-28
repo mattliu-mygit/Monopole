@@ -11,7 +11,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-ported=" status runs run delete catalog sessions session-estimates trends insights score backfill monitor providers check-providers sign-in sign-in-code sign-in-cancel set-key tools get-settings save-settings stage-key "
+ported=" status runs run delete rerun continue create-run cancel daemon catalog sessions session-estimates trends insights score backfill monitor providers check-providers sign-in sign-in-code sign-in-cancel set-key tools get-settings save-settings stage-key "
 native="$root/libexec/monopole"
 if [[ $# -gt 0 && "$ported" == *" $1 "* && -x "$native" ]]; then
   exec "$native" "$@"

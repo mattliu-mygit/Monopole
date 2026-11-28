@@ -1,4 +1,4 @@
--- The run database's schema v11, as src/weave_agent_signals/runs/store.py creates it.
+-- The run database's schema v12, as src/weave_agent_signals/runs/store.py and crates/monopole/src/runs/store.rs create it.
 CREATE TABLE IF NOT EXISTS runs (
     run_id TEXT PRIMARY KEY,
     status TEXT NOT NULL DEFAULT 'created',
@@ -21,7 +21,8 @@ CREATE TABLE IF NOT EXISTS runs (
     reflecting_succeeded INTEGER NOT NULL DEFAULT 0,
     reflection_review TEXT,
     reflection_review_revision INTEGER NOT NULL DEFAULT 0,
-    error TEXT
+    error TEXT,
+    stage_claim TEXT
 );
 CREATE TABLE IF NOT EXISTS judge_calls (
     run_id TEXT NOT NULL,
@@ -50,4 +51,4 @@ CREATE TABLE IF NOT EXISTS run_events (
     PRIMARY KEY (run_id, sequence),
     FOREIGN KEY (run_id) REFERENCES runs(run_id) ON DELETE CASCADE
 );
-PRAGMA user_version = 11;
+PRAGMA user_version = 12;

@@ -10,19 +10,15 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import sqlite3
 import sys
-import threading
 from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-import httpx
-
 from weave_agent_signals.models import ConfigurationError
-from weave_agent_signals.plugin import keys, newrun, providers, review, server, signin, tools
+from weave_agent_signals.plugin import keys, providers, review, signin, tools
 from weave_agent_signals.plugin.confirm import (
     Refused,
     RequestChanged,
@@ -37,7 +33,6 @@ from weave_agent_signals.plugin.runs import (
     get_card,
     list_cards,
     one_line,
-    run_detail,
     run_page,
 )
 from weave_agent_signals.plugin.settings import (
@@ -48,17 +43,10 @@ from weave_agent_signals.plugin.settings import (
     state_dir,
     write_atomic,
 )
-from weave_agent_signals.runs.store import RunCancellationConflictError, RunStore
+from weave_agent_signals.runs.store import RunStore
 
 STATUS_ITEM_LIMIT = 50
-# How long `trends` waits for the server's analysis, which reads every Score's statistics and
-# the newest turns' Scores from CES; on a large Dataset that takes minutes.
-TRENDS_TIMEOUT_SECONDS = 600
 RUNS_CHANGED_FILE = "runs-changed"
-# How often the server looks for committed run changes. While a run writes progress, the page
-# and Prompting Time read again at most this often; a run-store commit callback would be
-# needed for anything faster.
-RUN_CHANGE_INTERVAL_SECONDS = 2.0
 
 
 def _print_json(value: object) -> None:
@@ -71,28 +59,6 @@ def notify_runs_changed() -> None:
 
     stamp = datetime.now(timezone.utc).isoformat()
     write_atomic(state_dir() / RUNS_CHANGED_FILE, stamp + "\n")
-
-
-def watch_run_database(path: Path, stop: threading.Event, interval: float) -> None:
-    """Calls `notify_runs_changed` after any connection commits to the run database. SQLite's
-    `data_version` changes when another connection commits, so one cheap read per interval
-    sees the server's writes and the deletes other processes make."""
-
-    connection = None
-    seen = None
-    try:
-        while not stop.is_set():
-            if connection is None and path.exists():
-                connection = sqlite3.connect(path, check_same_thread=False)
-            if connection is not None:
-                version = connection.execute("PRAGMA data_version").fetchone()[0]
-                if seen is not None and version != seen:
-                    notify_runs_changed()
-                seen = version
-            stop.wait(interval)
-    finally:
-        if connection is not None:
-            connection.close()
 
 
 def _item_detail(card: dict[str, Any]) -> str | None:
@@ -243,119 +209,6 @@ def delete(path: Path, run_ids: list[str], *, print_only: bool, expect: str | No
     print(f"Deleted {', '.join(run_ids)}.")
 
 
-def rerun(
-    path: Path, run_ids: list[str], settings: dict[str, Any], args: argparse.Namespace
-) -> None:
-    """Starts a new run per old run after one confirmation covering all of them. One run
-    prints what `start_run` does; several print each one's result or refusal."""
-
-    with server.open_server(settings["port"]) as monopole:
-        found = newrun.catalog(monopole)
-        built = {run_id: newrun.rerun_request(path, run_id, monopole, found) for run_id in run_ids}
-        text = request_text("rerun", [request for request, _ in built.values()])
-        what = _what("rerun", run_ids)
-        if not confirmed("rerun", text, print_only=args.print_only, expect=args.expect, what=what):
-            return
-
-        def start(run_id: str) -> dict[str, Any]:
-            return newrun.start_run(monopole, built[run_id][1])
-
-        _print_json(start(run_ids[0]) if len(run_ids) == 1 else each_run(run_ids, start))
-
-
-def continue_request(path: Path, run_id: str, server_base: str) -> dict[str, Any]:
-    """The Continue request the user confirms: the run, its status, and the stage it starts
-    with what that stage calls or writes. A change to the run changes it."""
-
-    detail = run_detail(path, run_id)
-    if detail is None:
-        raise Refused(f"There is no run {run_id} in {path}.")
-    stage = detail["next_stage"]
-    if stage is None:
-        raise Refused(f"{run_id} is {detail['label']}, so it isn't waiting for Continue.")
-    if stage == "scoring":
-        then = (
-            "then judging and reflection follow without stopping, which call the judge models"
-            if detail["auto_run"]
-            else "then it waits for Continue again"
-        )
-        starts = f"Scoring, which writes Scores to CES; {then}."
-    elif stage == "judging":
-        judges = ", ".join(judge["label"] for judge in detail["judges"]) or "the run's judges"
-        starts = f"Judging, which calls the judge models: {judges}."
-    else:
-        models = detail["models"]
-        starts = (
-            f"Reflection, which calls the proposal writer ({models['proposal_writer'] or '?'}) "
-            f"and the evaluator ({models['proposal_evaluator'] or '?'})."
-        )
-    request = {
-        "action": "continue",
-        "run_id": run_id,
-        "title": detail["title"],
-        "status": detail["label"],
-        "starts": starts,
-        "server": server_base,
-    }
-    return request
-
-
-def continue_run(
-    path: Path, run_ids: list[str], settings: dict[str, Any], args: argparse.Namespace
-) -> None:
-    """Starts the stage each waiting run waits for, through the server's advance route, after
-    one confirmation covering all of them. One run prints its new status; several print each
-    one's result or refusal."""
-
-    with server.open_server(settings["port"]) as monopole:
-        requests = [continue_request(path, run_id, monopole.base) for run_id in run_ids]
-        text = request_text("continue", requests)
-        if args.print_only:
-            monopole.check()
-        what = _what("continue", run_ids)
-        if not confirmed(
-            "continue", text, print_only=args.print_only, expect=args.expect, what=what
-        ):
-            return
-
-        def advance(run_id: str) -> dict[str, Any]:
-            status = monopole.call("POST", f"/api/runs/{run_id}/advance")["status"]
-            return {"format": 1, "run_id": run_id, "status": status, "route": f"/runs/{run_id}"}
-
-        _print_json(advance(run_ids[0]) if len(run_ids) == 1 else each_run(run_ids, advance))
-
-
-def cancel_run(run_id: str, port: int) -> dict[str, Any]:
-    """Cancel a run through Monopole's server, which also stops the stage it runs. When the
-    server isn't running, no stage runs either, so the run is cancelled in the database."""
-
-    with server.open_server(port) as monopole:
-        try:
-            status = monopole.call("POST", f"/api/runs/{run_id}/cancel")["status"]
-        except Refused as refusal:
-            if not isinstance(refusal.__cause__, httpx.TransportError):
-                raise
-            store = RunStore(run_db_path())
-            try:
-                if store.get(run_id) is None:
-                    raise Refused(f"There is no run {run_id}.") from None
-                status = store.cancel_if_safe(run_id).status.value
-            except RunCancellationConflictError as exc:
-                raise Refused(str(exc)) from exc
-            finally:
-                store.close()
-    return {"format": 1, "run_id": run_id, "status": status}
-
-
-def create_run(settings: dict[str, Any], args: argparse.Namespace) -> None:
-    setup = newrun.parse_setup(args.setup)
-    with server.open_server(settings["port"]) as monopole:
-        text = newrun.create_request(setup, monopole)
-        what = "start a new run"
-        if confirmed("create-run", text, print_only=args.print_only, expect=args.expect, what=what):
-            _print_json(newrun.start_run(monopole, setup))
-
-
 def run_tool(args: argparse.Namespace, settings: dict[str, Any]) -> None:
     """score, backfill, and monitor confirm first, since they write Scores or post alerts;
     insights only reads."""
@@ -391,40 +244,97 @@ def run_tool(args: argparse.Namespace, settings: dict[str, Any]) -> None:
         _print_json(tools.run(action, recorded, command))
 
 
-def serve(args: argparse.Namespace, settings: dict[str, Any]) -> int:
-    """Monopole's server, which runs the run stages and recovers interrupted runs at start,
-    with a thread that reports run changes to the state folder."""
+def run_reflection(run_id: str) -> int:
+    """TEMPORARY until reflection is ported to Rust: runs the reflection stage of a run the Rust
+    daemon claimed, in this process, which the daemon starts in its own process group. The stage
+    writes the run's progress, result, review, and status itself, as the Python server's executor
+    did. SIGTERM, the daemon's cancel, sets the stage's cancel event."""
 
-    from weave_agent_signals.cli import cmd_serve
+    import signal
+    from pathlib import Path as _Path
+
+    from weave_agent_signals import ces_commands
+    from weave_agent_signals.api import _chat_client
+    from weave_agent_signals.catalogs import build_model_catalog, build_rubric_catalog
+    from weave_agent_signals.ces_client import CesClient, CesSession, ces_http
+    from weave_agent_signals.patterns import coaching_digest
+    from weave_agent_signals.runs.challenges.runtime import (
+        create_challenge_runner,
+        load_sandbox_runtime,
+    )
+    from weave_agent_signals.runs.promotion import TargetPromoter
+    from weave_agent_signals.runs.service import RunService
+    from weave_agent_signals.runs.stages.reflection import (
+        ReflectionDependencies,
+        run_reflection_stage,
+    )
+    from weave_agent_signals.runs.store import RunStatus
+    from weave_agent_signals.runs.targets import load_target_registry
 
     registry = os.environ.get("TARGET_REGISTRY")
     runtime = os.environ.get("SMOLMACHINES_RUNTIME")
     if not registry or not runtime:
         raise ConfigurationError(
-            "Monopole's server needs a target registry and a sandbox runtime; set them in "
-            "Monopole's settings in Prompting Time"
+            "Reflection needs a target registry and a sandbox runtime; set them in Monopole's "
+            "settings in Prompting Time"
         )
-    stop = threading.Event()
-    watcher = threading.Thread(
-        target=watch_run_database,
-        args=(run_db_path(), stop, RUN_CHANGE_INTERVAL_SECONDS),
-        name="run-changes",
-        daemon=True,
+    entity, project = ces_commands.inference_project(
+        os.environ.get("WANDB_ENTITY"), os.environ.get("WANDB_PROJECT")
     )
-    watcher.start()
-    try:
-        return cmd_serve(
-            argparse.Namespace(
-                host="127.0.0.1",
-                port=settings["port"],
-                target_registry=registry,
-                sandbox_runtime=runtime,
-                entity=args.entity,
-                project=args.project,
-            )
-        )
-    finally:
-        stop.set()
+    catalogs: dict = {}
+
+    def ces_factory() -> CesSession:
+        settings = ces_commands.ces_settings()
+        client = CesClient(settings[0], settings[1], http=ces_http(settings[0]))
+        if settings not in catalogs:
+            catalogs[settings] = client.ensure_catalog(settings[2])
+        return CesSession(client, catalogs[settings])
+
+    def model_client(descriptor):
+        return _chat_client(descriptor.provider, entity=entity, project=project)
+
+    registry_path = _Path(registry).expanduser()
+    dependencies = ReflectionDependencies(
+        store=RunStore(run_db_path()),
+        ces_factory=ces_factory,
+        adapter_factory=lambda: TargetPromoter(load_target_registry(registry_path)),
+        writer_client_factory=model_client,
+        evaluator_client_factory=model_client,
+        coaching_digest=coaching_digest,
+        challenge_runner=create_challenge_runner(
+            load_sandbox_runtime(_Path(runtime).expanduser()), ces_factory=ces_factory
+        ),
+    )
+
+    class _Inline:
+        def submit(self, fn, *args):
+            fn(*args)
+
+    def unused_stage(*_args):
+        raise RuntimeError("the Rust daemon runs scoring and judging")
+
+    service = RunService(
+        store=dependencies.store,
+        build_model_catalog=build_model_catalog,
+        build_rubric_catalog=build_rubric_catalog,
+        discover_cohort=unused_stage,
+        scoring_stage=unused_stage,
+        judging_stage=unused_stage,
+        reflection_stage=lambda run, config, cancel: run_reflection_stage(
+            run, config, cancel, dependencies=dependencies
+        ),
+        executor=_Inline(),
+    )
+
+    def cancel(_signum, _frame):
+        # RunService keeps each running stage's cancel event here.
+        event = service._cancel_events.get(run_id)
+        if event is not None:
+            event.set()
+
+    signal.signal(signal.SIGTERM, cancel)
+    service.execute_stage(run_id, RunStatus.REFLECTING)
+    return 0
 
 
 def add_parser(subs: argparse._SubParsersAction) -> None:
@@ -441,31 +351,14 @@ def add_parser(subs: argparse._SubParsersAction) -> None:
     runs.add_argument("--limit", type=int, default=100)
     run = actions.add_parser("run", help="One run's detail")
     run.add_argument("--item", required=True, metavar="RUN_ID")
-    # Delete, Rerun, and Continue take one or more --item; several confirm once, together.
+    # Delete takes one or more --item; several confirm once, together.
     remove = actions.add_parser("delete", help="Delete runs after Prompting Time's confirmation")
-    again = actions.add_parser("rerun", help="Start new runs with old runs' settings")
-    advance = actions.add_parser("continue", help="Start the stage each waiting run waits for")
-    for batch in (remove, again, advance):
-        batch.add_argument("--item", required=True, action="append", metavar="RUN_ID")
-        add_confirm_flags(batch)
-    create = actions.add_parser("create-run", help="Start a new run from New run's settings")
-    create.add_argument("setup", help='{"selection": ..., "config": ..., "auto_run": ...} as JSON')
-    add_confirm_flags(create)
-    actions.add_parser("catalog", help="The models and rubrics a new run can choose")
-    listed = actions.add_parser("sessions", help="Sessions a new run can choose")
-    listed.add_argument("--since")
-    listed.add_argument("--until")
-    listed.add_argument("--timezone")
-    listed.add_argument("--limit", type=int, default=50)
-    actions.add_parser(
-        "trends", help="Score summaries, trends, A/B leaderboard, and coaching, as Analysis shows"
+    remove.add_argument("--item", required=True, action="append", metavar="RUN_ID")
+    add_confirm_flags(remove)
+    reflect = actions.add_parser(
+        "run-reflection", help="Run a claimed run's reflection stage (the Rust daemon runs this)"
     )
-    sizes = actions.add_parser(
-        "session-estimates", help="Judging token estimates for the sessions New run selects"
-    )
-    sizes.add_argument("session_ids", nargs="+", metavar="SESSION_ID")
-    stop_runs = actions.add_parser("cancel", help="Cancel runs and stop the stage each runs")
-    stop_runs.add_argument("--item", required=True, action="append", metavar="RUN_ID")
+    reflect.add_argument("--item", required=True, metavar="RUN_ID")
     select = actions.add_parser("select-candidate", help="Select the proposal to review")
     select.add_argument("--candidate", required=True, metavar="CANDIDATE_ID")
     select.add_argument("--discard-draft", action="store_true")
@@ -517,7 +410,6 @@ def add_parser(subs: argparse._SubParsersAction) -> None:
     actions.add_parser("get-settings", help="The plugin's settings")
     save = actions.add_parser("save-settings", help="Check and save changed settings")
     save.add_argument("changes", help="The changed settings as one JSON object")
-    actions.add_parser("serve", help="Monopole's server, configured by the plugin's settings")
     for action_parser in actions.choices.values():
         action_parser.allow_abbrev = False
 
@@ -563,37 +455,8 @@ def _run(args: argparse.Namespace) -> int:
     elif action == "delete":
         run_ids = distinct_items(args.item)
         delete(run_db_path(), run_ids, print_only=args.print_only, expect=args.expect)
-    elif action == "rerun":
-        rerun(run_db_path(), distinct_items(args.item), settings, args)
-    elif action == "continue":
-        continue_run(run_db_path(), distinct_items(args.item), settings, args)
-    elif action == "create-run":
-        create_run(settings, args)
-    elif action == "catalog":
-        with server.open_server(settings["port"]) as monopole:
-            _print_json(newrun.catalog(monopole))
-    elif action == "sessions":
-        with server.open_server(settings["port"]) as monopole:
-            found = newrun.sessions(monopole, args.since, args.until, args.timezone, args.limit)
-            _print_json(found)
-    elif action == "trends":
-        # The server's analysis: summaries, the A/B leaderboard, trends, and coaching. The
-        # route only reads CES.
-        with server.open_server(settings["port"]) as monopole:
-            _print_json(monopole.call("GET", "/api/analyze", timeout=TRENDS_TIMEOUT_SECONDS))
-    elif action == "session-estimates":
-        with server.open_server(settings["port"]) as monopole:
-            _print_json(newrun.session_estimates(monopole, args.session_ids))
-    elif action == "cancel":
-        run_ids = distinct_items(args.item)
-        try:
-            _print_json(
-                cancel_run(run_ids[0], settings["port"])
-                if len(run_ids) == 1
-                else each_run(run_ids, lambda run_id: cancel_run(run_id, settings["port"]))
-            )
-        finally:
-            notify_runs_changed()
+    elif action == "run-reflection":
+        return run_reflection(args.item)
     elif action in ("select-candidate", "save-draft", "reset-draft", "dismiss"):
         _print_json(review.decide(action, args.item, args))
         notify_runs_changed()
@@ -628,6 +491,4 @@ def _run(args: argparse.Namespace) -> int:
         _print_json(settings)
     elif action == "save-settings":
         _print_json(save_settings(args.changes))
-    elif action == "serve":
-        return serve(args, settings)
     return 0

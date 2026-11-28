@@ -405,20 +405,26 @@ Runtime reads only schema epoch 11. The run database is disposable pre-release
 state, so a database from any other epoch fails closed with an error that names
 the file to delete; it is never migrated, reset, or adapted.
 
-## One server per run database
+## One daemon per run database
 
-A starting server treats every run its database shows as active as interrupted
-by a previous server and recovers or fails it. A second server on the same
-database would therefore fail runs the first is still executing, so only one
-server may use a run database: a server that cannot take the database's lock
-refuses to start and names the database. This holds however the server was
-started, from `serve` or by Prompting Time.
+Stages run in Monopole's daemon (`monopole daemon`, which Prompting Time starts
+through `bin/monopole-run`). Plugin actions start, continue, and cancel runs by
+writing the run database and exit; they never run paid stage work. A run whose
+active stage waits has no stage claim; the daemon notices database commits,
+claims waiting runs (at most three at a time), and runs their stages. A claim
+names the daemon instance, so a starting daemon can tell a run an earlier daemon
+was executing, which it recovers or fails without repeating paid calls, from a
+run that was only requested, which it starts. A cancelled run's stage stops
+within one poll of the database. Only one daemon may use a run database: one
+that cannot take the database's lock refuses to start and names the database.
+While reflection is still Python, the daemon runs the reflection stage as a
+separate Python process, which writes the run itself and stops on SIGTERM.
 
 ## Prompting Time plugin
 
 Monopole can run as a [Prompting Time](https://github.com/mattliu-mygit/prompting-time)
 plugin, so its runs appear beside the user's other agent work. Prompting Time
-starts Monopole's server, at most one copy at a time. The page is Monopole's
+starts Monopole's daemon, at most one copy at a time. The page is Monopole's
 only interface besides the CLI, including proposal review and promotion.
 
 ### What Prompting Time shows
@@ -465,8 +471,8 @@ tab's header carries its actions as buttons and one ⋯ menu.
   reviews with their cause, pinned sliding windows, and each judge's attempt,
   and reflection's activity, proposals, evaluator reasons, A/B check, and
   rejected attempts, and the proposal review below. A running or waiting run
-  offers Cancel, which stops its stage through the server, or cancels it in the
-  run database when no server runs.
+  offers Cancel, which cancels it in the run database; the daemon then stops
+  its stage.
   Prompting Time passes a page at most 8 MiB of an action's output, and none of
   it when the output is larger. Monopole keeps a run's view near 1 MB so the
   page parses it quickly, so a larger run, usually from up to 1,000 judging

@@ -74,7 +74,7 @@ def _lock_run_database(path: Path) -> IO[str]:
     fails every run another live server is executing, so a second server on the same database
     stops here instead. The OS drops the lock when the process ends, even on SIGKILL."""
 
-    handle = open(f"{path}.server-lock", "a")
+    handle = open(f"{path}.daemon-lock", "a")
     try:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:

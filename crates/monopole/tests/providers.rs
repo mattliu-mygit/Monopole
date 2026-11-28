@@ -346,7 +346,7 @@ fn an_openai_key_goes_to_a_600_file_that_every_action_exports() {
     let saved = saved.json();
     assert_eq!(
         saved["saved"],
-        "Saved in Monopole's state folder. Monopole's server isn't running; it uses the key when it starts."
+        "Saved in Monopole's state folder. Monopole isn't running; it uses the key when it starts."
     );
     let file = plugin.state().join("openai-key");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), "sk-test-key\n");
@@ -443,29 +443,21 @@ fn wait_for(condition: impl Fn() -> bool, seconds: u64) {
 }
 
 #[test]
-fn a_new_openai_key_restarts_the_lock_holder_unless_a_run_is_mid_stage() {
+fn a_new_openai_key_asks_the_lock_holder_to_restart() {
     let (plugin, _stub, env) = key_plugin(&[("/openai", 200)]);
     let env = env_refs(&env);
     let mut holder = lock_holder(&plugin);
+    // The daemon defers the restart until no stage runs, so a running stage doesn't matter.
     plugin.add_run(
         "run-1",
         "judging",
         CREATED_AT,
         columns(&[started_default(), json!({"auto_run": 1})]),
     );
-    let saved = plugin.run_input(&["set-key", "--item", "openai"], &env, "sk-1");
-    assert!(
-        saved.json()["saved"]
-            .as_str()
-            .unwrap()
-            .contains("restart Monopole in Prompting Time after the current run")
-    );
-    // A run waiting for Continue isn't mid-stage.
-    plugin.sql("UPDATE runs SET status = 'scoring', auto_run = 0");
     let saved = plugin.run_input(&["set-key", "--item", "openai"], &env, "sk-2");
     assert_eq!(
         saved.json()["saved"],
-        "Saved in Monopole's state folder. Restarted Monopole's server so it uses the key."
+        "Saved in Monopole's state folder. Monopole restarts to use the key once no run stage is running."
     );
     wait_for(|| plugin.folder.path().join("got").exists(), 5);
     let _ = holder.wait();
@@ -487,7 +479,7 @@ fn a_pid_file_naming_another_program_holds_no_lock() {
     let _ = other.wait();
     assert_eq!(
         saved.json()["saved"],
-        "Saved in Monopole's state folder. Monopole's server isn't running; it uses the key when it starts."
+        "Saved in Monopole's state folder. Monopole isn't running; it uses the key when it starts."
     );
 }
 

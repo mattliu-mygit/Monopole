@@ -1,70 +1,20 @@
 #!/usr/bin/env bash
-# Prompting Time's start command for Monopole: runs Monopole's server, which executes run stages and
-# recovers interrupted runs when it starts, until stopped. Settings come from the plugin's settings
-# (bin/monopole get-settings).
+# Prompting Time's start command for Monopole: runs Monopole's daemon (`libexec/monopole daemon`),
+# which executes run stages and recovers interrupted runs when it starts, until stopped. Plugin
+# actions start, continue, and cancel runs by writing the run database; the daemon picks them up.
 #
-# Only one copy runs at a time: monopole-run holds the lock <state>/run.lock, with its process ID in
-# run.lock/pid, where <state> is $XDG_STATE_HOME/monopole (default ~/.local/state/monopole). Prompting
-# Time reads that file to tell a copy started elsewhere from its own. A lock whose process is gone,
-# or is now another program, is stale and is taken over; exiting removes the lock only while it
-# still names this copy.
-set -uo pipefail
+# The daemon runs in this process (exec) under this script's name, so `ps` shows
+# `<path>/monopole-run daemon` and the lock check below, Prompting Time's, and set-key's still
+# find it. It holds the lock <state>/run.lock, with its process ID in run.lock/pid, where <state>
+# is $XDG_STATE_HOME/monopole (default ~/.local/state/monopole); a lock whose process is gone, or
+# is now another program, is stale and is taken over. SIGUSR1 restarts it once no stage runs;
+# SIGTERM stops it.
+set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-state="${XDG_STATE_HOME:-$HOME/.local/state}/monopole"
-lock="$state/run.lock"
-mkdir -p "$state"
-
-# The process ID in the lock's pid file, or nothing.
-lock_pid() { cat "$lock/pid" 2>/dev/null || true; }
-
-# Whether process $1 is alive and runs monopole-run: a word of its command line, `bash
-# <path>/monopole-run`, ends in exactly monopole-run.
-runs_monopole_run() {
-  [[ -n "$1" ]] && ps -o command= -p "$1" 2>/dev/null | tr -s ' \t' '\n\n' | grep -E '(^|/)monopole-run$' >/dev/null
-}
-
-# mkdir is atomic, so of two copies started at once only one gets the lock.
-if ! mkdir "$lock" 2>/dev/null; then
-  # A copy that has just made the lock writes its process ID a moment later.
-  holder="$(lock_pid)"
-  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-    [[ -z "$holder" ]] || break
-    sleep 0.05
-    holder="$(lock_pid)"
-  done
-  if runs_monopole_run "$holder"; then
-    echo "monopole-run: process $holder is already running Monopole; see $lock/pid" >&2
-    exit 1
-  fi
-  # The lock is stale. Remove it only if it still names that process, so a copy that took it
-  # over meanwhile keeps it.
-  [[ "$(lock_pid)" != "$holder" ]] || rm -rf "$lock"
-  if ! mkdir "$lock" 2>/dev/null; then
-    echo "monopole-run: another copy took $lock first" >&2
-    exit 1
-  fi
+native="$root/libexec/monopole"
+if [[ ! -x "$native" ]]; then
+  echo "monopole-run: $native is missing; build it with \`cargo build --release && install -m 755 target/release/monopole libexec/monopole\`" >&2
+  exit 1
 fi
-echo "$$" > "$lock/pid.tmp" && mv "$lock/pid.tmp" "$lock/pid"
-
-server=""
-restart=""
-# Exiting releases the lock only while it still names this process.
-trap '[[ "$(lock_pid)" != "$$" ]] || rm -rf "$lock"; [[ -z "$server" ]] || kill "$server" 2>/dev/null || true' EXIT
-trap 'exit 130' INT TERM HUP
-# SIGUSR1 restarts the server, which reads the plugin's settings and saved keys when it starts;
-# set-key sends it after saving an OpenAI key.
-trap 'restart=1; [[ -z "$server" ]] || kill "$server" 2>/dev/null || true' USR1
-
-# The server runs as a child, not through exec, so this process, whose command line names
-# monopole-run, keeps the lock for as long as the server runs. uv passes SIGTERM on to the
-# server and exits when it does.
-while true; do
-  restart=""
-  "$root/bin/monopole" serve &
-  server=$!
-  # wait returns early when a trapped signal arrives, so it waits again until the server is gone.
-  while wait "$server"; status=$?; kill -0 "$server" 2>/dev/null; do :; done
-  [[ -n "$restart" ]] || exit "$status"
-  echo "monopole-run: restarting Monopole's server" >&2
-done
+exec -a "$root/bin/monopole-run" "$native" daemon

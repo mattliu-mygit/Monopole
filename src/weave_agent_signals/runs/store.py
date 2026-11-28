@@ -24,8 +24,10 @@ from weave_agent_signals.runs.reflection_records import (
     ReflectionResultRecord,
 )
 
-DEFAULT_DB_PATH = Path.home() / ".weave-agent-signals" / "runs.db"
-RUN_DB_SCHEMA_VERSION = 11
+DEFAULT_DB_PATH = Path.home() / ".weave-agent-signals" / "runs-v12.db"
+# v12 adds runs.stage_claim, the Rust daemon instance running a run's active stage (NULL while
+# the stage waits for the daemon); the daemon and the run actions own it.
+RUN_DB_SCHEMA_VERSION = 12
 
 
 def _default_db_path() -> Path:
@@ -195,6 +197,7 @@ class Run:
     reflection_review: dict[str, Any] | None = None
     reflection_review_revision: int = 0
     error: str | None = None
+    stage_claim: str | None = None
 
     @property
     def current_stage_succeeded(self) -> bool:
@@ -391,7 +394,8 @@ CREATE TABLE IF NOT EXISTS runs (
     reflecting_succeeded INTEGER NOT NULL DEFAULT 0,
     reflection_review TEXT,
     reflection_review_revision INTEGER NOT NULL DEFAULT 0,
-    error TEXT
+    error TEXT,
+    stage_claim TEXT
 )
 """
 

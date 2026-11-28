@@ -4,13 +4,11 @@ import json
 import re
 import sqlite3
 
-import httpx
 import pytest
 
 from tests.plugin.fixtures import add_run
 from weave_agent_signals.catalogs import build_model_catalog
 from weave_agent_signals.cli import main
-from weave_agent_signals.plugin import server
 from weave_agent_signals.plugin.settings import state_dir
 from weave_agent_signals.runs.bundles import BundleSnapshot, TargetSnapshot
 from weave_agent_signals.runs.promotion import TargetPromoter
@@ -230,44 +228,3 @@ def test_promote_refuses_when_a_managed_file_changed_after_evaluation(state, rev
     assert "managed scope changed" in capsys.readouterr().err
     assert (review / "CLAUDE.md").read_text() == "past\n"
     assert _review(state)[0]["status"] == "pending"
-
-
-@pytest.fixture
-def no_server(monkeypatch):
-    def refuse(request: httpx.Request) -> httpx.Response:
-        raise httpx.ConnectError("connection refused", request=request)
-
-    monkeypatch.setattr(
-        server,
-        "open_server",
-        lambda port: server.Server(port, httpx.Client(transport=httpx.MockTransport(refuse))),
-    )
-
-
-def test_cancel_without_a_server_cancels_the_run_in_the_database(state, no_server, capsys):
-    add_run(state / "runs.db", "run-1", "judging", CREATED_AT)
-
-    assert main(["plugin", "cancel", "--item", "run-1"]) == 0
-
-    assert json.loads(capsys.readouterr().out)["status"] == "cancelled"
-    connection = sqlite3.connect(state / "runs.db")
-    assert connection.execute("SELECT status FROM runs").fetchone()[0] == "cancelled"
-    connection.close()
-
-
-def test_cancel_goes_through_the_server_that_runs_the_stage(state, monkeypatch, capsys):
-    seen = []
-
-    def answer(request: httpx.Request) -> httpx.Response:
-        seen.append((request.method, request.url.path))
-        return httpx.Response(200, json={"run_id": "run-1", "status": "cancelled"})
-
-    monkeypatch.setattr(
-        server,
-        "open_server",
-        lambda port: server.Server(port, httpx.Client(transport=httpx.MockTransport(answer))),
-    )
-
-    assert main(["plugin", "cancel", "--item", "run-1"]) == 0
-
-    assert seen == [("POST", "/api/runs/run-1/cancel")]

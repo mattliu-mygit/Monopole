@@ -1,8 +1,10 @@
-//! Black-box test harness: a state folder and a run database (schema v11, as the Python store
+//! Black-box test harness: a state folder and a run database (schema v12, as the run store
 //! creates it) in a temporary folder, and the built binary run against them. Runs are written
 //! straight into the database in the shapes the stages store (ported from
 //! `tests/plugin/fixtures.py`).
 #![allow(dead_code)]
+
+pub mod inference;
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -10,7 +12,7 @@ use std::process::{Command, Output};
 use rusqlite::Connection;
 use serde_json::{Map, Value, json};
 
-pub const SCHEMA_V11: &str = include_str!("../fixtures/schema-v11.sql");
+pub const SCHEMA_V12: &str = include_str!("../fixtures/schema-v12.sql");
 pub const SESSION: &str = "01a1ad64-7d00-75f7-b10f-e2e0471fdf58";
 pub const CREATED_AT: &str = "2026-11-05T22:00:00+00:00";
 
@@ -47,7 +49,7 @@ impl Plugin {
     pub fn new() -> Plugin {
         let plugin = Plugin::bare();
         let connection = Connection::open(plugin.db()).unwrap();
-        connection.execute_batch(SCHEMA_V11).unwrap();
+        connection.execute_batch(SCHEMA_V12).unwrap();
         plugin
     }
 

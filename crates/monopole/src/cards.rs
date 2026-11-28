@@ -383,21 +383,3 @@ pub fn get_card(path: &Path, run_id: &str) -> Result<Option<Map<String, Value>>>
     )?;
     Ok(rows.first().map(card))
 }
-
-/// Whether any run's stage is executing now, not waiting for Continue.
-pub fn stage_running(path: &Path) -> Result<bool> {
-    let Some(connection) = store::open_read(path)? else {
-        return Ok(false);
-    };
-    let rows = store::query(
-        &connection,
-        &format!(
-            "SELECT {} FROM runs WHERE status IN ('scoring', 'judging', 'reflecting')",
-            card_columns()
-        ),
-        [],
-    )?;
-    Ok(rows
-        .iter()
-        .any(|row| card(row)["group"] == json!("running")))
-}

@@ -427,7 +427,7 @@ fn run(action: Action) -> Result<()> {
         Action::SignInCancel { item } => print_json(&signin::cancel(&item)?),
         Action::SetKey { item } => {
             let key = keys::take_key(&item)?;
-            print_json(&keys::set_key(&item, &key, &run_db)?);
+            print_json(&keys::set_key(&item, &key)?);
         }
         Action::StageKey { item, key } => print_json(&keys::stage_key(&item, &key)?),
         Action::Tools => print_json(&tools::last_runs()),

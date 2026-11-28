@@ -7,13 +7,11 @@ import json
 import sqlite3
 from datetime import UTC, datetime
 
-import httpx
 import pytest
 
 from tests.interfaces.routes.test_runs import _config
 from tests.interfaces.routes.test_runs import route_context as route_context  # noqa: F401
 from weave_agent_signals.cli import main
-from weave_agent_signals.plugin import server
 from weave_agent_signals.plugin.runs import fit_run_view, run_page
 from weave_agent_signals.routes import run_response
 from weave_agent_signals.runs.events import RunEventDraft
@@ -169,62 +167,3 @@ def test_a_read_only_store_refuses_writes_and_other_schemas(tmp_path):
     connection.close()
     with pytest.raises(RunDatabaseSchemaError, match="schema: 10"):
         RunStore(other, read_only=True)
-
-
-ANALYSIS = {
-    "summary": [
-        {
-            "scorer": "outcome.tests_passed",
-            "count": 40,
-            "mean": 0.8,
-            "ci": [0.7, 0.9],
-            "binary": True,
-            "pass_rate": 0.8,
-            "tag_counts": {},
-            "confident": True,
-        }
-    ],
-    "ab_leaderboard": [],
-    "trends": [
-        {
-            "scorer": "outcome.tests_passed",
-            "direction": "regression",
-            "older_mean": 0.9,
-            "recent_mean": 0.7,
-            "delta": -0.2,
-            "significant": True,
-            "sample_count": 40,
-        }
-    ],
-    "coaching_markdown": "## Coaching\n",
-}
-
-
-def _serve(monkeypatch, handler) -> None:
-    client = httpx.Client(transport=httpx.MockTransport(handler))
-    monkeypatch.setattr(server, "open_server", lambda port: server.Server(port, client))
-
-
-def test_trends_prints_the_web_uis_analysis_from_the_server(state, monkeypatch, capsys):
-    requests: list[tuple[str, str]] = []
-
-    def analysis_route(request: httpx.Request) -> httpx.Response:
-        requests.append((request.method, request.url.path))
-        return httpx.Response(200, json=ANALYSIS)
-
-    _serve(monkeypatch, analysis_route)
-
-    assert main(["plugin", "trends"]) == 0
-
-    assert json.loads(capsys.readouterr().out) == ANALYSIS
-    assert requests == [("GET", "/api/analyze")]
-
-
-def test_trends_without_the_server_says_so(state, monkeypatch, capsys):
-    def refuse(request: httpx.Request) -> httpx.Response:
-        raise httpx.ConnectError("connection refused", request=request)
-
-    _serve(monkeypatch, refuse)
-
-    assert main(["plugin", "trends"]) == 1
-    assert "Monopole's server isn't answering" in capsys.readouterr().err

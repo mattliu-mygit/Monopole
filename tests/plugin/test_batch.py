@@ -7,13 +7,9 @@ import json
 import re
 import sqlite3
 
-import httpx
-import pytest
-
 from tests.plugin.fixtures import add_run, started
-from tests.plugin.test_newrun import CONFIG, FakeServer
 from weave_agent_signals.cli import main
-from weave_agent_signals.plugin import confirm, server
+from weave_agent_signals.plugin import confirm
 from weave_agent_signals.plugin.commands import RUNS_CHANGED_FILE
 from weave_agent_signals.plugin.settings import state_dir
 from weave_agent_signals.runs.store import RunStore
@@ -38,14 +34,6 @@ def _print(capsys, action: str, *run_ids: str) -> tuple[dict, str]:
 def _runs(db) -> list[str]:
     with sqlite3.connect(db) as connection:
         return [row[0] for row in connection.execute("SELECT run_id FROM runs ORDER BY run_id")]
-
-
-def _server(monkeypatch, answer) -> None:
-    monkeypatch.setattr(
-        server,
-        "open_server",
-        lambda port: server.Server(port, httpx.Client(transport=httpx.MockTransport(answer))),
-    )
 
 
 def test_delete_confirms_several_runs_once_and_deletes_them_all(state, capsys):
@@ -98,100 +86,6 @@ def test_a_run_given_twice_is_refused(state, capsys):
     assert main(["plugin", "delete", *_items("run-1", "run-1"), "--print"]) == 1
 
     assert "--item run-1 is given more than once" in capsys.readouterr().err
-
-
-def test_rerun_reads_the_catalogs_once_and_starts_a_run_per_old_run(state, monkeypatch, capsys):
-    fake = FakeServer([*CONFIG["judge_models"], CONFIG["proposal_model"]])
-    _server(monkeypatch, fake)
-    for run_id in ("run-a", "run-b"):
-        add_run(state / "runs.db", run_id, "failed", CREATED_AT, **started(), run_config=CONFIG)
-
-    request, fingerprint = _print(capsys, "rerun", "run-a", "run-b")
-
-    assert [run["from_run"] for run in request["runs"]] == ["run-a", "run-b"]
-    assert [r[1] for r in fake.requests] == ["/api/models", "/api/rubrics"]
-    assert fake.writes() == []
-
-    assert main(["plugin", "rerun", *_items("run-a", "run-b"), "--expect", fingerprint]) == 0
-
-    printed = json.loads(capsys.readouterr().out)
-    started_run = {"format": 1, "run_id": "run-new", "status": "scoring", "route": "/runs/run-new"}
-    assert printed == {
-        "format": 1,
-        "results": [
-            {"item": "run-a", "result": started_run},
-            {"item": "run-b", "result": started_run},
-        ],
-    }
-    assert [w[:2] for w in fake.writes()].count(("POST", "/api/runs")) == 2
-
-
-@pytest.fixture
-def advance(monkeypatch, state):
-    """Monopole's advance route, which refuses the runs named in `refuse`."""
-
-    refuse: set[str] = set()
-    seen: list[str] = []
-
-    def answer(request: httpx.Request) -> httpx.Response:
-        path = request.url.path
-        if request.method == "POST" and path.endswith("/advance"):
-            run_id = path.split("/")[3]
-            seen.append(run_id)
-            if run_id in refuse:
-                return httpx.Response(409, json={"detail": f"{run_id} is already running"})
-            return httpx.Response(200, json={"run_id": run_id, "status": "judging"})
-        if path == "/api/rubrics":
-            return httpx.Response(200, json={"catalog_version": "v1", "rubrics": []})
-        return httpx.Response(404, json={"detail": "Not Found"})
-
-    _server(monkeypatch, answer)
-    return refuse, seen
-
-
-def test_continue_goes_on_past_a_run_the_server_refuses_and_reports_each(state, advance, capsys):
-    refuse, seen = advance
-    for run_id in ("run-1", "run-2"):
-        add_run(state / "runs.db", run_id, "scoring", CREATED_AT, **started(), auto_run=0)
-    request, fingerprint = _print(capsys, "continue", "run-1", "run-2")
-    assert [run["run_id"] for run in request["runs"]] == ["run-1", "run-2"]
-    refuse.add("run-1")
-
-    assert main(["plugin", "continue", *_items("run-1", "run-2"), "--expect", fingerprint]) == 0
-
-    assert json.loads(capsys.readouterr().out) == {
-        "format": 1,
-        "results": [
-            {
-                "item": "run-1",
-                "error": "POST /api/runs/run-1/advance: run-1 is already running",
-            },
-            {
-                "item": "run-2",
-                "result": {
-                    "format": 1,
-                    "run_id": "run-2",
-                    "status": "judging",
-                    "route": "/runs/run-2",
-                },
-            },
-        ],
-    }
-    assert seen == ["run-1", "run-2"]
-
-
-def test_continue_refuses_with_every_reason_when_every_run_was_refused(state, advance, capsys):
-    refuse, _ = advance
-    for run_id in ("run-1", "run-2"):
-        add_run(state / "runs.db", run_id, "scoring", CREATED_AT, **started(), auto_run=0)
-    _, fingerprint = _print(capsys, "continue", "run-1", "run-2")
-    refuse.update({"run-1", "run-2"})
-
-    assert main(["plugin", "continue", *_items("run-1", "run-2"), "--expect", fingerprint]) == 1
-
-    err = capsys.readouterr().err
-    assert "run-1: POST /api/runs/run-1/advance: run-1 is already running" in err
-    assert "run-2: POST /api/runs/run-2/advance: run-2 is already running" in err
 
 
 def test_a_run_that_became_active_after_the_confirmation_stops_the_deletes_and_says_so(

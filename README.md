@@ -144,7 +144,7 @@ cargo build --release && install -m 755 target/release/monopole libexec/monopole
 
 [Prompting Time](https://github.com/mattliu-mygit/prompting-time) can run Monopole as a
 plugin from this folder. `prompting-time-plugin.json` declares it: Prompting Time starts
-`bin/monopole-run`, which runs this server; lists runs that failed, wait for review, or wait for
+`bin/monopole-run`, which runs Monopole's daemon (`libexec/monopole daemon`), the process that executes run stages; lists runs that failed, wait for review, or wait for
 Continue under Needs you, from `bin/monopole status`; and shows the page in `page/`, through the plugin's
 actions. The page draws its own tab sidebar, since Prompting Time folds its sidebar while a plugin
 page is open:
@@ -158,8 +158,8 @@ page is open:
   since join it; a judge that has left the catalog stops it with a message naming the judge. A
   run that waits between stages, because it doesn't continue automatically, says "Waiting to
   judge" or "Waiting to reflect", is listed under Needs you as "Waiting for you", and offers
-  Continue in its card's menu, on its page, and on its row in Prompting Time; Continue starts that stage
-  through the server, and its confirmation refuses at once when the server isn't answering.
+  Continue in its card's menu, on its page, and on its row in Prompting Time; Continue hands that
+  stage to the daemon.
 - **Proposal review**, on a reflected run's page: choose which proposal to promote, read each
   changed file's diff against the current instructions, edit a draft of it, then Promote or
   Dismiss. The page shows when a managed file changed after evaluation, and Promote then refuses.
@@ -168,7 +168,7 @@ page is open:
   revision the page read, so a change another window made first is refused, and the page reads
   the run again.
 - **Trends** (`/trends`): Monopole's analysis (recent score changes, every scorer's summary,
-  scores by instruction configuration, and coaching), read from CES through the server when the
+  scores by instruction configuration, and coaching), read from CES when the
   tab first opens and on Read again.
 - **New run** (`/new`, or `/new?from=<run id>` for Edit and rerun): sessions, judges, proposal
   writer and evaluator, and Continue automatically. Each model says whether it
@@ -181,7 +181,7 @@ page is open:
   and a one-time code (starting either Codex login removes the current Codex login, even if you
   cancel), and a field for the W&B and OpenAI keys, checked with the free `GET /v1/models` before
   they're saved. The W&B key goes in the `api.wandb.ai` entry of `~/.netrc`; the OpenAI key goes in
-  the plugin's state folder, and Monopole's server restarts to read it, unless a run is mid-stage.
+  the plugin's state folder, and Monopole's daemon restarts to read it once no run stage is running.
   Prompting Time passes an action only arguments, so the page hands the key to a `stage-key`
   action that holds it in a mode-600 file and exits in about 0.2 s; `set-key` then checks and
   saves it, so the key isn't in the process list while the check runs.
@@ -189,8 +189,7 @@ page is open:
   settings), and `analyze`'s subagent, judge-agreement, and segment insights, shown as tables.
 
 Rerun, Continue, New run, Delete, Promote, Sign in, Score, Backfill, and Check now run only after Prompting
-Time's confirmation. Rerun, Continue, New run, their lists of sessions and models, and Trends need
-Monopole's server to be running. After you press one of the page's action buttons, the page
+Time's confirmation. Runs started while Monopole isn't running wait until Prompting Time starts it. After you press one of the page's action buttons, the page
 disables them until 600 ms after the action's reply, and 600 ms more when Prompting Time opens
 another item in that time, so a second click can't act on the item Prompting Time moved on to. A
 sign-in or a tool holds them only after its reply; while it runs, only its own button waits.
@@ -207,12 +206,12 @@ To install the development folder:
 
 3. In Prompting Time, install a plugin from a folder and choose this repository.
 4. In the plugin's settings, set the target registry and the sandbox runtime, and the run
-   database if yours is not `~/.weave-agent-signals/runs.db`. Blank CES fields use the adapter's
+   database if yours is not `~/.weave-agent-signals/runs-v12.db`. Blank CES fields use the adapter's
    `~/.weave-agent-adapter/evaluations.json`. Restart the plugin to apply them.
 
 The plugin keeps its settings, the last provider check and sign-in, each tool's last run, the
 OpenAI key, and a file it rewrites when runs change in `$XDG_STATE_HOME/monopole` (default
-`~/.local/state/monopole`), which Prompting Time watches. Only one server may use a run database,
+`~/.local/state/monopole`), which Prompting Time watches. Only one daemon may use a run database,
 so stop a `serve` you started yourself before Prompting Time starts Monopole on the same database.
 
 Page checks, from `page/`: `npm test`, `npm run typecheck`, `npm run build`, and `npm run
@@ -379,9 +378,8 @@ and its configured credentials to the reachable network.
   which.
 - **`No W&B API key found`:** set `WANDB_API_KEY` or add an `api.wandb.ai`
   entry to `~/.netrc`.
-- **New run, Rerun, Continue, or Trends say the server isn't answering:** start
-  Monopole in Prompting Time, or keep your own `serve` running on the port in the
-  plugin's settings (8787 by default).
+- **A new or continued run stays waiting:** start Monopole in Prompting Time; its
+  daemon picks up waiting runs when it starts.
 - **No proposal-writer model is available:** install and authenticate Claude,
   Codex, or Devin, then restart Monopole so the model catalog is rebuilt.
 - **Paired verification cannot start:** verify that the Smol runtime uses an

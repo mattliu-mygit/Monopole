@@ -148,7 +148,7 @@ arguments and defaults.
 - `analyze` — summary, cohort, trend, and coaching analysis
 - `monitor` — deduplicated regression alerts
 - `reflect` — proposal preview only
-- `serve` — the local server that runs stages and answers the plugin's CES reads
+- `serve` — the legacy Python server (superseded by `monopole daemon`; to be removed)
 - `plugin` — the JSON actions Prompting Time runs, as
   `prompting-time-plugin.json` declares them through `bin/monopole`
 
@@ -165,8 +165,10 @@ a CES or API error, and 1 on any other error.
 - `prompting-time-plugin.json` must fit Prompting Time's manifest schema, which
   rejects unknown keys. `schemas/prompting-time-*.json` are exact copies of
   Prompting Time's schemas; recopy them rather than editing them.
-- Only one server may use a run database. The server holds a lock beside the
-  database, and `bin/monopole-run` allows one plugin server at a time.
+- Only one daemon (or legacy server) may use a run database: each holds an
+  exclusive lock on `<db>.daemon-lock`, and `bin/monopole-run` allows one daemon
+  per state folder. Run actions hand stages to the daemon through
+  `runs.stage_claim` (NULL = waiting); never run paid stage work in an action.
 - Plugin state (settings, provider check and sign-in, tool runs, the OpenAI key,
   and the `runs-changed` file Prompting Time watches) lives in
   `$XDG_STATE_HOME/monopole`, default `~/.local/state/monopole`; tests point

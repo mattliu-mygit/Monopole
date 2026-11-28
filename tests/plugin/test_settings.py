@@ -72,8 +72,8 @@ def test_a_refused_setting_exits_2_with_the_reason(state, capsys):
     assert "port must be a whole number" in capsys.readouterr().err
 
 
-def test_serve_needs_the_registry_and_runtime(state, capsys):
-    assert main(["plugin", "serve"]) == 2
+def test_reflection_needs_the_registry_and_runtime(state, capsys):
+    assert main(["plugin", "run-reflection", "--item", "run-1"]) == 2
     assert "needs a target registry and a sandbox runtime" in capsys.readouterr().err
 
 

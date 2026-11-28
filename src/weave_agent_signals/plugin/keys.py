@@ -22,7 +22,7 @@ the key. A real fix needs Prompting Time to pass a secret on stdin.
   `WANDB_API_KEY`, when set, still wins over the file.
 - OpenAI goes to `<state folder>/openai-key` (mode 600). Every plugin action, including the start
   command's server, exports it as OPENAI_API_KEY, over `.env` and the environment. Saving it
-  restarts Monopole's server, unless a run is mid-stage, so the server reads it.
+  asks Monopole's daemon to restart once no stage runs, so it reads it.
 """
 
 from __future__ import annotations
@@ -31,6 +31,8 @@ import getpass
 import netrc
 import os
 import re
+import signal
+import subprocess
 import sys
 import tempfile
 import time
@@ -41,7 +43,7 @@ import httpx
 
 from weave_agent_signals import ces_commands
 from weave_agent_signals.judges.inference import INFERENCE_BASE, OPENAI_BASE
-from weave_agent_signals.plugin import providers, server
+from weave_agent_signals.plugin import providers
 from weave_agent_signals.plugin.confirm import Refused
 from weave_agent_signals.plugin.settings import run_db_path, state_dir, write_atomic
 
@@ -241,7 +243,7 @@ def _save_wandb(key: str) -> str:
 def _save_openai(key: str) -> str:
     write_atomic(state_dir() / OPENAI_KEY_FILE, key + "\n")
     os.chmod(state_dir() / OPENAI_KEY_FILE, 0o600)
-    return f"Saved in Monopole's state folder. {server.restart_for_new_key(run_db_path())}"
+    return f"Saved in Monopole's state folder. {restart_for_new_key(run_db_path())}"
 
 
 def set_key(provider: str, key: str, *, client: httpx.Client | None = None) -> dict[str, Any]:
@@ -275,3 +277,37 @@ def apply_saved_keys() -> None:
         return
     if key:
         os.environ["OPENAI_API_KEY"] = key
+
+
+def lock_holder(state: Path) -> int | None:
+    """The process holding `<state>/run.lock`, from its `pid` file, when that process is alive
+    and still runs monopole-run: a word of its command line ends in exactly `monopole-run` (the
+    daemon runs under that name), since a lock outlives a `kill -9` and its process ID can later
+    belong to any program."""
+
+    try:
+        pid = int((state / "run.lock" / "pid").read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return None
+    if pid <= 1:
+        return None
+    found = subprocess.run(
+        ["/bin/ps", "-o", "command=", "-p", str(pid)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    names = {Path(word).name for word in found.stdout.split()}
+    return pid if "monopole-run" in names else None
+
+
+def restart_for_new_key(run_db: Path) -> str:
+    """Ask the daemon holding the state folder's lock to restart, which it does once no stage
+    runs, so it reads saved keys again; say what happened."""
+
+    del run_db
+    pid = lock_holder(state_dir())
+    if pid is None:
+        return "Monopole isn't running; it uses the key when it starts."
+    os.kill(pid, signal.SIGUSR1)
+    return "Monopole restarts to use the key once no run stage is running."

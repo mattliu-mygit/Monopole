@@ -1,4 +1,4 @@
-//! The run database, schema v11, as the Python server writes it (`runs/store.py`). Reads open it
+//! The run database, schema v12, as the run store writes it (`runs/store.py`). Reads open it
 //! read-only, so a reader never takes the write lock or wakes the server's change watcher.
 
 use std::collections::HashMap;
@@ -10,7 +10,7 @@ use serde_json::Value;
 
 use crate::failure::{Failure, Result, configuration};
 
-pub const SCHEMA_VERSION: i64 = 11;
+pub const SCHEMA_VERSION: i64 = crate::runs::store::SCHEMA_VERSION;
 pub const STAGES: [&str; 3] = ["scoring", "judging", "reflecting"];
 
 /// One result row, by column name, as JSON values: SQLite integers, reals, and text keep their
@@ -140,7 +140,7 @@ mod tests {
         let path = folder.path().join("runs.db");
         let connection = Connection::open(&path).unwrap();
         connection
-            .execute_batch(include_str!("../tests/fixtures/schema-v11.sql"))
+            .execute_batch(include_str!("../tests/fixtures/schema-v12.sql"))
             .unwrap();
         connection
             .execute_batch(
