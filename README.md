@@ -134,6 +134,14 @@ uv run weave-agent-signals serve \
 
 ## Run Monopole as a Prompting Time plugin
 
+From a checkout, build the Rust binary that serves the actions already ported from Python
+(`status`, `runs`, `delete`, `providers`, `tools`, the settings, and `stage-key`); without it
+`bin/monopole` runs them through Python as before:
+
+```bash
+cargo build --release && install -m 755 target/release/monopole libexec/monopole
+```
+
 [Prompting Time](https://github.com/mattliu-mygit/prompting-time) can run Monopole as a
 plugin from this folder. `prompting-time-plugin.json` declares it: Prompting Time starts
 `bin/monopole-run`, which runs this server; lists runs that failed, wait for review, or wait for

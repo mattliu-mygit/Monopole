@@ -61,8 +61,12 @@ npm run build
 npm run check:types
 ```
 
-Run the Rust port's gates from the repository root (the workspace in `crates/`
-serves no action yet; Python runs them all until each phase cuts over):
+Run the Rust port's gates from the repository root. `bin/monopole` runs the
+actions in its `ported` list through `libexec/monopole` (built from `crates/`;
+in a checkout `cargo build --release && install -m 755 target/release/monopole
+libexec/monopole`) and the rest, or all when that binary is missing, through
+Python. `scripts/shadow -- <action args>` runs an action both ways on copies of
+the state folder and run database and prints any difference:
 
 ```bash
 cargo fmt --check

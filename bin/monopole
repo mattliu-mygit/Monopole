@@ -1,9 +1,20 @@
 #!/usr/bin/env bash
-# Runs one of Monopole's Prompting Time plugin actions, `weave-agent-signals plugin <action>`, such
-# as `bin/monopole status`. uv runs it from this repository's locked environment (uv.lock, with the
-# server and reflection extras), creating .venv on first use; --frozen never changes the lockfile.
+# Runs one of Monopole's Prompting Time plugin actions, such as `bin/monopole status`.
+#
+# Monopole is moving from Python to one Rust binary, action by action (the Monopole Rust design):
+# the actions in `ported` run through libexec/monopole, which the release archive carries and a
+# checkout builds with `cargo build --release && install -m 755 target/release/monopole
+# libexec/monopole`. Every other action, and every action when that binary is missing, runs
+# `weave-agent-signals plugin <action>` through uv from this repository's locked environment
+# (uv.lock, with the server and reflection extras), creating .venv on first use; --frozen never
+# changes the lockfile.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
+ported=" status runs delete providers tools get-settings save-settings stage-key "
+native="$root/libexec/monopole"
+if [[ $# -gt 0 && "$ported" == *" $1 "* && -x "$native" ]]; then
+  exec "$native" "$@"
+fi
 exec uv run --project "$root" --frozen --quiet --extra server --extra reflection \
   weave-agent-signals plugin "$@"

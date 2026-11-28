@@ -1,5 +1,5 @@
 # When a version tag such as v0.1.0 is pushed, runs every gate in lint.yml, builds Monopole's release
-# archive, the plugin's files plus the built page and web app, with scripts/build-release, and
+# archive, the plugin's files plus the built page and the universal macOS Rust binary, with scripts/build-release, and
 # attaches it and its SHA-256 to the tag's GitHub release, which Prompting Time installs from. The
 # repo tracks no build output. Only the publish job, which runs no npm install scripts, can write.
 name: Release
@@ -17,8 +17,9 @@ jobs:
 
   build:
     needs: gates
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # lipo joins the Apple silicon and Intel builds of libexec/monopole.
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,6 +38,9 @@ jobs:
               exit 1
             }
           done
+
+      - name: Add the Rust targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
 
       - name: Build the archive
         run: scripts/build-release "$GITHUB_REF_NAME"

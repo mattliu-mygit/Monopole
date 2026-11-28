@@ -1,10 +1,26 @@
 [package]
 name = "monopole"
 version = "0.1.0"
-description = "Monopole's single binary; it serves no action yet, while Python runs them all."
+description = "Monopole's single binary; bin/monopole runs the plugin actions it serves through it."
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [dependencies]
 monopole-ces = { path = "../ces" }
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
+jiff = "1"
+regex = "1"
+tempfile = "3"
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3"
+rusqlite = { version = "0.43", features = ["bundled"] }
+jiff = "1"
+sha2.workspace = true
+hex.workspace = true

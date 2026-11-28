@@ -10,6 +10,8 @@
 //! - floats as Python's `repr`: the shortest digits that round-trip, in fixed notation for
 //!   exponents -4 through 15 (with `.0` on a whole number), else `1e-05` / `1.5e+16`.
 //!
+//! `dumps` prints the other ways Monopole calls `json.dumps` (`ensure_ascii=False`, `indent=2`).
+//!
 //! Python's `default=str` turns a datetime into text such as `2026-11-28 12:00:00+00:00`;
 //! callers pass that text already, since JSON values hold no datetimes. NaN and infinities can't
 //! occur: a `serde_json::Value` holds none.
@@ -19,8 +21,52 @@ use sha2::{Digest, Sha256};
 
 /// The canonical text of `value`.
 pub fn to_string(value: &Value) -> String {
+    dumps(value, &CANONICAL)
+}
+
+/// How Python's `json.dumps` was called: `sort_keys`, `ensure_ascii`, and `indent`, with the
+/// separators Python picks for them unless `compact` (`separators=(",", ":")`).
+#[derive(Clone, Copy, Debug)]
+pub struct Style {
+    pub sort_keys: bool,
+    pub ensure_ascii: bool,
+    pub indent: Option<usize>,
+    pub compact: bool,
+}
+
+/// `json.dumps(value, sort_keys=True, separators=(",", ":"))`.
+pub const CANONICAL: Style = Style {
+    sort_keys: true,
+    ensure_ascii: true,
+    indent: None,
+    compact: true,
+};
+/// `json.dumps(value, ensure_ascii=False)`: what the plugin actions print.
+pub const PRINTED: Style = Style {
+    sort_keys: false,
+    ensure_ascii: false,
+    indent: None,
+    compact: false,
+};
+/// `json.dumps(value, indent=2, ensure_ascii=False)`: confirmation requests.
+pub const INDENTED: Style = Style {
+    sort_keys: false,
+    ensure_ascii: false,
+    indent: Some(2),
+    compact: false,
+};
+/// `json.dumps(value, indent=2)`: the state folder's settings and provider check.
+pub const INDENTED_ASCII: Style = Style {
+    sort_keys: false,
+    ensure_ascii: true,
+    indent: Some(2),
+    compact: false,
+};
+
+/// `value` as Python's `json.dumps` prints it in `style`.
+pub fn dumps(value: &Value, style: &Style) -> String {
     let mut out = String::new();
-    write_value(&mut out, value);
+    write_value(&mut out, value, style, 0);
     out
 }
 
@@ -31,39 +77,64 @@ pub fn content_digest(value: &Value) -> String {
     hex::encode(digest)[..16].to_string()
 }
 
-fn write_value(out: &mut String, value: &Value) {
+fn newline(out: &mut String, style: &Style, depth: usize) {
+    if let Some(indent) = style.indent {
+        out.push('\n');
+        out.push_str(&" ".repeat(indent * depth));
+    }
+}
+
+fn item_separator(out: &mut String, style: &Style) {
+    out.push(',');
+    if !style.compact && style.indent.is_none() {
+        out.push(' ');
+    }
+}
+
+fn write_value(out: &mut String, value: &Value, style: &Style, depth: usize) {
     match value {
         Value::Null => out.push_str("null"),
         Value::Bool(true) => out.push_str("true"),
         Value::Bool(false) => out.push_str("false"),
         Value::Number(number) => write_number(out, number),
-        Value::String(text) => write_string(out, text),
+        Value::String(text) => write_string(out, text, style.ensure_ascii),
+        Value::Array(items) if items.is_empty() => out.push_str("[]"),
         Value::Array(items) => {
             out.push('[');
             for (index, item) in items.iter().enumerate() {
                 if index > 0 {
-                    out.push(',');
+                    item_separator(out, style);
                 }
-                write_value(out, item);
+                newline(out, style, depth + 1);
+                write_value(out, item, style, depth + 1);
             }
+            newline(out, style, depth);
             out.push(']');
         }
-        Value::Object(map) => write_object(out, map),
+        Value::Object(map) => write_object(out, map, style, depth),
     }
 }
 
-fn write_object(out: &mut String, map: &Map<String, Value>) {
+fn write_object(out: &mut String, map: &Map<String, Value>, style: &Style, depth: usize) {
+    if map.is_empty() {
+        out.push_str("{}");
+        return;
+    }
     let mut keys: Vec<&String> = map.keys().collect();
-    keys.sort();
+    if style.sort_keys {
+        keys.sort();
+    }
     out.push('{');
     for (index, key) in keys.into_iter().enumerate() {
         if index > 0 {
-            out.push(',');
+            item_separator(out, style);
         }
-        write_string(out, key);
-        out.push(':');
-        write_value(out, &map[key]);
+        newline(out, style, depth + 1);
+        write_string(out, key, style.ensure_ascii);
+        out.push_str(if style.compact { ":" } else { ": " });
+        write_value(out, &map[key], style, depth + 1);
     }
+    newline(out, style, depth);
     out.push('}');
 }
 
@@ -114,7 +185,7 @@ pub fn python_float_repr(value: f64) -> String {
     format!("{sign}{text}")
 }
 
-fn write_string(out: &mut String, text: &str) {
+fn write_string(out: &mut String, text: &str, ensure_ascii: bool) {
     out.push('"');
     for character in text.chars() {
         match character {
@@ -125,7 +196,7 @@ fn write_string(out: &mut String, text: &str) {
             '\t' => out.push_str("\\t"),
             '\u{08}' => out.push_str("\\b"),
             '\u{0c}' => out.push_str("\\f"),
-            c if (c as u32) < 0x20 || (c as u32) > 0x7e => {
+            c if (c as u32) < 0x20 || (ensure_ascii && (c as u32) > 0x7e) => {
                 let mut units = [0u16; 2];
                 for unit in c.encode_utf16(&mut units) {
                     out.push_str(&format!("\\u{unit:04x}"));
@@ -166,5 +237,25 @@ mod tests {
         let value = json!({"b": 1, "a": ["é", "😀", "\u{7f}", "\u{1}"]});
         let expected = r#"{"a":["\u00e9","\ud83d\ude00","\u007f","\u0001"],"b":1}"#;
         assert_eq!(to_string(&value), expected);
+    }
+
+    #[test]
+    fn dumps_matches_pythons_other_styles() {
+        let value: Value = serde_json::from_str(
+            r#"{"b":[1,2.5,{}],"a":{"x":[],"é":"\u007f\n😀"},"n":null,"t":true}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            dumps(&value, &PRINTED),
+            "{\"b\": [1, 2.5, {}], \"a\": {\"x\": [], \"é\": \"\x7f\\n😀\"}, \"n\": null, \"t\": true}"
+        );
+        assert_eq!(
+            dumps(&value, &INDENTED),
+            "{\n  \"b\": [\n    1,\n    2.5,\n    {}\n  ],\n  \"a\": {\n    \"x\": [],\n    \"é\": \"\x7f\\n😀\"\n  },\n  \"n\": null,\n  \"t\": true\n}"
+        );
+        assert_eq!(
+            dumps(&value, &INDENTED_ASCII),
+            "{\n  \"b\": [\n    1,\n    2.5,\n    {}\n  ],\n  \"a\": {\n    \"x\": [],\n    \"\\u00e9\": \"\\u007f\\n\\ud83d\\ude00\"\n  },\n  \"n\": null,\n  \"t\": true\n}"
+        );
     }
 }

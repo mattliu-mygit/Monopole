@@ -1,7 +1,214 @@
-//! Monopole's single binary. No action is cut over yet: `bin/monopole` still runs every action
-//! through Python, and switches one action at a time as each phase ports it.
+//! Monopole's single binary. `bin/monopole` runs the plugin actions ported so far through it and
+//! the rest through Python, one action at a time, as the Monopole Rust design's phases port them.
+//! Each action prints what its Python version printed, as `json.dumps(..., ensure_ascii=False)`.
 
-fn main() {
-    eprintln!("monopole: no action is served by the Rust binary yet; use bin/monopole");
-    std::process::exit(2);
+mod cards;
+mod confirm;
+mod failure;
+mod keys;
+mod providers;
+mod settings;
+mod state;
+mod status;
+mod store;
+mod text;
+mod tools;
+
+use std::path::Path;
+use std::process::ExitCode;
+
+use clap::{Parser, Subcommand};
+use monopole_ces::canonical_json::{PRINTED, dumps};
+use serde_json::{Value, json};
+
+use crate::failure::{Result, configuration, refused};
+
+#[derive(Parser, Debug)]
+#[command(name = "monopole", about = "Monopole's Prompting Time plugin actions")]
+struct Cli {
+    #[command(subcommand)]
+    action: Action,
+}
+
+#[derive(Subcommand, Debug)]
+enum Action {
+    /// Prompting Time status format 2
+    Status,
+    /// The newest runs, as the plugin's page lists them
+    Runs {
+        #[arg(long, default_value_t = 100, allow_negative_numbers = true)]
+        limit: i64,
+    },
+    /// Delete runs after Prompting Time's confirmation
+    Delete {
+        #[arg(long = "item", required = true, value_name = "RUN_ID")]
+        items: Vec<String>,
+        #[command(flatten)]
+        confirm: confirm::Flags,
+    },
+    /// The last provider sign-in check and sign-in
+    Providers,
+    /// Hold an API key for the set-key that follows
+    StageKey {
+        #[arg(long, value_parser = keys::KEY_PROVIDERS)]
+        item: String,
+        #[arg(long)]
+        key: String,
+    },
+    /// Each tool's last run
+    Tools,
+    /// The plugin's settings
+    GetSettings,
+    /// Check and save changed settings
+    SaveSettings {
+        /// The changed settings as one JSON object
+        changes: String,
+    },
+}
+
+fn print_json(value: &Value) {
+    println!("{}", dumps(value, &PRINTED));
+}
+
+/// Rewrites a file in the state folder, so Prompting Time's watcher tells the page and reads
+/// status again.
+fn notify_runs_changed() -> Result<()> {
+    let stamp = jiff::Timestamp::now()
+        .to_zoned_datetime(jiff::tz::TimeZone::UTC)
+        .strftime("%Y-%m-%dT%H:%M:%S%.6f+00:00")
+        .to_string();
+    state::write_atomic(&state::state_dir().join("runs-changed"), &(stamp + "\n"))
+}
+
+/// The run IDs given as `--item`, each at most once, in the order given.
+fn distinct_items(items: &[String]) -> Result<&[String]> {
+    for item in items {
+        if items.iter().filter(|other| *other == item).count() > 1 {
+            return Err(refused(format!(
+                "--item {item} is given more than once; nothing ran."
+            )));
+        }
+    }
+    Ok(items)
+}
+
+/// The request's name in messages: "delete run-1", or "delete 3 runs".
+fn what(action: &str, run_ids: &[String]) -> String {
+    if run_ids.len() == 1 {
+        format!("{action} {}", run_ids[0])
+    } else {
+        format!("{action} {} runs", run_ids.len())
+    }
+}
+
+/// The delete request the user confirms: only what decides it, so its fingerprint changes when
+/// the run does.
+fn delete_request(path: &Path, run_id: &str) -> Result<Value> {
+    let Some(card) = cards::get_card(path, run_id)? else {
+        return Err(refused(format!(
+            "There is no run {run_id} in {}.",
+            path.display()
+        )));
+    };
+    if card["deletable"] != json!(true) {
+        return Err(refused(format!(
+            "{run_id} is {}; cancel it in Monopole before deleting it.",
+            card["status"].as_str().unwrap_or_default()
+        )));
+    }
+    Ok(json!({
+        "action": "delete",
+        "run_id": run_id,
+        "title": card["title"],
+        "status": card["label"],
+        "created_at": card["created_at"],
+        "run_database": path.display().to_string(),
+        "deletes": "The run, its saved judge calls, and its events. Its Scores in CES stay.",
+    }))
+}
+
+/// Deletes the runs after one confirmation covering all of them; any run that can't be deleted
+/// refuses the whole request before anything is saved. A run that became active or disappeared
+/// after the confirmation stops the deletes there and says which runs went.
+fn delete(path: &Path, run_ids: &[String], flags: &confirm::Flags) -> Result<()> {
+    let requests = run_ids
+        .iter()
+        .map(|run_id| delete_request(path, run_id))
+        .collect::<Result<Vec<_>>>()?;
+    let text = confirm::request_text("delete", requests);
+    if !confirm::confirmed("delete", &text, flags, &what("delete", run_ids))? {
+        return Ok(());
+    }
+    let mut deleted: Vec<&str> = Vec::new();
+    let mut outcome = Ok(());
+    for run_id in run_ids {
+        match store::delete(path, run_id) {
+            Ok(Ok(())) => deleted.push(run_id),
+            Ok(Err(reason)) => {
+                let gone = if deleted.is_empty() {
+                    String::new()
+                } else {
+                    format!("Deleted {}; ", deleted.join(", "))
+                };
+                outcome = Err(refused(format!(
+                    "{gone}{run_id} wasn't deleted ({reason}), nor any run after it."
+                )));
+                break;
+            }
+            Err(failure) => {
+                outcome = Err(failure);
+                break;
+            }
+        }
+    }
+    if !deleted.is_empty() {
+        notify_runs_changed()?;
+    }
+    outcome?;
+    println!("Deleted {}.", run_ids.join(", "));
+    Ok(())
+}
+
+fn run(action: Action) -> Result<()> {
+    let settings = settings::load()?;
+    let run_db = settings::run_db_path(&settings);
+    match action {
+        Action::Status => {
+            keys::discard_stale_staged_keys();
+            print_json(&status::status(&run_db, jiff::Timestamp::now())?);
+        }
+        Action::Runs { limit } => {
+            if limit < 1 {
+                return Err(configuration("--limit must be at least 1"));
+            }
+            let (cards, truncated) = cards::list(&run_db, limit as usize, true)?;
+            print_json(&json!({"format": 1, "runs": cards, "truncated": truncated}));
+        }
+        Action::Delete { items, confirm } => {
+            delete(&run_db, distinct_items(&items)?, &confirm)?;
+        }
+        Action::Providers => {
+            let mut check = providers::last_check();
+            if let Some(map) = check.as_object_mut() {
+                map.insert("sign_in".into(), providers::current_sign_in());
+            }
+            print_json(&check);
+        }
+        Action::StageKey { item, key } => print_json(&keys::stage_key(&item, &key)?),
+        Action::Tools => print_json(&tools::last_runs()),
+        Action::GetSettings => print_json(&settings),
+        Action::SaveSettings { changes } => print_json(&settings::save(&changes)?),
+    }
+    Ok(())
+}
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+    match run(cli.action) {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(failure) => {
+            eprintln!("{failure}");
+            ExitCode::from(failure.exit_code() as u8)
+        }
+    }
 }
