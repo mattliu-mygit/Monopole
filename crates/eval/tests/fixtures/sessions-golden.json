@@ -1,0 +1,1404 @@
+{
+ "sessions": [
+  {
+   "name": "full",
+   "trajectory_id": "01a2-session",
+   "cases": [
+    {
+     "case_id": "c-session",
+     "input": {
+      "kind": "session",
+      "turn_id": "t0"
+     }
+    },
+    {
+     "case_id": "c2-0",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t2",
+      "turn_index": 2,
+      "step_index": 0,
+      "model": null,
+      "started_at": "2026-07-16T00:00:00-07:00",
+      "trace_role": "nonsense"
+     },
+     "output": {
+      "text": "Unprompted",
+      "turn_status": "aborted"
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c2-1",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t2",
+      "turn_index": 2,
+      "step_index": 1,
+      "tool_name": "Task",
+      "arguments": {
+       "prompt": "x"
+      },
+      "started_at": "2026-07-16T07:00:01Z"
+     },
+     "output": {
+      "status": "failed"
+     },
+     "child_trajectory_ids": [
+      "sub-b",
+      "sub-c"
+     ]
+    },
+    {
+     "case_id": "c-noturn",
+     "input": {
+      "kind": "tool_call"
+     },
+     "output": null
+    },
+    {
+     "case_id": "c1-1",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 1,
+      "started_at": "2026-07-15T12:00:01.5Z",
+      "ended_at": "2026-07-15T12:00:02+00:00"
+     },
+     "output": {
+      "text": "First answer",
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "cache_read_tokens": true,
+      "cache_write_tokens": 7,
+      "finish_reason": "stop"
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-0",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 0,
+      "text": "Fix the flaky test — please 😀",
+      "model": "claude-x",
+      "config_version": "cfg-1",
+      "git_branch": "main",
+      "effort": "high",
+      "session_id": "sess-1",
+      "started_at": "2026-07-15T12:00:00",
+      "ended_at": "2026-07-15T13:00:00.123456+01:00"
+     },
+     "output": {
+      "turn_input_tokens": 100,
+      "turn_output_tokens": 20,
+      "turn_cache_read_tokens": 3,
+      "turn_status": "completed",
+      "turn_steering_count": 1,
+      "turn_denial_count": false,
+      "turn_tool_error_count": 2,
+      "turn_duration_ms": 1500.25
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-2",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 2,
+      "tool_name": "Bash",
+      "arguments": {
+       "command": "pytest -q",
+       "z": [
+        1,
+        2.5,
+        null,
+        true
+       ],
+       "ü": "日本"
+      },
+      "started_at": "2026-07-15T12:00:03Z",
+      "ended_at": "not a time"
+     },
+     "output": {
+      "output": "start ünïcode 日本語\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\n  Traceback (most recent call last): 😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nexit code 3\nWarning: ſomething\nexited status 1\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nend",
+      "status": "completed",
+      "exit_code": 0,
+      "permission_decision": "approved"
+     },
+     "child_trajectory_ids": [
+      "sub-a"
+     ]
+    },
+    {
+     "case_id": "c1-3",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 3,
+      "tool_name": "Read",
+      "arguments": null,
+      "started_at": "2026-07-15 12:00:04.1234567+05:30"
+     },
+     "output": {
+      "error": "boom",
+      "exit_code": true
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-4",
+     "input": {
+      "kind": "compaction",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 4,
+      "started_at": "2026-07-15T12:00:05Z"
+     },
+     "output": null,
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-5",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 5,
+      "started_at": "2026-07-15T12:00:06Z"
+     },
+     "output": {
+      "text": "",
+      "finish_reason": null
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c3-0",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t3",
+      "turn_index": 3,
+      "step_index": 0,
+      "text": "## Scoring criteria\nrate this",
+      "started_at": "20260717T010203Z"
+     },
+     "output": {
+      "turn_status": "weird"
+     },
+     "child_trajectory_ids": []
+    }
+   ],
+   "children": {
+    "sub-a": [
+     {
+      "case_id": "a-0",
+      "input": {
+       "kind": "user_message",
+       "turn_id": "sa1",
+       "turn_index": 0,
+       "step_index": 0,
+       "agent_id": "explorer",
+       "started_at": "2026-07-15T12:00:03Z"
+      },
+      "output": {
+       "turn_input_tokens": 4,
+       "turn_output_tokens": 6
+      },
+      "child_trajectory_ids": [
+       "sub-a-1"
+      ]
+     },
+     {
+      "case_id": "a-1",
+      "input": {
+       "kind": "tool_call",
+       "turn_id": "sa1",
+       "turn_index": 0,
+       "step_index": 1,
+       "agent_id": "explorer",
+       "tool_name": "Grep",
+       "arguments": {
+        "q": "x"
+       },
+       "started_at": "2026-07-15T12:00:03Z"
+      },
+      "output": {
+       "output": "found"
+      },
+      "child_trajectory_ids": []
+     }
+    ],
+    "sub-a-1": [
+     {
+      "case_id": "a1-0",
+      "input": {
+       "kind": "tool_call",
+       "turn_id": "sa2",
+       "turn_index": 0,
+       "step_index": 0,
+       "agent_id": "nested",
+       "tool_name": "Glob",
+       "arguments": {},
+       "started_at": "2026-07-15T12:00:03Z"
+      },
+      "output": null,
+      "child_trajectory_ids": []
+     }
+    ],
+    "sub-b": [],
+    "sub-c": [
+     {
+      "case_id": "b-0",
+      "input": {
+       "kind": "assistant_message",
+       "turn_id": "sc1",
+       "turn_index": 0,
+       "step_index": 0,
+       "agent_id": null,
+       "started_at": "2026-07-16T07:00:02Z"
+      },
+      "output": {
+       "turn_input_tokens": "7"
+      },
+      "child_trajectory_ids": []
+     }
+    ]
+   },
+   "spans": null,
+   "config_version": "cfg-1",
+   "git_branch": "main",
+   "turns": [
+    {
+     "turn": {
+      "trace_id": "c1-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-15T12:00:04.123456+05:30",
+      "ended_at": "2026-07-15T12:00:06+00:00",
+      "model": "claude-x",
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "cache_read_tokens": 3,
+      "status_code": "OK",
+      "config_version": "cfg-1",
+      "git_branch": "main",
+      "effort_level": "high",
+      "session_id": "sess-1",
+      "steering_count": 1,
+      "denial_count": 0,
+      "tool_error_count": 2,
+      "events": [
+       {
+        "name": "compaction",
+        "timestamp": "2026-07-15T12:00:05+00:00"
+       }
+      ],
+      "tool_calls": [
+       {
+        "span_id": "c1-2",
+        "tool_name": "Bash",
+        "arguments": "{\"command\": \"pytest -q\", \"z\": [1, 2.5, null, true], \"ü\": \"日本\"}",
+        "result": "start ünïcode 日本語\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\n  Traceback (most recent call last): 😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nexit code 3\nWarning: ſomething\nexited status 1\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nend",
+        "status_code": "OK",
+        "started_at": "2026-07-15T12:00:03+00:00",
+        "ended_at": null,
+        "exit_code": 0,
+        "permission_decision": "approved"
+       },
+       {
+        "span_id": "c1-3",
+        "tool_name": "Read",
+        "arguments": "",
+        "result": "boom",
+        "status_code": "ERROR",
+        "started_at": "2026-07-15T12:00:04.123456+05:30",
+        "ended_at": null,
+        "exit_code": null,
+        "permission_decision": null
+       }
+      ],
+      "chat_spans": [
+       {
+        "span_id": "c1-1",
+        "model": "claude-x",
+        "input_tokens": 10,
+        "output_tokens": 5,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 7,
+        "finish_reason": "stop"
+       },
+       {
+        "span_id": "c1-5",
+        "model": "claude-x",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "finish_reason": null
+       }
+      ],
+      "subagents": [
+       {
+        "span_id": "sub-a",
+        "agent_type": "explorer",
+        "tool_calls": [
+         {
+          "span_id": "a-1",
+          "tool_name": "Grep",
+          "arguments": "{\"q\": \"x\"}",
+          "result": "found",
+          "status_code": "UNSET",
+          "started_at": "2026-07-15T12:00:03+00:00",
+          "ended_at": null,
+          "exit_code": null,
+          "permission_decision": null
+         }
+        ],
+        "tokens": 10,
+        "counted_tool_calls": 0
+       },
+       {
+        "span_id": "sub-a-1",
+        "agent_type": "nested",
+        "tool_calls": [
+         {
+          "span_id": "a1-0",
+          "tool_name": "Glob",
+          "arguments": "{}",
+          "result": "",
+          "status_code": "UNSET",
+          "started_at": "2026-07-15T12:00:03+00:00",
+          "ended_at": null,
+          "exit_code": null,
+          "permission_decision": null
+         }
+        ],
+        "tokens": 0,
+        "counted_tool_calls": 0
+       }
+      ],
+      "user_input": "Fix the flaky test — please 😀",
+      "assistant_output": "First answer",
+      "trace_role": "agent_session",
+      "case_ids": [
+       "c1-0",
+       "c1-1",
+       "c1-2",
+       "c1-3",
+       "c1-4",
+       "c1-5"
+      ]
+     },
+     "rendered": "## Turn 1 [evidence_id=c1-0]\ntrace_id: \"c1-0\"\nconversation_id: \"01a2-session\"\nstatus: \"OK\"\nstarted_at: \"2026-07-15T12:00:04.123456+05:30\"\nended_at: \"2026-07-15T12:00:06+00:00\"\ninput_tokens: 100\noutput_tokens: 20\ncache_read_tokens: 3\nconfig_version: \"cfg-1\"\ngit_branch: \"main\"\neffort_level: \"high\"\nsession_id: \"sess-1\"\nsteering_count: 1\ndenial_count: 0\ntool_error_count: 2\nuser_input: \"Fix the flaky test — please 😀\"\nassistant_output: \"First answer\"\nevents (1):\n  Event 1\n    name: \"compaction\"\n    timestamp: \"2026-07-15T12:00:05+00:00\"\nchat_spans (2):\n  Chat [evidence_id=c1-1]\n    input_tokens: 10\n    output_tokens: 5\n    cache_read_tokens: 0\n    cache_creation_tokens: 7\n    finish_reason: \"stop\"\n  Chat [evidence_id=c1-5]\n    input_tokens: 0\n    output_tokens: 0\n    cache_read_tokens: 0\n    cache_creation_tokens: 0\n    finish_reason: null\ntool_calls (2):\n  Tool [evidence_id=c1-2]\n    name: \"Bash\"\n    status: \"OK\"\n    started_at: \"2026-07-15T12:00:03+00:00\"\n    ended_at: null\n    arguments: \"{\\\"command\\\": \\\"pytest -q\\\", \\\"z\\\": [1, 2.5, null, true], \\\"ü\\\": \\\"日本\\\"}\"\n    result: \"start ünïcode 日本語\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok\\n[... compacted tool text; original_chars=15935; middle_chars=8935; sha256=d715ec6d9c6f1a6f4bf6c6ec66bf9008dc0e73b8f35acf6bf0afe527c50dfa2c ...]\\n[diagnostic excerpts]\\nTraceback (most recent call last): 😀\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\\nexit code 3\\nWarning: ſomething\\nexited status 1\\n[/diagnostic excerpts]\\n\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nend\"\n  Tool [evidence_id=c1-3]\n    name: \"Read\"\n    status: \"ERROR\"\n    started_at: \"2026-07-15T12:00:04.123456+05:30\"\n    ended_at: null\n    arguments: \"\"\n    result: \"boom\"\nsubagents (2):\n  Subagent [evidence_id=sub-a]\n    agent_type: \"explorer\"\n    internal_tool_calls_omitted: 1\n  Subagent [evidence_id=sub-a-1]\n    agent_type: \"nested\"\n    internal_tool_calls_omitted: 1",
+     "tokens": {
+      "utf8_bytes_div_3": 3380,
+      "o200k_base": 3365,
+      "o200k_harmony": 3365
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c2-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-16T00:00:00-07:00",
+      "ended_at": "2026-07-16T07:00:01+00:00",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "ERROR",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [
+       {
+        "span_id": "c2-1",
+        "tool_name": "Task",
+        "arguments": "{\"prompt\": \"x\"}",
+        "result": "",
+        "status_code": "ERROR",
+        "started_at": "2026-07-16T07:00:01+00:00",
+        "ended_at": null,
+        "exit_code": null,
+        "permission_decision": null
+       }
+      ],
+      "chat_spans": [
+       {
+        "span_id": "c2-0/span",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "finish_reason": null
+       }
+      ],
+      "subagents": [
+       {
+        "span_id": "sub-b",
+        "agent_type": null,
+        "tool_calls": [],
+        "tokens": 0,
+        "counted_tool_calls": 0
+       },
+       {
+        "span_id": "sub-c",
+        "agent_type": null,
+        "tool_calls": [],
+        "tokens": 0,
+        "counted_tool_calls": 0
+       }
+      ],
+      "user_input": null,
+      "assistant_output": "Unprompted",
+      "trace_role": "other_system",
+      "case_ids": [
+       "c2-0",
+       "c2-1"
+      ]
+     },
+     "rendered": "## Turn 2 [evidence_id=c2-0]\ntrace_id: \"c2-0\"\nconversation_id: \"01a2-session\"\nstatus: \"ERROR\"\nstarted_at: \"2026-07-16T00:00:00-07:00\"\nended_at: \"2026-07-16T07:00:01+00:00\"\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: null\nassistant_output: \"Unprompted\"\nevents (0):\nchat_spans (1):\n  Chat [evidence_id=c2-0/span]\n    input_tokens: 0\n    output_tokens: 0\n    cache_read_tokens: 0\n    cache_creation_tokens: 0\n    finish_reason: null\ntool_calls (1):\n  Tool [evidence_id=c2-1]\n    name: \"Task\"\n    status: \"ERROR\"\n    started_at: \"2026-07-16T07:00:01+00:00\"\n    ended_at: null\n    arguments: \"{\\\"prompt\\\": \\\"x\\\"}\"\n    result: \"\"\nsubagents (2):\n  Subagent [evidence_id=sub-b]\n    agent_type: null\n    internal_tool_calls_omitted: 0\n  Subagent [evidence_id=sub-c]\n    agent_type: null\n    internal_tool_calls_omitted: 0",
+     "tokens": {
+      "utf8_bytes_div_3": 321,
+      "o200k_base": 338,
+      "o200k_harmony": 338
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c3-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-17T01:02:03+00:00",
+      "ended_at": "2026-07-17T01:02:03+00:00",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "UNSET",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": "## Scoring criteria\nrate this",
+      "assistant_output": null,
+      "trace_role": "judge_evaluation",
+      "case_ids": [
+       "c3-0"
+      ]
+     },
+     "rendered": "## Turn 3 [evidence_id=c3-0]\ntrace_id: \"c3-0\"\nconversation_id: \"01a2-session\"\nstatus: \"UNSET\"\nstarted_at: \"2026-07-17T01:02:03+00:00\"\nended_at: \"2026-07-17T01:02:03+00:00\"\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: \"## Scoring criteria\\nrate this\"\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 160,
+      "o200k_base": 177,
+      "o200k_harmony": 177
+     }
+    }
+   ]
+  },
+  {
+   "name": "counted",
+   "trajectory_id": "01a2-session",
+   "cases": [
+    {
+     "case_id": "c-session",
+     "input": {
+      "kind": "session",
+      "turn_id": "t0"
+     }
+    },
+    {
+     "case_id": "c2-0",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t2",
+      "turn_index": 2,
+      "step_index": 0,
+      "model": null,
+      "started_at": "2026-07-16T00:00:00-07:00",
+      "trace_role": "nonsense"
+     },
+     "output": {
+      "text": "Unprompted",
+      "turn_status": "aborted"
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c2-1",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t2",
+      "turn_index": 2,
+      "step_index": 1,
+      "tool_name": "Task",
+      "arguments": {
+       "prompt": "x"
+      },
+      "started_at": "2026-07-16T07:00:01Z"
+     },
+     "output": {
+      "status": "failed"
+     },
+     "child_trajectory_ids": [
+      "sub-b",
+      "sub-c"
+     ]
+    },
+    {
+     "case_id": "c-noturn",
+     "input": {
+      "kind": "tool_call"
+     },
+     "output": null
+    },
+    {
+     "case_id": "c1-1",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 1,
+      "started_at": "2026-07-15T12:00:01.5Z",
+      "ended_at": "2026-07-15T12:00:02+00:00"
+     },
+     "output": {
+      "text": "First answer",
+      "input_tokens": 10,
+      "output_tokens": 5,
+      "cache_read_tokens": true,
+      "cache_write_tokens": 7,
+      "finish_reason": "stop"
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-0",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 0,
+      "text": "Fix the flaky test — please 😀",
+      "model": "claude-x",
+      "config_version": "cfg-1",
+      "git_branch": "main",
+      "effort": "high",
+      "session_id": "sess-1",
+      "started_at": "2026-07-15T12:00:00",
+      "ended_at": "2026-07-15T13:00:00.123456+01:00"
+     },
+     "output": {
+      "turn_input_tokens": 100,
+      "turn_output_tokens": 20,
+      "turn_cache_read_tokens": 3,
+      "turn_status": "completed",
+      "turn_steering_count": 1,
+      "turn_denial_count": false,
+      "turn_tool_error_count": 2,
+      "turn_duration_ms": 1500.25
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-2",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 2,
+      "tool_name": "Bash",
+      "arguments": {
+       "command": "pytest -q",
+       "z": [
+        1,
+        2.5,
+        null,
+        true
+       ],
+       "ü": "日本"
+      },
+      "started_at": "2026-07-15T12:00:03Z",
+      "ended_at": "not a time"
+     },
+     "output": {
+      "output": "start ünïcode 日本語\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\n  Traceback (most recent call last): 😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nexit code 3\nWarning: ſomething\nexited status 1\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nend",
+      "status": "completed",
+      "exit_code": 0,
+      "permission_decision": "approved"
+     },
+     "child_trajectory_ids": [
+      "sub-a"
+     ]
+    },
+    {
+     "case_id": "c1-3",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 3,
+      "tool_name": "Read",
+      "arguments": null,
+      "started_at": "2026-07-15 12:00:04.1234567+05:30"
+     },
+     "output": {
+      "error": "boom",
+      "exit_code": true
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-4",
+     "input": {
+      "kind": "compaction",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 4,
+      "started_at": "2026-07-15T12:00:05Z"
+     },
+     "output": null,
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c1-5",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 5,
+      "started_at": "2026-07-15T12:00:06Z"
+     },
+     "output": {
+      "text": "",
+      "finish_reason": null
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c3-0",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t3",
+      "turn_index": 3,
+      "step_index": 0,
+      "text": "## Scoring criteria\nrate this",
+      "started_at": "20260717T010203Z"
+     },
+     "output": {
+      "turn_status": "weird"
+     },
+     "child_trajectory_ids": []
+    }
+   ],
+   "children": {
+    "sub-a": [
+     {
+      "case_id": "a-0",
+      "input": {
+       "kind": "user_message",
+       "turn_id": "sa1",
+       "turn_index": 0,
+       "step_index": 0,
+       "agent_id": "explorer",
+       "started_at": "2026-07-15T12:00:03Z"
+      },
+      "output": {
+       "turn_input_tokens": 4,
+       "turn_output_tokens": 6
+      },
+      "child_trajectory_ids": [
+       "sub-a-1"
+      ]
+     },
+     {
+      "case_id": "a-1",
+      "input": {
+       "kind": "tool_call",
+       "turn_id": "sa1",
+       "turn_index": 0,
+       "step_index": 1,
+       "agent_id": "explorer",
+       "tool_name": "Grep",
+       "arguments": {
+        "q": "x"
+       },
+       "started_at": "2026-07-15T12:00:03Z"
+      },
+      "output": {
+       "output": "found"
+      },
+      "child_trajectory_ids": []
+     }
+    ],
+    "sub-a-1": [
+     {
+      "case_id": "a1-0",
+      "input": {
+       "kind": "tool_call",
+       "turn_id": "sa2",
+       "turn_index": 0,
+       "step_index": 0,
+       "agent_id": "nested",
+       "tool_name": "Glob",
+       "arguments": {},
+       "started_at": "2026-07-15T12:00:03Z"
+      },
+      "output": null,
+      "child_trajectory_ids": []
+     }
+    ],
+    "sub-b": [],
+    "sub-c": [
+     {
+      "case_id": "b-0",
+      "input": {
+       "kind": "assistant_message",
+       "turn_id": "sc1",
+       "turn_index": 0,
+       "step_index": 0,
+       "agent_id": null,
+       "started_at": "2026-07-16T07:00:02Z"
+      },
+      "output": {
+       "turn_input_tokens": "7"
+      },
+      "child_trajectory_ids": []
+     }
+    ]
+   },
+   "spans": {
+    "sub-c": {
+     "span_id": "sub-c",
+     "agent_type": "counted",
+     "tool_calls": null,
+     "tokens": null,
+     "counted_tool_calls": 4
+    }
+   },
+   "config_version": "cfg-1",
+   "git_branch": "main",
+   "turns": [
+    {
+     "turn": {
+      "trace_id": "c1-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-15T12:00:04.123456+05:30",
+      "ended_at": "2026-07-15T12:00:06+00:00",
+      "model": "claude-x",
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "cache_read_tokens": 3,
+      "status_code": "OK",
+      "config_version": "cfg-1",
+      "git_branch": "main",
+      "effort_level": "high",
+      "session_id": "sess-1",
+      "steering_count": 1,
+      "denial_count": 0,
+      "tool_error_count": 2,
+      "events": [
+       {
+        "name": "compaction",
+        "timestamp": "2026-07-15T12:00:05+00:00"
+       }
+      ],
+      "tool_calls": [
+       {
+        "span_id": "c1-2",
+        "tool_name": "Bash",
+        "arguments": "{\"command\": \"pytest -q\", \"z\": [1, 2.5, null, true], \"ü\": \"日本\"}",
+        "result": "start ünïcode 日本語\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\n  Traceback (most recent call last): 😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nexit code 3\nWarning: ſomething\nexited status 1\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nend",
+        "status_code": "OK",
+        "started_at": "2026-07-15T12:00:03+00:00",
+        "ended_at": null,
+        "exit_code": 0,
+        "permission_decision": "approved"
+       },
+       {
+        "span_id": "c1-3",
+        "tool_name": "Read",
+        "arguments": "",
+        "result": "boom",
+        "status_code": "ERROR",
+        "started_at": "2026-07-15T12:00:04.123456+05:30",
+        "ended_at": null,
+        "exit_code": null,
+        "permission_decision": null
+       }
+      ],
+      "chat_spans": [
+       {
+        "span_id": "c1-1",
+        "model": "claude-x",
+        "input_tokens": 10,
+        "output_tokens": 5,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 7,
+        "finish_reason": "stop"
+       },
+       {
+        "span_id": "c1-5",
+        "model": "claude-x",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "finish_reason": null
+       }
+      ],
+      "subagents": [
+       {
+        "span_id": "sub-a",
+        "agent_type": "explorer",
+        "tool_calls": [
+         {
+          "span_id": "a-1",
+          "tool_name": "Grep",
+          "arguments": "{\"q\": \"x\"}",
+          "result": "found",
+          "status_code": "UNSET",
+          "started_at": "2026-07-15T12:00:03+00:00",
+          "ended_at": null,
+          "exit_code": null,
+          "permission_decision": null
+         }
+        ],
+        "tokens": 10,
+        "counted_tool_calls": 0
+       },
+       {
+        "span_id": "sub-a-1",
+        "agent_type": "nested",
+        "tool_calls": [
+         {
+          "span_id": "a1-0",
+          "tool_name": "Glob",
+          "arguments": "{}",
+          "result": "",
+          "status_code": "UNSET",
+          "started_at": "2026-07-15T12:00:03+00:00",
+          "ended_at": null,
+          "exit_code": null,
+          "permission_decision": null
+         }
+        ],
+        "tokens": 0,
+        "counted_tool_calls": 0
+       }
+      ],
+      "user_input": "Fix the flaky test — please 😀",
+      "assistant_output": "First answer",
+      "trace_role": "agent_session",
+      "case_ids": [
+       "c1-0",
+       "c1-1",
+       "c1-2",
+       "c1-3",
+       "c1-4",
+       "c1-5"
+      ]
+     },
+     "rendered": "## Turn 1 [evidence_id=c1-0]\ntrace_id: \"c1-0\"\nconversation_id: \"01a2-session\"\nstatus: \"OK\"\nstarted_at: \"2026-07-15T12:00:04.123456+05:30\"\nended_at: \"2026-07-15T12:00:06+00:00\"\ninput_tokens: 100\noutput_tokens: 20\ncache_read_tokens: 3\nconfig_version: \"cfg-1\"\ngit_branch: \"main\"\neffort_level: \"high\"\nsession_id: \"sess-1\"\nsteering_count: 1\ndenial_count: 0\ntool_error_count: 2\nuser_input: \"Fix the flaky test — please 😀\"\nassistant_output: \"First answer\"\nevents (1):\n  Event 1\n    name: \"compaction\"\n    timestamp: \"2026-07-15T12:00:05+00:00\"\nchat_spans (2):\n  Chat [evidence_id=c1-1]\n    input_tokens: 10\n    output_tokens: 5\n    cache_read_tokens: 0\n    cache_creation_tokens: 7\n    finish_reason: \"stop\"\n  Chat [evidence_id=c1-5]\n    input_tokens: 0\n    output_tokens: 0\n    cache_read_tokens: 0\n    cache_creation_tokens: 0\n    finish_reason: null\ntool_calls (2):\n  Tool [evidence_id=c1-2]\n    name: \"Bash\"\n    status: \"OK\"\n    started_at: \"2026-07-15T12:00:03+00:00\"\n    ended_at: null\n    arguments: \"{\\\"command\\\": \\\"pytest -q\\\", \\\"z\\\": [1, 2.5, null, true], \\\"ü\\\": \\\"日本\\\"}\"\n    result: \"start ünïcode 日本語\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok\\n[... compacted tool text; original_chars=15935; middle_chars=8935; sha256=d715ec6d9c6f1a6f4bf6c6ec66bf9008dc0e73b8f35acf6bf0afe527c50dfa2c ...]\\n[diagnostic excerpts]\\nTraceback (most recent call last): 😀\\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\\nexit code 3\\nWarning: ſomething\\nexited status 1\\n[/diagnostic excerpts]\\n\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nok line\\nend\"\n  Tool [evidence_id=c1-3]\n    name: \"Read\"\n    status: \"ERROR\"\n    started_at: \"2026-07-15T12:00:04.123456+05:30\"\n    ended_at: null\n    arguments: \"\"\n    result: \"boom\"\nsubagents (2):\n  Subagent [evidence_id=sub-a]\n    agent_type: \"explorer\"\n    internal_tool_calls_omitted: 1\n  Subagent [evidence_id=sub-a-1]\n    agent_type: \"nested\"\n    internal_tool_calls_omitted: 1",
+     "tokens": {
+      "utf8_bytes_div_3": 3380,
+      "o200k_base": 3365,
+      "o200k_harmony": 3365
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c2-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-16T00:00:00-07:00",
+      "ended_at": "2026-07-16T07:00:01+00:00",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "ERROR",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [
+       {
+        "span_id": "c2-1",
+        "tool_name": "Task",
+        "arguments": "{\"prompt\": \"x\"}",
+        "result": "",
+        "status_code": "ERROR",
+        "started_at": "2026-07-16T07:00:01+00:00",
+        "ended_at": null,
+        "exit_code": null,
+        "permission_decision": null
+       }
+      ],
+      "chat_spans": [
+       {
+        "span_id": "c2-0/span",
+        "model": "",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_tokens": 0,
+        "cache_creation_tokens": 0,
+        "finish_reason": null
+       }
+      ],
+      "subagents": [
+       {
+        "span_id": "sub-b",
+        "agent_type": null,
+        "tool_calls": [],
+        "tokens": 0,
+        "counted_tool_calls": 0
+       },
+       {
+        "span_id": "sub-c",
+        "agent_type": "counted",
+        "tool_calls": null,
+        "tokens": null,
+        "counted_tool_calls": 4
+       }
+      ],
+      "user_input": null,
+      "assistant_output": "Unprompted",
+      "trace_role": "other_system",
+      "case_ids": [
+       "c2-0",
+       "c2-1"
+      ]
+     },
+     "rendered": "## Turn 2 [evidence_id=c2-0]\ntrace_id: \"c2-0\"\nconversation_id: \"01a2-session\"\nstatus: \"ERROR\"\nstarted_at: \"2026-07-16T00:00:00-07:00\"\nended_at: \"2026-07-16T07:00:01+00:00\"\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: null\nassistant_output: \"Unprompted\"\nevents (0):\nchat_spans (1):\n  Chat [evidence_id=c2-0/span]\n    input_tokens: 0\n    output_tokens: 0\n    cache_read_tokens: 0\n    cache_creation_tokens: 0\n    finish_reason: null\ntool_calls (1):\n  Tool [evidence_id=c2-1]\n    name: \"Task\"\n    status: \"ERROR\"\n    started_at: \"2026-07-16T07:00:01+00:00\"\n    ended_at: null\n    arguments: \"{\\\"prompt\\\": \\\"x\\\"}\"\n    result: \"\"\nsubagents (2):\n  Subagent [evidence_id=sub-b]\n    agent_type: null\n    internal_tool_calls_omitted: 0\n  Subagent [evidence_id=sub-c]\n    agent_type: \"counted\"\n    internal_tool_calls_omitted: 4",
+     "tokens": {
+      "utf8_bytes_div_3": 323,
+      "o200k_base": 340,
+      "o200k_harmony": 340
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c3-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-17T01:02:03+00:00",
+      "ended_at": "2026-07-17T01:02:03+00:00",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "UNSET",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": "## Scoring criteria\nrate this",
+      "assistant_output": null,
+      "trace_role": "judge_evaluation",
+      "case_ids": [
+       "c3-0"
+      ]
+     },
+     "rendered": "## Turn 3 [evidence_id=c3-0]\ntrace_id: \"c3-0\"\nconversation_id: \"01a2-session\"\nstatus: \"UNSET\"\nstarted_at: \"2026-07-17T01:02:03+00:00\"\nended_at: \"2026-07-17T01:02:03+00:00\"\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: \"## Scoring criteria\\nrate this\"\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 160,
+      "o200k_base": 177,
+      "o200k_harmony": 177
+     }
+    }
+   ]
+  },
+  {
+   "name": "rows",
+   "trajectory_id": "01a2-session",
+   "rows": [
+    {
+     "case_id": "c1-0",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t1",
+      "turn_index": 1,
+      "step_index": 0,
+      "text": "Fix the flaky test — please 😀",
+      "model": "claude-x",
+      "config_version": "cfg-1",
+      "git_branch": "main",
+      "effort": "high",
+      "session_id": "sess-1",
+      "started_at": "2026-07-15T12:00:00",
+      "ended_at": "2026-07-15T13:00:00.123456+01:00"
+     },
+     "output": {
+      "turn_input_tokens": 100,
+      "turn_output_tokens": 20,
+      "turn_cache_read_tokens": 3,
+      "turn_status": "completed",
+      "turn_steering_count": 1,
+      "turn_denial_count": false,
+      "turn_tool_error_count": 2,
+      "turn_duration_ms": 1500.25
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c2-0",
+     "input": {
+      "kind": "assistant_message",
+      "turn_id": "t2",
+      "turn_index": 2,
+      "step_index": 0,
+      "model": null,
+      "started_at": "2026-07-16T00:00:00-07:00",
+      "trace_role": "nonsense"
+     },
+     "output": {
+      "text": "Unprompted",
+      "turn_status": "aborted"
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "c3-0",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t3",
+      "turn_index": 3,
+      "step_index": 0,
+      "text": "## Scoring criteria\nrate this",
+      "started_at": "20260717T010203Z"
+     },
+     "output": {
+      "turn_status": "weird"
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "r-sub",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "tx",
+      "turn_index": 0,
+      "step_index": 0,
+      "agent_id": "explorer"
+     },
+     "output": null,
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "r4",
+     "input": {
+      "kind": "user_message",
+      "turn_id": "t4",
+      "turn_index": 4,
+      "step_index": 0,
+      "started_at": "2026-07-18T00:00:00Z",
+      "text": "row text"
+     },
+     "output": {
+      "turn_duration_ms": true
+     },
+     "child_trajectory_ids": []
+    },
+    {
+     "case_id": "r5",
+     "input": {
+      "kind": "tool_call",
+      "turn_id": "t5",
+      "turn_index": 0,
+      "step_index": 0,
+      "started_at": "2026-07-18T00:00:00+02:00",
+      "text": "not a prompt"
+     },
+     "output": {
+      "turn_duration_ms": 2
+     },
+     "child_trajectory_ids": []
+    }
+   ],
+   "turns": [
+    {
+     "turn": {
+      "trace_id": "r5",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-18T00:00:00+02:00",
+      "ended_at": "2026-07-18T00:00:00.002000+02:00",
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "UNSET",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": null,
+      "assistant_output": null,
+      "trace_role": "agent_session",
+      "case_ids": [
+       "r5"
+      ]
+     },
+     "rendered": "## Turn 1 [evidence_id=r5]\ntrace_id: \"r5\"\nconversation_id: \"01a2-session\"\nstatus: \"UNSET\"\nstarted_at: \"2026-07-18T00:00:00+02:00\"\nended_at: \"2026-07-18T00:00:00.002000+02:00\"\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: null\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 152,
+      "o200k_base": 169,
+      "o200k_harmony": 169
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c1-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-15T12:00:00+00:00",
+      "ended_at": "2026-07-15T12:00:01.500250+00:00",
+      "model": "claude-x",
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "cache_read_tokens": 3,
+      "status_code": "OK",
+      "config_version": "cfg-1",
+      "git_branch": "main",
+      "effort_level": "high",
+      "session_id": "sess-1",
+      "steering_count": 1,
+      "denial_count": 0,
+      "tool_error_count": 2,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": "Fix the flaky test — please 😀",
+      "assistant_output": null,
+      "trace_role": "agent_session",
+      "case_ids": [
+       "c1-0"
+      ]
+     },
+     "rendered": "## Turn 2 [evidence_id=c1-0]\ntrace_id: \"c1-0\"\nconversation_id: \"01a2-session\"\nstatus: \"OK\"\nstarted_at: \"2026-07-15T12:00:00+00:00\"\nended_at: \"2026-07-15T12:00:01.500250+00:00\"\ninput_tokens: 100\noutput_tokens: 20\ncache_read_tokens: 3\nconfig_version: \"cfg-1\"\ngit_branch: \"main\"\neffort_level: \"high\"\nsession_id: \"sess-1\"\nsteering_count: 1\ndenial_count: 0\ntool_error_count: 2\nuser_input: \"Fix the flaky test — please 😀\"\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 168,
+      "o200k_base": 187,
+      "o200k_harmony": 187
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c2-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-16T00:00:00-07:00",
+      "ended_at": null,
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "ERROR",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": null,
+      "assistant_output": null,
+      "trace_role": "other_system",
+      "case_ids": [
+       "c2-0"
+      ]
+     },
+     "rendered": "## Turn 3 [evidence_id=c2-0]\ntrace_id: \"c2-0\"\nconversation_id: \"01a2-session\"\nstatus: \"ERROR\"\nstarted_at: \"2026-07-16T00:00:00-07:00\"\nended_at: null\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: null\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 143,
+      "o200k_base": 153,
+      "o200k_harmony": 153
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "c3-0",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-17T01:02:03+00:00",
+      "ended_at": null,
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "UNSET",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": "## Scoring criteria\nrate this",
+      "assistant_output": null,
+      "trace_role": "judge_evaluation",
+      "case_ids": [
+       "c3-0"
+      ]
+     },
+     "rendered": "## Turn 4 [evidence_id=c3-0]\ntrace_id: \"c3-0\"\nconversation_id: \"01a2-session\"\nstatus: \"UNSET\"\nstarted_at: \"2026-07-17T01:02:03+00:00\"\nended_at: null\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: \"## Scoring criteria\\nrate this\"\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 153,
+      "o200k_base": 161,
+      "o200k_harmony": 161
+     }
+    },
+    {
+     "turn": {
+      "trace_id": "r4",
+      "conversation_id": "01a2-session",
+      "started_at": "2026-07-18T00:00:00+00:00",
+      "ended_at": null,
+      "model": null,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "status_code": "UNSET",
+      "config_version": null,
+      "git_branch": null,
+      "effort_level": null,
+      "session_id": null,
+      "steering_count": 0,
+      "denial_count": 0,
+      "tool_error_count": 0,
+      "events": [],
+      "tool_calls": [],
+      "chat_spans": [],
+      "subagents": [],
+      "user_input": "row text",
+      "assistant_output": null,
+      "trace_role": "agent_session",
+      "case_ids": [
+       "r4"
+      ]
+     },
+     "rendered": "## Turn 5 [evidence_id=r4]\ntrace_id: \"r4\"\nconversation_id: \"01a2-session\"\nstatus: \"UNSET\"\nstarted_at: \"2026-07-18T00:00:00+00:00\"\nended_at: null\ninput_tokens: 0\noutput_tokens: 0\ncache_read_tokens: 0\nconfig_version: null\ngit_branch: null\neffort_level: null\nsession_id: null\nsteering_count: 0\ndenial_count: 0\ntool_error_count: 0\nuser_input: \"row text\"\nassistant_output: null\nevents (0):\nchat_spans (0):\ntool_calls (0):\nsubagents (0):",
+     "tokens": {
+      "utf8_bytes_div_3": 144,
+      "o200k_base": 152,
+      "o200k_harmony": 152
+     }
+    }
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "text": "",
+   "compact": "",
+   "tokens": {
+    "utf8_bytes_div_3": 0,
+    "o200k_base": 0,
+    "o200k_harmony": 0
+   }
+  },
+  {
+   "text": "hello",
+   "compact": "hello",
+   "tokens": {
+    "utf8_bytes_div_3": 2,
+    "o200k_base": 1,
+    "o200k_harmony": 1
+   }
+  },
+  {
+   "text": "<|start|>assistant<|channel|>final<|message|>hi<|end|> <|endoftext|>",
+   "compact": "<|start|>assistant<|channel|>final<|message|>hi<|end|> <|endoftext|>",
+   "tokens": {
+    "utf8_bytes_div_3": 23,
+    "o200k_base": 30,
+    "o200k_harmony": 30
+   }
+  },
+  {
+   "text": "😀 日本語 ünïcode ​\t\r\n  spaces   ",
+   "compact": "😀 日本語 ünïcode ​\t\r\n  spaces   ",
+   "tokens": {
+    "utf8_bytes_div_3": 14,
+    "o200k_base": 11,
+    "o200k_harmony": 11
+   }
+  },
+  {
+   "text": "def f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\n",
+   "compact": "def f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\ndef f(x):\n    return x ** 2  # comment\n",
+   "tokens": {
+    "utf8_bytes_div_3": 260,
+    "o200k_base": 280,
+    "o200k_harmony": 280
+   }
+  },
+  {
+   "text": "start ünïcode 日本語\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\n  Traceback (most recent call last): 😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nexit code 3\nWarning: ſomething\nexited status 1\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nend",
+   "compact": "start ünïcode 日本語\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok\n[... compacted tool text; original_chars=15935; middle_chars=8935; sha256=d715ec6d9c6f1a6f4bf6c6ec66bf9008dc0e73b8f35acf6bf0afe527c50dfa2c ...]\n[diagnostic excerpts]\nTraceback (most recent call last): 😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ERROR deep in a long line yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy\nexit code 3\nWarning: ſomething\nexited status 1\n[/diagnostic excerpts]\n\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nok line\nend",
+   "tokens": {
+    "utf8_bytes_div_3": 5316,
+    "o200k_base": 5707,
+    "o200k_harmony": 5707
+   }
+  },
+  {
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "compact": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "tokens": {
+    "utf8_bytes_div_3": 1667,
+    "o200k_base": 625,
+    "o200k_harmony": 625
+   }
+  },
+  {
+   "text": "1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 ",
+   "compact": "1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 1234567890 ",
+   "tokens": {
+    "utf8_bytes_div_3": 1100,
+    "o200k_base": 1500,
+    "o200k_harmony": 1500
+   }
+  }
+ ]
+}

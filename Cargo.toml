@@ -2,7 +2,7 @@
 # action; crates join as each phase ports and cuts over.
 [workspace]
 resolver = "3"
-members = ["crates/ces", "crates/monopole"]
+members = ["crates/ces", "crates/eval", "crates/monopole"]
 
 [workspace.package]
 edition = "2024"
