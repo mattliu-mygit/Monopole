@@ -9,9 +9,9 @@
 # one folder, monopole-<version>/, as Prompting Time requires: what HEAD tracks of the files the
 # plugin runs from (the manifest, bin/, src/, schemas/, and pyproject.toml, uv.lock, README.md, and
 # LICENSE, which uv needs to build the package), plus two builds, which npm ci and npm run build make:
-# page/dist, the plugin's page, and frontend/dist, the web app that bin/monopole-run's server serves
-# at its port, where proposals are reviewed. Those folders must have no changes git sees, so the
-# builds and files are HEAD's. With a tag, as .github/workflows/release.yml passes it, the tag must
+# page/dist, the plugin's page, with its fonts' license as page/dist/fonts-OFL.txt, and
+# frontend/dist, the web app that bin/monopole-run's server serves at its port, where proposals are
+# reviewed. Those folders must have no changes git sees, so the builds and files are HEAD's. With a tag, as .github/workflows/release.yml passes it, the tag must
 # be v<version>.
 set -euo pipefail
 
@@ -43,6 +43,9 @@ stage="$(trap '' INT TERM HUP; mktemp -d)"
 git archive --format=tar --prefix="$name/" HEAD -- "${files[@]}" | tar -x -C "$stage"
 mkdir -p "$stage/$name/page" "$stage/$name/frontend"
 cp -R page/dist "$stage/$name/page/dist"
+# The page's Katagami fonts come from @prompting-time/ui under the SIL Open Font License, which must
+# travel with them.
+cp page/node_modules/@prompting-time/ui/fonts/OFL.txt "$stage/$name/page/dist/fonts-OFL.txt"
 cp -R frontend/dist "$stage/$name/frontend/dist"
 mkdir -p release
 # COPYFILE_DISABLE keeps macOS's tar from adding ._ files for extended attributes.
