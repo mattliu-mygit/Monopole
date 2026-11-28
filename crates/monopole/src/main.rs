@@ -6,6 +6,7 @@ mod analysis;
 mod cards;
 mod catalog;
 mod ces;
+mod challenges;
 mod confirm;
 mod failure;
 mod judge;

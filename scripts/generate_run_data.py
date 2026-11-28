@@ -111,6 +111,7 @@ def rubrics() -> dict:
     catalog = build_rubric_catalog()
     return {
         rubric_id: {
+            "description": rubric.description,
             "system_prompt": rubric.system_prompt,
             "criteria_text": rubric.criteria_text,
             "tags_on_low": rubric.tags_on_low,

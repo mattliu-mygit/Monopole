@@ -18,7 +18,7 @@ use sha2::{Digest, Sha256};
 use crate::state::expand_user;
 
 /// Directories a Markdown root's files may not sit under.
-const EXCLUDED_MARKDOWN_DIRECTORIES: [&str; 16] = [
+pub const EXCLUDED_MARKDOWN_DIRECTORIES: [&str; 16] = [
     ".cache",
     ".flox",
     ".git",

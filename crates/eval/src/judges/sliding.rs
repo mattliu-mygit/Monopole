@@ -84,6 +84,7 @@ fn format(template: &str, fields: &[(&str, &str)]) -> String {
 /// A session rubric's prompt text and the catalog descriptor a pinned rubric must equal.
 #[derive(Debug, Clone)]
 pub struct Rubric {
+    pub description: String,
     pub system_prompt: String,
     pub criteria_text: String,
     /// The tags a Score below the threshold carries, and at or above it.
@@ -102,6 +103,7 @@ static RUBRICS: LazyLock<HashMap<String, Rubric>> = LazyLock::new(|| {
             (
                 id.clone(),
                 Rubric {
+                    description: rubric["description"].as_str().unwrap().into(),
                     system_prompt: rubric["system_prompt"].as_str().unwrap().into(),
                     criteria_text: rubric["criteria_text"].as_str().unwrap().into(),
                     tags_on_low: strings(&rubric["tags_on_low"]),
