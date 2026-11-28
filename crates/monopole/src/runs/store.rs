@@ -1507,4 +1507,80 @@ mod tests {
         let error = store.record_judge_call(&run.run_id, &changed).unwrap_err();
         assert!(matches!(error, StoreError::Conflict(m) if m.contains("different content")));
     }
+
+    #[test]
+    fn a_failure_cannot_overwrite_a_cancellation() {
+        let (_folder, store) = store();
+        let run = started(&store);
+        store.cancel_if_safe(&run.run_id).unwrap();
+        let error = store.fail(&run.run_id, "scoring", "boom").unwrap_err();
+        assert!(
+            matches!(error, StoreError::Conflict(m) if m.ends_with("current status is cancelled"))
+        );
+        assert_eq!(store.get(&run.run_id).unwrap().unwrap().status, "cancelled");
+        assert!(matches!(
+            store.fail(&run.run_id, "scoring", " "),
+            Err(StoreError::Invalid(_))
+        ));
+    }
+
+    #[test]
+    fn reflection_input_is_pinned_once_while_reflecting() {
+        let (_folder, store) = store();
+        let run = started(&store);
+        let input = json!({"cohort_id": "sha256:x", "feedback": []});
+        let error = store.pin_reflection_input(&run.run_id, &input).unwrap_err();
+        assert!(
+            matches!(error, StoreError::Conflict(m) if m.contains("only pin reflection input while reflecting"))
+        );
+        store
+            .lock()
+            .execute(
+                "UPDATE runs SET status = 'reflecting' WHERE run_id = ?",
+                params![run.run_id],
+            )
+            .unwrap();
+        store.pin_reflection_input(&run.run_id, &input).unwrap();
+        // The identical input again is accepted; different input is refused.
+        store.pin_reflection_input(&run.run_id, &input).unwrap();
+        let error = store
+            .pin_reflection_input(&run.run_id, &json!({"cohort_id": "sha256:y"}))
+            .unwrap_err();
+        assert!(
+            matches!(error, StoreError::Conflict(m) if m.ends_with("reflection input is already pinned"))
+        );
+        assert!(matches!(
+            store.pin_reflection_input(&run.run_id, &json!([])),
+            Err(StoreError::Invalid(_))
+        ));
+    }
+
+    #[test]
+    fn delete_removes_a_finished_run_with_its_rows_and_refuses_an_active_one() {
+        let (_folder, store) = store();
+        let run = started(&store);
+        let error = store.delete(&run.run_id).unwrap_err();
+        assert!(
+            matches!(error, StoreError::Conflict(m) if m.ends_with("cancel it before deleting"))
+        );
+        let event =
+            super::super::events::sanitize("scoring", "turn_scored", "Scored", Map::new()).unwrap();
+        store.append_run_event(&run.run_id, &event).unwrap();
+        store.cancel_if_safe(&run.run_id).unwrap();
+        store.delete(&run.run_id).unwrap();
+        assert!(store.get(&run.run_id).unwrap().is_none());
+        let events: i64 = store
+            .lock()
+            .query_row(
+                "SELECT COUNT(*) FROM run_events WHERE run_id = ?",
+                params![run.run_id],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(events, 0);
+        assert!(
+            store.delete(&run.run_id).is_err(),
+            "a missing run is refused"
+        );
+    }
 }

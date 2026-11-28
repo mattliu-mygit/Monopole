@@ -462,3 +462,35 @@ pub fn evaluated_models(cohort: &Value) -> Vec<(Option<String>, String)> {
         })
         .collect()
 }
+
+#[cfg(test)]
+mod tests {
+    use serde_json::Value;
+
+    /// The Python-generated corpus (scripts/golden_cohort.py): a pinned cohort and tampered
+    /// copies, refused with Python's messages before any CES read.
+    #[test]
+    fn pinned_cohort_validation_matches_python() {
+        let cases: Value =
+            serde_json::from_str(include_str!("../../tests/fixtures/cohort-golden.json")).unwrap();
+        for case in cases.as_array().unwrap() {
+            let found = match super::validated(&case["cohort"]) {
+                Ok(_) => "ok".to_string(),
+                Err(error) => error,
+            };
+            let name = case["name"].as_str().unwrap();
+            if name == "turn count as float" {
+                // Python's `4.0 == 4` accepts a float count whose cohort ID was recomputed;
+                // Rust refuses any count that isn't the exact integer.
+                assert_eq!(found, "invalid pinned turn cohort: turn count");
+                continue;
+            }
+            assert_eq!(
+                found,
+                case["outcome"].as_str().unwrap(),
+                "{name} {}",
+                case["recomputed"]
+            );
+        }
+    }
+}

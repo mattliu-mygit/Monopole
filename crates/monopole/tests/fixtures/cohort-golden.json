@@ -1,0 +1,5556 @@
+[
+ {
+  "name": "valid",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "ok"
+ },
+ {
+  "name": "valid",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "ok"
+ },
+ {
+  "name": "extra key",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00",
+   "extra": 1
+  },
+  "outcome": "invalid pinned turn cohort: top-level shape"
+ },
+ {
+  "name": "extra key",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00",
+   "extra": 1
+  },
+  "outcome": "invalid pinned turn cohort: top-level shape"
+ },
+ {
+  "name": "missing pinned_at",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5"
+  },
+  "outcome": "invalid pinned turn cohort: top-level shape"
+ },
+ {
+  "name": "missing pinned_at",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5"
+  },
+  "outcome": "invalid pinned turn cohort: top-level shape"
+ },
+ {
+  "name": "naive pinned_at",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-07-14T00:00:00"
+  },
+  "outcome": "invalid pinned turn cohort: pinned_at"
+ },
+ {
+  "name": "naive pinned_at",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-07-14T00:00:00"
+  },
+  "outcome": "invalid pinned turn cohort: pinned_at"
+ },
+ {
+  "name": "schema version",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 4,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: schema version"
+ },
+ {
+  "name": "schema version",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 4,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:980f6751c2a30a9bbaf83db2b153039351568840e4480c44f02b23b11d9fdef9",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: schema version"
+ },
+ {
+  "name": "schema version as text",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": "3",
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: schema version"
+ },
+ {
+  "name": "schema version as text",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": "3",
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:1fd7211840ca1c1f2ddead8d441a5fe68fe582fede15ba714b787ee256ef550d",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: schema version"
+ },
+ {
+  "name": "no turns",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turns"
+ },
+ {
+  "name": "no turns",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:579bad0236a0f1a7aecc9f27e08f38b7649e955c1996884b9e35c07964734c1a",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turns"
+ },
+ {
+  "name": "turns not a list",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": {},
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turns"
+ },
+ {
+  "name": "turns not a list",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": {},
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:54e4dd3b41af416ff1e15a5fe7e0b3b6b3919b83907018d08e9b6e91f2218b54",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turns"
+ },
+ {
+  "name": "no sessions",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: sessions"
+ },
+ {
+  "name": "no sessions",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [],
+   "cohort_id": "sha256:1feee37c318e3721354d073cbcd62ec03a742cfca1368721568a2efa3411f08a",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: sessions"
+ },
+ {
+  "name": "turn count",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 5,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn count"
+ },
+ {
+  "name": "turn count",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 5,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:40c4b4818c499545343f201d922fc5bda2831446f4e890f2a952fd57c8e6aafc",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn count"
+ },
+ {
+  "name": "turn count as float",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4.0,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: cohort ID"
+ },
+ {
+  "name": "turn count as float",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4.0,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:8f873c21e50e80ce7c17ba203a22e3914db3da04e58197a6d862ff4cf746c337",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "ok"
+ },
+ {
+  "name": "session count",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 0,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session count"
+ },
+ {
+  "name": "session count",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 0,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:dbdcdb322989424229aa54dc389e438949594bbd789409b34a6da2c2c0217a68",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session count"
+ },
+ {
+  "name": "turn extra key",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium",
+     "extra": 1
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn extra key",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium",
+     "extra": 1
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:ea33f1c17609a0fc8e22a1eaf3eda0ff0e92c1893ded73ec1f22c170d4def7ce",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn missing model",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn missing model",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0182f582a12f9d120d168e3e98d7ea9f5614e2650edaa21cf8a11103c23197e0",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn empty trace",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn empty trace",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:25b79e0e0e3897eac71da47aee33311c90f596033ef39307a8aebabe440cab5d",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn trace not text",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": 7,
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "turn trace not text",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": 7,
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:2d89bd473ef195ceafd670ee6080fd4ad36ee33fc71df0bd6530751b6873616b",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn metadata"
+ },
+ {
+  "name": "case IDs empty",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case IDs empty",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:8e6e1343c5b0150bd33edb4460881c8b81b33ded5d7e16ef110b8c87d5e72285",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case IDs first differs",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "other"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case IDs first differs",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "other"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:7bb842fd1f1f3665e99e509d381ef0801f172a1fe26717827dc0daeb22458261",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case ID not text",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply",
+      3
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case ID not text",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply",
+      3
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:2e49005d374e92ab34fe6db69f96a97497030832a1092dfe76c10d420ad04d94",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case ID blank",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply",
+      ""
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "case ID blank",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply",
+      ""
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:77fe9f1ee5a4f4557de8b5738220214145ffa58581a4424c94e34c3a1958b2fc",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: case IDs"
+ },
+ {
+  "name": "duplicate case ID",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply",
+      "t1"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: duplicate turn identity"
+ },
+ {
+  "name": "duplicate case ID",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply",
+      "t1"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0826ccc68702cff4003c0e6c0c30186420b030f6ca26d74b88b5477825422049",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: duplicate turn identity"
+ },
+ {
+  "name": "case shared across turns",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply",
+      "t1"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: duplicate turn identity"
+ },
+ {
+  "name": "case shared across turns",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply",
+      "t1"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:c9f3abaa147fbbaf37124b616f452624f8e2b16bbfd3f8aaf0b4d7b483edf077",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: duplicate turn identity"
+ },
+ {
+  "name": "model blank",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: model"
+ },
+ {
+  "name": "model blank",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:74979b5532aa49935a2bfccb7e86159956f045448754779b9feea3cb5be52902",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: model"
+ },
+ {
+  "name": "model not text",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": 5,
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: model"
+ },
+ {
+  "name": "model not text",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": 5,
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:b4eb6ca7f0ceda8c218b6f8752722436afe35891a48586d6e333b2368d60e7cf",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: model"
+ },
+ {
+  "name": "effort blank",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": ""
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: effort level"
+ },
+ {
+  "name": "effort blank",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": ""
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:634981cbc35b48aa193ace232a1d9905cea238c83666053eace04cc70a4bed43",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: effort level"
+ },
+ {
+  "name": "family mismatch",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "other",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: model family"
+ },
+ {
+  "name": "family mismatch",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "other",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:b6494ce3bbba8d59bdb2b9f0866ace14797ae1bef02670149b74be49059a1790",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: model family"
+ },
+ {
+  "name": "duplicate trace",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: duplicate turn identity"
+ },
+ {
+  "name": "duplicate trace",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:51977163b2b6942385d4bf977b96334049c6f6256677e55e68e9a9d71b3b054e",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: duplicate turn identity"
+ },
+ {
+  "name": "naive started_at",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-14T00:00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn started_at"
+ },
+ {
+  "name": "naive started_at",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-14T00:00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:d54f2bb6fcca44b2dc0288c95c3015a6367580e4edb526c6976f9ac1f77261a2",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn started_at"
+ },
+ {
+  "name": "bad started_at",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "soon",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn started_at"
+ },
+ {
+  "name": "bad started_at",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "soon",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:e48aea0ee2c934b7610baf1c57a4a7ea62cfaa662ceafa3f3f64a4f772f8a593",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn started_at"
+ },
+ {
+  "name": "turn order",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn ordering"
+ },
+ {
+  "name": "turn order",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:5ac2b09985a054dd7cd17fade8c9c1627859e7572614cb8075bbb5eb2f4f0ad0",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: turn ordering"
+ },
+ {
+  "name": "session extra key",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2,
+     "extra": 1
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session extra key",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2,
+     "extra": 1
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:b0ff59b3bbcb5fe1cd99805aaff99a2836dae0461866d22401d93976518ff003",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session count wrong",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 9
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session count wrong",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 9
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:6c34532388f3ce9203870675adb97e781d9a40607e39bb2bd499fd4a44b850d9",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session count bool",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": true
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session count bool",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": true
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:6a2278fa35297cd049a1e74acda63b207693fdebed73cf1b1f26b5bbe6e668d4",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session count float",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2.0
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session count float",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2.0
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:8dca5cc2ea339fe457803cc852d8560c02942a58540814da21557b825cb3ca3b",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session metadata"
+ },
+ {
+  "name": "session duplicate",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session count"
+ },
+ {
+  "name": "session duplicate",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    }
+   ],
+   "cohort_id": "sha256:008c0d54d3f249012cf94e9688110331e3e395860361816826e50361ed63bc05",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session count"
+ },
+ {
+  "name": "session missing",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session count"
+ },
+ {
+  "name": "session missing",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:6805eb54c8c31b4d3d48618605fb92232fcceb81dcab191b6902d5fde7a23043",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session count"
+ },
+ {
+  "name": "session order",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session ordering"
+ },
+ {
+  "name": "session order",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    }
+   ],
+   "cohort_id": "sha256:be437a0b6188eb74470b930793c0e95084b1aad4867402f2ae04b4b1117abcbb",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: session ordering"
+ },
+ {
+  "name": "cohort ID",
+  "recomputed": false,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:00",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "invalid pinned turn cohort: cohort ID"
+ },
+ {
+  "name": "cohort ID",
+  "recomputed": true,
+  "cohort": {
+   "schema_version": 3,
+   "turn_count": 4,
+   "session_count": 3,
+   "turns": [
+    {
+     "trace_id": "t1",
+     "case_ids": [
+      "t1",
+      "t1/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:00:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t3",
+     "case_ids": [
+      "t3",
+      "t3/reply"
+     ],
+     "conversation_id": "s2",
+     "started_at": "2026-07-13T12:02:00+00:00",
+     "model": null,
+     "model_family": "unknown",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t2",
+     "case_ids": [
+      "t2",
+      "t2/reply"
+     ],
+     "conversation_id": "s1",
+     "started_at": "2026-07-13T12:05:00+00:00",
+     "model": "claude-opus-4-5",
+     "model_family": "anthropic",
+     "effort_level": "medium"
+    },
+    {
+     "trace_id": "t4",
+     "case_ids": [
+      "t4",
+      "t4/reply"
+     ],
+     "conversation_id": "s3",
+     "started_at": "2026-07-13T12:09:00+00:00",
+     "model": "gpt-5.6-sol",
+     "model_family": "openai",
+     "effort_level": "medium"
+    }
+   ],
+   "sessions": [
+    {
+     "conversation_id": "s1",
+     "turn_count": 2
+    },
+    {
+     "conversation_id": "s2",
+     "turn_count": 1
+    },
+    {
+     "conversation_id": "s3",
+     "turn_count": 1
+    }
+   ],
+   "cohort_id": "sha256:0aca950ccd5be522532ef78cc02d934f07e0afb467ee9e68cb7faef5b6090df5",
+   "pinned_at": "2026-11-28T21:50:12.528625+00:00"
+  },
+  "outcome": "ok"
+ }
+]

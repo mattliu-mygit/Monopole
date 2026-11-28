@@ -345,3 +345,53 @@ fn cancel_refuses_a_finished_run_and_names_a_missing_one() {
         .run_with(&["cancel", "--item", "run-x"], &world.env());
     assert_eq!(missing.err.trim(), "There is no run run-x.");
 }
+
+#[test]
+fn a_failed_judge_panel_writes_no_judge_scores_and_keeps_its_result_as_evidence() {
+    let mut world = World::new();
+    world.inference = Inference::start(Some("ALLOWED_FINDING_EVIDENCE_IDS"));
+    let run_id = world.create(&["01a3-traj-00"], true);
+    let daemon = world.daemon();
+    world.wait_for("the run to fail", || world.status(&run_id) == "failed");
+    stop(daemon);
+    assert_eq!(world.column(&run_id, "scoring_succeeded"), json!(1));
+    assert_ne!(world.column(&run_id, "judging_succeeded"), json!(1));
+    let judged: Value =
+        serde_json::from_str(world.column(&run_id, "judging_result").as_str().unwrap()).unwrap();
+    assert_eq!(judged["coverage_complete"], false);
+    // Deterministic Scores were written by scoring; no judge panel Score was.
+    let judge_writes = world
+        .fake
+        .requests()
+        .iter()
+        .filter(|r| {
+            r["method"] == "POST"
+                && r["path"].as_str().unwrap_or_default().ends_with("/scores")
+                && r["body"].to_string().contains("judge.verification")
+        })
+        .count();
+    assert_eq!(judge_writes, 0);
+}
+
+#[test]
+fn a_run_pinned_to_another_pipeline_version_fails_before_any_external_work() {
+    let world = World::new();
+    let run_id = world.create(&["01a3-traj-00"], true);
+    Connection::open(world.plugin.db())
+        .unwrap()
+        .execute(
+            "UPDATE runs SET effective_config = json_set(effective_config, '$.pipeline_version', 'old') WHERE run_id = ?",
+            [&run_id],
+        )
+        .unwrap();
+    let before = world.fake.requests().len();
+    let daemon = world.daemon();
+    world.wait_for("the run to fail", || world.status(&run_id) == "failed");
+    stop(daemon);
+    assert_eq!(
+        world.column(&run_id, "error"),
+        json!("Pinned pipeline version does not match this server; start a new run.")
+    );
+    assert_eq!(world.fake.requests().len(), before, "no CES request");
+    assert!(world.inference.seen.lock().unwrap().is_empty());
+}

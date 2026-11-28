@@ -404,3 +404,46 @@ pub fn resolve(
         "force": requested["force"],
     }))
 }
+
+#[cfg(test)]
+mod tests {
+    use serde_json::Value;
+
+    /// The Python-generated corpus (scripts/golden_config.py): the same requests accepted, and
+    /// the same effective configuration for each, with every local CLI installed.
+    #[test]
+    fn validation_and_resolution_match_python() {
+        let cases: Value =
+            serde_json::from_str(include_str!("../../tests/fixtures/config-golden.json")).unwrap();
+        let models = crate::catalog::model_catalog(|_| true);
+        let rubrics = crate::catalog::rubric_catalog();
+        for (index, case) in cases.as_array().unwrap().iter().enumerate() {
+            let validated = super::validate_config(&case["request"]);
+            assert_eq!(
+                validated.is_ok(),
+                case["valid"] == true,
+                "case {index}: {validated:?} {}",
+                case["request"]
+            );
+            let Ok(validated) = validated else { continue };
+            let evaluated: Vec<(Option<String>, String)> = case["evaluated"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|e| {
+                    (
+                        e["id"].as_str().map(str::to_string),
+                        e["family"].as_str().unwrap().to_string(),
+                    )
+                })
+                .collect();
+            let effective = super::resolve(&validated, &models, &rubrics, &evaluated).ok();
+            assert_eq!(
+                effective.unwrap_or(Value::Null),
+                case["effective"],
+                "case {index}: {}",
+                case["request"]
+            );
+        }
+    }
+}
