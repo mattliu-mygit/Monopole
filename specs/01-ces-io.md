@@ -2,8 +2,8 @@
 
 This boundary reads the agent sessions that `weave-agent-adapter` writes to the
 CoreWeave Evaluations service (CES) and writes Monopole's scores back as CES
-Scores. `ces_client.py` holds every request; `ces_sessions.py` rebuilds sessions
-and turns from the Cases it reads, without I/O; `ces_catalog.py` names the
+Scores. `crates/ces/src/client.rs` holds every request; `sessions.rs` rebuilds
+sessions and turns from the Cases it reads, without I/O; `catalog.rs` names the
 Scorers.
 
 ## Identity model
@@ -107,8 +107,7 @@ every Scorer version name they learn, in the state folder's `ces-catalog.json`,
 keyed by the CES URL, scope, Dataset, and a digest of the scorer specs; an
 action with a kept catalog skips the setup. A read CES answers 400 or 404 with a
 kept catalog drops it and runs once more after a fresh setup. The commands that
-write Scores (`score`, `backfill`) set the catalog up fresh every time, as Python
-does, since a stale kept catalog would fail each write rather than the read that
+write Scores (`score`, `backfill`) set the catalog up fresh every time, since a stale kept catalog would fail each write rather than the read that
 retries.
 
 A target's Scores and their details go in one create-scores request keyed
@@ -161,7 +160,7 @@ on the rows per page.
 
 ## Queries
 
-`ces_queries.py` asks CES for each config's count, mean, and spread per Scorer
+`crates/eval/src/queries.rs` asks CES for each config's count, mean, and spread per Scorer
 with two saved EvaluationQueries. A Case query groups turn Scores by
 `i.config_version`; a Trajectory query groups session Scores by the root Case's
 `i.config_version` and `depth` and keeps depth 0, because whole-Trajectory

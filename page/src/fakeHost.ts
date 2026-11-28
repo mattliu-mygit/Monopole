@@ -142,7 +142,7 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
     return { tool, ...run };
   }
 
-  /** A review action as src/weave_agent_signals/plugin/review.py runs it: refused with exit 10
+  /** A review action as crates/monopole/src/review.rs runs it: refused with exit 10
    * when --revision isn't the review's revision, else one change and the next revision. */
   function decide(action: string, args: string[]): unknown {
     const id = item(args);
@@ -307,7 +307,7 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
       case "get-settings":
         return settings;
       case "save-settings": {
-        // Two of the checks src/weave_agent_signals/plugin/settings.py makes, refused as it does.
+        // Two of the checks crates/monopole/src/settings.rs makes, refused as it does.
         const changes = JSON.parse(args[0]) as Record<string, unknown>;
         const refuse = (reason: string) => new CallError(reason, { stage: "run", exit_code: 2, stderr: `Configuration error: ${reason}\n` });
         if ("port" in changes && !(Number.isInteger(changes.port) && (changes.port as number) >= 1 && (changes.port as number) <= 65535))

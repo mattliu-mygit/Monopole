@@ -1,13 +1,5 @@
-__pycache__/
-*.pyc
-*.egg-info/
-dist/
-build/
-.eggs/
-*.egg
-.venv/
-venv/
 .env
+dist/
 targets.local.json
 smol-runtime.local.json
 .DS_Store

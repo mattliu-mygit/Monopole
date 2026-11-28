@@ -29,10 +29,12 @@ architecture, or tradeoffs are genuinely complex or the user requests one.
 
 ## Setup
 
-Python 3.11 or newer is required. Use the lockfiles rather than ad hoc installs:
+Monopole is one Rust binary, `libexec/monopole` (crate `crates/monopole`), which
+`bin/monopole` and `bin/monopole-run` run. Use the lockfiles rather than ad hoc
+installs:
 
 ```bash
-uv sync --frozen --all-extras
+cargo build --release --locked && install -m 755 target/release/monopole libexec/monopole
 cd page && npm ci
 ```
 
@@ -43,12 +45,14 @@ The CES scope and Dataset come from the adapter's
 
 ## Verification
 
-Run backend gates from the repository root:
+Run the Rust gates from the repository root (`cargo test` includes
+`page_types_are_current`):
 
 ```bash
-.venv/bin/python -m pytest -q
-.venv/bin/ruff check src/ tests/
-.venv/bin/ruff format --check src/ tests/
+cargo fmt --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
+bash -n bin/monopole bin/monopole-run scripts/build-release
 ```
 
 Run the Prompting Time plugin page's gates from `page/`, whose
@@ -61,49 +65,29 @@ npm run build
 npm run check:types
 ```
 
-Run the Rust port's gates from the repository root. `bin/monopole` runs the
-actions in its `ported` list through `libexec/monopole` (built from `crates/`;
-in a checkout `cargo build --release && install -m 755 target/release/monopole
-libexec/monopole`) and the rest, or all when that binary is missing, through
-Python. `scripts/shadow -- <action args>` runs an action both ways on copies of
-the state folder and run database and prints any difference:
+`scripts/build-release` (no tag) builds the release archive in `release/`; delete
+`release/` afterwards.
 
-```bash
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-```
-
-`crates/ces/tests/fixtures/golden.json` is Python's canonical JSON, digests, and
-Idempotency-Keys (`scripts/golden_ces.py`); the Rust port must match it byte for
-byte. Live CES fixtures are recorded from read-only GETs into a private file
-outside the repository and replayed with `MONOPOLE_CES_RECORDED=<file> cargo
-test -- --ignored`.
+Golden fixtures under `crates/*/tests/fixtures` (and `crates/eval/tests/fixtures`)
+hold the retired Python implementation's answers: canonical JSON, digests, and
+Idempotency-Keys; scorers; sessions and token counts; window plans, sliding
+prompts, parsers, and judging plans; the HTTP and CLI judge clients (the latter
+through the stand-in CLI `crates/eval/tests/fixtures/fake-judge-cli`); session
+reviews; GEPA reflection; challenges; statistics, analysis, and digests; run
+config, cohort validation, run views, catalogs, difflib, netrc, and the terminal
+commands' output. They pin behavior: change one only when the behavior is meant
+to change, and say so. `crates/monopole/data/` (model and rubric catalog, run view
+shapes) and `crates/eval/data/` (sliding protocol manifest, rubric texts) are the
+sources of that data now. Live CES fixtures are recorded from read-only GETs into
+a private file outside the repository and replayed with
+`MONOPOLE_CES_RECORDED=<file> cargo test -- --ignored`.
 
 `crates/ces-fake` is a stand-in for CES over HTTP serving a synthetic Dataset
-(`crates/ces-fake/fixtures/dataset.json`, from `scripts/fake_ces_dataset.py`);
-Rust tests run actions against it. `scripts/shadow_ces.py -- <action args>`
-runs a CES action through Python and Rust, each against its own fake, and
-compares output and the request sets, idempotency keys included; `score` and
-`backfill` write under the fixed pass `WEAVE_AGENT_SIGNALS_PASS_ID` (for tests
-only), so their Score bodies and keys must match. `scripts/golden_scorers.py`
-records every scorer regex on a shared corpus and the Scores of synthetic
-sessions, which the Rust scorers must reproduce. `scripts/golden_cli_providers.py`
-records what a stand-in claude/codex/devin CLI (`crates/eval/tests/fixtures/fake-judge-cli`)
-receives from the confined CLI judge (argv, environment, working folder, stdin,
-prompt/schema/config files, HOME), which `crates/eval/src/judges/cli.rs` must match;
-`scripts/golden_windows.py` records sliding judging's window plans and renderings;
-`scripts/golden_sliding.py` records sliding judging's digest, window, and merge
-prompts, bound schemas, request identities, and response-parser errors, which
-`crates/eval/src/judges/{sliding,contracts}.rs` must match byte for byte;
-`scripts/golden_plan.py` records canonical judging plans and their IDs;
-`scripts/golden_http_inference.py` records the HTTP judge client's requests, waits,
-events, and results against scripted provider answers;
-`scripts/golden_netrc.py` records Python's netrc parse and set-key's ~/.netrc edit.
-`scripts/shadow_providers.py` runs check-providers, set-key, and sign-in both ways
-against fake CLIs and a local stand-in for W&B Inference and OpenAI, which the
-Rust binary reaches through `MONOPOLE_TEST_INFERENCE_BASE` and
-`MONOPOLE_TEST_OPENAI_BASE` (tests only).
+(`crates/ces-fake/fixtures/dataset.json`); black-box tests in
+`crates/monopole/tests/` run the binary against it and a local inference
+stand-in, which the binary reaches through `MONOPOLE_TEST_INFERENCE_BASE` and
+`MONOPOLE_TEST_OPENAI_BASE` (tests only). Score writes take the fixed pass
+`WEAVE_AGENT_SIGNALS_PASS_ID` when set (tests only).
 
 `check:types` checks that `page/src/shared/api.gen.ts` matches the Rust page
 types (`crates/monopole/src/page_types.rs`, rendered by ts-rs); `npm run
@@ -122,15 +106,17 @@ then run all gates before declaring completion.
   comparable evidence, trends, coaching, and alerts
 - [`specs/04-evaluation-runs.md`](specs/04-evaluation-runs.md) — reproducible runs,
   review, promotion, and the Prompting Time plugin
-- `src/weave_agent_signals/` — CES I/O (`ces_client` for HTTP, `ces_sessions` for
-  rebuilding sessions from Cases, `ces_queries` for EvaluationQueries),
-  evaluation, analysis (`patterns`, with interval statistics in `stats`), CLI,
-  and API
-- `src/weave_agent_signals/runs/` — durable run, reflection, review, and
-  promotion lifecycle
-- `src/weave_agent_signals/plugin/` and `page/` — Monopole as a Prompting Time
-  plugin: its JSON actions and the page Prompting Time shows
-- `tests/` — domain-organized Python tests; page tests sit beside `page/src/`
+- `crates/ces/` — CES I/O: HTTP client (`client`), catalog, reads and session
+  rebuild from Cases (`reads`, `sessions`), Score records and writes, canonical
+  JSON and keys
+- `crates/eval/` — scorers, judges (windowing, sliding prompts and contracts,
+  plan, review, HTTP and CLI clients), EvaluationQueries (`queries`), analysis
+  (`patterns`, with interval statistics in `stats`)
+- `crates/monopole/` — the binary: plugin actions, terminal commands (`cli`,
+  `judge`, `scoring`), the daemon and durable run lifecycle (`runs/`, with
+  reflection under `runs/reflection/`), review and promotion (`review`,
+  `targets`), the A/B sandbox (`challenges/`), and the page types
+- `page/` — the page Prompting Time shows; its tests sit beside `page/src/`
 
 Specifications describe product intent, observable behavior, boundaries,
 invariants, tradeoffs, and current architecture. Do not duplicate class/function
@@ -139,24 +125,27 @@ agent can read from source, CLI help, or tests.
 
 ## Current commands
 
-The installed entry point is `weave-agent-signals`. Use command `--help` for
-arguments and defaults.
+The entry point is `bin/monopole` (the binary `libexec/monopole`). Use command
+`--help` for arguments and defaults.
 
 - `score` — deterministic recent scoring
-- `backfill` — paginated historical scoring
+- `backfill` — historical scoring over a date range
 - `judge` — sliding-window session rubric inference
 - `inspect` — read-only session and Score inspection
-- `analyze` — summary, cohort, trend, and coaching analysis
+- `analyze` — summary, session success, cohort, trend, and coaching analysis
 - `monitor` — deduplicated regression alerts
 - `reflect` — proposal preview only
-- `plugin` — the JSON actions Prompting Time runs, as
-  `prompting-time-plugin.json` declares them through `bin/monopole`
+- the JSON plugin actions Prompting Time runs, as `prompting-time-plugin.json`
+  declares them, and `daemon`, which `bin/monopole-run` starts
+
+`score`, `backfill`, and `monitor` are plugin actions too: with `--print` or
+`--expect` they follow Prompting Time's confirmation and record a tool run;
+without, they run in the terminal with their terminal options.
 
 Evaluation-run persistence, proposal editing, promotion, and receipts are
-plugin-page behavior (`plugin` actions); standalone reflection does not mutate
-managed files.
+plugin-page behavior; standalone reflection does not mutate managed files.
 
-Commands exit 2 on a configuration error (`ConfigurationError`: missing CES
+Commands exit 2 on a configuration error (missing CES
 settings or credentials, an unknown model choice, a Dataset without `day`), 3 on
 a CES or API error, and 1 on any other error.
 
@@ -225,9 +214,8 @@ a CES or API error, and 1 on any other error.
   budget (default three), and stops after two consecutive scored, distinct,
   non-baseline candidate iterations without a better predicted evaluator score.
 - Reflection score basis is `predicted_evaluator`; it is not a verification run.
-- A local CLI provider is one name in `LOCAL_CLI_PROVIDERS` (`judges/process.py`)
-  and one `_PROVIDERS` entry (`judges/cli_backend.py`) holding its command,
-  environment, cleanup, and answer parsing.
+- A local CLI provider is one `Provider` variant in `crates/eval/src/judges/cli.rs`
+  holding its command, environment, cleanup, and answer parsing.
 - Local judge and reflection CLIs receive only platform essentials and stored
   credential locations, never arbitrary parent secrets or token/proxy variables.
   Claude is tool-disabled. Codex uses a deny-by-default filesystem profile with

@@ -417,8 +417,6 @@ was executing, which it recovers or fails without repeating paid calls, from a
 run that was only requested, which it starts. A cancelled run's stage stops
 within one poll of the database. Only one daemon may use a run database: one
 that cannot take the database's lock refuses to start and names the database.
-While reflection is still Python, the daemon runs the reflection stage as a
-separate Python process, which writes the run itself and stops on SIGTERM.
 
 ## Prompting Time plugin
 
@@ -564,8 +562,8 @@ catalogs and runs the stages on its executor.
 - A key is checked with the provider's free model list before it is saved,
   W&B's in `~/.netrc` and OpenAI's in the plugin's state folder. Only the
   `api.wandb.ai` entry's password changes in `~/.netrc`, and nothing is saved
-  unless Python's netrc module, which Monopole and wandb read the file with,
-  reads the new file and finds only that change; otherwise the user edits the
+  unless a netrc parse matching Python's netrc module, which wandb reads the
+  file with, reads the new file and finds only that change; otherwise the user edits the
   file by hand. Keys are
   write-only: no action prints a saved key or returns it to the page.
   Prompting Time passes actions only arguments, so a key is briefly visible in

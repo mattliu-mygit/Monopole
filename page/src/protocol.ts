@@ -81,7 +81,7 @@ export interface Proposal {
   note: string | null;
 }
 
-/** One run in `runs`; src/weave_agent_signals/plugin/runs.py `card` writes it. */
+/** One run in `runs`; crates/monopole/src/cards.rs writes it. */
 export interface Card {
   run_id: string;
   status: "created" | "scoring" | "judging" | "reflecting" | "complete" | "failed" | "cancelled";
@@ -126,7 +126,7 @@ export interface Selection {
   timezone: string | null;
 }
 
-/** What a run asked for: src/weave_agent_signals/run_config.py RunConfig. */
+/** What a run asked for: the RunConfig crates/monopole/src/runs/config.rs validates. */
 export interface RunConfig {
   model_catalog_version: string;
   rubric_catalog_version: string;
@@ -140,7 +140,7 @@ export interface RunConfig {
 }
 
 /** `run --item <id>`: the card, a summary of its stages, rubric ratings, and models
- * (src/weave_agent_signals/plugin/runs.py run_detail), and the run's fields, from the
+ * (crates/monopole/src/run_view.rs), and the run's fields, from the
  * serializer GET /api/runs/{id} uses (run_page), fitted into about 1 MB, well under the 8 MiB of output
  * Prompting Time passes a page, so the page parses it quickly (fit_run_view): a finished stage's progress is null, the cohort has only its counts, and
  * `shortened` says long texts and lists were cut. */

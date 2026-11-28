@@ -1,20 +1,14 @@
 #!/usr/bin/env bash
-# Runs one of Monopole's Prompting Time plugin actions, such as `bin/monopole status`.
-#
-# Monopole is moving from Python to one Rust binary, action by action (the Monopole Rust design):
-# the actions in `ported` run through libexec/monopole, which the release archive carries and a
-# checkout builds with `cargo build --release && install -m 755 target/release/monopole
-# libexec/monopole`. Every other action, and every action when that binary is missing, runs
-# `weave-agent-signals plugin <action>` through uv from this repository's locked environment
-# (uv.lock, with the server and reflection extras), creating .venv on first use; --frozen never
-# changes the lockfile.
+# Runs one of Monopole's Prompting Time plugin actions, such as `bin/monopole status`, or a
+# terminal command, such as `bin/monopole analyze`, through Monopole's Rust binary,
+# libexec/monopole. The release archive carries it; a checkout builds it with
+# `cargo build --release && install -m 755 target/release/monopole libexec/monopole`.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-ported=" status runs run delete rerun continue create-run cancel select-candidate save-draft reset-draft dismiss promote daemon catalog sessions session-estimates trends insights score backfill monitor providers check-providers sign-in sign-in-code sign-in-cancel set-key tools get-settings save-settings stage-key "
 native="$root/libexec/monopole"
-if [[ $# -gt 0 && "$ported" == *" $1 "* && -x "$native" ]]; then
-  exec "$native" "$@"
+if [[ ! -x "$native" ]]; then
+  echo "monopole: $native is missing; build it with \`cargo build --release && install -m 755 target/release/monopole libexec/monopole\`" >&2
+  exit 1
 fi
-exec uv run --project "$root" --frozen --quiet --extra server --extra reflection \
-  weave-agent-signals plugin "$@"
+exec "$native" "$@"

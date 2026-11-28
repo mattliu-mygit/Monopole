@@ -6,8 +6,9 @@ those sessions from the CoreWeave Evaluations service (CES), writes CES Scores o
 the same turns and sessions, detects regressions, and prepares instruction
 improvements for human review.
 
-The repository, Python package, and CLI entry point are named
-`weave-agent-signals`.
+The repository is named `weave-agent-signals`. Monopole is one Rust binary,
+`libexec/monopole`, which `bin/monopole` runs: Prompting Time's plugin actions,
+the run daemon, and the terminal commands.
 
 ## Quick start
 
@@ -17,8 +18,7 @@ this folder.
 
 ### 1. Install prerequisites
 
-- Python 3.11 or newer
-- [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
+- [Rust](https://rustup.rs) (stable, with `cargo`)
 - Node.js `20.19.x` or `22.12+` and npm
 - Apple Silicon macOS, or Linux with KVM, for local paired verification
 - The self-contained [Smol CLI](https://smolmachines.com/docs/installation), version
@@ -37,12 +37,12 @@ cd Monopole
 From the repository root:
 
 ```bash
-uv sync --frozen --all-extras
+cargo build --release --locked && install -m 755 target/release/monopole libexec/monopole
 npm --prefix page ci
 ```
 
-The lockfiles provide the exact Python and page dependency versions used by
-the project.
+The lockfiles (`Cargo.lock`, `page/package-lock.json`) provide the exact
+dependency versions used by the project.
 
 Install and verify the local microVM runtime separately:
 
@@ -53,18 +53,19 @@ smol --version
 
 ### 3. Configure W&B access
 
-Set `WANDB_API_KEY`, either in your shell or in a repo-root `.env` file:
+Set `WANDB_API_KEY` in your shell, or save the key from the plugin page's
+provider settings (`set-key`):
 
-```dotenv
-WANDB_API_KEY=your-key
+```bash
+export WANDB_API_KEY=your-key
 ```
 
 If you already use the W&B CLI, its `api.wandb.ai` entry in `~/.netrc` also
 works. Monopole finds the CES scope and Dataset in the adapter's
 `~/.weave-agent-adapter/evaluations.json`; override them with `--ces-scope-ref`,
 `--ces-dataset-id`, and `--ces-url`, or the matching `WEAVE_AGENT_SIGNALS_CES_*`
-env vars. The global `--entity` and `--project` arguments only choose the
-CoreWeave Serverless Inference project for judges; by default it is the
+env vars. The `--entity` and `--project` arguments of `judge` and `reflect` only
+choose the CoreWeave Serverless Inference project; by default it is the
 adapter's `project` from the same file.
 
 ### 4. Create your local instruction-target registry
@@ -127,9 +128,7 @@ below.
 
 ## Run Monopole as a Prompting Time plugin
 
-From a checkout, build the Rust binary that serves the actions already ported from Python
-(`status`, `runs`, `delete`, `catalog`, `providers`, `tools`, the settings, and `stage-key`); without it
-`bin/monopole` runs them through Python as before:
+From a checkout, build the Rust binary every action runs:
 
 ```bash
 cargo build --release && install -m 755 target/release/monopole libexec/monopole
@@ -189,7 +188,7 @@ sign-in or a tool holds them only after its reply; while it runs, only its own b
 
 To install the development folder:
 
-1. Install [uv](https://docs.astral.sh/uv/), the plugin's one required program.
+1. Build the Rust binary as above.
 2. Build the page. Its `@prompting-time/ui` dependency is Prompting Time's npm package, pinned to an
    exact version in `page/package.json`:
 
@@ -218,10 +217,10 @@ the page with a fake host at http://localhost:5176/dev/index.html.
 Pushing a tag `v<version>`, where `<version>` is `prompting-time-plugin.json`'s, runs
 `.github/workflows/release.yml`: after every gate in `lint.yml` passes, it builds `monopole-<version>.tar.gz` with
 `scripts/build-release` and attaches it and its SHA-256 to the tag's GitHub release, which
-Prompting Time installs from, so the Mac needs only uv, not Node. The archive holds one folder,
-`monopole-<version>/`: what Prompting Time and uv need to run the plugin (the manifest, `bin/`,
-`src/`, `schemas/`, `pyproject.toml`, `uv.lock`, `README.md`, `LICENSE`) and `page/dist`, the
-plugin's page, with its fonts' license as `fonts-OFL.txt`. Run `scripts/build-release` to build
+Prompting Time installs from, so the Mac needs neither Rust nor Node. The archive holds one
+folder, `monopole-<version>/`: the manifest, `bin/`, `schemas/`, `README.md`, `LICENSE`,
+`libexec/monopole` (universal: Apple silicon and Intel), and `page/dist`, the plugin's page, with
+its fonts' license as `fonts-OFL.txt`. Run `scripts/build-release` to build
 the same archive locally in `release/`. `page/package.json` may not install a `file:` package,
 which the workflow checks.
 
@@ -258,10 +257,14 @@ Llama 3.1 8B, cannot be a session judge.
 Run a read-only inspection first:
 
 ```bash
-uv run weave-agent-signals inspect --recent 5
+bin/monopole inspect --recent 5
 ```
 
-Run `uv run weave-agent-signals COMMAND --help` for arguments and defaults.
+Run `bin/monopole COMMAND --help` for arguments and defaults. `score`,
+`backfill`, and `monitor` are also plugin actions: Prompting Time passes
+`--print`/`--expect` for its confirmation; without them they run in the
+terminal with their terminal options (`--since`, `--limit`, `--force`,
+`--alert-webhook`, `--state-file`).
 
 | Command | Purpose |
 |---|---|
@@ -327,12 +330,12 @@ describe. Local SQLite state tracks evaluation runs and review evidence.
 
 ## Development
 
-Run backend checks from the repository root:
+Run Rust checks from the repository root:
 
 ```bash
-.venv/bin/python -m pytest -q
-.venv/bin/ruff check src/ tests/
-.venv/bin/ruff format --check src/ tests/
+cargo fmt --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
 ```
 
 Run page checks from the repository root:
@@ -353,9 +356,13 @@ specifications:
 - [Analysis and monitoring](specs/03-analysis-monitoring.md)
 - [Evaluation runs](specs/04-evaluation-runs.md)
 
-Implementation is under `src/weave_agent_signals/`, and the plugin page under
-`page/src/`; Python tests live under `tests/`, and page tests beside the page's
-sources.
+Implementation is under `crates/` (`ces`: CES client, sessions, catalog, Score
+writes; `eval`: scorers, judges, queries, statistics, analysis; `monopole`: the
+binary, its actions, runs, reflection, review, and challenges; `ces-fake`: the
+CES stand-in tests use), and the plugin page under `page/src/`; Rust tests live
+in each crate's `tests/` and beside the code, and page tests beside the page's
+sources. Golden fixtures under `crates/*/tests/fixtures` hold the Python
+implementation's answers, so the behavior they pin stays as it was.
 
 ## Troubleshooting
 

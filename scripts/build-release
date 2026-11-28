@@ -1,19 +1,18 @@
 #!/usr/bin/env bash
 # Builds Monopole's release archive, which Prompting Time installs, pinned by its tag and SHA-256, so
-# the user's Mac needs no Node or Rust, only uv:
+# the user's Mac needs no Node or Rust:
 #
 #   scripts/build-release [<tag>]
 #
 # It writes release/monopole-<version>.tar.gz, where <version> is prompting-time-plugin.json's, and
 # release/monopole-<version>.tar.gz.sha256 beside it, as shasum -a 256 prints it. The archive holds
 # one folder, monopole-<version>/, as Prompting Time requires: what HEAD tracks of the files the
-# plugin runs from (the manifest, bin/, src/, schemas/, and pyproject.toml, uv.lock, README.md, and
-# LICENSE, which uv needs to build the package), plus page/dist, the plugin's page, which npm ci and
-# npm run build make, with its fonts' license as page/dist/fonts-OFL.txt, and libexec/monopole, the
-# Rust binary for the actions bin/monopole has ported, built for Apple silicon and Intel and joined
-# with lipo. Those files must have no
-# changes git sees, so the build and files are HEAD's. With a tag, as .github/workflows/release.yml passes it, the tag must
-# be v<version>.
+# plugin runs from (the manifest, bin/, schemas/, README.md, and LICENSE), plus page/dist, the
+# plugin's page, which npm ci and npm run build make, with its fonts' license as
+# page/dist/fonts-OFL.txt, and libexec/monopole, the Rust binary every action runs, built for Apple
+# silicon and Intel and joined with lipo. Those files must have no changes git sees, so the build and
+# files are HEAD's. With a tag, as .github/workflows/release.yml passes it, the tag must be
+# v<version>.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,7 +23,7 @@ if (($# > 0)) && [[ "$1" != "v$version" ]]; then
   echo "build-release: the tag $1 is not v$version, the version in prompting-time-plugin.json" >&2
   exit 1
 fi
-files=(prompting-time-plugin.json bin src schemas pyproject.toml uv.lock README.md LICENSE)
+files=(prompting-time-plugin.json bin schemas README.md LICENSE)
 if [[ -n "$(git status --porcelain -- "${files[@]}" page crates Cargo.toml Cargo.lock)" ]]; then
   echo "build-release: the archive holds HEAD's files, and these have changes git sees; commit or stash them:" >&2
   git status --short -- "${files[@]}" page crates Cargo.toml Cargo.lock >&2

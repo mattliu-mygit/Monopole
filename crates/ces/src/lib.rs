@@ -1,4 +1,4 @@
-//! Monopole's CES I/O, ported from `src/weave_agent_signals/ces_client.py` phase by phase.
+//! Monopole's CES I/O: the HTTP client, catalog, reads, session rebuild, and Score writes.
 
 pub mod canonical_json;
 pub mod catalog;

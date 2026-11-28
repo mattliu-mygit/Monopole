@@ -42,7 +42,7 @@ movement always has one interpretation.
 
 | Numbers | Source | Scope |
 | --- | --- | --- |
-| Summaries, the A/B leaderboard, config regressions, session success and spend | CES EvaluationQueries (`ces_queries.py`) | every Score the Evaluations hold, by config version |
+| Summaries, the A/B leaderboard, config regressions, session success and spend | CES EvaluationQueries (`crates/eval/src/queries.rs`) | every Score the Evaluations hold, by config version |
 | Session trends | a CES EvaluationQuery | every session with a `dim.day` Score, by day |
 | Turn trends | a CES EvaluationQuery | every turn with a `day` field, by day |
 | Config order, coaching examples, summary tag counts | raw Scores (`read_all_scores`) | the newest `--limit` turns and their sessions |

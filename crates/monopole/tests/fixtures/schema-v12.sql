@@ -1,4 +1,4 @@
--- The run database's schema v12, as src/weave_agent_signals/runs/store.py and crates/monopole/src/runs/store.rs create it.
+-- The run database's schema v12, as crates/monopole/src/runs/store.rs creates it.
 CREATE TABLE IF NOT EXISTS runs (
     run_id TEXT PRIMARY KEY,
     status TEXT NOT NULL DEFAULT 'created',
