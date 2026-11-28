@@ -3,5 +3,6 @@
 pub mod cli;
 pub mod contracts;
 pub mod inference;
+pub mod plan;
 pub mod sliding;
 pub mod windowing;

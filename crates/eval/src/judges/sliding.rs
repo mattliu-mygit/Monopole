@@ -122,8 +122,13 @@ pub fn pinned_rubric(descriptor: &Value) -> Result<&'static Rubric, String> {
     Ok(rubric)
 }
 
+/// The current catalog descriptor of a session rubric, or None for an unknown rubric.
+pub fn current_rubric(id: &str) -> Option<&'static Rubric> {
+    RUBRICS.get(id)
+}
+
 /// Descriptor equality as pydantic compares models: field values, with numbers by value.
-fn same_descriptor(a: &Value, b: &Value) -> bool {
+pub fn same_descriptor(a: &Value, b: &Value) -> bool {
     match (a.as_object(), b.as_object()) {
         (Some(a), Some(b)) => {
             a.len() == b.len()
