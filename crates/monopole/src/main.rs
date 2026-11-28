@@ -12,6 +12,8 @@ mod confirm;
 mod failure;
 mod judge;
 mod keys;
+#[cfg(test)]
+mod page_types;
 mod providers;
 mod review;
 mod run_view;

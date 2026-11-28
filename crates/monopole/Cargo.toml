@@ -29,4 +29,5 @@ jiff = "1"
 sha2.workspace = true
 hex.workspace = true
 monopole-ces-fake = { path = "../ces-fake" }
+ts-rs = { version = "12", default-features = false, features = ["serde-compat"] }
 serde_json.workspace = true

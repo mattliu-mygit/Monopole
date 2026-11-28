@@ -1,49 +1,48 @@
-/** The page's names for the types of what the plugin's actions print (api.gen.ts). */
-import type { components } from './api.gen'
+/** The page's names for the types of what the plugin's actions print (api.gen.ts, which ts-rs
+ * generates from crates/monopole/src/page_types.rs). */
+import type * as Api from './api.gen'
 
-type Schemas = components['schemas']
-
-export type SessionEstimates = Schemas['SessionEstimatesResponse']
+export type SessionEstimates = Api.SessionEstimatesResponse
 export type JudgingTokenEstimates = SessionEstimates[string]
 
-export type ScoreSummary = Schemas['ScoreSummaryResponse']
-export type ABEntry = Schemas['ABEntryResponse']
-export type TrendEntry = Schemas['TrendEntryResponse']
-export type AnalysisResponse = Schemas['AnalysisResponse']
+export type ScoreSummary = Api.ScoreSummaryResponse
+export type ABEntry = Api.ABEntryResponse
+export type TrendEntry = Api.TrendEntryResponse
+export type AnalysisResponse = Api.AnalysisResponse
 
-export type ReflectionScope = Schemas['ScopeDescriptorResponse']
-export type ReflectionTargetSnapshot = Schemas['TargetSnapshotResponse']
-export type ReflectionBundleSnapshot = Schemas['BundleSnapshotResponse']
-export type EvaluatorRecord = Schemas['EvaluatorRecordResponse']
-export type GenerationAttempt = Schemas['GenerationAttemptResponse']
-export type ReflectionCandidate = Schemas['ReflectionCandidateResponse']
-export type SuccessfulReflectionResult = Schemas['SuccessfulReflectionResultResponse']
-export type EmptyReflectionResult = Schemas['EmptyReflectionResultResponse']
-export type ReflectionResult = Schemas['ReflectionResultResponse']
-export type ReflectionDraft = Schemas['ReflectionDraftResponse']
-export type PromotionTargetOutcome = Schemas['PromotionTargetOutcomeResponse']
-export type PromotionReceipt = Schemas['PromotionReceiptResponse']
-export type ReflectionReviewState = Schemas['ReflectionReviewResponse']
+export type ReflectionScope = Api.ScopeDescriptorResponse
+export type ReflectionTargetSnapshot = Api.TargetSnapshotResponse
+export type ReflectionBundleSnapshot = Api.BundleSnapshotResponse
+export type EvaluatorRecord = Api.EvaluatorRecordResponse
+export type GenerationAttempt = Api.GenerationAttemptResponse
+export type ReflectionCandidate = Api.ReflectionCandidateResponse
+export type SuccessfulReflectionResult = Api.SuccessfulReflectionResultResponse
+export type EmptyReflectionResult = Api.EmptyReflectionResultResponse
+export type ReflectionResult = Api.ReflectionResultResponse
+export type ReflectionDraft = Api.ReflectionDraftResponse
+export type PromotionTargetOutcome = Api.PromotionTargetOutcomeResponse
+export type PromotionReceipt = Api.PromotionReceiptResponse
+export type ReflectionReviewState = Api.ReflectionReviewResponse
 export type ReflectionReviewStatus = ReflectionReviewState['status']
 
-export type DataSelection = Schemas['DataSelectionResponse']
-export type ModelDescriptor = Schemas['ModelDescriptor']
-export type RubricDescriptor = Schemas['RubricDescriptor']
-export type ModelCatalog = Schemas['ModelCatalogResponse']
-export type RubricCatalog = Schemas['RubricCatalog']
-export type RunConfig = Schemas['RunConfig']
-export type EffectiveRunConfig = Schemas['EffectiveRunConfig']
+export type DataSelection = Api.DataSelectionResponse
+export type ModelDescriptor = Api.ModelDescriptor
+export type RubricDescriptor = Api.RubricDescriptor
+export type ModelCatalog = Api.ModelCatalogResponse
+export type RubricCatalog = Api.RubricCatalog
+export type RunConfig = Api.RunConfig
+export type EffectiveRunConfig = Api.EffectiveRunConfig
 
-export type ScoringTurnDetail = Schemas['ScoringTurnDetailResponse']
-export type ScoringProgress = Schemas['ScoringProgressResponse']
-export type ScoringResult = Schemas['ScoringResultResponse']
-export type JudgingPlan = Schemas['JudgingPlanResponse']
-export type ReviewAttempt = Schemas['ReviewAttemptResponse']
-export type InferenceStepAudit = Schemas['InferenceStepAuditResponse']
-export type JudgingAttemptSummary = Schemas['JudgingAttemptSummaryResponse']
-export type JudgingFailureDetail = Schemas['JudgingFailureDetailResponse']
-export type JudgingProgress = Schemas['JudgingProgressResponse']
-export type JudgingResult = Schemas['JudgingProgressResponse']
-export type ReflectingProgress = Schemas['ReflectingProgressResponse']
+export type ScoringTurnDetail = Api.ScoringTurnDetailResponse
+export type ScoringProgress = Api.ScoringProgressResponse
+export type ScoringResult = Api.ScoringResultResponse
+export type JudgingPlan = Api.JudgingPlanResponse
+export type ReviewAttempt = Api.ReviewAttemptResponse
+export type InferenceStepAudit = Api.InferenceStepAuditResponse
+export type JudgingAttemptSummary = Api.JudgingAttemptSummaryResponse
+export type JudgingFailureDetail = Api.JudgingFailureDetailResponse
+export type JudgingProgress = Api.JudgingProgressResponse
+export type JudgingResult = Api.JudgingProgressResponse
+export type ReflectingProgress = Api.ReflectingProgressResponse
 
-export type Run = Schemas['RunResponse']
+export type Run = Api.RunResponse

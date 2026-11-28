@@ -57,11 +57,6 @@ jobs:
       working-directory: page
     - run: npm run typecheck
       working-directory: page
-    - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
-      with:
-        enable-cache: true
-    - name: Page types match the Python models
-      run: uv sync --frozen --all-extras && (cd page && npm run check:types)
     - run: npm run build
       working-directory: page
 
@@ -71,4 +66,5 @@ jobs:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
     - run: cargo fmt --check
     - run: cargo clippy --all-targets --locked -- -D warnings
+    # Includes page_types_are_current: page/src/shared/api.gen.ts matches the Rust page types.
     - run: cargo test --locked

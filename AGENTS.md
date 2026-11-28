@@ -105,8 +105,9 @@ against fake CLIs and a local stand-in for W&B Inference and OpenAI, which the
 Rust binary reaches through `MONOPOLE_TEST_INFERENCE_BASE` and
 `MONOPOLE_TEST_OPENAI_BASE` (tests only).
 
-`check:types` checks that `page/src/shared/api.gen.ts` matches the pydantic
-models the actions print; `npm run generate:types` rewrites it.
+`check:types` checks that `page/src/shared/api.gen.ts` matches the Rust page
+types (`crates/monopole/src/page_types.rs`, rendered by ts-rs); `npm run
+generate:types` rewrites it.
 
 Tests use synthetic spans and mocked HTTP. Prefer focused tests while iterating,
 then run all gates before declaring completion.

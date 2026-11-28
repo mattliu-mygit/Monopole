@@ -382,11 +382,11 @@ required.
 
 ## Transported types
 
-Pydantic response models are the authority for transported run, review,
-catalog, and analysis data. `scripts/generate_page_types.py` generates the
-page's TypeScript types from them into `page/src/shared/api.gen.ts`. Generated
-files are never edited by hand, and the freshness check fails when the models
-and the committed TypeScript differ. Handwritten TypeScript types remain only
+The Rust page types (`crates/monopole/src/page_types.rs`) are the authority for
+transported run, review, catalog, and analysis data. ts-rs renders them into the
+page's `page/src/shared/api.gen.ts`, which is never edited by hand; a freshness
+test fails when the two differ, and tests deserialize real `run` and `catalog`
+output into the types, rejecting unknown fields. Handwritten TypeScript types remain only
 where the page needs richer local view state.
 
 ## List and detail views

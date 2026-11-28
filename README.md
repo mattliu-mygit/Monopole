@@ -209,8 +209,8 @@ so stop a `libexec/monopole daemon` you started yourself before Prompting Time s
 the same database.
 
 Page checks, from `page/`: `npm test`, `npm run typecheck`, `npm run build`, and `npm run
-check:types`, which checks that `src/shared/api.gen.ts` matches the Python models the actions print
-(`npm run generate:types` rewrites it). `npm run dev` serves
+check:types`, which checks that `src/shared/api.gen.ts` matches the Rust page types
+(`crates/monopole/src/page_types.rs`, rendered by ts-rs; `npm run generate:types` rewrites it). `npm run dev` serves
 the page with a fake host at http://localhost:5176/dev/index.html.
 
 ## Releases

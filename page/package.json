@@ -9,8 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "generate:types": "../.venv/bin/python ../scripts/generate_page_types.py",
-    "check:types": "../.venv/bin/python ../scripts/generate_page_types.py --check"
+    "generate:types": "cd .. && MONOPOLE_WRITE_PAGE_TYPES=1 cargo test -p monopole --bin monopole page_types",
+    "check:types": "cd .. && cargo test -p monopole --bin monopole page_types"
   },
   "dependencies": {
     "@prompting-time/ui": "0.1.0",
@@ -22,7 +22,6 @@
     "@testing-library/dom": "10.4.1",
     "@testing-library/jest-dom": "6.10.0",
     "jsdom": "30.0.1",
-    "openapi-typescript": "7.13.0",
     "typescript": "5.9.3",
     "vite": "8.2.2",
     "vitest": "4.1.11"
