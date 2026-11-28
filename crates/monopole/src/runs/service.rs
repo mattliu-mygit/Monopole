@@ -255,7 +255,8 @@ fn failure_text(failure: &crate::failure::Failure) -> String {
         | Failure::Ces(text)
         | Failure::CesStatus(_, text)
         | Failure::Refused(text)
-        | Failure::RequestChanged(text) => text.clone(),
+        | Failure::RequestChanged(text)
+        | Failure::ReviewConflict(text) => text.clone(),
         Failure::Silent(code) => format!("exit {code}"),
     }
 }

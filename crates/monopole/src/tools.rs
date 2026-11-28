@@ -52,7 +52,9 @@ fn exception(failure: &Failure) -> String {
     match failure {
         Failure::Configuration(text) => format!("ConfigurationError: {text}"),
         Failure::Ces(text) | Failure::CesStatus(_, text) => format!("CesError: {text}"),
-        Failure::Refused(text) | Failure::RequestChanged(text) => format!("Refused: {text}"),
+        Failure::Refused(text) | Failure::RequestChanged(text) | Failure::ReviewConflict(text) => {
+            format!("Refused: {text}")
+        }
         Failure::Other(text) => format!("Error: {text}"),
         Failure::Exception(text) => text.clone(),
         Failure::Silent(code) => format!("exit {code}"),

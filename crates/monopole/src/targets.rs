@@ -148,10 +148,11 @@ impl Entry {
 
 /// A loaded target registry.
 pub struct Registry {
+    path: PathBuf,
+    source_text: String,
     base: PathBuf,
     entries: Vec<Entry>,
     /// Each entry as `model_dump(exclude_none=True)` gives it.
-    #[allow(dead_code)] // Until the reflection stage replaces the Python subprocess.
     public: Vec<Value>,
     digest: String,
 }
@@ -419,6 +420,8 @@ impl Registry {
         }
         let digest = revision_hash(&json!({"schema_version": "1", "targets": public}));
         Ok(Registry {
+            path: registry_path,
+            source_text: text,
             base,
             entries,
             public,
@@ -601,6 +604,146 @@ impl Registry {
             )));
         }
         Ok(path)
+    }
+
+    /// One admitted locator's current snapshot (`capture_locator`).
+    pub fn capture_locator(&self, locator: &str) -> Result<Value, String> {
+        let path = self.resolve_locator(locator, false).map_err(|e| match e {
+            LocatorError::Key(l) | LocatorError::Value(l) => l,
+        })?;
+        self.capture_path(locator, &path)
+    }
+
+    /// Serializes drift checks and publication across processes (`promotion_guard`): an
+    /// exclusive `flock` on `<registry>.promotion-lock`, held while the returned file lives.
+    pub fn promotion_guard(&self) -> std::io::Result<std::fs::File> {
+        use std::os::fd::AsRawFd;
+        let file = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(format!("{}.promotion-lock", self.path.display()))?;
+        // SAFETY: flock on a file descriptor this process owns.
+        if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX) } != 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        Ok(file)
+    }
+
+    /// Adds admitted Markdown create paths to the registry file before publication
+    /// (`register_creates`); returns the locators it added.
+    pub fn register_creates(&mut self, locators: &[String]) -> Result<Vec<String>, String> {
+        let mut additions: Vec<(String, BTreeSet<String>)> = Vec::new();
+        for locator in locators {
+            for entry in &self.entries {
+                if let Entry::Markdown {
+                    id, allow_create, ..
+                } = entry
+                    && let Some(relative) = locator.strip_prefix(&format!("markdown:{id}/"))
+                {
+                    if !allow_create {
+                        return Err(format!("'{locator}'"));
+                    }
+                    let relative = markdown_relative(relative)?;
+                    match additions.iter_mut().find(|(i, _)| i == id) {
+                        Some((_, set)) => {
+                            set.insert(relative);
+                        }
+                        None => additions.push((id.clone(), BTreeSet::from([relative]))),
+                    }
+                    break;
+                }
+            }
+        }
+        let mut registered = Vec::new();
+        let mut entries = self.entries.clone();
+        for entry in &mut entries {
+            if let Entry::Markdown { id, files, .. } = entry
+                && let Some((_, added)) = additions.iter().find(|(i, _)| i == id)
+            {
+                for relative in added {
+                    if !files.contains(relative) {
+                        registered.push(format!("markdown:{id}/{relative}"));
+                        files.push(relative.clone());
+                    }
+                }
+                files.sort();
+            }
+        }
+        if registered.is_empty() {
+            return Ok(Vec::new());
+        }
+        self.replace_entries(entries)?;
+        Ok(registered)
+    }
+
+    /// Removes registrations an unsuccessful create added (`unregister_absent_creates`).
+    pub fn unregister_absent_creates(&mut self, locators: &[String]) -> Result<(), String> {
+        let mut removals: Vec<(String, String)> = Vec::new();
+        for locator in locators {
+            let rest = locator.strip_prefix("markdown:").unwrap_or(locator);
+            let (id, relative) = rest.split_once('/').unwrap_or((rest, ""));
+            let path = self.resolve_locator(locator, false).map_err(|e| match e {
+                LocatorError::Key(l) | LocatorError::Value(l) => l,
+            })?;
+            if path.exists() {
+                return Err(format!("cannot unregister an existing target: {locator}"));
+            }
+            removals.push((id.to_string(), relative.to_string()));
+        }
+        let mut entries = self.entries.clone();
+        for entry in &mut entries {
+            if let Entry::Markdown { id, files, .. } = entry {
+                files.retain(|f| !removals.iter().any(|(i, r)| i == id && r == f));
+            }
+        }
+        self.replace_entries(entries)
+    }
+
+    /// Rewrites the registry file with `entries` (`_replace_entries`), refusing when someone
+    /// else changed it since it was loaded.
+    fn replace_entries(&mut self, entries: Vec<Entry>) -> Result<(), String> {
+        let current = std::fs::read_to_string(&self.path).map_err(|e| e.to_string())?;
+        if current != self.source_text {
+            return Err("target registry changed after it was loaded".into());
+        }
+        let public: Vec<Value> = entries
+            .iter()
+            .zip(&self.public)
+            .map(|(entry, old)| {
+                let mut map = Map::new();
+                map.insert("kind".into(), old["kind"].clone());
+                map.insert("id".into(), json!(entry.id()));
+                match entry {
+                    Entry::File { path, .. } => {
+                        map.insert("path".into(), json!(path));
+                    }
+                    Entry::Skills { root, .. } => {
+                        map.insert("root".into(), json!(root));
+                    }
+                    Entry::Markdown {
+                        root,
+                        files,
+                        allow_create,
+                        ..
+                    } => {
+                        map.insert("root".into(), json!(root));
+                        map.insert("files".into(), json!(files));
+                        map.insert("allow_create".into(), json!(allow_create));
+                    }
+                }
+                if let Some(description) = old.get("description") {
+                    map.insert("description".into(), description.clone());
+                }
+                Value::Object(map)
+            })
+            .collect();
+        let document = json!({"schema_version": "1", "targets": public});
+        let content = canonical_json::dumps(&document, &canonical_json::INDENTED_ASCII) + "\n";
+        crate::state::write_atomic(&self.path, &content).map_err(|e| e.to_string())?;
+        self.entries = entries;
+        self.public = public;
+        self.source_text = content;
+        Ok(())
     }
 
     /// Whether the registry still admits `locator` (`resolve_locator` without creating).

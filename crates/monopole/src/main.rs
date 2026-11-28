@@ -11,6 +11,7 @@ mod failure;
 mod judge;
 mod keys;
 mod providers;
+mod review;
 mod run_view;
 mod runs;
 mod scoring;
@@ -39,6 +40,16 @@ use crate::failure::{Failure, Result, configuration, refused};
 struct Cli {
     #[command(subcommand)]
     action: Action,
+}
+
+/// The run and review revision a review decision names.
+#[derive(clap::Args, Debug)]
+struct ReviewArgs {
+    #[arg(long = "item", value_name = "RUN_ID")]
+    item: String,
+    /// The review revision
+    #[arg(long)]
+    revision: i64,
 }
 
 #[derive(Subcommand, Debug)]
@@ -87,6 +98,45 @@ enum Action {
     Cancel {
         #[arg(long = "item", required = true, value_name = "RUN_ID")]
         items: Vec<String>,
+    },
+    /// Select the proposal to review
+    SelectCandidate {
+        #[arg(long, value_name = "CANDIDATE_ID")]
+        candidate: String,
+        #[arg(long)]
+        discard_draft: bool,
+        #[command(flatten)]
+        review: ReviewArgs,
+    },
+    /// Save an edited draft of the proposal
+    SaveDraft {
+        /// Each file's locator and its text, or null, as JSON
+        contents: String,
+        #[command(flatten)]
+        review: ReviewArgs,
+        #[arg(long, value_name = "DRAFT_REVISION")]
+        draft_revision: Option<String>,
+    },
+    /// Discard the edited draft
+    ResetDraft {
+        #[command(flatten)]
+        review: ReviewArgs,
+        #[arg(long, value_name = "DRAFT_REVISION")]
+        draft_revision: Option<String>,
+    },
+    /// Dismiss the proposal
+    Dismiss {
+        #[command(flatten)]
+        review: ReviewArgs,
+    },
+    /// Write the proposal to the managed files
+    Promote {
+        #[command(flatten)]
+        review: ReviewArgs,
+        #[arg(long, value_name = "DRAFT_REVISION")]
+        draft_revision: Option<String>,
+        #[command(flatten)]
+        confirm: confirm::Flags,
     },
     /// Execute run stages until stopped (Prompting Time's start command, through
     /// bin/monopole-run)
@@ -329,6 +379,11 @@ fn run(action: Action) -> Result<()> {
     let settings = settings::load()?;
     settings::apply(&settings);
     let run_db = settings::run_db_path(&settings);
+    // The target registry reflection and review read: the setting, else TARGET_REGISTRY.
+    let registry = match settings["target_registry"].as_str() {
+        Some(path) if !path.is_empty() => Some(path.to_string()),
+        _ => std::env::var("TARGET_REGISTRY").ok(),
+    };
     match action {
         Action::Status => {
             keys::discard_stale_staged_keys();
@@ -342,11 +397,6 @@ fn run(action: Action) -> Result<()> {
             print_json(&json!({"format": 1, "runs": cards, "truncated": truncated}));
         }
         Action::Run { item } => {
-            // The target registry the drift check reads: the setting, else TARGET_REGISTRY.
-            let registry = match settings["target_registry"].as_str() {
-                Some(path) if !path.is_empty() => Some(path.to_string()),
-                _ => std::env::var("TARGET_REGISTRY").ok(),
-            };
             let Some(detail) = run_view::run_page(&run_db, &item, registry.as_deref())? else {
                 return Err(refused(format!("There is no run {item}.")));
             };
@@ -376,6 +426,70 @@ fn run(action: Action) -> Result<()> {
         }
         Action::Cancel { items } => {
             print_json(&runs::actions::cancel(&run_db, distinct_items(&items)?)?);
+        }
+        Action::SelectCandidate {
+            candidate,
+            discard_draft,
+            review,
+        } => print_json(&review::decide(
+            &run_db,
+            registry.as_deref(),
+            &review.item,
+            review::Decide::Select {
+                candidate: &candidate,
+                discard_draft,
+            },
+            review.revision,
+            None,
+        )?),
+        Action::SaveDraft {
+            contents,
+            review,
+            draft_revision,
+        } => print_json(&review::decide(
+            &run_db,
+            registry.as_deref(),
+            &review.item,
+            review::Decide::SaveDraft {
+                contents: &contents,
+            },
+            review.revision,
+            draft_revision.as_deref(),
+        )?),
+        Action::ResetDraft {
+            review,
+            draft_revision,
+        } => print_json(&review::decide(
+            &run_db,
+            registry.as_deref(),
+            &review.item,
+            review::Decide::ResetDraft,
+            review.revision,
+            draft_revision.as_deref(),
+        )?),
+        Action::Dismiss { review } => print_json(&review::decide(
+            &run_db,
+            registry.as_deref(),
+            &review.item,
+            review::Decide::Dismiss,
+            review.revision,
+            None,
+        )?),
+        Action::Promote {
+            review,
+            draft_revision,
+            confirm,
+        } => {
+            if let Some(found) = review::promote(
+                &run_db,
+                registry.as_deref(),
+                &review.item,
+                review.revision,
+                draft_revision.as_deref(),
+                &confirm,
+            )? {
+                print_json(&found);
+            }
         }
         Action::Daemon => {
             let code = runs::daemon::run(&run_db)?;

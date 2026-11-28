@@ -141,6 +141,7 @@ pub struct Run {
     pub result: [Option<Value>; 3],
     pub succeeded: [bool; 3],
     pub reflection_review: Option<Value>,
+    pub reflection_review_revision: i64,
     pub stage_claim: Option<String>,
 }
 
@@ -227,6 +228,7 @@ fn row_to_run(row: &rusqlite::Row) -> rusqlite::Result<Run> {
             flag("reflecting_succeeded")?,
         ],
         reflection_review: parse(text("reflection_review")?),
+        reflection_review_revision: row.get("reflection_review_revision")?,
         stage_claim: text("stage_claim")?,
     })
 }
@@ -946,6 +948,117 @@ impl Store {
         let found = work();
         transaction.commit()?;
         Ok(found)
+    }
+
+    /// Writes a run's reflection review with compare-and-swap on its revision
+    /// (`_write_reflection_review`): `initialize` starts the pending review of a reflecting run
+    /// whose evidence is finalized and names a successful candidate; otherwise it replaces the
+    /// pending review of a completed run. Each write bumps the revision.
+    pub fn write_reflection_review(
+        &self,
+        run_id: &str,
+        review: &Value,
+        expected_revision: i64,
+        initialize: bool,
+    ) -> StoreResult<Run> {
+        if expected_revision < 0 {
+            return invalid("expected_revision must be a non-negative integer");
+        }
+        let Some(object) = review.as_object() else {
+            return invalid("reflection review must be a JSON object");
+        };
+        let new_status = object.get("status").and_then(Value::as_str).unwrap_or("");
+        if !["pending", "promoted", "partial", "dismissed"].contains(&new_status) {
+            return invalid(
+                "reflection review status must be one of: dismissed, partial, pending, promoted",
+            );
+        }
+        if initialize && new_status != "pending" {
+            return invalid("initial reflection review status must be pending");
+        }
+        // `json.dumps(dict(review), sort_keys=True)`.
+        let encoded = dumps(
+            review,
+            &Style {
+                sort_keys: true,
+                ensure_ascii: true,
+                indent: None,
+                compact: false,
+            },
+        );
+        let mut connection = self.lock();
+        let transaction = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let run = Self::row(&transaction, run_id)?;
+        let lifecycle = |message: &str| {
+            conflict(format!(
+                "Reflection review conflict for {run_id}: {message}"
+            ))
+        };
+        let required = if initialize { "reflecting" } else { "complete" };
+        if run.status != required {
+            return lifecycle(&if initialize {
+                format!("run status {} is not reviewable", run.status)
+            } else {
+                format!(
+                    "review mutations require a completed run; current status is {}",
+                    run.status
+                )
+            });
+        }
+        let revision = run.reflection_review_revision;
+        if revision != expected_revision {
+            return conflict(format!(
+                "Reflection review revision conflict for {run_id}: expected \
+                 {expected_revision}, current {revision}"
+            ));
+        }
+        let current_status = run
+            .reflection_review
+            .as_ref()
+            .and_then(|r| r["status"].as_str())
+            .map(str::to_string);
+        match (&run.reflection_review, initialize) {
+            (Some(_), true) => return lifecycle("review is already initialized"),
+            (None, false) => return lifecycle("review is not initialized"),
+            _ => {}
+        }
+        if let Some(status) = current_status.as_deref() {
+            if ["promoted", "partial", "dismissed"].contains(&status) {
+                return lifecycle(&format!("review is already resolved as {status}"));
+            }
+            if !initialize && status != "pending" {
+                return lifecycle("stored review status is invalid");
+            }
+        }
+        if initialize {
+            let Some(evidence) = &run.result[2] else {
+                return lifecycle("reflection evidence is not finalized");
+            };
+            let selected = object.get("selected_candidate_id").and_then(Value::as_str);
+            let present = evidence["attempts"].as_array().is_some_and(|attempts| {
+                attempts.iter().any(|a| {
+                    a["status"] == "succeeded"
+                        && selected.is_some_and(|id| !id.is_empty() && a["candidate_id"] == id)
+                })
+            });
+            if !present {
+                return lifecycle(
+                    "selected candidate is not present in finalized reflection evidence",
+                );
+            }
+        }
+        let changed = transaction.execute(
+            "UPDATE runs SET reflection_review = ?, \
+             reflection_review_revision = reflection_review_revision + 1 \
+             WHERE run_id = ? AND reflection_review_revision = ? AND status = ?",
+            params![encoded, run_id, expected_revision, required],
+        )?;
+        if changed != 1 {
+            return lifecycle("run or reflection evidence changed while writing review");
+        }
+        let updated = Self::row(&transaction, run_id)?;
+        transaction.commit()?;
+        Ok(updated)
     }
 
     /// Cancels a run that is created or in an active stage whose reflection hasn't finalized.

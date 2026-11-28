@@ -18,7 +18,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from weave_agent_signals.models import ConfigurationError
-from weave_agent_signals.plugin import keys, providers, review, signin, tools
+from weave_agent_signals.plugin import keys, providers, signin, tools
 from weave_agent_signals.plugin.confirm import (
     Refused,
     RequestChanged,
@@ -359,20 +359,6 @@ def add_parser(subs: argparse._SubParsersAction) -> None:
         "run-reflection", help="Run a claimed run's reflection stage (the Rust daemon runs this)"
     )
     reflect.add_argument("--item", required=True, metavar="RUN_ID")
-    select = actions.add_parser("select-candidate", help="Select the proposal to review")
-    select.add_argument("--candidate", required=True, metavar="CANDIDATE_ID")
-    select.add_argument("--discard-draft", action="store_true")
-    draft = actions.add_parser("save-draft", help="Save an edited draft of the proposal")
-    draft.add_argument("contents", help="Each file's locator and its text, or null, as JSON")
-    reset = actions.add_parser("reset-draft", help="Discard the edited draft")
-    dismiss = actions.add_parser("dismiss", help="Dismiss the proposal")
-    promote = actions.add_parser("promote", help="Write the proposal to the managed files")
-    add_confirm_flags(promote)
-    for decision in (select, draft, reset, dismiss, promote):
-        decision.add_argument("--item", required=True, metavar="RUN_ID")
-        decision.add_argument("--revision", required=True, type=int, help="The review revision")
-    for decision in (draft, reset, promote):
-        decision.add_argument("--draft-revision", help="The saved draft's revision, if any")
     actions.add_parser("providers", help="The last provider sign-in check and sign-in")
     actions.add_parser("check-providers", help="Check every provider's sign-in now")
     login = actions.add_parser("sign-in", help="Run a provider CLI's login command")
@@ -426,8 +412,6 @@ def run_plugin_action(args: argparse.Namespace) -> int:
         return _run(args)
     except Refused as refusal:
         print(refusal, file=sys.stderr)
-        if isinstance(refusal, review.ReviewConflict):
-            return review.REVIEW_CONFLICT_EXIT
         return REQUEST_CHANGED_EXIT if isinstance(refusal, RequestChanged) else 1
 
 
@@ -457,15 +441,6 @@ def _run(args: argparse.Namespace) -> int:
         delete(run_db_path(), run_ids, print_only=args.print_only, expect=args.expect)
     elif action == "run-reflection":
         return run_reflection(args.item)
-    elif action in ("select-candidate", "save-draft", "reset-draft", "dismiss"):
-        _print_json(review.decide(action, args.item, args))
-        notify_runs_changed()
-    elif action == "promote":
-        try:
-            review.promote(args.item, args)
-        finally:
-            if not args.print_only:
-                notify_runs_changed()
     elif action == "providers":
         _print_json({**providers.last_check(), "sign_in": signin.current()})
     elif action == "check-providers":

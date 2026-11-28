@@ -19,6 +19,9 @@ pub enum Failure {
     Other(String),
     /// A Python exception the port reproduces, as `<Type>: <message>`: exit 1.
     Exception(String),
+    /// A review decision lost the compare-and-swap on the review's revision (`ReviewConflict`):
+    /// exit 10, so the page reads the run again and asks again.
+    ReviewConflict(String),
     /// A terminal command that printed its own outcome and exits with this code.
     Silent(i32),
 }
@@ -30,6 +33,7 @@ impl Failure {
         match self {
             Failure::Refused(_) | Failure::Other(_) | Failure::Exception(_) => 1,
             Failure::RequestChanged(_) => 13,
+            Failure::ReviewConflict(_) => 10,
             Failure::Configuration(_) => 2,
             Failure::Ces(_) | Failure::CesStatus(..) => 3,
             Failure::Silent(code) => *code,
@@ -40,7 +44,9 @@ impl Failure {
 impl fmt::Display for Failure {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Failure::Refused(text) | Failure::RequestChanged(text) => f.write_str(text),
+            Failure::Refused(text)
+            | Failure::RequestChanged(text)
+            | Failure::ReviewConflict(text) => f.write_str(text),
             Failure::Configuration(text) => write!(f, "Configuration error: {text}"),
             Failure::Other(text) | Failure::Exception(text) => write!(f, "Error: {text}"),
             Failure::Ces(text) | Failure::CesStatus(_, text) => write!(f, "API error: {text}"),
