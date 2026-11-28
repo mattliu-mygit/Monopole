@@ -136,8 +136,8 @@ export interface RunConfig {
 
 /** `run --item <id>`: the card, a summary of its stages, rubric ratings, and models
  * (src/weave_agent_signals/plugin/runs.py run_detail), and the fields of the web UI's run, from the
- * serializer GET /api/runs/{id} uses (run_page), fitted into the 1 MiB of output Prompting Time
- * reads (fit_run_view): a finished stage's progress is null, the cohort has only its counts, and
+ * serializer GET /api/runs/{id} uses (run_page), fitted into about 1 MB, well under the 8 MiB of output
+ * Prompting Time passes a page, so the page parses it quickly (fit_run_view): a finished stage's progress is null, the cohort has only its counts, and
  * `shortened` says long texts and lists were cut. */
 export type RunDetail = Card &
   Run & {
@@ -225,7 +225,9 @@ export type PageMessage =
   | { version: typeof PROTOCOL_VERSION; type: "call"; id: number; action: string; args: string[] };
 
 /** How far a failed call got, and when Monopole's command refused, its exit code and stderr. */
-export type ActionFailure = { stage?: "cancelled" | "preview" | "run"; exit_code?: number | null; stderr?: string };
+/** `truncated` is true when the action succeeded but printed more than the 8 MiB Prompting Time
+ * passes to a page, so the page got none of it. */
+export type ActionFailure = { stage?: "cancelled" | "preview" | "run"; exit_code?: number | null; stderr?: string; truncated?: true };
 
 /** A failed call as the page's promises reject with it: Monopole's reason from its stderr when it
  * refused, else the host's message, and what else the host said. */
@@ -263,12 +265,13 @@ export function readHostMessage(data: unknown): HostMessage | null {
     case "result":
       return hasKeys(data, ["version", "type", "reply_to", "json"]) && Number.isSafeInteger(data.reply_to) ? (data as HostMessage) : null;
     case "error":
-      return hasKeys(data, ["version", "type", "message"], ["reply_to", "stage", "exit_code", "stderr"]) &&
+      return hasKeys(data, ["version", "type", "message"], ["reply_to", "stage", "exit_code", "stderr", "truncated"]) &&
         typeof data.message === "string" &&
         (data.reply_to === undefined || Number.isSafeInteger(data.reply_to)) &&
         (data.stage === undefined || data.stage === "cancelled" || data.stage === "preview" || data.stage === "run") &&
         (data.exit_code === undefined || data.exit_code === null || Number.isSafeInteger(data.exit_code)) &&
-        (data.stderr === undefined || typeof data.stderr === "string")
+        (data.stderr === undefined || typeof data.stderr === "string") &&
+        (data.truncated === undefined || data.truncated === true)
         ? (data as HostMessage)
         : null;
     case "open":

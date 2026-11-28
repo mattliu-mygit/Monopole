@@ -31,13 +31,12 @@ export interface FakeHostOptions {
   serverRefuses?: Record<string, string>;
 }
 
-/** Prompting Time keeps the first MiB of what an action prints, and hands the page output that
- * isn't whole JSON as text. */
-const OUTPUT_BYTES = 1024 * 1024;
+/** Prompting Time passes a page at most 8 MiB of what an action prints, and none of it when the
+ * action printed more. */
+const OUTPUT_BYTES = 8 * 1024 * 1024;
 
-function asPrinted(json: unknown): unknown {
-  const bytes = new TextEncoder().encode(typeof json === "string" ? json : JSON.stringify(json));
-  return bytes.length <= OUTPUT_BYTES ? json : new TextDecoder().decode(bytes.slice(0, OUTPUT_BYTES));
+function printedBytes(json: unknown): number {
+  return new TextEncoder().encode(typeof json === "string" ? json : JSON.stringify(json)).length;
 }
 
 /** The actions prompting-time-plugin.json declares, and which of them need a confirmation. */
@@ -274,7 +273,16 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
         return;
       }
       run(message.action, message.args).then(
-        (json) => post({ type: "result", reply_to: message.id, json: asPrinted(json) }),
+        (json) =>
+          printedBytes(json) <= OUTPUT_BYTES
+            ? post({ type: "result", reply_to: message.id, json })
+            : post({
+                type: "error",
+                reply_to: message.id,
+                message: `${message.action}'s output was larger than 8 MiB, the most Prompting Time passes to a page, so none of it was sent.`,
+                stage: "run",
+                truncated: true,
+              }),
         (error) =>
           post({
             type: "error",

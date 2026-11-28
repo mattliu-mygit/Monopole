@@ -126,7 +126,7 @@ export type RunGroup = NonNullable<RunList["runs"][number]["group"]>;
 export type PageStore = ReturnType<typeof createPageStore>;
 
 /** The run in what `run --item` printed. Prompting Time hands the page any output that isn't whole
- * JSON as text, such as output past the first MiB, which it doesn't keep. */
+ * JSON as text. */
 export function runIn(printed: unknown, runId: string): RunDetail {
   const run = typeof printed === "object" && printed !== null ? (printed as { run?: unknown }).run : undefined;
   if (typeof run === "object" && run !== null && (run as { run_id?: unknown }).run_id === runId) return run as RunDetail;

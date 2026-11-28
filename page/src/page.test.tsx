@@ -83,10 +83,15 @@ describe("Monopole's page with the fake host", () => {
     expect(screen.getByRole("button", { name: /^Runs/ })).toHaveAttribute("aria-current", "page");
   });
 
-  it("says a run Prompting Time cut off can't be read here, instead of failing on it", async () => {
-    // Prompting Time keeps only the first MiB of the output, which is no longer JSON.
-    renderWithFakeHost({ openOnReady: "/runs/run-failed01", runDetail: (card) => ({ ...fixtures.detail(card), error: "x".repeat(1_100_000) }) });
+  it("says a run printed in a form the page can't read can't be read here, instead of failing on it", async () => {
+    renderWithFakeHost({ openOnReady: "/runs/run-failed01", runDetail: () => "not a run" });
     expect(await screen.findByRole("alert")).toHaveTextContent("Monopole printed run-failed01 in a form the page can't read");
+  });
+
+  it("says when a run's output was larger than the 8 MiB Prompting Time passes to a page", async () => {
+    // Prompting Time sends none of such output, only an error with `truncated: true`.
+    renderWithFakeHost({ openOnReady: "/runs/run-failed01", runDetail: (card) => ({ ...fixtures.detail(card), error: "x".repeat(8_500_000) }) });
+    expect(await screen.findByRole("alert")).toHaveTextContent("run's output was larger than 8 MiB");
   });
 
   it("says when Monopole shortened a run to fit", async () => {

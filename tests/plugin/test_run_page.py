@@ -79,9 +79,9 @@ def test_the_run_view_reads_without_writing(route_context, tmp_path, monkeypatch
     watcher.close()
 
 
-# Prompting Time keeps the first MiB of an action's output and passes the page anything that isn't
-# whole JSON as text.
-PROMPTING_TIME_OUTPUT_BYTES = 1024 * 1024
+# Prompting Time passes a page at most 8 MiB of an action's output, and none of it when the output
+# is larger; Monopole keeps the run view near 1 MB, well under that, so the page parses it quickly.
+RUN_VIEW_LIMIT_BYTES = 1024 * 1024
 
 
 def test_a_run_with_a_thousand_judging_events_prints_whole_json_prompting_time_can_read(  # noqa: F811
@@ -89,7 +89,7 @@ def test_a_run_with_a_thousand_judging_events_prints_whole_json_prompting_time_c
 ):
     """Real judged runs carry up to 1,000 judging events, which GET /api/runs/{id} sends in both
     judging_progress and judging_result once judging finishes, beside long reviews and A/B
-    transcripts. Printed whole, such a run passed 1 MiB and reached the page as cut-off text."""
+    transcripts. Printed whole, such a run is several MB, slow for the page to parse."""
 
     client, service, models, rubrics = route_context
     run_id = _judged_run(client, service, models, rubrics)
@@ -116,14 +116,14 @@ def test_a_run_with_a_thousand_judging_events_prints_whole_json_prompting_time_c
             ),
         )
     full = run_page(tmp_path / "runs.db", run_id)
-    assert len(json.dumps({"format": 1, "run": full}).encode()) > PROMPTING_TIME_OUTPUT_BYTES
+    assert len(json.dumps({"format": 1, "run": full}).encode()) > RUN_VIEW_LIMIT_BYTES
     monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     monkeypatch.setenv("WEAVE_AGENT_SIGNALS_RUN_DB", str(tmp_path / "runs.db"))
 
     assert main(["plugin", "run", "--item", run_id]) == 0
 
     printed = capsys.readouterr().out
-    assert len(printed.encode()) <= PROMPTING_TIME_OUTPUT_BYTES
+    assert len(printed.encode()) <= RUN_VIEW_LIMIT_BYTES
     shown = json.loads(printed)["run"]
     assert shown["run_id"] == run_id
     # The page shows judging's result, so the identical progress isn't printed again.
