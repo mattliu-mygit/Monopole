@@ -128,6 +128,54 @@ pub fn rubric_of(name: &str) -> &str {
     name.split(PANEL).next().unwrap_or(name)
 }
 
+/// The Scorer for one rubric judged by one panel (`judge_spec`), so a saved query's average
+/// covers one panel: a different panel, panel contract, or rubric version gets a different
+/// Scorer, `<rubric>.panel-<digest>`.
+pub fn judge_spec(scorer: &str, metadata: &serde_json::Map<String, Value>) -> ScorerSpec {
+    let models: Vec<Value> = match metadata.get("requested_judge_models") {
+        Some(Value::Array(models)) => models.clone(),
+        _ => Vec::new(),
+    };
+    let field = |key: &str| metadata.get(key).cloned().unwrap_or(Value::Null);
+    let panel = json!([
+        field("panel_contract_version"),
+        field("rubric_version"),
+        models
+    ]);
+    let style = crate::canonical_json::Style {
+        sort_keys: false,
+        ensure_ascii: true,
+        indent: None,
+        compact: false,
+    };
+    let digest = hex::encode(<sha2::Sha256 as sha2::Digest>::digest(
+        crate::canonical_json::dumps(&panel, &style).as_bytes(),
+    ));
+    // Python's str() of each part.
+    let text = |value: &Value| match value {
+        Value::String(text) => text.clone(),
+        Value::Null => "None".into(),
+        other => crate::canonical_json::dumps(other, &style),
+    };
+    let names: Vec<String> = models.iter().map(text).collect();
+    let judged_by = if names.is_empty() {
+        "no models".to_string()
+    } else {
+        names.join(", ")
+    };
+    ScorerSpec {
+        name: format!("{scorer}{PANEL}{}", &digest[..10]),
+        value_type: "number",
+        granularity: "session",
+        description: Some(format!(
+            "{scorer} v{} judged by {judged_by}",
+            text(&panel[1])
+        )),
+        binary: false,
+        kind: Kind::Rating,
+    }
+}
+
 /// The turn outcome Scorers' tags by value: (failure tag, success tag) (`OUTCOME_TAGS`).
 pub fn outcome_tags(name: &str) -> Option<(&'static str, Option<&'static str>)> {
     Some(match name {
@@ -454,4 +502,49 @@ pub fn run_concurrently<T: Sync, R: Send>(
         }
     }
     Ok(results)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Names and descriptions Python's `judge_spec` gives for the same metadata.
+    #[test]
+    fn judge_spec_names_a_panel_as_python_does() {
+        let cases = [
+            (
+                "judge.session_outcome",
+                json!({"panel_contract_version": "1", "rubric_version": "3",
+                       "requested_judge_models": ["claude:claude-sonnet-5", "codex:gpt-5.6-sol"]}),
+                "judge.session_outcome.panel-fe9ebc1c5d",
+                "judge.session_outcome v3 judged by claude:claude-sonnet-5, codex:gpt-5.6-sol",
+            ),
+            (
+                "judge.x",
+                json!({}),
+                "judge.x.panel-abb3cf2ec1",
+                "judge.x vNone judged by no models",
+            ),
+            (
+                "judge.y",
+                json!({"panel_contract_version": "1", "rubric_version": 2,
+                       "requested_judge_models": ["wandb:Qwen–ü"]}),
+                "judge.y.panel-b89351462a",
+                "judge.y v2 judged by wandb:Qwen–ü",
+            ),
+            (
+                "judge.z",
+                json!({"rubric_version": null, "requested_judge_models": null}),
+                "judge.z.panel-abb3cf2ec1",
+                "judge.z vNone judged by no models",
+            ),
+        ];
+        for (scorer, metadata, name, description) in cases {
+            let spec = judge_spec(scorer, metadata.as_object().unwrap());
+            assert_eq!(spec.name, name);
+            assert_eq!(spec.description.as_deref(), Some(description));
+            assert_eq!((spec.value_type, spec.granularity), ("number", "session"));
+            assert!(is_panel(&spec.name) && rubric_of(&spec.name) == scorer);
+        }
+    }
 }

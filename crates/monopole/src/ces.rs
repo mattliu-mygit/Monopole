@@ -34,29 +34,65 @@ fn adapter_state() -> Value {
     read_json(&expand_user(&path)).unwrap_or(Value::Null)
 }
 
-/// The W&B entity and project judge inference runs under (`inference_project`): WANDB_ENTITY
-/// and WANDB_PROJECT, then the adapter's project, which the key can always use, then
-/// weave-team/agent-sessions.
-pub fn inference_project() -> (String, String) {
-    let state = adapter_state();
-    let project = match &state["project"] {
+/// A terminal command's `--ces-*` flags (`ces_commands.add_arguments`), which override the
+/// environment and the adapter's state.
+#[derive(clap::Args, Debug)]
+pub struct Flags {
+    /// Default: https://evaluations.wandb.ai
+    #[arg(long)]
+    ces_url: Option<String>,
+    /// Default: the adapter's evaluations.json
+    #[arg(long)]
+    ces_scope_ref: Option<String>,
+    /// Default: the adapter's evaluations.json
+    #[arg(long)]
+    ces_dataset_id: Option<String>,
+}
+
+impl Flags {
+    /// Puts the given flags where `ces_settings` reads them.
+    pub fn apply(&self) {
+        for (name, value) in [
+            ("WEAVE_AGENT_SIGNALS_CES_URL", &self.ces_url),
+            ("WEAVE_AGENT_SIGNALS_CES_SCOPE_REF", &self.ces_scope_ref),
+            ("WEAVE_AGENT_SIGNALS_CES_DATASET_ID", &self.ces_dataset_id),
+        ] {
+            if let Some(value) = value.as_deref().filter(|v| !v.is_empty()) {
+                // SAFETY: called once at startup, before the command starts any thread.
+                unsafe { std::env::set_var(name, value) };
+            }
+        }
+    }
+}
+
+/// The adapter's project as entity and project, each empty when missing.
+pub fn adapter_project() -> (String, String) {
+    let project = match &adapter_state()["project"] {
         Value::Null => String::new(),
         Value::String(text) => text.clone(),
         other => other.to_string(),
     };
-    let (adapter_entity, adapter_project) = project.split_once('/').unwrap_or((&project, ""));
+    let (entity, name) = project.split_once('/').unwrap_or((&project, ""));
+    (entity.to_string(), name.to_string())
+}
+
+/// The W&B entity and project judge inference runs under (`inference_project`): WANDB_ENTITY
+/// and WANDB_PROJECT, then the adapter's project, which the key can always use, then
+/// weave-team/agent-sessions.
+pub fn inference_project() -> (String, String) {
+    let (adapter_entity, adapter_project) = adapter_project();
     let pick = |name: &str, adapter: &str, default: &str| {
         env(name).unwrap_or_else(|| if adapter.is_empty() { default } else { adapter }.to_string())
     };
     (
         pick(
             "WANDB_ENTITY",
-            adapter_entity,
+            &adapter_entity,
             monopole_eval::judges::inference::DEFAULT_ENTITY,
         ),
         pick(
             "WANDB_PROJECT",
-            adapter_project,
+            &adapter_project,
             monopole_eval::judges::inference::DEFAULT_PROJECT,
         ),
     )

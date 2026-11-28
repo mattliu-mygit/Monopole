@@ -8,6 +8,7 @@ mod catalog;
 mod ces;
 mod confirm;
 mod failure;
+mod judge;
 mod keys;
 mod providers;
 mod run_view;
@@ -30,7 +31,7 @@ use clap::{Parser, Subcommand};
 use monopole_ces::canonical_json::{PRINTED, dumps};
 use serde_json::{Value, json};
 
-use crate::failure::{Result, configuration, refused};
+use crate::failure::{Failure, Result, configuration, refused};
 
 #[derive(Parser, Debug)]
 #[command(name = "monopole", about = "Monopole's Prompting Time plugin actions")]
@@ -146,6 +147,30 @@ enum Action {
     Monitor {
         #[command(flatten)]
         confirm: confirm::Flags,
+    },
+    /// Run sliding-window LLM judges on sessions (terminal command)
+    Judge {
+        #[arg(long, value_parser = judge::parse_since)]
+        since: Option<monopole_ces::time::DateTime>,
+        /// Most recent sessions to judge
+        #[arg(long, default_value_t = 10)]
+        limit: usize,
+        /// Comma-separated rubric names (default: all)
+        #[arg(long)]
+        rubric: Option<String>,
+        /// Ordered judge model ID; repeat for each reviewer (default: catalog recommendation)
+        #[arg(long = "judge-model")]
+        judge_models: Vec<String>,
+        #[arg(long)]
+        force: bool,
+        /// W&B entity for judge inference (default: from the adapter's project)
+        #[arg(long)]
+        entity: Option<String>,
+        /// W&B project for judge inference (default: from the adapter's project)
+        #[arg(long)]
+        project: Option<String>,
+        #[command(flatten)]
+        ces: ces::Flags,
     },
     /// The plugin's settings
     GetSettings,
@@ -374,6 +399,30 @@ fn run(action: Action) -> Result<()> {
                 print_json(&found);
             }
         }
+        Action::Judge {
+            since,
+            limit,
+            rubric,
+            judge_models,
+            force,
+            entity,
+            project,
+            ces,
+        } => {
+            ces.apply();
+            let code = judge::judge(&judge::Args {
+                since,
+                limit,
+                rubric,
+                judge_models,
+                force,
+                entity,
+                project,
+            })?;
+            if code != 0 {
+                return Err(Failure::Silent(code));
+            }
+        }
         Action::GetSettings => print_json(&settings),
         Action::SaveSettings { changes } => print_json(&settings::save(&changes)?),
     }
@@ -385,7 +434,9 @@ fn main() -> ExitCode {
     match run(cli.action) {
         Ok(()) => ExitCode::SUCCESS,
         Err(failure) => {
-            eprintln!("{failure}");
+            if !matches!(failure, failure::Failure::Silent(_)) {
+                eprintln!("{failure}");
+            }
             ExitCode::from(failure.exit_code() as u8)
         }
     }

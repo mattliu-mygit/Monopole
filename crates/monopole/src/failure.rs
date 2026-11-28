@@ -19,6 +19,8 @@ pub enum Failure {
     Other(String),
     /// A Python exception the port reproduces, as `<Type>: <message>`: exit 1.
     Exception(String),
+    /// A terminal command that printed its own outcome and exits with this code.
+    Silent(i32),
 }
 
 pub type Result<T> = std::result::Result<T, Failure>;
@@ -30,6 +32,7 @@ impl Failure {
             Failure::RequestChanged(_) => 13,
             Failure::Configuration(_) => 2,
             Failure::Ces(_) | Failure::CesStatus(..) => 3,
+            Failure::Silent(code) => *code,
         }
     }
 }
@@ -41,6 +44,7 @@ impl fmt::Display for Failure {
             Failure::Configuration(text) => write!(f, "Configuration error: {text}"),
             Failure::Other(text) | Failure::Exception(text) => write!(f, "Error: {text}"),
             Failure::Ces(text) | Failure::CesStatus(_, text) => write!(f, "API error: {text}"),
+            Failure::Silent(_) => Ok(()),
         }
     }
 }

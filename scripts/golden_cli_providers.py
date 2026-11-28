@@ -1,10 +1,11 @@
 """Write crates/eval/tests/fixtures/cli-providers-golden.json: what the claude, codex, and devin
-CLIs receive from Python's confined CLI judge (`judges/cli_backend.py`) for a set of calls, and
-what the judge makes of their answers and the transport events it emits. A stand-in CLI (crates/eval/tests/fixtures/fake-judge-cli)
-records each call's argv, environment, working folder, stdin, prompt/schema/config files, and its
-HOME's tree, from a parent environment holding secrets and proxies the child must not get. The
-Rust port must give each CLI the same, temp paths masked. Every value is synthetic. Temporary: it
-goes with the Python package at the cutover.
+CLIs receive from Python's confined CLI judge (`judges/cli_backend.py`) for a set of calls, what
+the judge makes of their answers, and the transport events it emits. A stand-in CLI
+(crates/eval/tests/fixtures/fake-judge-cli) records each call's argv, environment, working
+folder, stdin, prompt/schema/config files, and its HOME's tree, from a parent environment holding
+secrets and proxies the child must not get. The Rust port must give each CLI the same, temp
+paths masked. Every value is synthetic. Temporary: it goes with the Python package at the
+cutover.
 
     .venv/bin/python scripts/golden_cli_providers.py
 """

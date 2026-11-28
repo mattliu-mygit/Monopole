@@ -25,7 +25,7 @@ use crate::state::state_dir;
 
 /// The pass every Score of one command is written under: a fresh UUID, or, for tests that
 /// compare request bodies with Python's, WEAVE_AGENT_SIGNALS_PASS_ID.
-fn pass_id() -> String {
+pub fn pass_id() -> String {
     if let Ok(fixed) = std::env::var("WEAVE_AGENT_SIGNALS_PASS_ID")
         && !fixed.is_empty()
     {

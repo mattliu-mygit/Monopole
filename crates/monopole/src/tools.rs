@@ -55,6 +55,7 @@ fn exception(failure: &Failure) -> String {
         Failure::Refused(text) | Failure::RequestChanged(text) => format!("Refused: {text}"),
         Failure::Other(text) => format!("Error: {text}"),
         Failure::Exception(text) => text.clone(),
+        Failure::Silent(code) => format!("exit {code}"),
     }
 }
 

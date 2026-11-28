@@ -5,6 +5,7 @@
 
 use serde_json::{Map, Value, json};
 
+use crate::catalog::{Catalog, add_scorers, judge_spec};
 use crate::client::CesError;
 use crate::keys::score_key;
 use crate::reads::Reads;
@@ -149,5 +150,69 @@ impl Reads<'_> {
             .post("/scores", &json!({ "scores": body }), Some(&key))
             .map_err(WriteError::Ces)?;
         Ok(result["score_ids"].as_array().cloned().unwrap_or_default())
+    }
+}
+
+/// Scores by session Trajectory, in first-seen order.
+pub type ScoresBySession = Vec<(String, Vec<Score>)>;
+
+impl Reads<'_> {
+    /// Judge Scores to write, by session Trajectory in first-seen order, and the catalog that
+    /// holds their Scorers (`plan_judge_writes`). Only finished reviews (`review_status`
+    /// complete) write, so a degraded or failed review leaves the session's last finished
+    /// Scores in place. Each rubric and panel has its own Scorer (`judge_spec`). Without
+    /// `force`, a panel Scorer that already has a Score on the session is skipped.
+    pub fn plan_judge_writes(
+        &self,
+        pending: &[(Score, String)],
+        force: bool,
+    ) -> Result<(Catalog, ScoresBySession), CesError> {
+        let mut by_session: Vec<(String, Vec<Score>)> = Vec::new();
+        let mut specs: Vec<crate::catalog::ScorerSpec> = Vec::new();
+        for (score, session_id) in pending {
+            if score.metadata.get("review_status") != Some(&json!("complete")) {
+                continue;
+            }
+            let spec = judge_spec(&score.scorer, &score.metadata);
+            let renamed = Score {
+                scorer: spec.name.clone(),
+                ..score.clone()
+            };
+            match specs.iter_mut().find(|s| s.name == spec.name) {
+                Some(slot) => *slot = spec,
+                None => specs.push(spec),
+            }
+            match by_session.iter_mut().find(|(sid, _)| sid == session_id) {
+                Some((_, scores)) => scores.push(renamed),
+                None => by_session.push((session_id.clone(), vec![renamed])),
+            }
+        }
+        if by_session.is_empty() {
+            return Ok((self.catalog.clone(), Vec::new()));
+        }
+        let catalog = add_scorers(self.client, self.catalog.clone(), &specs, self.names)?;
+        let existing = if force {
+            Default::default()
+        } else {
+            let ids: Vec<String> = by_session.iter().map(|(sid, _)| sid.clone()).collect();
+            Reads {
+                client: self.client,
+                catalog: &catalog,
+                names: self.names,
+            }
+            .session_scores(&ids, false)?
+        };
+        let writes = by_session
+            .into_iter()
+            .filter_map(|(sid, scores)| {
+                let have = catalog.scored(existing.get(&sid).map_or(&[][..], Vec::as_slice));
+                let todo: Vec<Score> = scores
+                    .into_iter()
+                    .filter(|score| force || !have.contains(&score.scorer))
+                    .collect();
+                (!todo.is_empty()).then_some((sid, todo))
+            })
+            .collect();
+        Ok((catalog, writes))
     }
 }

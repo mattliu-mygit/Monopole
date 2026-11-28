@@ -400,7 +400,7 @@ def sessions_to_judge(
 def write_judge_scores(client, catalog: Catalog, pending: list, *, force: bool) -> int:
     """Write each finished review's Score under its panel's Scorer. Returns the count written."""
     catalog, writes = plan_judge_writes(client, catalog, pending, force=force)
-    pass_id = str(uuid.uuid4())
+    pass_id = _pass_id()
     for sid, scores in writes.items():
         client.write_scores(catalog, pass_id, "trajectory", sid, scores)
     return sum(map(len, writes.values()))
