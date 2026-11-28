@@ -125,3 +125,25 @@ fn an_unknown_insight_kind_is_a_usage_error() {
     let ran = Plugin::new().run(&["insights", "--kind", "nope"]);
     assert_eq!(ran.code, 2);
 }
+
+#[test]
+fn a_value_histogram_too_large_for_ces_falls_back_to_a_conservative_stddev() {
+    let (plugin, fake) = (Plugin::new(), Fake::start(dataset()));
+    let exact = run(&plugin, &fake, &["analyze"]);
+    assert_eq!(exact.code, 0, "{}", exact.err);
+    assert!(!exact.out.contains(", conservative"), "{}", exact.out);
+
+    let mut refused = dataset();
+    refused["faults"] = json!({"histogram_too_large": true});
+    let (plugin, fake) = (Plugin::new(), Fake::start(refused));
+    let bounded = run(&plugin, &fake, &["analyze"]);
+
+    assert_eq!(bounded.code, 0, "{}", bounded.err);
+    assert!(bounded.out.contains(", conservative"), "{}", bounded.out);
+    // Only the stddevs change; every count and mean is the same.
+    let strip = |text: &str| text.replace(", conservative", "");
+    assert_eq!(
+        strip(&bounded.out).lines().count(),
+        exact.out.lines().count()
+    );
+}

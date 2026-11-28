@@ -22,6 +22,18 @@ struct World {
     inference: Inference,
     registry: String,
     runtime: String,
+    /// Daemons this test started, stopped when it ends even by a failed assertion, so none
+    /// outlives the test holding its output open.
+    daemons: std::cell::RefCell<Vec<u32>>,
+}
+
+impl Drop for World {
+    fn drop(&mut self) {
+        for pid in self.daemons.borrow().iter() {
+            // SAFETY: signals a daemon this test started; one already stopped ignores it.
+            unsafe { libc::kill(*pid as i32, libc::SIGKILL) };
+        }
+    }
 }
 
 impl World {
@@ -52,6 +64,7 @@ impl World {
             inference: Inference::start(None),
             registry: files.join("targets.json").display().to_string(),
             runtime: files.join("runtime.json").display().to_string(),
+            daemons: Default::default(),
         }
     }
 
@@ -104,11 +117,14 @@ impl World {
     }
 
     fn daemon(&self) -> Child {
-        self.plugin
+        let child = self
+            .plugin
             .command(&["daemon"], &self.env())
             .stderr(std::process::Stdio::null())
             .spawn()
-            .unwrap()
+            .unwrap();
+        self.daemons.borrow_mut().push(child.id());
+        child
     }
 
     fn column(&self, run_id: &str, column: &str) -> Value {
@@ -394,4 +410,239 @@ fn a_run_pinned_to_another_pipeline_version_fails_before_any_external_work() {
     );
     assert_eq!(world.fake.requests().len(), before, "no CES request");
     assert!(world.inference.seen.lock().unwrap().is_empty());
+}
+
+/// The Score writes, split into those on `refused` and the rest.
+fn score_writes(world: &World, refused: &str) -> (Vec<Value>, Vec<Value>) {
+    world
+        .fake
+        .requests()
+        .into_iter()
+        .filter(|r| {
+            r["method"] == "POST" && r["path"].as_str().unwrap_or_default().ends_with("/scores")
+        })
+        .partition(|r| r["body"]["scores"][0]["target"]["id"] == refused)
+}
+
+fn judge_writes(world: &World) -> usize {
+    world
+        .fake
+        .requests()
+        .iter()
+        .filter(|r| {
+            r["method"] == "POST"
+                && r["path"].as_str().unwrap_or_default().ends_with("/scores")
+                && r["body"].to_string().contains("judge.verification")
+        })
+        .count()
+}
+
+fn result(world: &World, run_id: &str, stage: &str) -> Value {
+    let text = world.column(run_id, &format!("{stage}_result"));
+    serde_json::from_str(text.as_str().unwrap()).unwrap()
+}
+
+#[test]
+fn scoring_counts_each_refused_score_as_an_error_and_writes_the_rest() {
+    let world = World::new();
+    world.fake.refuse_score_targets(&["01a3-traj-00-t1-s0"]);
+    let run_id = world.create(&["01a3-traj-00"], true);
+    let daemon = world.daemon();
+    world.wait_for("the run to fail", || world.status(&run_id) == "failed");
+    stop(daemon);
+    let (refused, accepted) = score_writes(&world, "01a3-traj-00-t1-s0");
+    assert_eq!(refused.len(), 1, "a refused write is not retried");
+    // Each Score is its value and its details.
+    let lost = refused[0]["body"]["scores"].as_array().unwrap().len() / 2;
+    let scored = result(&world, &run_id, "scoring");
+    assert_eq!(scored["errors"], json!(lost));
+    let written: usize = accepted
+        .iter()
+        .map(|w| w["body"]["scores"].as_array().unwrap().len() / 2)
+        .sum();
+    assert!(written > 0);
+    assert_eq!(scored["scores_written"], json!(written));
+    let label = if lost == 1 { "error" } else { "errors" };
+    assert_eq!(
+        scored["status_message"],
+        json!(format!(
+            "Scoring failed: {lost} {label}; {written} scores written."
+        ))
+    );
+    assert_ne!(world.column(&run_id, "scoring_succeeded"), json!(1));
+}
+
+#[test]
+fn a_refused_judge_score_write_leaves_judging_incomplete() {
+    let world = World::new();
+    let run_id = world.create(&["01a3-traj-00"], false);
+    let daemon = world.daemon();
+    world.wait_for("scoring to finish", || {
+        world.column(&run_id, "scoring_succeeded") == json!(1)
+    });
+    world.fake.refuse_score_targets(&["01a3-traj-00"]);
+    world.confirmed(&["continue", "--item", &run_id]).json();
+    world.wait_for("the run to fail", || world.status(&run_id) == "failed");
+    stop(daemon);
+    let judged = result(&world, &run_id, "judging");
+    assert_eq!(judged["phase"], "score_writes_failed");
+    assert_eq!(judged["coverage_complete"], true);
+    assert_eq!(judged["scores_written"], 0);
+    let failed = judged["write_failure_count"].as_i64().unwrap();
+    assert!(failed > 0);
+    assert_ne!(world.column(&run_id, "judging_succeeded"), json!(1));
+    let error = world.column(&run_id, "error");
+    assert!(
+        error
+            .as_str()
+            .unwrap()
+            .contains("Judge feedback write incomplete"),
+        "{error}"
+    );
+}
+
+#[test]
+fn a_later_run_skips_an_existing_panel_score_unless_forced() {
+    let world = World::new();
+    let complete = |force: bool| {
+        let mut setup = world.setup(&["01a3-traj-00"], true);
+        setup["config"]["force"] = json!(force);
+        let ran = world.confirmed(&["create-run", &setup.to_string()]);
+        let run_id = ran.json()["run_id"].as_str().unwrap().to_string();
+        world.wait_for("the run to complete", || {
+            world.status(&run_id) == "complete"
+        });
+        result(&world, &run_id, "judging")
+    };
+    let daemon = world.daemon();
+
+    let first = complete(false);
+    let written = judge_writes(&world);
+    assert!(written > 0);
+    let second = complete(false);
+    assert_eq!(
+        judge_writes(&world),
+        written,
+        "the panel Score already exists"
+    );
+    assert_eq!(second["scores_written"], 0);
+    let forced = complete(true);
+    assert_eq!(judge_writes(&world), 2 * written);
+    assert_eq!(forced["scores_written"], first["scores_written"]);
+    stop(daemon);
+}
+
+#[test]
+fn reflection_without_feedback_or_targets_completes_with_the_reason() {
+    let world = World::new();
+    std::fs::remove_file(world.plugin.folder.path().join("files/CLAUDE.md")).unwrap();
+    let run_id = world.create(&["01a3-traj-00"], true);
+    let daemon = world.daemon();
+    world.wait_for("the run to complete", || {
+        world.status(&run_id) == "complete"
+    });
+    let reflected = result(&world, &run_id, "reflecting");
+    assert_eq!(
+        reflected["reason"],
+        "No managed instruction targets were found."
+    );
+    assert_eq!(reflected["attempts"], json!([]));
+
+    std::fs::write(
+        world.plugin.folder.path().join("files/CLAUDE.md"),
+        "Be careful.\n",
+    )
+    .unwrap();
+    let run_id = world.create(&["01a3-traj-01"], false);
+    world.wait_for("judging to be next", || {
+        world.column(&run_id, "scoring_succeeded") == json!(1)
+    });
+    world.confirmed(&["continue", "--item", &run_id]).json();
+    world.wait_for("judging to finish", || {
+        world.column(&run_id, "judging_succeeded") == json!(1)
+    });
+    world.fake.forget_scores();
+    world.confirmed(&["continue", "--item", &run_id]).json();
+    world.wait_for("the run to complete", || {
+        world.status(&run_id) == "complete"
+    });
+    stop(daemon);
+    let reflected = result(&world, &run_id, "reflecting");
+    assert_eq!(
+        reflected["reason"],
+        "No evaluation feedback was found for the pinned cohort."
+    );
+    let progress: Value = serde_json::from_str(
+        world
+            .column(&run_id, "reflecting_progress")
+            .as_str()
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(progress["phase"], "no_feedback");
+}
+
+#[test]
+fn a_cancel_during_scoring_keeps_its_progress_and_writes_nothing() {
+    use std::sync::{Arc, Condvar, Mutex};
+    let world = World::new();
+    // Hold scoring at its read of the Scores the cohort already has, after its first progress.
+    let gate = Arc::new((Mutex::new((false, false)), Condvar::new()));
+    let held = Arc::clone(&gate);
+    world.fake.on_request(move |request| {
+        let existing = request["body"]["columns"].get("score").is_some()
+            && request["body"]["columns"].get("input").is_none();
+        if existing {
+            let (state, changed) = &*held;
+            let mut state = state.lock().unwrap();
+            state.0 = true;
+            changed.notify_all();
+            while !state.1 {
+                state = changed.wait(state).unwrap();
+            }
+        }
+    });
+    let run_id = world.create(&["01a3-traj-00"], true);
+    let log = world.plugin.folder.path().join("daemon.log");
+    let daemon = world
+        .plugin
+        .command(&["daemon"], &world.env())
+        .stderr(std::fs::File::create(&log).unwrap())
+        .spawn()
+        .unwrap();
+    world.daemons.borrow_mut().push(daemon.id());
+    {
+        let (state, changed) = &*gate;
+        let mut state = state.lock().unwrap();
+        while !state.0 {
+            state = changed.wait(state).unwrap();
+        }
+    }
+
+    let cancelled = world
+        .plugin
+        .run_with(&["cancel", "--item", &run_id], &world.env());
+    assert_eq!(cancelled.code, 0, "{}", cancelled.err);
+    {
+        let (state, changed) = &*gate;
+        state.lock().unwrap().1 = true;
+        changed.notify_all();
+    }
+    let said = format!("Run {run_id} cancelled during scoring");
+    world.wait_for("the stage to stop", || {
+        std::fs::read_to_string(&log).is_ok_and(|text| text.contains(&said))
+    });
+    stop(daemon);
+
+    assert_eq!(world.status(&run_id), "cancelled");
+    assert_eq!(world.column(&run_id, "scoring_result"), Value::Null);
+    assert_eq!(world.column(&run_id, "error"), Value::Null);
+    let progress: Value =
+        serde_json::from_str(world.column(&run_id, "scoring_progress").as_str().unwrap()).unwrap();
+    assert!(progress["total"].as_i64().unwrap() > 0, "{progress}");
+    assert!(
+        !world.fake.requests().iter().any(|r| r["method"] == "POST"
+            && r["path"].as_str().unwrap_or_default().ends_with("/scores")),
+        "no Score written after the cancel"
+    );
 }

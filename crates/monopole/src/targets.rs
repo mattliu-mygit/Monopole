@@ -887,3 +887,175 @@ pub fn overlay(
     }
     Ok(Value::Object(derived))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn registry(folder: &Path, targets: Value) -> String {
+        let path = folder.join("targets.json");
+        let document = json!({"schema_version": "1", "targets": targets});
+        std::fs::write(&path, document.to_string()).unwrap();
+        path.display().to_string()
+    }
+
+    fn captured(registry: &Registry) -> Vec<String> {
+        locators(&registry.capture().unwrap())
+    }
+
+    fn markdown_root(files: Value) -> Value {
+        json!([{"kind": "markdown_root", "id": "repo", "root": "repo", "files": files,
+                "allow_create": true}])
+    }
+
+    #[test]
+    fn a_skill_collection_captures_each_direct_skill_folder_by_name() {
+        let folder = tempfile::tempdir().unwrap();
+        let skills = folder.path().join("skills");
+        for (dir, file) in [
+            ("beta", "SKILL.md"),
+            ("alpha", "SKILL.md"),
+            ("alpha", "extra.md"),
+            ("nested/child", "SKILL.md"),
+            ("empty", "README.md"),
+        ] {
+            std::fs::create_dir_all(skills.join(dir)).unwrap();
+            std::fs::write(skills.join(dir).join(file), dir).unwrap();
+        }
+        std::fs::write(skills.join("loose.md"), "not a folder").unwrap();
+        let path = registry(
+            folder.path(),
+            json!([
+                {"kind": "file", "id": "soul", "path": "SOUL.md"},
+                {"kind": "skill_collection", "id": "repo-skills", "root": "skills"},
+            ]),
+        );
+
+        let loaded = Registry::load(&path).unwrap();
+
+        assert_eq!(
+            captured(&loaded),
+            [
+                "file:soul",
+                "skills:repo-skills/alpha/SKILL.md",
+                "skills:repo-skills/beta/SKILL.md"
+            ]
+        );
+        std::fs::create_dir_all(skills.join("bad name")).unwrap();
+        std::fs::write(skills.join("bad name/SKILL.md"), "bad").unwrap();
+        let error = loaded.capture().unwrap_err();
+        assert_eq!(
+            error,
+            "invalid skill directory name in collection repo-skills"
+        );
+    }
+
+    #[test]
+    fn a_missing_skill_collection_captures_nothing() {
+        let folder = tempfile::tempdir().unwrap();
+        let path = registry(
+            folder.path(),
+            json!([{"kind": "skill_collection", "id": "s", "root": "skills"}]),
+        );
+        assert!(captured(&Registry::load(&path).unwrap()).is_empty());
+    }
+
+    #[test]
+    fn a_markdown_create_registers_its_file_sorted_and_undo_removes_it() {
+        let folder = tempfile::tempdir().unwrap();
+        std::fs::create_dir(folder.path().join("repo")).unwrap();
+        std::fs::write(folder.path().join("repo/AGENTS.md"), "old").unwrap();
+        let path = registry(
+            folder.path(),
+            markdown_root(json!(["zeta.md", "AGENTS.md"])),
+        );
+        let mut loaded = Registry::load(&path).unwrap();
+        let created = "markdown:repo/skills/new/SKILL.md".to_string();
+
+        let added = loaded
+            .register_creates(&[created.clone(), "markdown:repo/AGENTS.md".into()])
+            .unwrap();
+
+        assert_eq!(added, std::slice::from_ref(&created));
+        let document: Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        assert_eq!(
+            document["targets"][0]["files"],
+            json!(["AGENTS.md", "skills/new/SKILL.md", "zeta.md"])
+        );
+        let reloaded = Registry::load(&path).unwrap();
+        assert!(
+            reloaded
+                .capture_including(std::slice::from_ref(&created))
+                .unwrap()
+                .is_ok()
+        );
+        // Registering again adds nothing and leaves the file alone.
+        assert!(
+            loaded
+                .register_creates(std::slice::from_ref(&created))
+                .unwrap()
+                .is_empty()
+        );
+
+        loaded
+            .unregister_absent_creates(std::slice::from_ref(&created))
+            .unwrap();
+        let document: Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        assert_eq!(
+            document["targets"][0]["files"],
+            json!(["AGENTS.md", "zeta.md"])
+        );
+    }
+
+    #[test]
+    fn undo_refuses_a_create_whose_file_exists() {
+        let folder = tempfile::tempdir().unwrap();
+        std::fs::create_dir_all(folder.path().join("repo/new")).unwrap();
+        let path = registry(folder.path(), markdown_root(json!([])));
+        let mut loaded = Registry::load(&path).unwrap();
+        let created = "markdown:repo/new/AGENTS.md".to_string();
+        loaded
+            .register_creates(std::slice::from_ref(&created))
+            .unwrap();
+        std::fs::write(folder.path().join("repo/new/AGENTS.md"), "# New").unwrap();
+
+        let error = loaded
+            .unregister_absent_creates(std::slice::from_ref(&created))
+            .unwrap_err();
+
+        assert_eq!(
+            error,
+            format!("cannot unregister an existing target: {created}")
+        );
+    }
+
+    #[test]
+    fn a_create_is_refused_when_the_root_disallows_it_or_the_registry_changed() {
+        let folder = tempfile::tempdir().unwrap();
+        let created = "markdown:repo/new/AGENTS.md".to_string();
+        let closed = json!([{"kind": "markdown_root", "id": "repo", "root": "repo",
+                             "files": [], "allow_create": false}]);
+        let path = registry(folder.path(), closed);
+        let mut loaded = Registry::load(&path).unwrap();
+        assert_eq!(
+            loaded
+                .register_creates(std::slice::from_ref(&created))
+                .unwrap_err(),
+            format!("'{created}'")
+        );
+
+        let path = registry(folder.path(), markdown_root(json!([])));
+        let mut loaded = Registry::load(&path).unwrap();
+        let human_edit = r#"{"schema_version": "1", "targets": [], "note": "human edit"}"#;
+        std::fs::write(&path, human_edit).unwrap();
+        assert_eq!(
+            loaded
+                .register_creates(std::slice::from_ref(&created))
+                .unwrap_err(),
+            "target registry changed after it was loaded"
+        );
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), human_edit);
+    }
+}

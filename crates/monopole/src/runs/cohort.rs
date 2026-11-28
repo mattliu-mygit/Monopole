@@ -256,10 +256,10 @@ fn validated(cohort: &Value) -> Result<(Vec<Value>, Vec<Value>), String> {
     if !cohort["sessions"].is_array() || sessions.is_empty() {
         return invalid("sessions");
     }
-    if cohort["turn_count"] != json!(turns.len()) {
+    if !count_equals(&cohort["turn_count"], turns.len()) {
         return invalid("turn count");
     }
-    if cohort["session_count"] != json!(sessions.len()) {
+    if !count_equals(&cohort["session_count"], sessions.len()) {
         return invalid("session count");
     }
     let mut traces = BTreeSet::new();
@@ -463,6 +463,17 @@ pub fn evaluated_models(cohort: &Value) -> Vec<(Option<String>, String)> {
         .collect()
 }
 
+/// Python's `count != len(...)`: a float or a boolean equal to the length matches too, and the
+/// cohort ID, computed over the value as written, decides whether it was tampered with.
+fn count_equals(count: &Value, len: usize) -> bool {
+    match count {
+        Value::Number(number) if number.is_f64() => number.as_f64() == Some(len as f64),
+        Value::Number(number) => number.as_u64() == Some(len as u64),
+        Value::Bool(flag) => usize::from(*flag) == len,
+        _ => false,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use serde_json::Value;
@@ -479,12 +490,6 @@ mod tests {
                 Err(error) => error,
             };
             let name = case["name"].as_str().unwrap();
-            if name == "turn count as float" {
-                // Python's `4.0 == 4` accepts a float count whose cohort ID was recomputed;
-                // Rust refuses any count that isn't the exact integer.
-                assert_eq!(found, "invalid pinned turn cohort: turn count");
-                continue;
-            }
             assert_eq!(
                 found,
                 case["outcome"].as_str().unwrap(),

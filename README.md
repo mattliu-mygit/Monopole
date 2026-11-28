@@ -53,12 +53,15 @@ smol --version
 
 ### 3. Configure W&B access
 
-Set `WANDB_API_KEY` in your shell, or save the key from the plugin page's
-provider settings (`set-key`):
+Set `WANDB_API_KEY` in your shell or in a repo-root `.env` file, or save the key
+from the plugin page's provider settings (`set-key`):
 
-```bash
-export WANDB_API_KEY=your-key
+```dotenv
+WANDB_API_KEY=your-key
 ```
+
+Monopole reads the nearest `.env` at or above the folder holding its binary
+(`libexec/`) and sets only the variables your environment doesn't already have.
 
 If you already use the W&B CLI, its `api.wandb.ai` entry in `~/.netrc` also
 works. Monopole finds the CES scope and Dataset in the adapter's

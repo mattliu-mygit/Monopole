@@ -14,10 +14,13 @@
 //! depth}], "cases": [{case_id, trajectory_id, input, output, child_trajectory_ids}],
 //! "scorers": [{name, value_type, target_kind, evaluations: ["turns"|"sessions"]}],
 //! "scores": [{scorer, target: {kind, id}, value}], "faults": {"storage_limit": N,
-//! "busy_requests": N}}`. A seeded Scorer gets the ID Monopole's own create of it would get, and
+//! "busy_requests": N, "histogram_too_large": true, "refused_score_targets": [ID]}}`. A seeded Scorer gets the ID Monopole's own create of it would get, and
 //! a seeded Evaluation selection uses the label Monopole's Evaluation create names.
 //! `storage_limit` answers any page larger than N with 503 storage_capacity_exceeded;
 //! `busy_requests` answers the first N requests with 503 and `Retry-After: 0`.
+//! `histogram_too_large` answers the results of Monopole's value-histogram queries (named
+//! "... values by ...") with CES's 400 result-row guard. `refused_score_targets` answers a Score
+//! write on any of those targets with 400, every time.
 
 pub mod filter;
 
@@ -76,6 +79,17 @@ impl Fake {
         self.state.lock().unwrap().scores.clone()
     }
 
+    /// From now on, refuses every Score write on these targets, as the `refused_score_targets`
+    /// fault does.
+    pub fn refuse_score_targets(&self, ids: &[&str]) {
+        self.state.lock().unwrap().refused_score_targets = ids.iter().map(|id| json!(id)).collect();
+    }
+
+    /// Drops every Score stored so far, as if none had been written.
+    pub fn forget_scores(&self) {
+        self.state.lock().unwrap().scores.clear();
+    }
+
     /// Calls `each` with every request as it arrives, such as to append it to a file.
     pub fn on_request(&self, each: impl Fn(&Value) + Send + 'static) {
         self.state.lock().unwrap().listener = Some(Box::new(each));
@@ -107,6 +121,8 @@ struct State {
     writes: HashMap<String, (Value, Vec<String>)>,
     storage_limit: Option<usize>,
     busy: usize,
+    histogram_too_large: bool,
+    refused_score_targets: Vec<Value>,
     log: Vec<Value>,
     listener: Option<Listener>,
 }
@@ -149,6 +165,8 @@ impl State {
                 .as_u64()
                 .map(|n| n as usize),
             busy: dataset["faults"]["busy_requests"].as_u64().unwrap_or(0) as usize,
+            histogram_too_large: dataset["faults"]["histogram_too_large"] == json!(true),
+            refused_score_targets: array(&dataset["faults"]["refused_score_targets"]),
             log: Vec::new(),
             listener: None,
         };
@@ -645,6 +663,9 @@ impl State {
             return not_found("evaluation");
         };
         let definition = &body["definition"];
+        if self.histogram_too_large && str_of(&body["name"]).contains(" values by ") {
+            return error(400, "invalid", "at most 10000 result rows per request");
+        }
         let kind = found.kind.as_str();
         // Each target: (ID, root or Case input, depth).
         let targets: Vec<(String, Value, Value)> = if kind == "case" {
@@ -747,6 +768,12 @@ impl State {
                 "idempotency_conflict",
                 "the key was used for another body",
             );
+        }
+        if array(&body["scores"])
+            .iter()
+            .any(|score| self.refused_score_targets.contains(&score["target"]["id"]))
+        {
+            return error(400, "invalid", "the Score write was refused");
         }
         let mut ids = Vec::new();
         for (index, score) in array(&body["scores"]).into_iter().enumerate() {

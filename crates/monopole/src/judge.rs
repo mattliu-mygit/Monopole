@@ -337,3 +337,43 @@ pub fn judge(args: &Args) -> Result<i32> {
         Ok(if errors > 0 { 1 } else { 0 })
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::selected_rubrics;
+
+    fn ids(found: Vec<serde_json::Value>) -> Vec<String> {
+        found
+            .iter()
+            .map(|rubric| rubric["id"].as_str().unwrap().to_string())
+            .collect()
+    }
+
+    #[test]
+    fn rubric_keeps_the_requested_order_once_each() {
+        let found = selected_rubrics(Some(
+            " judge.tool_choice,judge.verification , judge.tool_choice",
+        ));
+        assert_eq!(
+            ids(found.unwrap()),
+            ["judge.tool_choice", "judge.verification"]
+        );
+        let all = ids(selected_rubrics(None).unwrap());
+        assert!(all.len() > 2 && all.contains(&"judge.error_recovery".to_string()));
+    }
+
+    #[test]
+    fn rubric_refuses_unknown_and_empty_names() {
+        let unknown = selected_rubrics(Some("judge.verification,nope,nope")).unwrap_err();
+        assert!(
+            unknown.starts_with("Unknown rubric(s): nope. Available: judge.verification, "),
+            "{unknown}"
+        );
+        // An empty name is unknown too, rendered as Python's ", ".join did.
+        let empty = selected_rubrics(Some("judge.verification,,nope")).unwrap_err();
+        assert!(
+            empty.starts_with("Unknown rubric(s): , nope. Available: "),
+            "{empty}"
+        );
+    }
+}

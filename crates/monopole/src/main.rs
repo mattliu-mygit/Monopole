@@ -851,7 +851,25 @@ fn run(action: Action) -> Result<()> {
     Ok(())
 }
 
+/// The nearest `.env` in the binary's folder or one above it, such as the checkout's root above
+/// `libexec/`, sets the variables the environment lacks, as Python's `load_dotenv()` did.
+fn load_dotenv() {
+    let Ok(binary) = std::env::current_exe() else {
+        return;
+    };
+    if let Some(found) = binary
+        .ancestors()
+        .skip(1)
+        .map(|folder| folder.join(".env"))
+        .find(|file| file.is_file())
+    {
+        // python-dotenv skips what it can't parse; a bad file leaves the environment as it is.
+        let _ = dotenvy::from_path(found);
+    }
+}
+
 fn main() -> ExitCode {
+    load_dotenv();
     let cli = Cli::parse();
     match run(cli.action) {
         Ok(()) => ExitCode::SUCCESS,

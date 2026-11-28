@@ -228,3 +228,89 @@ fn a_running_tool_is_not_started_twice() {
     assert_eq!(ran.code, 1);
     assert!(ran.err.contains("score is already running"));
 }
+
+#[test]
+fn backfill_end_is_the_last_day_on_the_page_and_an_instant_in_the_terminal() {
+    // Python's plugin tool counted the --end day in full; its terminal `backfill` parsed --end
+    // as a time and kept turns that started at or before it, so a bare day ends at its midnight.
+    let (plugin, fake) = (Plugin::new(), Fake::start(dataset()));
+    let page = confirmed(
+        &plugin,
+        fake.url(),
+        &["backfill", "--start", "2026-11-08", "--end", "2026-11-08"],
+    )
+    .json();
+    let output = page["output"].as_str().unwrap();
+    assert!(output.starts_with("Backfilled "), "{output}");
+    assert!(!output.contains(" 0 turns"), "{output}");
+
+    let (plugin, fake) = (Plugin::new(), Fake::start(dataset()));
+    let terminal = plugin.run_with(
+        &["backfill", "--start", "2026-11-08", "--end", "2026-11-08"],
+        &env(fake.url()),
+    );
+    assert_eq!(terminal.code, 0, "{}", terminal.err);
+    assert_eq!(terminal.out, "No turns found in date range.\n");
+    let through = plugin.run_with(
+        &[
+            "backfill",
+            "--start",
+            "2026-11-08",
+            "--end",
+            "2026-11-08T23:59:59",
+        ],
+        &env(fake.url()),
+    );
+    assert_eq!(through.code, 0, "{}", through.err);
+    assert!(through.out.starts_with("Backfilled "), "{}", through.out);
+}
+
+/// The binary copied to `<root>/libexec/monopole`, as bin/monopole runs it from a checkout.
+fn installed(root: &std::path::Path) -> std::path::PathBuf {
+    let libexec = root.join("libexec");
+    std::fs::create_dir_all(&libexec).unwrap();
+    let binary = libexec.join("monopole");
+    std::fs::copy(env!("CARGO_BIN_EXE_monopole"), &binary).unwrap();
+    binary
+}
+
+#[test]
+fn a_dotenv_at_the_checkout_root_fills_unset_variables_and_never_overrides_set_ones() {
+    // Python's CLI called load_dotenv(), which found the nearest .env above the package and
+    // set only the variables the environment lacked.
+    let (plugin, fake) = (Plugin::new(), Fake::start(dataset()));
+    let root = plugin.folder.path().join("checkout");
+    let binary = installed(&root);
+    std::fs::write(
+        root.join(".env"),
+        format!(
+            "# provider credentials\nWEAVE_AGENT_SIGNALS_CES_URL={}\nexport \
+         WEAVE_AGENT_SIGNALS_CES_SCOPE_REF=\"team/project\"\nWEAVE_AGENT_SIGNALS_CES_DATASET_ID='ds-fake'\nWANDB_API_KEY=fake-key\n",
+            fake.url()
+        ),
+    )
+    .unwrap();
+    let run = |env: &[(&str, &str)]| {
+        let command = plugin.command(&["backfill", "--start", "2027-01-01"], env);
+        let mut real = std::process::Command::new(&binary);
+        real.args(command.get_args()).env_clear();
+        for (key, value) in command.get_envs() {
+            if let Some(value) = value {
+                real.env(key, value);
+            }
+        }
+        common::ran(real.output().unwrap())
+    };
+
+    let from_file = run(&[]);
+    assert_eq!(from_file.code, 0, "{}", from_file.err);
+    assert_eq!(from_file.out, "No turns found in date range.\n");
+    // A set variable wins over the file's, even empty, so the Dataset is missing (exit 2).
+    let set = run(&[("WEAVE_AGENT_SIGNALS_CES_DATASET_ID", "")]);
+    assert_eq!(set.code, 2, "{}{}", set.out, set.err);
+
+    // Without the file the command lacks its CES settings (exit 2).
+    std::fs::remove_file(root.join(".env")).unwrap();
+    let missing = run(&[]);
+    assert_eq!(missing.code, 2, "{}{}", missing.out, missing.err);
+}

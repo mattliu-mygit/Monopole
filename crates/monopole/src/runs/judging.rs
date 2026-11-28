@@ -915,7 +915,57 @@ fn write_judge_scores(
 
 #[cfg(test)]
 mod tests {
-    use super::python_g;
+    use super::{MAX_OUTCOMES, State, python_g, record_failure};
+    use serde_json::json;
+
+    #[test]
+    fn a_resumed_call_is_counted_once() {
+        let mut state = State::default();
+        assert!(state.record_phase_call("req-1", "window"));
+        assert!(
+            !state.record_phase_call("req-1", "window"),
+            "already counted"
+        );
+        assert!(state.record_phase_call("req-2", "digest"));
+        assert!(
+            !state.record_phase_call("req-3", "other"),
+            "not a judging phase"
+        );
+        assert_eq!((state.digest, state.window, state.merge), (1, 1, 0));
+    }
+
+    #[test]
+    fn failure_summaries_are_bounded_but_counted_in_full() {
+        let mut state = State::default();
+        let failed = MAX_OUTCOMES + 5;
+        for index in 0..failed {
+            let session = format!("s{index}");
+            record_failure(
+                &mut state,
+                "judge.verification",
+                "parse",
+                "bad",
+                &[],
+                &session,
+            );
+        }
+        let payload = state.payload("plan", false);
+        assert_eq!(payload["failure_count"], json!(failed));
+        assert_eq!(payload["attempt_summary_count"], json!(failed));
+        assert_eq!(payload["failure_detail_count"], json!(failed));
+        assert_eq!(
+            payload["attempt_summaries"].as_array().unwrap().len(),
+            MAX_OUTCOMES
+        );
+        assert_eq!(
+            payload["failure_details"].as_array().unwrap().len(),
+            MAX_OUTCOMES
+        );
+        assert_eq!(payload["attempt_summaries_truncated"], true);
+        assert_eq!(payload["failure_details_truncated"], true);
+        // The first failures are the ones kept.
+        assert_eq!(payload["failure_details"][0]["conversation_id"], "s0");
+    }
 
     #[test]
     fn g_formatting_matches_python() {

@@ -186,4 +186,47 @@ mod tests {
             );
         }
     }
+
+    #[test]
+    fn digest_hashes_sorted_compact_unescaped_json() {
+        let expected = format!(
+            "sha256:{}",
+            hex::encode(Sha256::digest("{\"a\":\"é\",\"b\":[1,2.5]}".as_bytes()))
+        );
+        assert_eq!(digest(&json!({"b": [1, 2.5], "a": "é"})), expected);
+    }
+
+    #[test]
+    fn the_model_catalog_version_tracks_the_installed_clis_and_nothing_else() {
+        let version = |installed: &[&str]| {
+            model_catalog(|executable| installed.contains(&executable))["catalog_version"].clone()
+        };
+        assert_eq!(version(&["codex"]), version(&["codex"]));
+        assert_ne!(version(&["codex"]), version(&[]));
+        assert_ne!(version(&["codex"]), version(&["claude"]));
+        // An executable no model needs changes nothing.
+        assert_eq!(version(&["codex", "git"]), version(&["codex"]));
+    }
+
+    #[test]
+    fn preferences_come_first_then_every_other_model_by_id() {
+        let (a, b, c) = (json!({"id": "a"}), json!({"id": "b"}), json!({"id": "c"}));
+        let found = ordered(&[&c, &a, &b], &["b", "missing"]);
+        assert_eq!(ids(&found), [json!("b"), json!("a"), json!("c")]);
+    }
+
+    #[test]
+    fn which_finds_only_executable_files_on_path() {
+        use std::os::unix::fs::PermissionsExt;
+        let folder = tempfile::tempdir().unwrap();
+        let tool = folder.path().join("tool");
+        std::fs::write(&tool, "").unwrap();
+        std::fs::create_dir(folder.path().join("dir")).unwrap();
+        let path = format!("/nonexistent:{}", folder.path().display());
+        assert!(!which("tool", &path), "not executable yet");
+        std::fs::set_permissions(&tool, std::fs::Permissions::from_mode(0o755)).unwrap();
+        assert!(which("tool", &path));
+        assert!(!which("dir", &path), "a folder is not a program");
+        assert!(!which("tool", "/nonexistent"));
+    }
 }
