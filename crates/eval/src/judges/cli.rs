@@ -668,7 +668,8 @@ pub enum CliError {
         provider_issue: Map<String, Value>,
         request_count: u32,
     },
-    Io(String),
+    /// The CLI couldn't run: the Python exception's name and the error's text.
+    Io(&'static str, String),
 }
 
 impl std::fmt::Display for CliError {
@@ -677,14 +678,19 @@ impl std::fmt::Display for CliError {
             CliError::Cancelled => f.write_str("cancelled"),
             CliError::SchemaUnsupported { .. } => f.write_str("schema_output_unsupported"),
             CliError::Process { message, .. } => f.write_str(message),
-            CliError::Io(text) => f.write_str(text),
+            CliError::Io(_, text) => f.write_str(text),
         }
     }
 }
 
 impl From<std::io::Error> for CliError {
     fn from(error: std::io::Error) -> Self {
-        CliError::Io(error.to_string())
+        let name = match error.kind() {
+            std::io::ErrorKind::NotFound => "FileNotFoundError",
+            std::io::ErrorKind::PermissionDenied => "PermissionError",
+            _ => "OSError",
+        };
+        CliError::Io(name, error.to_string())
     }
 }
 

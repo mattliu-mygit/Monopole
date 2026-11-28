@@ -104,7 +104,8 @@ def shapes(root: type[BaseModel]) -> dict:
 
 
 def rubrics() -> dict:
-    """Each session rubric's prompt text and its catalog descriptor, which a pinned rubric
+    """Each session rubric's prompt text, the tags its Score carries below and at or above
+    its threshold, and its catalog descriptor, which a pinned rubric
     must still equal."""
 
     catalog = build_rubric_catalog()
@@ -112,6 +113,8 @@ def rubrics() -> dict:
         rubric_id: {
             "system_prompt": rubric.system_prompt,
             "criteria_text": rubric.criteria_text,
+            "tags_on_low": rubric.tags_on_low,
+            "tags_on_high": rubric.tags_on_high,
             "descriptor": catalog.rubric(rubric_id).model_dump(mode="json"),
         }
         for rubric_id, rubric in SESSION_RUBRICS.items()

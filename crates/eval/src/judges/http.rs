@@ -62,6 +62,8 @@ pub enum ErrorKind {
     Decode,
     /// The JSON wasn't a completion: "KeyError", "IndexError", or "TypeError".
     Malformed(&'static str),
+    /// Any other failure, under its Python exception's name (a local CLI's `RuntimeError`).
+    Other(&'static str),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -75,7 +77,7 @@ pub struct InferenceError {
 }
 
 impl InferenceError {
-    fn new(kind: ErrorKind, count: u32) -> InferenceError {
+    pub fn new(kind: ErrorKind, count: u32) -> InferenceError {
         InferenceError {
             kind,
             transport_request_count: count,
@@ -92,7 +94,9 @@ impl InferenceError {
             ErrorKind::ContextExceeded => "InferenceContextExceeded",
             ErrorKind::OutputExceeded => "InferenceOutputExceeded",
             ErrorKind::Status(_) => "HTTPStatusError",
-            ErrorKind::Transport(name) | ErrorKind::Malformed(name) => name,
+            ErrorKind::Transport(name) | ErrorKind::Malformed(name) | ErrorKind::Other(name) => {
+                name
+            }
             ErrorKind::Decode => "JSONDecodeError",
         }
     }

@@ -86,6 +86,9 @@ fn format(template: &str, fields: &[(&str, &str)]) -> String {
 pub struct Rubric {
     pub system_prompt: String,
     pub criteria_text: String,
+    /// The tags a Score below the threshold carries, and at or above it.
+    pub tags_on_low: Vec<String>,
+    pub tags_on_high: Vec<String>,
     pub descriptor: Value,
 }
 
@@ -101,12 +104,23 @@ static RUBRICS: LazyLock<HashMap<String, Rubric>> = LazyLock::new(|| {
                 Rubric {
                     system_prompt: rubric["system_prompt"].as_str().unwrap().into(),
                     criteria_text: rubric["criteria_text"].as_str().unwrap().into(),
+                    tags_on_low: strings(&rubric["tags_on_low"]),
+                    tags_on_high: strings(&rubric["tags_on_high"]),
                     descriptor: rubric["descriptor"].clone(),
                 },
             )
         })
         .collect()
 });
+
+fn strings(value: &Value) -> Vec<String> {
+    value
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|v| v.as_str().map(str::to_string))
+        .collect()
+}
 
 /// The rubric a pinned descriptor names, refused when its content changed since pinning.
 pub fn pinned_rubric(descriptor: &Value) -> Result<&'static Rubric, String> {
