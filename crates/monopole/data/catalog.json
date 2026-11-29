@@ -643,7 +643,6 @@
     "openai:gpt-4o"
   ],
   "evaluator_preferences": [
-    "wandb:gpt-oss-120b",
     "wandb:Llama-3.1-8B",
     "wandb:granite-4.2-8b",
     "wandb:gpt-oss-20b",
@@ -664,6 +663,16 @@
     "codex:gpt-5.4-mini",
     "claude:claude-haiku-4-5"
   ],
+  "unrecommended": {
+    "wandb:DeepSeek-V4-Pro-0813": [
+      "proposal_writer",
+      "judge",
+      "proposal_evaluator"
+    ],
+    "wandb:gpt-oss-120b": [
+      "proposal_evaluator"
+    ]
+  },
   "rubrics": [
     {
       "id": "judge.verification",

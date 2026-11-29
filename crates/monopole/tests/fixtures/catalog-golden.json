@@ -2,7 +2,7 @@
   "all": {
     "format": 1,
     "models": {
-      "catalog_version": "sha256:3f2c1eef5b6b881215efea312314be728bcd8080ffd41840b02059393fe94300",
+      "catalog_version": "sha256:cfc620a4bf9fc04d76f75751c372c662fffaa88566dc2ac3e440fa9dd6d2f559",
       "available_models": [
         {
           "id": "wandb:gpt-oss-120b",
@@ -307,24 +307,6 @@
           "merge_budget_tokens": 128000
         },
         {
-          "id": "wandb:DeepSeek-V4-Pro-0813",
-          "label": "DeepSeek V4 Pro 0813",
-          "provider": "wandb",
-          "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
-          "family": "deepseek",
-          "supported_roles": [
-            "proposal_writer",
-            "judge",
-            "proposal_evaluator"
-          ],
-          "max_input_tokens": 1049000,
-          "token_counter": "utf8_bytes_div_3",
-          "question_budget_tokens": 8000,
-          "window_budget_tokens": 96000,
-          "whole_budget_tokens": 96000,
-          "merge_budget_tokens": 128000
-        },
-        {
           "id": "wandb:DeepSeek-V4.1-Flash",
           "label": "DeepSeek V4.1 Flash",
           "provider": "wandb",
@@ -611,6 +593,24 @@
           "window_budget_tokens": 32000,
           "whole_budget_tokens": 32000,
           "merge_budget_tokens": 32000
+        },
+        {
+          "id": "wandb:DeepSeek-V4-Pro-0813",
+          "label": "DeepSeek V4 Pro 0813",
+          "provider": "wandb",
+          "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+          "family": "deepseek",
+          "supported_roles": [
+            "proposal_writer",
+            "judge",
+            "proposal_evaluator"
+          ],
+          "max_input_tokens": 1049000,
+          "token_counter": "utf8_bytes_div_3",
+          "question_budget_tokens": 8000,
+          "window_budget_tokens": 96000,
+          "whole_budget_tokens": 96000,
+          "merge_budget_tokens": 128000
         }
       ],
       "judging_context": {
@@ -631,7 +631,6 @@
         "claude:claude-sonnet-5"
       ],
       "proposal_evaluator_preferences": [
-        "wandb:gpt-oss-120b",
         "wandb:Llama-3.1-8B",
         "wandb:granite-4.2-8b",
         "wandb:gpt-oss-20b",
@@ -648,7 +647,6 @@
         "wandb:Beam-1.0-501B-A23B",
         "wandb:DeepSeek-V3.1",
         "wandb:DeepSeek-V4-Flash-0731",
-        "wandb:DeepSeek-V4-Pro-0813",
         "wandb:DeepSeek-V4.1-Flash",
         "wandb:DeepSeek-V4.1-Flash-1017",
         "wandb:GLM-5.2",
@@ -724,7 +722,7 @@
   "none": {
     "format": 1,
     "models": {
-      "catalog_version": "sha256:38b2f12a31edf009e0166167f869c64b0aa12cfbdc2a8d783d29ba6083c196bf",
+      "catalog_version": "sha256:4973f840f8dec8b0d44a1563e374b84b84d67dd5391eab05eb7913d460f51fed",
       "available_models": [
         {
           "id": "wandb:gpt-oss-120b",
@@ -887,24 +885,6 @@
           "merge_budget_tokens": 128000
         },
         {
-          "id": "wandb:DeepSeek-V4-Pro-0813",
-          "label": "DeepSeek V4 Pro 0813",
-          "provider": "wandb",
-          "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
-          "family": "deepseek",
-          "supported_roles": [
-            "proposal_writer",
-            "judge",
-            "proposal_evaluator"
-          ],
-          "max_input_tokens": 1049000,
-          "token_counter": "utf8_bytes_div_3",
-          "question_budget_tokens": 8000,
-          "window_budget_tokens": 96000,
-          "whole_budget_tokens": 96000,
-          "merge_budget_tokens": 128000
-        },
-        {
           "id": "wandb:DeepSeek-V4.1-Flash",
           "label": "DeepSeek V4.1 Flash",
           "provider": "wandb",
@@ -1191,6 +1171,24 @@
           "window_budget_tokens": 32000,
           "whole_budget_tokens": 32000,
           "merge_budget_tokens": 32000
+        },
+        {
+          "id": "wandb:DeepSeek-V4-Pro-0813",
+          "label": "DeepSeek V4 Pro 0813",
+          "provider": "wandb",
+          "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+          "family": "deepseek",
+          "supported_roles": [
+            "proposal_writer",
+            "judge",
+            "proposal_evaluator"
+          ],
+          "max_input_tokens": 1049000,
+          "token_counter": "utf8_bytes_div_3",
+          "question_budget_tokens": 8000,
+          "window_budget_tokens": 96000,
+          "whole_budget_tokens": 96000,
+          "merge_budget_tokens": 128000
         }
       ],
       "judging_context": {
@@ -1211,7 +1209,6 @@
         "wandb:DeepSeek-V4.1-Flash"
       ],
       "proposal_evaluator_preferences": [
-        "wandb:gpt-oss-120b",
         "wandb:Llama-3.1-8B",
         "wandb:granite-4.2-8b",
         "wandb:gpt-oss-20b",
@@ -1220,7 +1217,6 @@
         "wandb:Beam-1.0-501B-A23B",
         "wandb:DeepSeek-V3.1",
         "wandb:DeepSeek-V4-Flash-0731",
-        "wandb:DeepSeek-V4-Pro-0813",
         "wandb:DeepSeek-V4.1-Flash",
         "wandb:DeepSeek-V4.1-Flash-1017",
         "wandb:GLM-5.2",
@@ -1296,7 +1292,7 @@
   "claude": {
     "format": 1,
     "models": {
-      "catalog_version": "sha256:07fe6b78052529e5a0e1154360fbe5dab41e6668d1a4e3a245efcda88c279fbc",
+      "catalog_version": "sha256:a106247325a5c8f45b9adcb0ea50dd54314721cdd585ece67dc7d382ebc280c5",
       "available_models": [
         {
           "id": "wandb:gpt-oss-120b",
@@ -1495,24 +1491,6 @@
           "merge_budget_tokens": 128000
         },
         {
-          "id": "wandb:DeepSeek-V4-Pro-0813",
-          "label": "DeepSeek V4 Pro 0813",
-          "provider": "wandb",
-          "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
-          "family": "deepseek",
-          "supported_roles": [
-            "proposal_writer",
-            "judge",
-            "proposal_evaluator"
-          ],
-          "max_input_tokens": 1049000,
-          "token_counter": "utf8_bytes_div_3",
-          "question_budget_tokens": 8000,
-          "window_budget_tokens": 96000,
-          "whole_budget_tokens": 96000,
-          "merge_budget_tokens": 128000
-        },
-        {
           "id": "wandb:DeepSeek-V4.1-Flash",
           "label": "DeepSeek V4.1 Flash",
           "provider": "wandb",
@@ -1799,6 +1777,24 @@
           "window_budget_tokens": 32000,
           "whole_budget_tokens": 32000,
           "merge_budget_tokens": 32000
+        },
+        {
+          "id": "wandb:DeepSeek-V4-Pro-0813",
+          "label": "DeepSeek V4 Pro 0813",
+          "provider": "wandb",
+          "provider_model": "deepseek-ai/DeepSeek-V4-Pro-0813",
+          "family": "deepseek",
+          "supported_roles": [
+            "proposal_writer",
+            "judge",
+            "proposal_evaluator"
+          ],
+          "max_input_tokens": 1049000,
+          "token_counter": "utf8_bytes_div_3",
+          "question_budget_tokens": 8000,
+          "window_budget_tokens": 96000,
+          "whole_budget_tokens": 96000,
+          "merge_budget_tokens": 128000
         }
       ],
       "judging_context": {
@@ -1819,7 +1815,6 @@
         "claude:claude-sonnet-5"
       ],
       "proposal_evaluator_preferences": [
-        "wandb:gpt-oss-120b",
         "wandb:Llama-3.1-8B",
         "wandb:granite-4.2-8b",
         "wandb:gpt-oss-20b",
@@ -1830,7 +1825,6 @@
         "wandb:Beam-1.0-501B-A23B",
         "wandb:DeepSeek-V3.1",
         "wandb:DeepSeek-V4-Flash-0731",
-        "wandb:DeepSeek-V4-Pro-0813",
         "wandb:DeepSeek-V4.1-Flash",
         "wandb:DeepSeek-V4.1-Flash-1017",
         "wandb:GLM-5.2",

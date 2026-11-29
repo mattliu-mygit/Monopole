@@ -312,7 +312,11 @@ capacities, reading budgets, and role capabilities are maintained in the
 versioned local catalog: the live endpoint reports accessible IDs but not the
 metadata required to pin a reproducible run. Catalog construction therefore
 remains deterministic and offline; explicit catalog updates track the service's
-lifecycle changes.
+lifecycle changes. A model the catalog marks unrecommended for a role, such as
+one the endpoint lists but that answers HTTP 404, or one whose scores proved
+unusable in that role, stays selectable but is never that role's
+recommendation; one unrecommended as a writer or judge is listed last, so a
+fallback pick reaches it only when nothing else fits.
 
 Selection-time capacity estimation hydrates only the selected sessions, renders
 their compact judging evidence once, and counts each rendered turn with each

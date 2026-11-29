@@ -1,8 +1,7 @@
 //! The models and rubrics a new run can choose (`catalogs.py` `build_model_catalog`,
 //! `build_rubric_catalog`), as the `catalog` action prints them. `data/catalog.json` holds the
-//! descriptors and preferences; until judging is ported the Python catalogs stay their source and
-//! `scripts/generate_catalog_data.py` writes it. A local CLI's models are listed only while its
-//! executable is on PATH.
+//! descriptors, preferences, and the roles each model is unrecommended for. A local CLI's models
+//! are listed only while its executable is on PATH.
 
 use std::collections::HashSet;
 use std::path::Path;
@@ -95,15 +94,30 @@ pub fn model_catalog(installed: impl Fn(&str) -> bool) -> Value {
                 .is_none_or(|executable| installed.contains(executable))
         })
         .collect();
-    let models = ordered(&available, &strings(&data["proposal_preferences"]));
+    // A model `unrecommended` for a role is never that role's pick, and one unrecommended as a
+    // writer or judge is listed last, where the page's fallback picks, which follow the listing,
+    // reach it only when nothing else fits.
+    let unrecommended = |model: &Value, role: &str| {
+        let id = model["id"].as_str().unwrap_or_default();
+        strings(&data["unrecommended"][id]).contains(&role)
+    };
+    let (mut models, last): (Vec<&Value>, Vec<&Value>) =
+        ordered(&available, &strings(&data["proposal_preferences"]))
+            .into_iter()
+            .partition(|model| {
+                !unrecommended(model, "proposal_writer") && !unrecommended(model, "judge")
+            });
+    models.extend(last);
     let proposal = models
         .iter()
-        .find(|model| has_role(model, "proposal_writer"))
+        .find(|model| {
+            has_role(model, "proposal_writer") && !unrecommended(model, "proposal_writer")
+        })
         .map_or(Value::Null, |model| model["id"].clone());
     let judges: Vec<Value> = strings(&data["judge_preferences"])
         .into_iter()
         .filter_map(|id| models.iter().find(|model| model["id"] == id))
-        .filter(|model| has_role(model, "judge"))
+        .filter(|model| has_role(model, "judge") && !unrecommended(model, "judge"))
         .take(3)
         .map(|model| model["id"].clone())
         .collect();
@@ -111,7 +125,9 @@ pub fn model_catalog(installed: impl Fn(&str) -> bool) -> Value {
     let evaluators: Vec<&Value> = models
         .iter()
         .copied()
-        .filter(|model| has_role(model, "proposal_evaluator"))
+        .filter(|model| {
+            has_role(model, "proposal_evaluator") && !unrecommended(model, "proposal_evaluator")
+        })
         .collect();
     let evaluators = ids(&ordered(
         &evaluators,
@@ -162,7 +178,7 @@ pub fn catalog(path: &str) -> Value {
 mod tests {
     use super::*;
 
-    /// The goldens `scripts/generate_catalog_data.py` wrote from the Python catalogs.
+    /// The goldens the Python catalogs wrote, since updated only for intended catalog changes.
     #[test]
     fn the_catalog_matches_pythons_for_each_set_of_installed_clis() {
         let goldens: Value =
@@ -185,6 +201,35 @@ mod tests {
                 "{name}"
             );
         }
+    }
+
+    #[test]
+    fn unrecommended_models_stay_selectable_but_are_never_recommended_for_their_roles() {
+        let models = model_catalog(|_| true);
+        let available = ids(&models["available_models"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .collect::<Vec<_>>());
+        for id in ["wandb:DeepSeek-V4-Pro-0813", "wandb:gpt-oss-120b"] {
+            assert!(available.contains(&json!(id)), "{id} stays selectable");
+            assert!(
+                !models["proposal_evaluator_preferences"]
+                    .as_array()
+                    .unwrap()
+                    .contains(&json!(id)),
+                "{id} is not a recommended evaluator"
+            );
+        }
+        // W&B Inference lists DeepSeek-V4-Pro but answers HTTP 404, so it is no role's pick, and
+        // the page's fallback picks, which follow the listing, reach it last.
+        assert_eq!(available.last(), Some(&json!("wandb:DeepSeek-V4-Pro-0813")));
+        assert!(
+            !strings(&models["recommended_judges"]).contains(&"wandb:DeepSeek-V4-Pro-0813")
+                && models["recommended_proposal_model"] != "wandb:DeepSeek-V4-Pro-0813"
+        );
+        // gpt-oss-120b stays the recommended proposal writer.
+        assert_eq!(models["recommended_proposal_model"], "wandb:gpt-oss-120b");
     }
 
     #[test]
