@@ -1,4 +1,4 @@
-//! Interval statistics and Python's compensated float `sum`, bit for bit against
+//! Interval statistics and Python's compensated float `sum`, bit for bit on macOS against
 //! `stats.py` on seeded random inputs (scripts/golden_stats.py).
 
 use monopole_eval::stats::{
@@ -21,6 +21,32 @@ fn floats(value: &Value) -> Vec<f64> {
 
 fn pair(ci: Option<(f64, f64)>) -> Value {
     ci.map_or(Value::Null, |(lo, hi)| json!([lo, hi]))
+}
+
+/// Equal on macOS, where the golden values were made. Python's `x ** 2` calls the platform's
+/// `pow`, which macOS rounds differently from glibc in the last bit, so elsewhere numbers need
+/// only agree to a few units in the last place.
+fn assert_matches(found: &Value, want: &Value, what: &str) {
+    if cfg!(target_os = "macos") {
+        assert_eq!(found, want, "{what}");
+        return;
+    }
+    match (found, want) {
+        (Value::Array(a), Value::Array(b)) => {
+            assert_eq!(a.len(), b.len(), "{what}");
+            for (x, y) in a.iter().zip(b) {
+                assert_matches(x, y, what);
+            }
+        }
+        (Value::Number(x), Value::Number(y)) => {
+            let (x, y) = (x.as_f64().unwrap(), y.as_f64().unwrap());
+            assert!(
+                (x - y).abs() <= 4.0 * f64::EPSILON * y.abs().max(1.0),
+                "{what}: {x} is not {y}"
+            );
+        }
+        _ => assert_eq!(found, want, "{what}"),
+    }
 }
 
 #[test]
@@ -69,7 +95,7 @@ fn every_statistic_matches_python_bit_for_bit() {
             "binary_difference": pair(difference_ci(&b, &ratings_stat(&shifted, None))),
         });
         for (key, value) in found.as_object().unwrap() {
-            assert_eq!(value, &case[key], "{key} for {case}");
+            assert_matches(value, &case[key], &format!("{key} for {case}"));
         }
     }
 }
