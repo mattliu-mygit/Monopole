@@ -117,6 +117,9 @@ pub struct ChallengeResult {
     #[ts(optional = nullable)]
     #[serde(default)]
     pub ces_record: Option<ChallengeCesRecord>,
+    #[ts(optional = nullable)]
+    #[serde(default)]
+    pub ces_error: Option<String>,
     pub challenge_id: String,
     pub execution: ExecutionIdentity,
     pub judges: Vec<JudgeVerdict>,

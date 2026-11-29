@@ -1,6 +1,8 @@
 import { fireEvent as dom, screen, waitFor, within } from "@testing-library/dom";
 import { flush } from "solid-js";
 import { describe, expect, it } from "vitest";
+import * as fixtures from "./fixtures";
+import type { Card } from "./protocol";
 import { renderWithFakeHost } from "./test/connect";
 
 // Solid applies updates in a microtask, so each event is followed by flush() to see its effect.
@@ -9,6 +11,13 @@ const fireEvent = {
   input: (element: Element, value: string) => (dom.input(element, { target: { value } }), flush()),
 };
 
+/** The review run's detail with `extra` on its A/B check. */
+const withChallenge = (extra: Record<string, unknown>) => (card: Card) => {
+  const shown = fixtures.detail(card);
+  const result = shown.reflecting_result as { challenge: Record<string, unknown> };
+  result.challenge = { ...result.challenge, ...extra };
+  return shown;
+};
 const tab = (name: RegExp) => screen.getByRole("button", { name });
 const titles = () => within(screen.getByRole("list", { name: "Runs" })).getAllByRole("button", { name: /./ }).filter((b) => b.classList.contains("m-title")).map((b) => b.textContent);
 
@@ -136,6 +145,25 @@ describe("a run's stages", () => {
     expect(within(reflection).getByText("Sandbox preflight failed")).toBeInTheDocument();
     expect(within(reflection).getByText("Rejected proposal attempts · 1")).toBeInTheDocument();
     expect(within(reflection).getByText("Proposal 1 · predicted 0.350 by wandb:DeepSeek-V4.1-Flash")).toBeInTheDocument();
+  });
+
+  it("says where the A/B check was saved in CES, or why it wasn't", async () => {
+    const failure = "weave-agent-adapter not found on PATH (/usr/bin:/bin); install it or link it into ~/.local/bin";
+    renderWithFakeHost({ openOnReady: "/runs/run-review01", runDetail: withChallenge({ ces_error: failure }) });
+    await screen.findByRole("heading", { name: "Lets pause after scoring editing the skill copies" });
+    const reflection = screen.getByRole("region", { name: /^Reflection/ });
+    expect(within(reflection).getByText(`Not saved to CES: ${failure}`)).toHaveClass("m-failed");
+  });
+
+  it("names the CES Comparison a saved A/B check went to", async () => {
+    const record = { baseline_case_id: "case-a", candidate_case_id: "case-b", comparison_id: "comparison-1", verdict_score_id: "score-1" };
+    renderWithFakeHost({
+      openOnReady: "/runs/run-review01",
+      runDetail: withChallenge({ ces_record: record }),
+    });
+    await screen.findByRole("heading", { name: "Lets pause after scoring editing the skill copies" });
+    const reflection = screen.getByRole("region", { name: /^Reflection/ });
+    expect(within(reflection).getByText("Saved to CES: Comparison comparison-1, verdict Score score-1")).toBeInTheDocument();
   });
 
   it("keeps a fold the user opened open when the run is read again", async () => {

@@ -3196,6 +3196,17 @@
     },
     true,
     null
+   ],
+   [
+    "ces_error",
+    {
+     "union": [
+      "str"
+     ],
+     "null": true
+    },
+    true,
+    null
    ]
   ],
   "AuthoredTask": [

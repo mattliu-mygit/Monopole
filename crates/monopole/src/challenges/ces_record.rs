@@ -52,6 +52,19 @@ pub trait Sink {
 /// The arm's session file logged with `weave-agent-adapter evaluations log-transcript`; its
 /// session Case ID.
 pub fn log_transcript(harness: Harness, transcript: &str) -> Result<String, String> {
+    let path = std::env::var("PATH").unwrap_or_default();
+    log_transcript_on(&path, harness, transcript)
+}
+
+/// `log_transcript`, finding the adapter on `path`.
+fn log_transcript_on(path: &str, harness: Harness, transcript: &str) -> Result<String, String> {
+    // The daemon inherits Prompting Time's PATH, which can lack the adapter's folder.
+    if !crate::catalog::which("weave-agent-adapter", path) {
+        return Err(format!(
+            "weave-agent-adapter not found on PATH ({path}); install it or link it into \
+             ~/.local/bin"
+        ));
+    }
     let mut file = tempfile::Builder::new()
         .suffix(".jsonl")
         .tempfile()
@@ -233,7 +246,8 @@ pub fn record_challenge(
     Ok(recorded)
 }
 
-/// `record_safely`: `record_challenge`, except a failure keeps the result without a record.
+/// `record_challenge`, except a failure keeps the result without a record and with the failure
+/// as its `ces_error`, so the run shows it without failing.
 pub fn record_safely(result: ChallengeResult, sink: &dyn Sink) -> ChallengeResult {
     match record_challenge(&result, sink) {
         Ok(recorded) => recorded,
@@ -242,7 +256,10 @@ pub fn record_safely(result: ChallengeResult, sink: &dyn Sink) -> ChallengeResul
                 "challenge {} was not recorded in CES: {error}",
                 result.challenge_id
             );
-            result
+            ChallengeResult {
+                ces_error: Some(error),
+                ..result
+            }
         }
     }
 }
@@ -347,13 +364,31 @@ mod tests {
     }
 
     #[test]
-    fn a_recording_failure_keeps_the_result_without_a_record() {
+    fn a_missing_adapter_names_the_path_searched_and_how_to_fix_it() {
+        let empty = tempfile::tempdir().unwrap();
+        let path = empty.path().to_string_lossy().into_owned();
+        assert_eq!(
+            log_transcript_on(&path, Harness::Codex, "a").unwrap_err(),
+            format!(
+                "weave-agent-adapter not found on PATH ({path}); install it or link it into \
+                 ~/.local/bin"
+            )
+        );
+    }
+
+    #[test]
+    fn a_recording_failure_keeps_the_result_without_a_record_and_with_the_failure() {
         let sink = Recorded {
             fail: true,
             ..Default::default()
         };
-        let decided = with_sessions(result(Winner::Candidate));
-        assert_eq!(record_safely(decided.clone(), &sink).ces_record, None);
+        let kept = record_safely(with_sessions(result(Winner::Candidate)), &sink);
+        assert_eq!(kept.ces_record, None);
+        assert_eq!(
+            kept.ces_error.as_deref(),
+            Some("weave-agent-adapter exited Some(1): not signed in")
+        );
+        assert_eq!(kept.status, ChallengeStatus::Complete);
     }
 
     #[test]

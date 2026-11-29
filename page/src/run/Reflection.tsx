@@ -207,6 +207,14 @@ function AbCheck(props: { challenge: Challenge }) {
         {c().execution.model} via {c().execution.harness} {c().execution.harness_version} · {c().execution.effort ?? "default effort"} ·{" "}
         {c().execution.timeout_seconds}s limit · network {c().execution.network_enabled ? "on" : "off"}
       </p>
+      <Show when={c().ces_record}>
+        {(record) => (
+          <p class="m-quiet">
+            Saved to CES: Comparison {record().comparison_id}, verdict Score {record().verdict_score_id}
+          </p>
+        )}
+      </Show>
+      <Show when={c().ces_error}>{(error) => <p class="m-failed">Not saved to CES: {error()}</p>}</Show>
       <ArmEvidence label="Current instructions" arm={c().baseline} />
       <ArmEvidence label="Proposal" arm={c().candidate} />
       <Show when={c().judges.length > 0}>

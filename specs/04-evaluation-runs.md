@@ -310,7 +310,10 @@ make B read-only; it marks B unverified. Promoting an unverified B requires an
 explicit human acknowledgement. The task, execution identity, arm evidence,
 blinded verdicts, per-rubric A/B scores, signed deltas, transcripts, and
 changed-file diffs remain attached to the immutable reflection result and are
-lazily inspectable in review.
+lazily inspectable in review. A decided comparison is also saved to CES as a
+record, never as part of the result: the reflection result names the saved
+Comparison and verdict Score, or keeps why saving failed, such as
+`weave-agent-adapter` missing from the daemon's PATH, without failing the run.
 
 ## A, B, and C
 

@@ -17,7 +17,7 @@ export type BundleSnapshotResponse = { revision: string, scope: ScopeDescriptorR
 
 export type ChallengeCesRecord = { baseline_case_id: string, candidate_case_id: string, comparison_id: string, verdict_score_id: string, };
 
-export type ChallengeResult = { baseline: ArmResult | null, candidate: ArmResult | null, candidate_id: string, ces_record?: ChallengeCesRecord | null, challenge_id: string, execution: ExecutionIdentity, judges: Array<JudgeVerdict>, reason: string | null, schema_version: "1", status: "complete" | "incomplete" | "invalid_task", task: AuthoredTask | null, winner: "baseline" | "candidate" | "tie", };
+export type ChallengeResult = { baseline: ArmResult | null, candidate: ArmResult | null, candidate_id: string, ces_record?: ChallengeCesRecord | null, ces_error?: string | null, challenge_id: string, execution: ExecutionIdentity, judges: Array<JudgeVerdict>, reason: string | null, schema_version: "1", status: "complete" | "incomplete" | "invalid_task", task: AuthoredTask | null, winner: "baseline" | "candidate" | "tie", };
 
 export type DataSelectionResponse = { session_ids: Array<string>, since: string | null, timezone: string | null, until: string | null, };
 

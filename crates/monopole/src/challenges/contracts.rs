@@ -819,6 +819,9 @@ pub struct ChallengeResult {
     /// Added after the challenge is decided, so it is left out of the identity digest.
     #[serde(default)]
     pub ces_record: Option<ChallengeCesRecord>,
+    /// Why recording the decided challenge in CES failed; like `ces_record`, outside the identity.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ces_error: Option<String>,
 }
 
 impl ChallengeResult {
@@ -850,6 +853,7 @@ impl ChallengeResult {
             candidate,
             judges,
             ces_record: None,
+            ces_error: None,
         }
         .seal()
     }
@@ -934,7 +938,7 @@ impl Contract for ChallengeResult {
         self.challenge_id = identify(
             &self,
             &self.challenge_id,
-            &["challenge_id", "ces_record"],
+            &["challenge_id", "ces_record", "ces_error"],
             "challenge",
         )?;
         Ok(self)
@@ -1079,6 +1083,7 @@ pub(crate) mod tests {
                 vec![]
             },
             ces_record: None,
+            ces_error: None,
         }
         .seal()
     }
@@ -1180,6 +1185,11 @@ pub(crate) mod tests {
         recorded.ces_record = Some(record.clone());
         let restored = ChallengeResult::from_value(&recorded.to_value()).unwrap();
         assert_eq!(restored.ces_record, Some(record));
+        assert_eq!(restored.challenge_id, result.challenge_id);
+        let mut failed = result.clone();
+        failed.ces_error = Some("weave-agent-adapter not found".into());
+        let restored = ChallengeResult::from_value(&failed.to_value()).unwrap();
+        assert_eq!(restored.ces_error, failed.ces_error);
         assert_eq!(restored.challenge_id, result.challenge_id);
     }
 

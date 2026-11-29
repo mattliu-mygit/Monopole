@@ -209,4 +209,18 @@ mod tests {
         let shape = json!({"union": ["float"], "null": true});
         assert_eq!(normalize(json!(3), &shape).to_string(), "3.0");
     }
+
+    #[test]
+    fn a_challenge_keeps_why_it_was_not_recorded_in_ces() {
+        use crate::challenges::contracts::{Contract, Winner, tests::result};
+        let mut challenge = result(Winner::Candidate);
+        challenge.ces_error = Some("weave-agent-adapter not found on PATH (/usr/bin)".into());
+        let out = normalize(challenge.to_value(), &json!({"model": "ChallengeResult"}));
+        assert_eq!(out["ces_error"], json!(challenge.ces_error));
+        let unrecorded = normalize(
+            result(Winner::Candidate).to_value(),
+            &json!({"model": "ChallengeResult"}),
+        );
+        assert_eq!(unrecorded["ces_error"], json!(null));
+    }
 }

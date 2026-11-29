@@ -402,6 +402,7 @@ pub fn run_challenge(inputs: &Challenge) -> Result<ChallengeResult, Failure> {
         candidate: Some(candidate),
         judges: verdicts,
         ces_record: None,
+        ces_error: None,
     }
     .seal()
     .map_err(Failure::Error)
