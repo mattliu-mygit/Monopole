@@ -29,6 +29,9 @@ pub const CHECK_TIMEOUT: Duration = Duration::from_secs(10);
 const CODEX_NOTE: &str =
     "Codex checks only its saved login file, so an expired login still reads as signed in.";
 
+/// `claude auth status --text`'s own wording for a missing login.
+const CLAUDE_SIGNED_OUT: &str = "Not logged in. Run claude auth login to authenticate.";
+
 pub fn title(provider: &str) -> &'static str {
     match provider {
         "claude" => "Claude",
@@ -161,22 +164,28 @@ fn check_cli(provider: Provider, argv: &[&str]) -> Value {
             );
         }
     };
-    let signed_in = match provider {
-        // The JSON's loggedIn decides: one report has the command exit non-zero while signed in.
-        Provider::Claude => match serde_json::from_str::<Value>(&stdout) {
-            Ok(Value::Object(map)) if map.contains_key("loggedIn") => {
-                map["loggedIn"] == json!(true)
-            }
-            _ => code == Some(0),
-        },
-        _ => code == Some(0),
+    // Claude prints JSON whose loggedIn decides: one report has the command exit non-zero while
+    // signed in. Its first line is only "{", so a signed-out detail never quotes it.
+    let claude = match provider {
+        Provider::Claude => serde_json::from_str::<Value>(&stdout).ok(),
+        _ => None,
+    };
+    let signed_in = match claude.as_ref().and_then(|status| status.get("loggedIn")) {
+        Some(logged_in) => logged_in == &json!(true),
+        None => code == Some(0),
     };
     if signed_in {
         let note = (provider == Provider::Codex).then_some(CODEX_NOTE);
         return result(name, "signed_in", note);
     }
-    let detail =
-        first_line(&[&stderr, &stdout]).unwrap_or_else(|| format!("{command} reports no login"));
+    let detail = match &claude {
+        Some(status) if status.get("loggedIn") == Some(&json!(false)) => {
+            Some(CLAUDE_SIGNED_OUT.to_string())
+        }
+        Some(_) => first_line(&[&stderr]),
+        None => first_line(&[&stderr, &stdout]),
+    }
+    .unwrap_or_else(|| format!("{command} reports no login"));
     result(name, "signed_out", Some(&detail))
 }
 

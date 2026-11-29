@@ -154,6 +154,27 @@ fn missing_programs_keys_and_unexpected_answers() {
     );
 }
 
+/// `claude auth status` signed out (Claude Code 2.x): pretty-printed JSON on stdout, exit 1.
+const CLAUDE_OUT: &str = "#!/bin/sh\ncat <<'EOF'\n{\n  \"loggedIn\": false,\n  \"authMethod\": \"none\",\n  \"apiProvider\": \"firstParty\"\n}\nEOF\nexit 1\n";
+
+#[test]
+fn signed_out_claude_reads_its_json_instead_of_showing_a_brace() {
+    let plugin = Plugin::new();
+    let path = fake_bin(plugin.folder.path(), &[("claude", CLAUDE_OUT)]);
+    let stub = HttpStub::start(&[]);
+    let mut env = stub.env();
+    env.push(("PATH", path));
+    let result = plugin
+        .run_with(&["check-providers"], &env_refs(&env))
+        .json();
+    let claude = &by_id(&result)["claude"];
+    assert_eq!(claude["state"], "signed_out");
+    assert_eq!(
+        claude["detail"],
+        "Not logged in. Run claude auth login to authenticate."
+    );
+}
+
 #[test]
 fn a_cli_that_does_not_answer_is_unknown_after_the_timeout() {
     let plugin = Plugin::new();

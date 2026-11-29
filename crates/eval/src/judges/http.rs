@@ -1,11 +1,11 @@
 //! The chat-completions judge client for CoreWeave Serverless Inference (W&B) and OpenAI
-//! (`judges/inference.InferenceClient`): strict named JSON schemas, the retry rules (three
-//! attempts; HTTP 429 backs off exponentially, honoring Retry-After, but never retries an
-//! out-of-credits 429 such as `insufficient_quota`; 500/502/503/504 and transport errors wait
-//! one second; every other status, 402 "credits disabled" included, fails at once), W&B's concise
-//! JSON recovery mode on retries, a schema fallback only for an explicit schema-capability
-//! rejection, typed context rejections, and one or two more attempts when the output budget ran
-//! out without valid JSON. Activity events match Python's.
+//! (`judges/inference.InferenceClient`): strict named JSON schemas (without `uniqueItems`, which
+//! W&B and OpenAI reject), the retry rules (three attempts; HTTP 429 backs off exponentially,
+//! honoring Retry-After, but never retries an out-of-credits 429 such as `insufficient_quota`;
+//! 500/502/503/504 and transport errors wait one second; every other status, 402 "credits disabled"
+//! included, fails at once), W&B's concise JSON recovery mode on retries, a schema fallback only
+//! for an explicit schema-capability rejection, typed context rejections, and one or two more
+//! attempts when the output budget ran out without valid JSON. Activity events match Python's.
 //!
 //! W&B requests carry bearer W&B auth and `OpenAI-Project: {entity}/{project}`. Cancellation is
 //! checked before each attempt and around each wait; ureq can't abort a request in flight, so
@@ -22,7 +22,7 @@ use super::inference::{
     JsonSchemaSpec, JudgeResponse, Message, NON_FALLBACK_FAILURE_TERMS, SCHEMA_TOKEN,
     SCHEMA_VALIDATION_FAILURE_TERMS, explicit_schema_rejection_reason, inference_base,
     json_output_contract_messages, openai_base, parse_exact_json_object, raw_output_digest,
-    safe_provider_text,
+    safe_provider_text, strict_compatible_schema,
 };
 use crate::scorers::py;
 
@@ -773,7 +773,7 @@ impl HttpJudge {
         let (format, messages) = match schema {
             None => (json!({"type": "json_object"}), messages.to_vec()),
             Some(spec) => (
-                json!({"type": "json_schema", "json_schema": {"name": spec.name, "strict": true, "schema": spec.schema}}),
+                json!({"type": "json_schema", "json_schema": {"name": spec.name, "strict": true, "schema": strict_compatible_schema(&spec.schema)}}),
                 json_output_contract_messages(messages, spec),
             ),
         };

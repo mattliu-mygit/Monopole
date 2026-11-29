@@ -619,20 +619,6 @@ pub fn provider_issue(output: &str) -> Map<String, Value> {
     issue
 }
 
-/// A JSON Schema without the keywords Codex rejects.
-fn codex_compatible_schema(value: &Value) -> Value {
-    match value {
-        Value::Object(map) => Value::Object(
-            map.iter()
-                .filter(|(k, _)| *k != "uniqueItems")
-                .map(|(k, v)| (k.clone(), codex_compatible_schema(v)))
-                .collect(),
-        ),
-        Value::Array(items) => Value::Array(items.iter().map(codex_compatible_schema).collect()),
-        other => other.clone(),
-    }
-}
-
 static FENCED_OBJECT: LazyLock<regex::Regex> = LazyLock::new(|| {
     regex::Regex::new(&format!(
         "(?s){}",
@@ -940,7 +926,13 @@ impl CliJudge {
             .suffix(".json")
             .tempfile_in(&self.paths.cwd)?;
         let (mut stream, path) = file.keep().map_err(|e| e.error)?;
-        stream.write_all(dumps(&codex_compatible_schema(&spec.schema), &PY_DUMPS).as_bytes())?;
+        stream.write_all(
+            dumps(
+                &super::inference::strict_compatible_schema(&spec.schema),
+                &PY_DUMPS,
+            )
+            .as_bytes(),
+        )?;
         Ok(path)
     }
 

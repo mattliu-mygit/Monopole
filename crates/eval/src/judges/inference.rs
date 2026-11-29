@@ -106,6 +106,33 @@ pub fn json_output_contract_messages(messages: &[Message], spec: &JsonSchemaSpec
     found
 }
 
+/// `schema` without the keywords strict structured output rejects: W&B, OpenAI, and Codex all
+/// refuse `uniqueItems`. Callers that need unique items check the parsed answer themselves.
+pub fn strict_compatible_schema(schema: &Value) -> Value {
+    match schema {
+        Value::Object(map) => Value::Object(
+            map.iter()
+                .filter(|(k, _)| *k != "uniqueItems")
+                .map(|(k, v)| {
+                    // `properties` maps names to schemas; a property may be named `uniqueItems`.
+                    let v = match (k.as_str(), v) {
+                        ("properties", Value::Object(properties)) => Value::Object(
+                            properties
+                                .iter()
+                                .map(|(name, s)| (name.clone(), strict_compatible_schema(s)))
+                                .collect(),
+                        ),
+                        _ => strict_compatible_schema(v),
+                    };
+                    (k.clone(), v)
+                })
+                .collect(),
+        ),
+        Value::Array(items) => Value::Array(items.iter().map(strict_compatible_schema).collect()),
+        other => other.clone(),
+    }
+}
+
 pub fn raw_output_digest(raw: &str) -> String {
     hex::encode(Sha256::digest(raw.as_bytes()))
 }

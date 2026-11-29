@@ -32,6 +32,11 @@ const JUDGE_DIFF_CHARACTERS: usize = 50_000;
 const JUDGE_CHANGES: usize = 200;
 const MANIFEST_MIN_PATHS: usize = 64;
 const MATERIAL_PLAN_ATTEMPTS: usize = 3;
+/// The task author's output budget. A schema-maximal task (8 criteria, 8 checks, 32 files, 16
+/// executables, prompt and goal) is about 1,100 tokens, and GPT-OSS spends reasoning tokens from
+/// the same budget: default effort on the first attempt, `reasoning_effort=low` on retries. 4,096
+/// leaves room for both; only tokens used are billed.
+const TASK_OUTPUT_TOKENS: i64 = 4_096;
 const REDACTED: &str = "managed instruction evidence withheld from blinded judge";
 
 /// `json.dumps(value)`: Python's default separators, ASCII escapes.
@@ -351,7 +356,7 @@ fn workspace_manifest(
     author: &Value,
 ) -> Result<(Vec<String>, bool)> {
     let paths = workspace.paths();
-    let budget = input_limit(author, 1_024)? / 8;
+    let budget = input_limit(author, TASK_OUTPUT_TOKENS)? / 8;
     let (mut count, mut used) = (0usize, 0i64);
     for path in &paths {
         used += count_tokens(&dumps(&json!(path), &PLAIN), counter(author)).unwrap_or(0) as i64 + 1;
@@ -611,11 +616,17 @@ pub fn author_task(client: &dyn ChatClient, inputs: &Authoring) -> Result<Author
     ];
     for attempt in 0..2 {
         if input_tokens(&messages, &schema, counter(inputs.author))?
-            > input_limit(inputs.author, 1_024)?
+            > input_limit(inputs.author, TASK_OUTPUT_TOKENS)?
         {
             return error("task author input cannot fit the configured model context");
         }
-        let (parsed, response) = chat(client, inputs.author, &messages, 1_024, &schema)?;
+        let (parsed, response) = chat(
+            client,
+            inputs.author,
+            &messages,
+            TASK_OUTPUT_TOKENS,
+            &schema,
+        )?;
         let value = strict_object(&parsed, &fields, "task author response")?;
         let text = |name: &str| -> Result<String> {
             value[name]
@@ -1003,6 +1014,7 @@ pub(crate) mod tests {
     pub struct Scripted {
         pub answers: Mutex<Vec<Value>>,
         pub calls: Mutex<Vec<Vec<Message>>>,
+        pub max_tokens: Mutex<Vec<i64>>,
     }
 
     impl Scripted {
@@ -1010,6 +1022,7 @@ pub(crate) mod tests {
             Scripted {
                 answers: Mutex::new(answers),
                 calls: Mutex::new(Vec::new()),
+                max_tokens: Mutex::new(Vec::new()),
             }
         }
     }
@@ -1020,12 +1033,13 @@ pub(crate) mod tests {
             _model: &str,
             messages: &[Message],
             _temperature: f64,
-            _max_tokens: i64,
+            max_tokens: i64,
             _schema: &JsonSchemaSpec,
             _reasoning: &str,
             _activity: Activity,
         ) -> std::result::Result<(Map<String, Value>, JudgeResponse), InferenceError> {
             self.calls.lock().unwrap().push(messages.to_vec());
+            self.max_tokens.lock().unwrap().push(max_tokens);
             let answer = self.answers.lock().unwrap().remove(0);
             if answer == json!("cancel") {
                 return Err(InferenceError::new(
@@ -1247,6 +1261,26 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn author_rejects_repeated_items_the_provider_schema_no_longer_forbids() {
+        // Strict provider schemas drop `uniqueItems`, so uniqueness is checked here.
+        let mut answer = task_answer("task/src/f0001.py", "python");
+        answer["judging_criteria"] = json!(["Fixed.", "Fixed."]);
+        let client = Scripted::new(vec![answer]);
+        let error = author_with(&client, &workspace(2), &[]).unwrap_err();
+        assert_eq!(
+            error,
+            Failure::Error("judging criteria must be unique".into())
+        );
+    }
+
+    #[test]
+    fn author_budget_fits_a_full_task_after_gpt_oss_reasoning() {
+        let client = Scripted::new(vec![task_answer("task/src/f0001.py", "python")]);
+        author_with(&client, &workspace(2), &[]).unwrap();
+        assert_eq!(*client.max_tokens.lock().unwrap(), [4_096]);
+    }
+
+    #[test]
     fn a_large_context_author_sees_paths_past_the_first_64() {
         let client = Scripted::new(vec![task_answer("task/src/f0001.py", "python")]);
         author_with(&client, &workspace(300), &[]).unwrap();
@@ -1255,7 +1289,7 @@ pub(crate) mod tests {
         assert_eq!(payload["workspace_manifest"].as_array().unwrap().len(), 300);
         assert_eq!(payload["workspace_manifest_truncated"], false);
         let mut small = author();
-        small["max_input_tokens"] = json!(4_000);
+        small["max_input_tokens"] = json!(8_000);
         let budget_paths = |author: &Value| workspace_manifest(&workspace(300), author).unwrap();
         assert_eq!(
             budget_paths(&small),
