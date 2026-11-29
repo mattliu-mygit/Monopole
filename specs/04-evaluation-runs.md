@@ -453,21 +453,31 @@ the run database or the plugin's own state changes.
 Prompting Time folds its own sidebar while a plugin page is open, so the page
 draws Monopole's own tab sidebar (Runs, Trends, New run, Providers, Tools,
 Settings) with
-Monopole's status line, the run count, and how many providers stop runs. Each
-tab's header carries its actions as buttons and one ⋯ menu.
+Monopole's status line, how many runs wait on the user, and how many providers
+stop runs. Each tab's header carries its actions as buttons and one ⋯ menu.
 
-- **Runs** lists the newest runs as compact cards with their sessions, judges,
-  mean rating, failure cause, and how a proposal's predicted evaluator score
-  compares with the current instructions, with a search over titles, run IDs,
-  and judges and a filter per status group. As in Whooper's review list, j and
-  k select the next and previous run and Enter opens it; Esc closes a popover
-  or menu. Runs can be checked (x, Shift+click for a range, ⌘A for every run
-  the search and filter show, Esc to clear; a new search or filter clears
-  them) for one action on all of them: Rerun, Continue when all wait, and
-  Delete when all may be deleted, each confirmed once for every checked run,
-  with a notice of what happened to each; and, for exactly two, a comparison of
-  their rubric ratings, mean rating, and proposals' predicted current and
-  proposed scores. Run detail shows, from the run serializer: why the run stopped, its pinned
+- **Runs** lists the runs of a span the user picks (today until they pick the
+  last 7 days, the last 30 days, or all time) and every older run that isn't
+  done, so a short span never hides a run that needs the user, all read with
+  `runs --since` and none left out. Compact cards show each run's sessions,
+  judges, mean rating, failure cause, and how a proposal's predicted evaluator
+  score compares with the current instructions, with a search over titles, run
+  IDs, and judges. The cards sit in one section per status, in the order
+  Prompting Time lists them (Run failed, Review needed, Waiting for you,
+  Running, Done), then drafts. Each section's header counts its runs, folds the
+  section, selects all its runs on every page, and runs the actions taken on a
+  whole status (rerun or delete failed runs, continue waiting ones, cancel
+  running ones, delete finished runs and drafts); each section pages on its own.
+  As in Whooper's review list, j and k select the next and previous run across
+  sections and Enter opens it; Esc closes a popover or menu. Runs selected in
+  any sections (x, Shift+click for a range within a section, ⌘A for every run
+  shown, Esc to clear; a new search or span clears them) share one bar that
+  offers each action fitting at least one of them, with how many it acts on, and
+  runs it with one call on those: Rerun, Continue, and Delete confirmed once in
+  Prompting Time for every run, Cancel of several asked on the page, with a
+  notice of what happened to each and which runs it left alone and why; and,
+  for exactly two, a comparison of their rubric ratings, mean rating, and
+  proposals' predicted current and proposed scores. Run detail shows, from the run serializer: why the run stopped, its pinned
   sessions and settings, scoring's turns and Scores, judging's activity, failed
   reviews with their cause, pinned sliding windows, and each judge's attempt,
   and reflection's activity, proposals, evaluator reasons, A/B check, and

@@ -144,9 +144,18 @@ Continue under Needs you, from `bin/monopole status`; and shows the page in `pag
 actions. The page draws its own tab sidebar, since Prompting Time folds its sidebar while a plugin
 page is open:
 
-- **Runs**: each run as a card, with a search over titles, run IDs, and judges and a filter per
-  status group; each card's ⋯ menu opens, continues, reruns, edits and reruns, or deletes it. A
-  run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
+- **Runs**: today's runs, or the last 7 days', the last 30 days', or all of them, from a menu beside
+  the search over titles, run IDs, and judges, and each older run that isn't done, as cards in one
+  section per status: Run failed, Review needed, Waiting for you, Running, Done, then drafts. A
+  section's header counts its runs, folds it with a click, has a checkbox that selects all of them,
+  on every page, and offers what you do to that whole status: Rerun all and Delete all for failed
+  runs, Continue all for waiting ones, Cancel all for running ones, and Delete all for Done and
+  drafts. Each section shows 5 runs, then Show 50 more and Show all. Runs selected in any
+  sections, with their checkboxes, x, Shift and a click, or ⌘A, get one bar, such as `7 selected
+  in 3 sections`, offering each action that fits any of them with how many it acts on, such as
+  `Rerun 5 of 7`; it runs with one call, says which runs it left alone and why, and keeps those and
+  the ones Monopole refused selected. Each card's ⋯ menu opens, continues, reruns, edits and
+  reruns, or deletes it. A run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
   their cause, pinned windows, and each judge's attempt, and reflection's proposals and A/B
   check. A running or waiting run offers Cancel run, which stops its stage. Rerun
   starts a new run with the old run's sessions and settings, so turns added to those sessions
@@ -184,7 +193,8 @@ page is open:
   settings), and `analyze`'s subagent, judge-agreement, and segment insights, shown as tables.
 
 Rerun, Continue, New run, Delete, Promote, Sign in, Score, Backfill, and Check now run only after Prompting
-Time's confirmation. Runs started while Monopole isn't running wait until Prompting Time starts it. After you press one of the page's action buttons, the page
+Time's confirmation, which for several runs says how many; the page asks before it cancels more than one
+run. Runs started while Monopole isn't running wait until Prompting Time starts it. After you press one of the page's action buttons, the page
 disables them until 600 ms after the action's reply, and 600 ms more when Prompting Time opens
 another item in that time, so a second click can't act on the item Prompting Time moved on to. A
 sign-in or a tool holds them only after its reply; while it runs, only its own button waits.

@@ -1,10 +1,11 @@
-import { createSignal, For, onSettled, Show, untrack } from "solid-js";
-import { Button, EllipsisIcon, Menu, StatusDot } from "@prompting-time/ui";
+import { createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
+import { Button, ChevronDownIcon, ChevronRightIcon, ConfirmDialog, EllipsisIcon, Menu, StatusDot } from "@prompting-time/ui";
+import manifest from "../../prompting-time-plugin.json";
 import { meta, ratings } from "./format";
 import { PageHeader } from "./PageHeader";
-import type { Card } from "./protocol";
+import type { Card, Dot } from "./protocol";
 import { ProposalRow } from "./ProposalRow";
-import type { BatchAction, BatchOutcome, PageStore, RunGroup } from "./store";
+import type { BatchAction, BatchOutcome, PageStore, RunGroup, SectionId, Span } from "./store";
 
 /** What a run card and the run page can do with a run: Continue a run that waits between stages,
  * Rerun with the same settings, open New run filled in with them, and delete; Continue, Rerun, and
@@ -28,14 +29,71 @@ export function runActions(store: PageStore, setError: (error: string | null) =>
   };
 }
 
-/** The status-group filters, in the order the list's chips show them. */
-export const GROUPS: { group: RunGroup; label: string }[] = [
-  { group: "failed", label: "Failed" },
-  { group: "waiting", label: "Waiting for you" },
-  { group: "review", label: "Review needed" },
-  { group: "running", label: "Running" },
-  { group: "done", label: "Done" },
+/** The spans the list offers, as its menu names them and its header counts them. */
+const SPANS: { value: Span; label: string; words: string }[] = [
+  { value: "today", label: "Today", words: "from today" },
+  { value: "week", label: "Last 7 days", words: "from the last 7 days" },
+  { value: "month", label: "Last 30 days", words: "from the last 30 days" },
+  { value: "all", label: "All time", words: "" },
 ];
+const spanOf = (span: Span) => SPANS.find((s) => s.value === span)!;
+
+/** How many runs a section shows at first, and how many more each Show more adds. A card is about
+ * 90 px tall, so five keep the next section's header in view at 1440x900. */
+export const FIRST_PAGE = 5;
+export const PAGE = 50;
+
+/** A section's dot, beside its title, and the actions its header runs on all its runs: those the
+ * user takes on a whole status. A proposal waits for its own review, so Review needed has none. */
+const SECTION_LOOK: Record<SectionId, { dot: Dot; actions: BatchAction[] }> = {
+  failed: { dot: "error", actions: ["rerun", "delete"] },
+  review: { dot: "attention", actions: [] },
+  waiting: { dot: "attention", actions: ["continue"] },
+  running: { dot: "running", actions: ["cancel"] },
+  done: { dot: "success", actions: ["delete"] },
+  draft: { dot: "idle", actions: ["delete"] },
+};
+
+interface Section {
+  id: SectionId;
+  title: string;
+  dot: Dot;
+  actions: BatchAction[];
+}
+
+/**
+ * The list's sections, in a fixed order: the status groups prompting-time-plugin.json declares,
+ * with their titles, those that wait on the user first (Run failed, Review needed, Waiting for you)
+ * and then by their order (Running, Done), as Prompting Time lists them; then drafts, which status
+ * leaves out.
+ */
+export const SECTIONS: Section[] = [
+  ...[...manifest.status.groups]
+    .sort((a, b) => Number(b.needs_you) - Number(a.needs_you) || a.order - b.order)
+    .map((group) => ({ id: group.id as RunGroup, title: group.title, ...SECTION_LOOK[group.id as RunGroup] })),
+  { id: "draft", title: "Drafts", ...SECTION_LOOK.draft },
+];
+
+const sectionOf = (card: Card): SectionId => card.group ?? "draft";
+
+/** What each batch action is called, which runs it fits, as status's item actions decide, and why
+ * it leaves the others alone; in the order of the manifest's item_actions. */
+const ACTIONS: Record<BatchAction, { label: string; did: string; fits: (card: Card) => boolean; alone: (left: Card[]) => string }> = {
+  continue: { label: "Continue", did: "Continued", fits: (card) => card.next_stage !== null, alone: () => "not waiting for Continue" },
+  cancel: { label: "Cancel", did: "Cancelled", fits: (card) => card.group === "running" || card.group === "waiting", alone: () => "not running" },
+  rerun: { label: "Rerun", did: "Reran", fits: (card) => card.group !== null || card.next_stage !== null, alone: () => "drafts that aren't set up" },
+  delete: {
+    label: "Delete",
+    did: "Deleted",
+    fits: (card) => card.deletable,
+    alone: (left) => {
+      const running = left.some((card) => card.group === "running");
+      const waiting = left.some((card) => card.group === "waiting");
+      return running && waiting ? "still running or waiting for Continue" : waiting ? "waiting for Continue" : "still running";
+    },
+  },
+};
+const ORDER = Object.keys(ACTIONS) as BatchAction[];
 
 /** Whether the card's title, run ID, or a judge's name contains the search text, ignoring case. */
 export function matches(card: Card, query: string): boolean {
@@ -56,74 +114,131 @@ const layerOpen = () =>
 
 const runs = (n: number) => `${n} run${n === 1 ? "" : "s"}`;
 
-/** The notice after a batch action: what it did, then each run the server refused and why. */
-export function batchNotice(action: BatchAction, outcome: BatchOutcome): string {
-  const n = outcome.done.length;
-  const did = action === "delete" ? `Deleted ${runs(n)}.` : action === "rerun" ? `Started ${n} rerun${n === 1 ? "" : "s"}.` : `Continued ${runs(n)}.`;
-  if (outcome.failed.length === 0) return did;
-  return `${did} ${outcome.failed.length} failed: ${outcome.failed.map((failure) => `${failure.item}: ${failure.error}`).join("; ")}`;
+/** The notice after a batch action: what it did, which runs it left alone and why, and each run
+ * Monopole refused and why, such as "Deleted 5 runs. Left 2 alone: still running." */
+export function batchNotice(action: BatchAction, outcome: BatchOutcome, left: Card[] = []): string {
+  const { did, alone } = ACTIONS[action];
+  const parts: string[] = [];
+  if (outcome.done.length > 0) parts.push(`${did} ${runs(outcome.done.length)}.`);
+  if (left.length > 0) parts.push(`Left ${left.length} alone: ${alone(left)}.`);
+  if (outcome.failed.length > 0) parts.push(`${outcome.failed.length} failed: ${outcome.failed.map((failure) => `${failure.item}: ${failure.error}`).join("; ")}`);
+  return parts.join(" ");
 }
 
+/** A batch action's button for the selected runs: how many it acts on of how many, as "Rerun 5 of
+ * 7", "Rerun 7" when it fits them all, or "Rerun" for one. */
+const barLabel = (action: BatchAction, fit: number, selected: number) =>
+  selected === 1 ? ACTIONS[action].label : fit === selected ? `${ACTIONS[action].label} ${selected}` : `${ACTIONS[action].label} ${fit} of ${selected}`;
+
 /**
- * The runs, newest first, with a search over title, run ID, and judge, and a chip per status group
- * with its count. Each run is a tight card in one column: the session's first prompt, the run ID,
- * time, and turns, the judges and mean rating, and for a run that reached reflection, a Proposal
- * row. A failed run's status is a button that opens its cause in a popover; only a click opens it,
- * and a click elsewhere or Esc closes it. Each card's ⋯ menu opens, continues, reruns, edits and
- * reruns, or deletes it.
+ * The runs of the span the user picks, Today until they pick Last 7 days, Last 30 days, or All
+ * time, and each older run that isn't done, in one section per status (see SECTIONS), with a
+ * search over title, run ID, and judge. Each section's header names its status with how many runs
+ * it holds, has a checkbox that selects all of them, on every page, and buttons for the actions
+ * the user takes on that whole status, such as Rerun all and Delete all for Run failed; a click on
+ * its title folds it to that header or opens it again. A section shows 5 runs, then 50 more, or
+ * all of them, on request.
  *
- * As in Whooper's review list, j and k select the next and previous run, from the first or the last
- * and around, and move the focus to its title; Enter opens it, also once the focus left the list,
- * as after coming back from the run. A click on a card outside its controls selects it too. Not
- * while typing, with a modifier, or while a popover, menu, or dialog is open, where Esc closes it.
+ * Each run is a tight card: the session's first prompt, the run ID, time, and turns, the judges
+ * and mean rating, and for a run that reached reflection, a Proposal row. A failed run's status is
+ * a button that opens its cause in a popover; only a click opens it, and a click elsewhere or Esc
+ * closes it. Each card's ⋯ menu opens, continues, reruns, edits and reruns, or deletes it.
  *
- * Runs can be checked for one action on all of them. The selected card shows its checkbox, and
- * every card does once any is checked; Shift+click checks or clears the range from the last box
- * clicked, x checks or clears the selected run, ⌘A checks every run the search and filter show,
- * and Esc clears them. A bar then says how many are checked and offers what applies to all of
- * them: Compare for exactly two, Rerun, Continue when all wait, and Delete when all may be
- * deleted. Rerun, Continue, and Delete confirm once in Prompting Time for all of them, and a
- * notice says what happened to each.
+ * As in Whooper's review list, j and k select the next and previous run shown, across sections,
+ * from the first or the last and around, and move the focus to its title; Enter opens it, also once
+ * the focus left the list, as after coming back from the run. A click on a card outside its
+ * controls selects it too. Not while typing, with a modifier, or while a popover, menu, or dialog
+ * is open, where Esc closes it.
+ *
+ * Runs can be selected in any sections for one action on all of them. The selected card shows its
+ * checkbox, and every card does once any run is selected; Shift+click selects or clears the range
+ * from the last box clicked in the same section, x selects or clears the selected run, ⌘A selects
+ * every run shown, and Esc clears them. A bar then says how many are selected in how many sections
+ * and offers each action that fits at least one of them, with how many it acts on ("Rerun 5 of 7"),
+ * and Compare for exactly two. An action runs with one call on the runs it fits; Rerun, Continue,
+ * and Delete confirm in Prompting Time first, and Cancel of more than one asks here, with how many.
+ * A notice then says what it did, which runs it left alone and why, and which runs Monopole
+ * refused; the runs it left alone or Monopole refused stay selected.
  */
 export function RunList(props: { store: PageStore }) {
   const store = props.store;
   const [openRun, setOpenRun] = createSignal<string | null>(null);
   const [actionError, setActionError] = createSignal<string | null>(null);
-  const actions = runActions(store, setActionError);
-  const runs = () => store.state.runs?.runs ?? [];
-  const searched = () => runs().filter((card) => matches(card, store.state.runQuery));
-  const shown = () => searched().filter((card) => store.state.runGroup === null || card.group === store.state.runGroup);
-  const count = (group: RunGroup) => searched().filter((card) => card.group === group).length;
-  const setGroup = (group: RunGroup | null) => store.filterRuns(store.state.runQuery, group);
-  // Only shown runs count, so a run deleted meanwhile drops out.
-  const checked = () => shown().filter((card) => store.state.runChecked.includes(card.run_id));
-  const isChecked = (runId: string) => store.state.runChecked.includes(runId);
   const [notice, setNotice] = createSignal<string | null>(null);
+  // The cancel of several runs waiting for the user to confirm it, and the selected runs it leaves alone.
+  const [confirming, setConfirming] = createSignal<{ fit: Card[]; left: Card[] } | null>(null);
+  const actions = runActions(store, setActionError);
+  const found = createMemo(() => (store.state.runs?.runs ?? []).filter((card) => matches(card, store.state.runQuery)));
+  const bySection = createMemo(() => {
+    const grouped = new Map<SectionId, Card[]>();
+    for (const card of found()) {
+      const runs = grouped.get(sectionOf(card));
+      if (runs) runs.push(card);
+      else grouped.set(sectionOf(card), [card]);
+    }
+    return grouped;
+  });
+  const runsIn = (id: SectionId) => bySection().get(id) ?? [];
+  const sections = () => SECTIONS.filter((section) => runsIn(section.id).length > 0);
+  const folded = (id: SectionId) => store.state.runFolded.includes(id);
+  const shownIn = (id: SectionId) => (folded(id) ? [] : runsIn(id).slice(0, store.state.runLimits[id] ?? FIRST_PAGE));
+  // Every run shown, in order, which j and k step through and ⌘A selects.
+  const shown = () => sections().flatMap((section) => shownIn(section.id));
+  const checkedIds = createMemo(() => new Set(store.state.runChecked));
+  const isChecked = (runId: string) => checkedIds().has(runId);
+  // Only listed runs the search finds count, so a run deleted meanwhile drops out; in the order
+  // the sections show them, which is the order an action lists them in.
+  const checked = () => sections().flatMap((section) => runsIn(section.id).filter((card) => isChecked(card.run_id)));
+  const checkedSections = () => SECTIONS.filter((section) => checked().some((card) => sectionOf(card) === section.id));
   // The last run whose box was clicked or toggled with x, where a Shift+click's range starts.
   let anchor: string | null = null;
-  let cardList: HTMLUListElement | undefined;
+  let listArea: HTMLDivElement | undefined;
 
   const setChecked = (runIds: string[], on: boolean) => {
     const now = untrack(() => store.state.runChecked);
     store.checkRuns(on ? [...now, ...runIds.filter((id) => !now.includes(id))] : now.filter((id) => !runIds.includes(id)));
   };
-  const toggle = (runId: string, range: boolean) => {
-    const cards = untrack(shown).map((card) => card.run_id);
-    const on = !untrack(() => isChecked(runId));
-    const from = range && anchor !== null ? cards.indexOf(anchor) : -1;
-    const to = cards.indexOf(runId);
-    setChecked(from < 0 ? [runId] : cards.slice(Math.min(from, to), Math.max(from, to) + 1), on);
-    anchor = runId;
+  /** Selects or clears the run, or with range every run shown from the anchor to it when the anchor
+   * is in the same section. */
+  const toggle = (card: Card, range: boolean) => {
+    const rows = untrack(() => shownIn(sectionOf(card))).map((row) => row.run_id);
+    const on = !untrack(() => isChecked(card.run_id));
+    const from = range && anchor !== null ? rows.indexOf(anchor) : -1;
+    const to = rows.indexOf(card.run_id);
+    setChecked(from < 0 || to < 0 ? [card.run_id] : rows.slice(Math.min(from, to), Math.max(from, to) + 1), on);
+    anchor = card.run_id;
   };
-  const batch = async (action: BatchAction) => {
-    const runIds = checked().map((card) => card.run_id);
+  /** Selects every run of the section, on every page, or clears them when all are selected. */
+  const toggleSection = (id: SectionId) => {
+    const ids = untrack(() => runsIn(id)).map((card) => card.run_id);
+    setChecked(ids, !untrack(() => ids.every(isChecked)));
+    anchor = null;
+  };
+  const selectShown = () => {
+    setChecked(untrack(shown).map((card) => card.run_id), true);
+    anchor = null;
+  };
+
+  /** Runs the action with one call on the picked runs it fits, after a confirmation that counts
+   * them for a cancel of more than one. */
+  const act = (action: BatchAction, picked: Card[]) => {
+    const fit = picked.filter(ACTIONS[action].fits);
+    const left = picked.filter((card) => !ACTIONS[action].fits(card));
+    if (fit.length === 0) return;
+    if (action === "cancel" && fit.length > 1) setConfirming({ fit, left });
+    else void run(action, fit, left);
+  };
+  const run = async (action: BatchAction, fit: Card[], left: Card[]) => {
     setActionError(null);
     setNotice(null);
     try {
-      const outcome = await store.runBatch(action, runIds);
-      // The runs the server refused stay checked, to try again.
-      store.checkRuns(outcome.failed.map((failure) => failure.item));
-      setNotice(batchNotice(action, outcome));
+      const outcome = await store.runBatch(action, fit.map((card) => card.run_id));
+      // The runs it acted on leave the selection, and those Monopole refused join it, to try again;
+      // those it left alone stay as they were.
+      const done = new Set(outcome.done);
+      const kept = store.state.runChecked.filter((id) => !done.has(id));
+      store.checkRuns([...kept, ...outcome.failed.map((failure) => failure.item).filter((id) => !kept.includes(id))]);
+      setNotice(batchNotice(action, outcome, left));
     } catch (error) {
       setActionError(error instanceof Error ? error.message : String(error));
     }
@@ -132,6 +247,30 @@ export function RunList(props: { store: PageStore }) {
     const [a, b] = checked();
     store.open(`/compare/${encodeURIComponent(a.run_id)}/${encodeURIComponent(b.run_id)}`);
   };
+  const barActions = () => {
+    const picked = checked();
+    return ORDER.flatMap((action) => {
+      const fit = picked.filter(ACTIONS[action].fits).length;
+      return fit > 0 ? [{ action, label: barLabel(action, fit, picked.length) }] : [];
+    });
+  };
+  const selectedWords = () => {
+    const where = checkedSections();
+    return `${checked().length} selected in ${where.length === 1 ? where[0].title : `${where.length} sections`}`;
+  };
+  /** The header's line: how many runs the span holds, and how many older ones that aren't done the
+   * list shows too, such as "12 runs from today, and 2 older ones that aren't done". */
+  const summary = () => {
+    const list = store.state.runs;
+    if (!list) return "";
+    const since = list.since === null ? null : Date.parse(list.since);
+    const recent = since === null ? list.runs.length : list.runs.filter((card) => Date.parse(card.created_at) >= since).length;
+    const older = list.runs.length - recent;
+    const words = spanOf(store.state.runSpan).words;
+    const first = (recent === 0 ? `No runs ${words}` : `${runs(recent)} ${words}`).trim();
+    return older === 0 ? first : `${first}, and ${older} older ${older === 1 ? "one that isn't" : "ones that aren't"} done`;
+  };
+  const wider = () => SPANS[SPANS.findIndex((span) => span.value === store.state.runSpan) + 1];
 
   onSettled(() => {
     const onClick = (event: MouseEvent) => {
@@ -140,7 +279,7 @@ export function RunList(props: { store: PageStore }) {
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        // Esc closes the innermost thing: an open popover or menu first, then the checks.
+        // Esc closes the innermost thing: an open popover or menu first, then the selection.
         if (untrack(openRun) !== null) setOpenRun(null);
         else if (!event.defaultPrevented && !typing(event) && !layerOpen() && untrack(() => store.state.runChecked.length) > 0) {
           event.preventDefault();
@@ -152,7 +291,7 @@ export function RunList(props: { store: PageStore }) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "a" && !event.shiftKey) {
         if (layerOpen()) return;
         event.preventDefault();
-        store.checkRuns(untrack(shown).map((card) => card.run_id));
+        selectShown();
         return;
       }
       if (event.metaKey || event.ctrlKey) return;
@@ -163,7 +302,7 @@ export function RunList(props: { store: PageStore }) {
       if (event.key === "x") {
         if (now < 0) return;
         event.preventDefault();
-        toggle(cards[now].run_id, false);
+        toggle(cards[now], false);
         return;
       }
       if (event.key === "Enter") {
@@ -178,7 +317,8 @@ export function RunList(props: { store: PageStore }) {
       const by = event.key === "j" ? 1 : -1;
       const next = cards[now < 0 ? (by > 0 ? 0 : cards.length - 1) : (now + by + cards.length) % cards.length];
       store.selectRun(next.run_id);
-      const title = cardList?.querySelector<HTMLButtonElement>(`[data-run="${CSS.escape(next.run_id)}"] .m-title`);
+      // It jumps there at once, with no smooth scroll, as keyboard moves don't animate.
+      const title = listArea?.querySelector<HTMLButtonElement>(`[data-run="${CSS.escape(next.run_id)}"] .m-title`);
       title?.focus();
       title?.scrollIntoView?.({ block: "nearest" });
     };
@@ -192,21 +332,44 @@ export function RunList(props: { store: PageStore }) {
 
   return (
     <section class="m-tab">
-      <PageHeader
-        title="Runs"
-        menu={[
-          { value: "check-all", label: "Check every run shown · ⌘A" },
-          { value: "refresh", label: "Read again" },
-        ]}
-        onMenu={(value) => (value === "check-all" ? store.checkRuns(shown().map((card) => card.run_id)) : store.refresh())}
-      >
-        <Button variant="primary" onClick={() => store.open("/new")}>
-          New run
-        </Button>
-        <Button onClick={() => void store.checkProviders()} disabled={store.state.checking || store.held()}>
-          {store.state.checking ? "Checking…" : "Check providers"}
-        </Button>
-      </PageHeader>
+      <div class="m-sticky">
+        <PageHeader
+          title="Runs"
+          meta={summary() || undefined}
+          menu={[
+            { value: "select-shown", label: "Select every run shown · ⌘A" },
+            { value: "refresh", label: "Read again" },
+          ]}
+          onMenu={(value) => (value === "select-shown" ? selectShown() : store.refresh())}
+        >
+          <Button variant="primary" onClick={() => store.open("/new")}>
+            New run
+          </Button>
+          <Button onClick={() => void store.checkProviders()} disabled={store.state.checking || store.held()}>
+            {store.state.checking ? "Checking…" : "Check providers"}
+          </Button>
+        </PageHeader>
+        <Show when={checked().length > 0}>
+          <div class="m-batch-row">
+            <div class="m-batch" role="toolbar" aria-label="Selected runs">
+              <strong>{selectedWords()}</strong>
+              <Show when={checked().length === 2}>
+                <Button onClick={compare}>Compare</Button>
+              </Show>
+              <For each={barActions()}>
+                {(item) => (
+                  <Button onClick={() => act(item.action, checked())} disabled={store.held()}>
+                    {item.label}
+                  </Button>
+                )}
+              </For>
+              <button type="button" class="m-link" onClick={() => store.checkRuns([])}>
+                Clear · Esc
+              </button>
+            </div>
+          </div>
+        </Show>
+      </div>
       <div class="m-column">
         <div class="m-toolbar">
           <input
@@ -215,25 +378,14 @@ export function RunList(props: { store: PageStore }) {
             aria-label="Search runs"
             placeholder="Search titles, run IDs, judges…"
             value={store.state.runQuery}
-            onInput={(event) => store.filterRuns(event.currentTarget.value, store.state.runGroup)}
+            onInput={(event) => store.filterRuns(event.currentTarget.value)}
           />
-          <div class="m-chips" role="group" aria-label="Filter by status">
-            <button type="button" class="m-chip" aria-pressed={store.state.runGroup === null ? "true" : "false"} onClick={() => setGroup(null)}>
-              All · {searched().length}
-            </button>
-            <For each={GROUPS}>
-              {(item) => (
-                <button
-                  type="button"
-                  class="m-chip"
-                  aria-pressed={store.state.runGroup === item.group ? "true" : "false"}
-                  onClick={() => setGroup(store.state.runGroup === item.group ? null : item.group)}
-                >
-                  {item.label} · {count(item.group)}
-                </button>
-              )}
-            </For>
-          </div>
+          <Menu
+            label="How far back the list goes"
+            text={spanOf(store.state.runSpan).label}
+            items={SPANS.map((span) => ({ value: span.value, label: span.label, type: "radio" as const, checked: span.value === store.state.runSpan }))}
+            onSelect={(value) => store.setSpan(value as Span)}
+          />
         </div>
         <Show when={store.state.loadError}>
           {(error) => (
@@ -259,76 +411,149 @@ export function RunList(props: { store: PageStore }) {
             </p>
           )}
         </Show>
-        <Show when={checked().length > 0}>
-          <div class="m-batch" role="toolbar" aria-label="Checked runs">
-            <strong>{checked().length} selected</strong>
-            <Show when={checked().length === 2}>
-              <Button onClick={compare}>Compare</Button>
-            </Show>
-            <Button onClick={() => void batch("rerun")} disabled={store.held()}>
-              Rerun
-            </Button>
-            <Show when={checked().every((card) => card.next_stage)}>
-              <Button onClick={() => void batch("continue")} disabled={store.held()}>
-                Continue
-              </Button>
-            </Show>
-            <Show when={checked().every((card) => card.deletable)}>
-              <Button onClick={() => void batch("delete")} disabled={store.held()}>
-                Delete
-              </Button>
-            </Show>
-            <button type="button" class="m-link" onClick={() => store.checkRuns([])}>
-              Clear · Esc
-            </button>
-          </div>
-        </Show>
         <Show when={store.state.runs} fallback={<p class="m-hint" role="status">Reading runs…</p>}>
           {(list) => (
-            <Show when={list().runs.length > 0} fallback={<p class="m-hint">No runs yet. Start one from New run.</p>}>
+            <Show
+              when={list().runs.length > 0}
+              fallback={
+                <Show when={wider()} fallback={<p class="m-hint">No runs yet. Start one from New run.</p>}>
+                  {(next) => (
+                    <p class="m-hint">
+                      <button type="button" class="m-link" onClick={() => store.setSpan(next().value)}>
+                        Show the {next().label.toLowerCase()}
+                      </button>
+                    </p>
+                  )}
+                </Show>
+              }
+            >
               <Show
-                when={shown().length > 0}
+                when={found().length > 0}
                 fallback={
                   <p class="m-hint">
                     No runs match.{" "}
-                    <button type="button" class="m-link" onClick={() => store.filterRuns("", null)}>
-                      Clear the search and filter
+                    <button type="button" class="m-link" onClick={() => store.filterRuns("")}>
+                      Clear the search
                     </button>
                   </p>
                 }
               >
-                <ul class="m-runs" aria-label="Runs" ref={(element: HTMLUListElement) => { cardList = element; }}>
-                  <For each={shown()}>
-                    {(card) => (
-                      <RunCard
-                        card={card}
-                        open={openRun() === card.run_id}
-                        selected={store.state.runSelected === card.run_id}
-                        checkable={store.state.runSelected === card.run_id || store.state.runChecked.length > 0}
-                        checked={isChecked(card.run_id)}
-                        onCheck={(range) => toggle(card.run_id, range)}
-                        onSelect={() => store.selectRun(card.run_id)}
-                        onToggle={() => setOpenRun(openRun() === card.run_id ? null : card.run_id)}
-                        onOpenRun={() => store.open(`/runs/${encodeURIComponent(card.run_id)}`)}
-                        actions={actions}
-                      />
-                    )}
+                <div class="m-sections" ref={(element: HTMLDivElement) => (listArea = element)}>
+                  <For each={sections()}>
+                    {(section) => {
+                      const all = () => runsIn(section.id);
+                      const count = () => all().length;
+                      const every = () => all().every((card) => isChecked(card.run_id));
+                      const some = () => all().some((card) => isChecked(card.run_id));
+                      const rest = () => count() - shownIn(section.id).length;
+                      return (
+                        <section class="m-section" aria-label={section.title}>
+                          <div class="m-section-head">
+                            <input
+                              type="checkbox"
+                              class="m-check"
+                              aria-label={`Select all ${count()} in ${section.title}`}
+                              checked={every()}
+                              prop:indeterminate={some() && !every()}
+                              onClick={(event) => {
+                                // The list's state decides; the box only draws it.
+                                event.preventDefault();
+                                toggleSection(section.id);
+                              }}
+                            />
+                            <h2>
+                              <button
+                                type="button"
+                                class="m-section-toggle"
+                                aria-expanded={folded(section.id) ? "false" : "true"}
+                                onClick={() => store.foldSection(section.id, !folded(section.id))}
+                              >
+                                <span class="m-fold-icon" aria-hidden="true">
+                                  {folded(section.id) ? <ChevronRightIcon /> : <ChevronDownIcon />}
+                                </span>
+                                <StatusDot status={section.dot} />
+                                {section.title} · {count()}
+                              </button>
+                            </h2>
+                            <div class="m-section-actions">
+                              <For each={section.actions}>
+                                {(action) => (
+                                  <button type="button" class="m-link" disabled={store.held()} onClick={() => act(action, all())}>
+                                    {ACTIONS[action].label} all
+                                  </button>
+                                )}
+                              </For>
+                            </div>
+                          </div>
+                          <Show when={!folded(section.id)}>
+                            <ul class="m-runs" aria-label={`${section.title} runs`}>
+                              <For each={shownIn(section.id)}>
+                                {(card) => (
+                                  <RunCard
+                                    card={card}
+                                    sectionTitle={section.title}
+                                    open={openRun() === card.run_id}
+                                    selected={store.state.runSelected === card.run_id}
+                                    checkable={store.state.runSelected === card.run_id || checked().length > 0}
+                                    checked={isChecked(card.run_id)}
+                                    onCheck={(range) => toggle(card, range)}
+                                    onSelect={() => store.selectRun(card.run_id)}
+                                    onToggle={() => setOpenRun(openRun() === card.run_id ? null : card.run_id)}
+                                    onOpenRun={() => store.open(`/runs/${encodeURIComponent(card.run_id)}`)}
+                                    actions={actions}
+                                  />
+                                )}
+                              </For>
+                            </ul>
+                            <Show when={rest() > 0}>
+                              <div class="m-more">
+                                <Button onClick={() => store.showRuns(section.id, shownIn(section.id).length + PAGE)}>
+                                  Show {Math.min(PAGE, rest())} more
+                                </Button>
+                                <Show when={rest() > PAGE}>
+                                  <Button onClick={() => store.showRuns(section.id, Infinity)}>Show all {count()}</Button>
+                                </Show>
+                              </div>
+                            </Show>
+                          </Show>
+                        </section>
+                      );
+                    }}
                   </For>
-                </ul>
-              </Show>
-              <Show when={list().truncated}>
-                <p class="m-hint">Older runs are left out.</p>
+                </div>
               </Show>
             </Show>
           )}
         </Show>
       </div>
+      {/* Mounted only while it asks, since the list's keys stand aside for any dialog in the page. */}
+      <Show when={confirming()}>
+        {(cancel) => (
+          <ConfirmDialog
+            open
+            title={`Cancel ${cancel().fit.length} runs?`}
+            confirmLabel={`Cancel ${cancel().fit.length} runs`}
+            cancelLabel="Keep them running"
+            onConfirm={() => {
+              const { fit, left } = cancel();
+              setConfirming(null);
+              void run("cancel", fit, left);
+            }}
+            onCancel={() => setConfirming(null)}
+          >
+            <p>Monopole's daemon stops each run's stage, its model calls, and its sandbox. The runs move to Done, and Rerun starts each again as a new run.</p>
+            <Show when={cancel().left.length}>{(n) => <p>It leaves {runs(n())} you selected alone: not running.</p>}</Show>
+          </ConfirmDialog>
+        )}
+      </Show>
     </section>
   );
 }
 
 function RunCard(props: {
   card: Card;
+  /** The title of the card's section, whose words the card leaves out rather than repeat. */
+  sectionTitle: string;
   open: boolean;
   selected: boolean;
   /** Whether the card shows its checkbox, and whether it is checked. */
@@ -373,7 +598,7 @@ function RunCard(props: {
         <input
           type="checkbox"
           class="m-check"
-          aria-label={`Check ${card().run_id}`}
+          aria-label={`Select ${card().run_id}`}
           checked={props.checked}
           onClick={(event) => {
             // The list's state decides; the box only draws it.
@@ -392,19 +617,20 @@ function RunCard(props: {
             <span>{card().judges.map((judge) => judge.label).join(", ")}</span>
           </Show>
           <Show when={ratings(card())}>{(text) => <strong>· {text()}</strong>}</Show>
-          <Show when={card().failure}>{(failure) => <span class="m-failed">· stopped at {failure().stopped_at}</span>}</Show>
+          <Show when={card().failure}>{(failure) => <span>· stopped at {failure().stopped_at}</span>}</Show>
           <Show when={card().progress}>{(progress) => <span>· {progress()}</span>}</Show>
         </div>
         <Show when={card().proposal}>{(proposal) => <ProposalRow proposal={proposal()} />}</Show>
       </div>
       <div class="m-card-side">
+        {/* The section's header carries the status's dot; the card keeps its words, unless they
+            are the header's own. */}
         <Show
           when={card().failure}
           fallback={
-            <span class="m-status">
-              <StatusDot status={card().dot} />
-              {card().label}
-            </span>
+            <Show when={card().label !== props.sectionTitle}>
+              <span class="m-status">{card().label}</span>
+            </Show>
           }
         >
           {(failure) => (
@@ -416,7 +642,6 @@ function RunCard(props: {
                 aria-controls={popoverId()}
                 onClick={props.onToggle}
               >
-                <StatusDot status={card().dot} />
                 {card().label}
                 <span class="m-caret" aria-hidden="true">▾</span>
               </button>

@@ -19,15 +19,17 @@ const withChallenge = (extra: Record<string, unknown>) => (card: Card) => {
   return shown;
 };
 const tab = (name: RegExp) => screen.getByRole("button", { name });
-const titles = () => within(screen.getByRole("list", { name: "Runs" })).getAllByRole("button", { name: /./ }).filter((b) => b.classList.contains("m-title")).map((b) => b.textContent);
+const titles = () => [...document.querySelectorAll(".m-sections .m-title")].map((b) => b.textContent);
+const heads = () => [...document.querySelectorAll(".m-section-toggle")].map((b) => b.textContent);
 
 describe("Monopole's tab sidebar", () => {
-  it("names Monopole with its status, counts runs and signed-out providers, and opens each tab's route", async () => {
+  it("names Monopole with its status, counts the runs waiting on you and signed-out providers, and opens each tab's route", async () => {
     const host = renderWithFakeHost();
     await screen.findByText("Lets pause after scoring editing the skill copies");
     const sidebar = screen.getByRole("navigation", { name: "Monopole" });
     expect(screen.getByText("Running 1 run")).toBeInTheDocument();
-    expect(within(sidebar).getByRole("button", { name: /^Runs\s*4$/ })).toHaveAttribute("aria-current", "page");
+    // A failed run, a proposal waiting for review, and a run waiting for Continue.
+    expect(within(sidebar).getByRole("button", { name: /^Runs\s*3 need you$/ })).toHaveAttribute("aria-current", "page");
 
     fireEvent.click(tab(/^Providers/));
     fireEvent.click(await screen.findByRole("button", { name: "Check providers" }));
@@ -51,42 +53,31 @@ describe("Monopole's tab sidebar", () => {
   });
 });
 
-describe("the run list's search and filters", () => {
-  it("searches titles, run IDs, and judges, and filters by status group with counts", async () => {
+describe("the run list's search", () => {
+  it("searches titles, run IDs, and judges, and counts what it finds in each section", async () => {
     renderWithFakeHost();
     await screen.findByText("Lets pause after scoring editing the skill copies");
-    const chips = screen.getByRole("group", { name: "Filter by status" });
-    expect(within(chips).getAllByRole("button").map((chip) => chip.textContent)).toEqual([
-      "All · 4",
-      "Failed · 1",
-      "Waiting for you · 1",
-      "Review needed · 1",
-      "Running · 1",
-      "Done · 0",
-    ]);
-
-    fireEvent.click(within(chips).getByRole("button", { name: "Failed · 1" }));
-    expect(titles()).toEqual(["Session 01a1ad64-7d0"]);
-    fireEvent.click(within(chips).getByRole("button", { name: "Failed · 1" }));
-    expect(titles()).toHaveLength(4);
+    // Each run is older than today, and none is done, so today's list shows them all.
+    expect(heads()).toEqual(["Run failed · 1", "Review needed · 1", "Waiting for you · 1", "Running · 1"]);
+    expect(titles()).toEqual(["Session 01a1ad64-7d0", "Lets pause after scoring editing the skill copies", "Speed up the session list", "Fix the flaky login test"]);
 
     const search = screen.getByRole("searchbox", { name: "Search runs" });
     fireEvent.input(search, "run-wait");
     expect(titles()).toEqual(["Speed up the session list"]);
+    expect(heads()).toEqual(["Waiting for you · 1"]);
     // Every card has the same two judges, so a judge's name keeps them all.
     fireEvent.input(search, "gpt-5.6");
     expect(titles()).toHaveLength(4);
     fireEvent.input(search, "flaky");
-    expect(within(chips).getByRole("button", { name: "Running · 1" })).toBeInTheDocument();
-    expect(within(chips).getByRole("button", { name: "All · 1" })).toBeInTheDocument();
+    expect(heads()).toEqual(["Running · 1"]);
 
-    fireEvent.click(within(chips).getByRole("button", { name: "Done · 0" }));
+    fireEvent.input(search, "nothing like it");
     expect(screen.getByText(/No runs match/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Clear the search and filter" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear the search" }));
     expect(titles()).toHaveLength(4);
   });
 
-  it("keeps the search and filter while a run is open", async () => {
+  it("keeps the search while a run is open", async () => {
     renderWithFakeHost();
     await screen.findByText("Lets pause after scoring editing the skill copies");
     fireEvent.input(screen.getByRole("searchbox", { name: "Search runs" }), "flaky");

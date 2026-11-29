@@ -1,6 +1,6 @@
 import { For, Match, Switch } from "solid-js";
 import { Compare } from "./Compare";
-import { blocking, statusLine } from "./format";
+import { blocking, needsYou, statusLine } from "./format";
 import { NewRun } from "./NewRun";
 import { Providers } from "./Providers";
 import { RunList } from "./RunList";
@@ -27,7 +27,7 @@ export function App(props: { store: PageStore }) {
   };
   const signedOut = () => store.state.providers?.providers.filter(blocking).length ?? 0;
   const tabs = () => [
-    { kind: "runs", route: "/", label: "Runs", count: store.state.runs ? String(store.state.runs.runs.length) : "" },
+    { kind: "runs", route: "/", label: "Runs", count: store.state.runs && needsYou(store.state.runs) ? `${needsYou(store.state.runs)} need you` : "" },
     { kind: "trends", route: "/trends", label: "Trends", count: "" },
     { kind: "new", route: "/new", label: "New run", count: "" },
     { kind: "providers", route: "/providers", label: "Providers", count: signedOut() ? `${signedOut()} signed out` : "" },

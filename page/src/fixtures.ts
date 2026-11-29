@@ -94,6 +94,93 @@ export function cards(): Card[] {
   ];
 }
 
+/** Tasks the invented runs of `manyCards` take their titles from. */
+const TASKS = [
+  "Fix the flaky login test",
+  "Speed up the session list",
+  "Add a retry to the upload client",
+  "Rename the cache flag",
+  "Split the settings page",
+  "Explain the failing build",
+  "Port the parser tests",
+  "Trim the release notes",
+];
+
+/** One invented run of `group`, the nth of its kind, for many-run lists; `group` null is a draft. */
+export function runCard(group: Card["group"], n: number, created_at: string): Card {
+  const run_id = `run-${group ?? "draft"}-${String(n).padStart(3, "0")}`;
+  const title = `${TASKS[n % TASKS.length]} (${n})`;
+  const updated_at = created_at;
+  const common = { ...base, run_id, title, created_at, updated_at };
+  switch (group) {
+    case "failed": {
+      const stage = (["scoring", "judging", "reflecting"] as const)[n % 3];
+      return {
+        ...common,
+        status: "failed",
+        label: `Failed at ${stage}`,
+        dot: "error",
+        group,
+        failure: { stage, stopped_at: stage === "judging" ? "Session Outcome Quality" : stage[0].toUpperCase() + stage.slice(1), cause: `The ${stage} stage stopped: provider 503.` },
+      };
+    }
+    case "review":
+      return { ...common, status: "complete", label: "Review needed", dot: "attention", group, rated: 6, mean_score: 0.71, review_state: "review-needed" };
+    case "waiting": {
+      const next = n % 2 === 0 ? "judging" : "reflecting";
+      return {
+        ...common,
+        status: next === "judging" ? "scoring" : "judging",
+        label: next === "judging" ? "Waiting to judge" : "Waiting to reflect",
+        dot: "attention",
+        group,
+        deletable: false,
+        next_stage: next,
+      };
+    }
+    case "running":
+      return { ...common, status: "judging", label: "Judging", dot: "running", group, progress: `Judging ${1 + (n % 5)} of 6 rubrics`, deletable: false };
+    case "done": {
+      const label = ["Promoted", "No change", "Complete", "Cancelled", "Dismissed"][n % 5];
+      return { ...common, status: label === "Cancelled" ? "cancelled" : "complete", label, dot: label === "Cancelled" ? "idle" : "success", group, rated: 6, mean_score: 0.64 };
+    }
+    default:
+      return { ...common, status: "created", label: "Draft", dot: "idle", group: null, turns: null };
+  }
+}
+
+/**
+ * 150 invented runs before `now`, newest first, for the dev page's ?runs=many and the list's paging
+ * tests: 22 from today (3 failed, 1 waiting for review, 2 waiting for Continue, 2 running, and 14
+ * done), and 128 from the 40 days before, 13 of them not done (9 failed, 2 waiting for review, 1
+ * waiting for Continue, 1 running since yesterday) and 115 done.
+ */
+export function manyCards(now = new Date()): Card[] {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const today: Card["group"][] = ["failed", "failed", "failed", "review", "waiting", "waiting", "running", "running", ...Array<Card["group"]>(14).fill("done")];
+  const older: Card["group"][] = [
+    "running",
+    ...Array<Card["group"]>(9).fill("failed"),
+    "review",
+    "review",
+    "waiting",
+    ...Array<Card["group"]>(115).fill("done"),
+  ];
+  const counts = new Map<Card["group"], number>();
+  const next = (group: Card["group"]) => {
+    const n = (counts.get(group) ?? 0) + 1;
+    counts.set(group, n);
+    return n;
+  };
+  // Today's runs spread from midnight to now, newest first, the groups mixed; the older ones one
+  // every 7.5 hours back from midnight, so 40 days hold them, with yesterday's running run first.
+  const span = Math.max(now.getTime() - midnight, 60_000);
+  const mixed = today.map((group, i) => ({ group, at: i })).sort((a, b) => ((a.at * 7) % today.length) - ((b.at * 7) % today.length));
+  const recent = mixed.map(({ group }, i) => runCard(group, next(group), new Date(now.getTime() - ((i + 1) * span) / (today.length + 1)).toISOString()));
+  const earlier = older.map((group, i) => runCard(group, next(group), new Date(midnight - (i + 1) * 7.5 * 3_600_000).toISOString()));
+  return [...recent, ...earlier];
+}
+
 const SESSION = "01a1ad64-7d00-75f7-b10f-e2e0471fdf58";
 const RUBRICS = [
   { id: "judge.verification", label: "Verification Discipline", version: "1", content_digest: "sha256:0", evaluation_unit: "session" as const, pass_threshold: 0.7 },

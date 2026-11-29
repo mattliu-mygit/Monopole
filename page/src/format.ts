@@ -1,3 +1,4 @@
+import manifest from "../../prompting-time-plugin.json";
 import type { Card, Proposal, ProviderCheck, ProviderState, RunList } from "./protocol";
 
 const TIME = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -56,15 +57,21 @@ export const PROVIDER_WORDS: Record<ProviderState, string> = {
   unknown: "Couldn't tell",
 };
 
-/** Monopole's status line, as Prompting Time's status shows it: how many runs are running, else
- * when the newest run that isn't a draft started. */
+/** Monopole's status line, as Prompting Time's status shows it: how many runs are running, which
+ * `runs` lists whatever the span, else when the newest run that isn't a draft started. */
 export function statusLine(list: RunList | null): string {
   if (!list) return "Reading runs…";
   const running = list.runs.filter((card) => card.group === "running").length;
   if (running) return `Running ${running} run${running > 1 ? "s" : ""}`;
-  const newest = list.runs.find((card) => card.group !== null);
-  return newest ? `Idle · last run ${shortTime(newest.created_at)}` : "Idle · no runs yet";
+  return list.last_run_at ? `Idle · last run ${shortTime(list.last_run_at)}` : "Idle · no runs yet";
 }
+
+/** The status groups prompting-time-plugin.json marks needs_you: Run failed, Review needed, and
+ * Waiting for you. */
+const NEEDS_YOU = new Set<string>(manifest.status.groups.filter((group) => group.needs_you).map((group) => group.id));
+
+/** How many runs wait on the user, however old, since `runs` lists each of them whatever the span. */
+export const needsYou = (list: RunList) => list.runs.filter((card) => card.group !== null && NEEDS_YOU.has(card.group)).length;
 
 /** Whether a provider stops runs: a CLI that is signed out, or no W&B key, which every run needs
  * for CES. A missing OpenAI key stops only runs that pick OpenAI models. */

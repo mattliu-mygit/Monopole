@@ -22,16 +22,17 @@
 //   changed {files}            Files changed in Monopole's state folder, such as runs-changed, or null.
 //
 // The actions the page calls (bin/monopole <action>); those marked * confirm first:
-//   runs                       the newest runs, as cards
+//   runs [--since <time>]      every run since then, all without it, and each older run that
+//                              isn't done, as cards
 //   run --item <run id>        one run's detail: the card, and the run with each stage's
 //                              evidence and the settings Edit and rerun fills in
 //   trends                     Monopole's analysis: score summaries, trends, A/B leaderboard, coaching
 //   delete* --item <run id>    deletes a run
 //   rerun* --item <run id>     starts a new run with that run's sessions and settings
 //   continue* --item <run id>  starts the stage a waiting run waits for (Card.next_stage)
-//                              These three take --item more than once for the runs checked in
-//                              the list, confirmed once together; rerun and continue then print
-//                              a Batch, delete still a line of text.
+//                              These three and cancel take --item more than once for the runs
+//                              selected in the list, the three confirmed once together; rerun,
+//                              continue, and cancel then print a Batch, delete still a line of text.
 //   create-run* <setup JSON>   starts a new run from New run's {selection, config, auto_run}
 //   catalog                    the models and rubrics a new run can choose
 //   sessions [--limit n]       the newest sessions a new run can choose
@@ -105,17 +106,21 @@ export interface Card {
   next_stage: "scoring" | "judging" | "reflecting" | null;
 }
 
-/** What rerun and continue print given several --item: each run's result, or why the server
- * refused it. A request whose every run was refused fails instead. */
+/** What rerun, continue, and cancel print given several --item: each run's result, or why
+ * Monopole refused it. A request whose every run was refused fails instead. */
 export interface Batch {
   format: 1;
   results: ({ item: string; result: unknown } | { item: string; error: string })[];
 }
 
+/** `runs`: every run created at or after `since`, every run when it is null, and each older run
+ * that isn't done, newest first; crates/monopole/src/cards.rs `listing` writes it. `last_run_at`
+ * dates the newest run that isn't a draft, listed or not. */
 export interface RunList {
   format: 1;
+  since: string | null;
   runs: Card[];
-  truncated: boolean;
+  last_run_at: string | null;
 }
 
 /** The sessions a new run reads, as create-run takes them. */

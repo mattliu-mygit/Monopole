@@ -2,6 +2,7 @@ import { fireEvent as dom, screen, waitFor, within } from "@testing-library/dom"
 import { flush } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 import * as fixtures from "./fixtures";
+import { sinceOf } from "./store";
 import { renderWithFakeHost } from "./test/connect";
 
 // Solid applies updates in a microtask, so each event is followed by flush() to see its effect.
@@ -16,12 +17,14 @@ const statusButton = async () =>
   within(await card("Session 01a1ad64-7d0")).getByRole("button", { name: /Failed at judging/ });
 
 describe("Monopole's page with the fake host", () => {
-  it("lists the runs as cards, read with the runs action after ready, with the last provider check for the sidebar", async () => {
+  it("lists today's runs as cards, read with the runs action after ready, with the last provider check for the sidebar", async () => {
     const host = renderWithFakeHost();
     const review = await card("Lets pause after scoring editing the skill copies");
     expect(host.received[0]).toEqual({ version: 2, type: "ready" });
-    expect(host.calls()).toEqual([["runs"], ["providers"]]);
-    expect(within(review).getByText("Review needed")).toBeInTheDocument();
+    expect(host.calls()).toEqual([["runs", "--since", sinceOf("today")], ["providers"]]);
+    // The card's section names its status, so the card doesn't repeat it.
+    expect(review.closest("section")).toHaveAccessibleName("Review needed");
+    expect(within(review).queryByText("Review needed")).toBeNull();
     expect(within(review).getByText(/run-review01 · .* · 114 turns/)).toBeInTheDocument();
     expect(within(review).getByText("DeepSeek V4.1 Flash, GPT-5.6 Sol")).toBeInTheDocument();
     expect(within(review).getByText("· 6 ratings · mean 0.71")).toBeInTheDocument();
@@ -129,7 +132,8 @@ describe("Monopole's page with the fake host", () => {
     const host = renderWithFakeHost();
     await card("Fix the flaky login test");
     host.changed(["runs-changed"]);
-    await waitFor(() => expect(host.calls()).toEqual([["runs"], ["providers"], ["runs"], ["providers"]]));
+    const runs = ["runs", "--since", sinceOf("today")];
+    await waitFor(() => expect(host.calls()).toEqual([runs, ["providers"], runs, ["providers"]]));
   });
 
   it("checks every provider from the providers page", async () => {

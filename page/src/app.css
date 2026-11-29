@@ -203,7 +203,7 @@ ol {
   gap: var(--s-space-8);
 }
 
-/* Runs: the search and the status chips, then the cards. */
+/* Runs: the search and the span menu, then a section per status with its cards. */
 .m-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -220,25 +220,78 @@ ol {
   background: var(--s-surface);
 }
 
-.m-chips {
+.m-sections {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: var(--s-space-24);
+}
+
+.m-section {
+  display: flex;
+  flex-direction: column;
   gap: var(--s-space-8);
 }
 
-.m-chip {
-  padding: 2px var(--s-space-12);
-  border: 1px solid var(--s-border-muted);
-  border-radius: 999px;
+/* A section's header: its checkbox, its title as the button that folds it, and its actions. The
+   checkbox lines up with the cards' checkboxes below it. */
+.m-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-space-8);
+  padding-inline-start: 17px;
+}
+
+.m-section-head h2 {
+  font-size: var(--s-size-sm);
+  font-weight: var(--s-weight-semibold);
+}
+
+.m-section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-space-4);
+  padding: 2px var(--s-space-4);
+  border: 1px solid transparent;
+  border-radius: 6px;
   background: none;
-  color: var(--s-text-secondary);
+  color: var(--s-text);
+  font: inherit;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
 
-.m-chip[aria-pressed="true"] {
-  border-color: var(--s-border-interactive);
+.m-section-toggle:hover {
+  border-color: var(--s-border-muted);
+}
+
+.m-fold-icon {
+  display: inline-flex;
+  color: var(--s-text-secondary);
+}
+
+.m-fold-icon svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.m-section-actions {
+  display: flex;
+  gap: var(--s-space-12);
+  margin-inline-start: auto;
+}
+
+.m-section-actions .m-link {
+  color: var(--s-text-secondary);
+}
+
+.m-section-actions .m-link:hover {
   color: var(--s-text);
+}
+
+.m-more {
+  display: flex;
+  gap: var(--s-space-8);
 }
 
 .m-runs {
@@ -807,10 +860,27 @@ ol {
   gap: var(--s-space-8);
 }
 
-.m-batch {
+/* The tab's header and, while runs are selected, the bar for them stay at the top as the sections
+   scroll under them. */
+.m-sticky {
   position: sticky;
   inset-block-start: 0;
-  z-index: 1;
+  z-index: 5;
+  background: var(--s-background);
+}
+
+.m-sticky > .m-header {
+  position: static;
+}
+
+.m-batch-row {
+  inline-size: 100%;
+  max-inline-size: 1000px;
+  margin-inline: auto;
+  padding: var(--s-space-8) var(--s-space-24);
+}
+
+.m-batch {
   padding: var(--s-space-8) var(--s-space-12);
   border: 1px solid var(--s-border-muted);
   border-radius: 8px;

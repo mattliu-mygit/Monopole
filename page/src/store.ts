@@ -80,9 +80,26 @@ export interface RunSetup {
   auto_run: boolean;
 }
 
+/** How far back the run list goes: today, the last 7 or 30 days, or all time. Older runs that
+ * aren't done are listed whatever the span. */
+export type Span = "today" | "week" | "month" | "all";
+
+/** The days each span covers, today among them; all time has none. */
+const SPAN_DAYS: Record<Span, number | null> = { today: 1, week: 7, month: 30, all: null };
+
+/** The start of span's first day at midnight here, as `runs --since` takes it, or null for all time. */
+export function sinceOf(span: Span, now = new Date()): string | null {
+  const days = SPAN_DAYS[span];
+  return days === null ? null : new Date(now.getFullYear(), now.getMonth(), now.getDate() - (days - 1)).toISOString();
+}
+
+/** A section of the run list: a status group of Prompting Time's status, or the drafts. */
+export type SectionId = RunGroup | "draft";
+
 export interface PageState {
   route: string;
-  /** The newest runs, which the list and the tab sidebar's count and status line read. */
+  /** The runs of the span, and the older ones that aren't done, which the list and the tab
+   * sidebar's count and status line read; null while they are read. */
   runs: RunList | null;
   /** The open run, or null while it is read. */
   run: RunDetail | null;
@@ -103,17 +120,21 @@ export interface PageState {
   loadError: string | null;
   /** Whether check-providers runs now. */
   checking: boolean;
-  /** The run list's search text and status-group filter, kept while the user opens a run. */
+  /** The run list's search text and span, kept while the user opens a run. */
   runQuery: string;
-  runGroup: RunGroup | null;
+  runSpan: Span;
+  /** How many runs each section shows, past its first page, and the sections folded to their
+   * header; a new search or span shows first pages again. */
+  runLimits: Partial<Record<SectionId, number>>;
+  runFolded: SectionId[];
   /** The run j and k selected in the list, kept while the user opens it. */
   runSelected: string | null;
-  /** The runs checked in the list for an action on all of them; a new search or filter clears it. */
+  /** The runs checked in the list for an action on all of them; a new search or span clears it. */
   runChecked: string[];
 }
 
-/** The actions the run list runs on every checked run. */
-export type BatchAction = "delete" | "rerun" | "continue";
+/** The actions the run list runs on many runs at once. */
+export type BatchAction = "continue" | "cancel" | "rerun" | "delete";
 
 /** How a batch action went: the runs it acted on, and the runs the server refused, with why. */
 export interface BatchOutcome {
@@ -160,16 +181,19 @@ export function createPageStore(link: HostLink) {
     loadError: null,
     checking: false,
     runQuery: "",
-    runGroup: null,
+    runSpan: "today",
+    runLimits: {},
+    runFolded: [],
     runSelected: null,
     runChecked: [],
     compare: null,
   });
   const waiting = new Map<number, { resolve: (json: unknown) => void; reject: (error: Error) => void }>();
   let lastId = 0;
-  // The open route, kept beside the store, which applies a change only at its next flush, so reads
-  // that finish after the user moved on are dropped.
+  // The open route and the run list's span, kept beside the store, which applies a change only at
+  // its next flush, so reads that finish after the user moved on are dropped.
   let route = "/";
+  let span: Span = "today";
 
   function call(action: string, args: string[] = []): Promise<unknown> {
     const id = ++lastId;
@@ -186,13 +210,16 @@ export function createPageStore(link: HostLink) {
       });
   };
 
-  /** Reads the runs and the last provider check, which the tab sidebar counts on every tab and
-   * the run list and Providers show. Both read files only. */
+  /** Reads the span's runs and the last provider check, which the tab sidebar counts on every tab
+   * and the run list and Providers show. Both read files only. */
   function readSidebar() {
     const asked = route;
+    const askedSpan = span;
+    const since = sinceOf(askedSpan);
     const reads = [
-      (call("runs") as Promise<RunList>).then(
+      (call("runs", since === null ? [] : ["--since", since]) as Promise<RunList>).then(
         (runs) =>
+          span === askedSpan &&
           setState((s) => {
             // Reconciled, so cards that didn't change keep their elements and an open ⋯ menu
             // or popover stays open when the runs are read again.
@@ -200,7 +227,7 @@ export function createPageStore(link: HostLink) {
             else s.runs = runs;
             if (placeOf(route).kind === "runs") s.loadError = null;
           }),
-        (error) => placeOf(asked).kind === "runs" && failed(asked, error),
+        (error) => span === askedSpan && placeOf(asked).kind === "runs" && failed(asked, error),
       ),
       (call("providers") as Promise<ProviderCheck>).then(
         (providers) =>
@@ -397,13 +424,36 @@ export function createPageStore(link: HostLink) {
       read();
     },
     open,
-    /** Sets the run list's search text and status-group filter, and clears the checked runs, so
-     * an action never reaches a checked run the list no longer shows. */
-    filterRuns: (query: string, group: RunGroup | null) =>
+    /** Sets the run list's search text, shows each section's first page, and clears the checked
+     * runs, so an action never reaches a checked run the list no longer shows. */
+    filterRuns: (query: string) =>
       setState((s) => {
         s.runQuery = query;
-        s.runGroup = group;
+        s.runLimits = {};
         s.runChecked = [];
+      }),
+    /** Lists the runs from span on, and the older ones that aren't done, which reads them again,
+     * from each section's first page and with no run checked. */
+    setSpan: (next: Span) => {
+      if (next === span) return;
+      span = next;
+      setState((s) => {
+        s.runSpan = next;
+        s.runs = null;
+        s.runLimits = {};
+        s.runChecked = [];
+      });
+      void readSidebar();
+    },
+    /** Shows `limit` runs of the section, Infinity for all of them. */
+    showRuns: (section: SectionId, limit: number) =>
+      setState((s) => {
+        s.runLimits = { ...s.runLimits, [section]: limit };
+      }),
+    /** Folds the section to its header, or unfolds it. */
+    foldSection: (section: SectionId, folded: boolean) =>
+      setState((s) => {
+        s.runFolded = folded ? [...s.runFolded.filter((id) => id !== section), section] : s.runFolded.filter((id) => id !== section);
       }),
     checkRuns: (runIds: string[]) =>
       setState((s) => {
@@ -433,9 +483,10 @@ export function createPageStore(link: HostLink) {
       const started = (await holding(() => call("rerun", ["--item", runId]))) as { route: string };
       open(started.route);
     },
-    /** Asks Prompting Time to run the action on every run in runIds, which it does after one
-     * confirmation covering them all, and says which runs it acted on and which the server
-     * refused. Rejects as one run's action does, such as for a cancelled confirmation. */
+    /** Runs the action on every run in runIds with one call, which Prompting Time does after one
+     * confirmation covering them all for the actions the manifest marks confirm, and says which
+     * runs it acted on and which Monopole refused. Rejects as one run's action does, such as for
+     * a cancelled confirmation. */
     runBatch: async (action: BatchAction, runIds: string[]): Promise<BatchOutcome> => {
       const printed = await holding(() => call(action, runIds.flatMap((id) => ["--item", id])));
       // One run prints what its single action prints, and delete prints text; a refusal rejected.

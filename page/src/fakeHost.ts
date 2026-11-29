@@ -19,6 +19,8 @@ import {
 // itself, as Prompting Time does.
 
 export interface FakeHostOptions {
+  /** The runs the host starts with, instead of the four of fixtures.cards(). */
+  runs?: Card[];
   /** Prompting Time's confirmation of a confirm action; without it every confirmation is cancelled. */
   confirm?: (action: string, args: string[]) => boolean | Promise<boolean>;
   /** The route the host opens once the page is ready, as when the user opened a row. */
@@ -88,7 +90,7 @@ function refusal(reason: string): CallError {
 }
 
 export function createFakeHost(send: (message: HostMessage) => void, options: FakeHostOptions = {}) {
-  let runs: Card[] = fixtures.cards();
+  let runs: Card[] = options.runs ?? fixtures.cards();
   let settings: Record<string, unknown> = fixtures.settings();
   let providers: ProviderCheck = { format: 1, checked_at: null, providers: [] };
   let signIn: SignIn | null = null;
@@ -196,8 +198,18 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
       if (!(await options.confirm?.(action, args))) throw new CallError("Nothing ran: the confirmation was cancelled.", { stage: "cancelled" });
     }
     switch (action) {
-      case "runs":
-        return { format: 1, runs, truncated: false };
+      case "runs": {
+        // As crates/monopole/src/cards.rs lists them: newest first, every run from --since on and
+        // each older one that isn't done.
+        const since = args.includes("--since") ? Date.parse(flag(args, "--since")) : null;
+        const newest = [...runs].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+        return {
+          format: 1,
+          since: since === null ? null : new Date(since).toISOString(),
+          runs: newest.filter((card) => since === null || Date.parse(card.created_at) >= since || card.group !== "done"),
+          last_run_at: newest.find((card) => card.status !== "created")?.created_at ?? null,
+        };
+      }
       case "run": {
         const id = item(args);
         const found = runs.find((card) => card.run_id === id);
