@@ -7350,7 +7350,7 @@
   },
   {
    "name": "unadmitted_locator",
-   "budget": 3,
+   "budget": 2,
    "baseline": {
     "scope": {
      "kind": "registry",
@@ -7388,6 +7388,13 @@
      "usage": {
       "prompt_tokens": 10
      }
+    },
+    {
+     "content": "{\"schema_version\": 3, \"changes\": [{\"action\": \"update\", \"locator\": \"file:project-agents\", \"content\": \"# Project\\n\\nRun the tests.\\nVerify every change.\"}]}",
+     "model": "writer-resolved",
+     "usage": {
+      "prompt_tokens": 10
+     }
     }
    ],
    "evaluator_answers": [
@@ -7395,6 +7402,13 @@
      "parsed": {
       "score": 0.5,
       "rationale": "fine"
+     },
+     "model": "evaluator-resolved"
+    },
+    {
+     "parsed": {
+      "score": 0.7,
+      "rationale": "better"
      },
      "model": "evaluator-resolved"
     }
@@ -7433,6 +7447,42 @@
      "max_tokens": 4096,
      "schema": "reflection_proposal",
      "reasoning": "default"
+    },
+    {
+     "role": "writer",
+     "model": "writer-model-provider",
+     "messages": [
+      {
+       "role": "user",
+       "content": "You are an expert optimization assistant. Your task is to analyze evaluation feedback and propose an improved version of a system component.\n\n## Optimization Goal\n\nImprove the complete managed instruction bundle to increase the agent's evaluation scores. Treat every target as part of one coherent configuration. The bundle may contain project instructions, commands, skills, and other adapter-managed prompt files.\n\nCurrent evaluation summary:\n# Coaching Digest\n\n- **efficiency**: mean=0.40\n\nPropose specific, actionable edits to the lowest-scoring dimensions.\n\nContract rules:\n- `changes` contains only files changed by the proposal, and each locator appears once.\n- create requires a locator admitted by the pinned target registry and absent from baseline A, with complete string content.\n- update requires a locator present in baseline A and changed complete replacement string content.\n- The complete change list is one atomic multi-file proposal; every change must be valid together.\n- An empty or no-op writer proposal is invalid.\n- Return JSON only, with exactly `schema_version` and `changes` at the top level and exactly `action`, `locator`, and `content` for every change.\n- Do not change unrelated documentation merely to improve an evaluator score.\n\n\n## Domain Context & Constraints\n\nThe target adapter defines the complete managed instruction scope. Instructions should be clear, specific, non-redundant, and focused on verification, error handling, and effective tool use. Human review gates every promotion.\n\nPinned baseline A complete inventory and contents:\n{\n  \"file:project-agents\": \"# Project\\n\\nRun the tests.\"\n}\n\nPinned scope policy:\n{\n  \"digest\": \"sha256:x\",\n  \"schema_version\": \"1\",\n  \"targets\": [\n    {\n      \"id\": \"project-agents\"\n    }\n  ]\n}\n\n\n## Current Component\n\nThe component being optimized:\n\n```\n{\"changes\":[],\"schema_version\":3}\n```\n\n## Evaluation Results\n\nPerformance data from evaluating the current component across test cases:\n\n```\n# Example 1\n## predicted_quality\n0.5\n\n## evaluator_rationale\nfine\n\n## evaluation_id\nevaluation-1\n\n## target_revision\nsha256:ff8092c9b78162d73ce80f4bd0327a0a075bb9c9f7956d7d166aaedb423cd6f8\n\n## complete_bundle\n### file:project-agents\n# Project\n\nRun the tests.\n\n\n```\n\n## Your Task\n\nAnalyze the evaluation results systematically:\n\n- **Goal alignment**: How well does the current component achieve the stated optimization goal?\n- **Failure patterns**: What specific errors, edge cases, or failure modes appear in the evaluation data?\n- **Success patterns**: What behaviors or approaches worked well and should be preserved?\n- **Root causes**: What underlying issues explain the observed failures?\n- **Constraint compliance**: Does the component satisfy all requirements from the domain context?\n\nBased on your analysis, propose an improved version that:\n1. Addresses the identified failure patterns and root causes\n2. Preserves successful behaviors from the current version\n3. Makes meaningful improvements rather than superficial changes\n4. Adheres to all constraints and requirements from the domain context\n\n## Output Format\n\nProvide ONLY the improved version within ``` blocks. The output must be a complete, \ndrop-in replacement for the current component (whether it's a prompt, configuration, \ncode, or any other parameter type).\nDo not include explanations, commentary, or markdown outside the ``` blocks."
+      },
+      {
+       "role": "user",
+       "content": "Correct the previous proposal rejection: ValueError: locator is not admitted by the target registry: file:nowhere. Return a complete valid JSON proposal."
+      }
+     ],
+     "temperature": 0.0,
+     "max_tokens": 4096,
+     "schema": "reflection_proposal",
+     "reasoning": "default"
+    },
+    {
+     "role": "evaluator",
+     "model": "evaluator-model-provider",
+     "messages": [
+      {
+       "role": "system",
+       "content": "Predict how well a complete proposed managed instruction bundle will improve the coding agent's measured behavior. Score the bundle from 0.0 to 1.0 and briefly justify the score. Do not reward changes to unrelated documentation that cannot plausibly affect the evaluated agent behavior."
+      },
+      {
+       "role": "user",
+       "content": "## Evaluation evidence\n\n# Coaching Digest\n\n- **efficiency**: mean=0.40\n\n## Complete managed instruction bundle\n\n## file:project-agents\n# Project\n\nRun the tests.\nVerify every change."
+      }
+     ],
+     "temperature": 0.0,
+     "max_tokens": 512,
+     "schema": "reflection_bundle_evaluation",
+     "reasoning": "default"
     }
    ],
    "events": [
@@ -7454,7 +7504,7 @@
      "valid": 0,
      "rejected": 0,
      "scored": 0,
-     "total_attempts": 3
+     "total_attempts": 2
     },
     {
      "phase": "baseline_evaluated",
@@ -7474,11 +7524,11 @@
      "valid": 0,
      "rejected": 0,
      "scored": 0,
-     "total_attempts": 3
+     "total_attempts": 2
     },
     {
      "phase": "generating_candidate",
-     "message": "Starting proposal attempt 1 of up to 3 with writer-model",
+     "message": "Starting proposal attempt 1 of up to 2 with writer-model",
      "candidate": 1,
      "attempt_id": "attempt-1",
      "evaluation_id": null,
@@ -7494,32 +7544,270 @@
      "valid": 0,
      "rejected": 0,
      "scored": 0,
-     "total_attempts": 3
+     "total_attempts": 2
     },
     {
-     "phase": "candidate_generation_failed",
-     "message": "Proposal writer failed: 'file:nowhere'",
+     "phase": "candidate_rejected",
+     "message": "Rejected candidate 1: locator is not admitted by the target registry: file:nowhere",
      "candidate": 1,
      "attempt_id": "attempt-1",
+     "evaluation_id": null,
+     "model": "writer-resolved",
+     "acting_role": "proposal_writer",
+     "score": null,
+     "error_type": "ValueError",
+     "error": "locator is not admitted by the target registry: file:nowhere",
+     "changed_paths": [
+      "file:nowhere"
+     ],
+     "response_digest": "sha256:41dc72933c2461b98d6b0b3a4664cdbd95721e5ced9851e1b7f735f4e711aa5a",
+     "response_excerpt": "{\"changes\":[{\"action\":\"create\",\"content\":\"[REDACTED]\",\"locator\":\"file:nowhere\"}],\"schema_version\":3}",
+     "attempted": 1,
+     "valid": 0,
+     "rejected": 1,
+     "scored": 0,
+     "total_attempts": 2
+    },
+    {
+     "phase": "generating_candidate",
+     "message": "Starting proposal attempt 2 of up to 2 with writer-model",
+     "candidate": 2,
+     "attempt_id": "attempt-2",
      "evaluation_id": null,
      "model": "writer-model",
      "acting_role": "proposal_writer",
      "score": null,
-     "error_type": "KeyError",
-     "error": "Proposal writer failed: 'file:nowhere'",
+     "error_type": null,
+     "error": null,
      "changed_paths": null,
      "response_digest": null,
      "response_excerpt": null,
-     "attempted": 1,
+     "attempted": 2,
      "valid": 0,
-     "rejected": 0,
+     "rejected": 1,
      "scored": 0,
-     "total_attempts": 3
+     "total_attempts": 2
+    },
+    {
+     "phase": "candidate_valid",
+     "message": "Validated candidate 2 with 1 changed paths",
+     "candidate": 2,
+     "attempt_id": "attempt-2",
+     "evaluation_id": null,
+     "model": "writer-resolved",
+     "acting_role": "proposal_writer",
+     "score": null,
+     "error_type": null,
+     "error": null,
+     "changed_paths": [
+      "file:project-agents"
+     ],
+     "response_digest": null,
+     "response_excerpt": null,
+     "attempted": 2,
+     "valid": 1,
+     "rejected": 1,
+     "scored": 0,
+     "total_attempts": 2
+    },
+    {
+     "phase": "evaluating_candidate",
+     "message": "Evaluating candidate 2 with evaluator-model",
+     "candidate": 2,
+     "attempt_id": "attempt-2",
+     "evaluation_id": "evaluation-2",
+     "model": "evaluator-model",
+     "acting_role": "proposal_evaluator",
+     "score": null,
+     "error_type": null,
+     "error": null,
+     "changed_paths": null,
+     "response_digest": null,
+     "response_excerpt": null,
+     "attempted": 2,
+     "valid": 1,
+     "rejected": 1,
+     "scored": 0,
+     "total_attempts": 2
+    },
+    {
+     "phase": "candidate_evaluated",
+     "message": "Evaluated candidate 2: 0.70 with evaluator-resolved",
+     "candidate": 2,
+     "attempt_id": "attempt-2",
+     "evaluation_id": "evaluation-2",
+     "model": "evaluator-resolved",
+     "acting_role": "proposal_evaluator",
+     "score": 0.7,
+     "error_type": null,
+     "error": null,
+     "changed_paths": null,
+     "response_digest": null,
+     "response_excerpt": null,
+     "attempted": 2,
+     "valid": 1,
+     "rejected": 1,
+     "scored": 1,
+     "total_attempts": 2
+    },
+    {
+     "phase": "selection_complete",
+     "message": "Selected candidate attempt-2",
+     "candidate": 2,
+     "score": 0.7,
+     "attempted": 2,
+     "valid": 1,
+     "rejected": 1,
+     "scored": 1,
+     "total_attempts": 2
     }
    ],
-   "error": {
-    "type": "ReflectionEvaluationError",
-    "message": "Proposal writer failed: 'file:nowhere'"
+   "record": {
+    "baseline": {
+     "scope": {
+      "kind": "registry",
+      "target_id": "sha256:x",
+      "patterns": []
+     },
+     "targets": [
+      {
+       "kind": "file",
+       "locator": "file:project-agents",
+       "display_name": "file:project-agents",
+       "path": null,
+       "exists": true,
+       "content": "# Project\n\nRun the tests.",
+       "revision": "sha256:e54036b4328525dc74bf6dad61bfda646f5e178325ec6c792c8cef27b444d1d7"
+      }
+     ],
+     "revision": "sha256:ff8092c9b78162d73ce80f4bd0327a0a075bb9c9f7956d7d166aaedb423cd6f8"
+    },
+    "attempts": [
+     {
+      "attempt_id": "attempt-1",
+      "number": 1,
+      "status": "failed",
+      "requested_writer": {
+       "id": "writer-model",
+       "label": "writer-model",
+       "provider": "wandb",
+       "provider_model": "writer-model-provider",
+       "family": "fake",
+       "supported_roles": [
+        "proposal_writer"
+       ],
+       "max_input_tokens": 128000,
+       "token_counter": "utf8_bytes_div_3",
+       "question_budget_tokens": 1000,
+       "window_budget_tokens": null,
+       "whole_budget_tokens": null,
+       "merge_budget_tokens": 2000
+      },
+      "resolved_model": "writer-resolved",
+      "resolved_family": "unknown",
+      "resolved_backend": "wandb",
+      "usage": {
+       "prompt_tokens": 10
+      },
+      "candidate_id": null,
+      "bundle": null,
+      "changed_paths": [
+       "file:nowhere"
+      ],
+      "response_digest": "sha256:41dc72933c2461b98d6b0b3a4664cdbd95721e5ced9851e1b7f735f4e711aa5a",
+      "response_excerpt": "{\"changes\":[{\"action\":\"create\",\"content\":\"[REDACTED]\",\"locator\":\"file:nowhere\"}],\"schema_version\":3}",
+      "error_type": "ValueError",
+      "error": "locator is not admitted by the target registry: file:nowhere"
+     },
+     {
+      "attempt_id": "attempt-2",
+      "number": 2,
+      "status": "succeeded",
+      "requested_writer": {
+       "id": "writer-model",
+       "label": "writer-model",
+       "provider": "wandb",
+       "provider_model": "writer-model-provider",
+       "family": "fake",
+       "supported_roles": [
+        "proposal_writer"
+       ],
+       "max_input_tokens": 128000,
+       "token_counter": "utf8_bytes_div_3",
+       "question_budget_tokens": 1000,
+       "window_budget_tokens": null,
+       "whole_budget_tokens": null,
+       "merge_budget_tokens": 2000
+      },
+      "resolved_model": "writer-resolved",
+      "resolved_family": "unknown",
+      "resolved_backend": "wandb",
+      "usage": {
+       "prompt_tokens": 10
+      },
+      "candidate_id": "candidate-c98db628c8c41bdae8b11b62fcf2d1209127f98a42011c3e8b9bead9613b1bea",
+      "bundle": {
+       "scope": {
+        "kind": "registry",
+        "target_id": "sha256:x",
+        "patterns": []
+       },
+       "targets": [
+        {
+         "kind": "file",
+         "locator": "file:project-agents",
+         "display_name": "file:project-agents",
+         "path": null,
+         "exists": true,
+         "content": "# Project\n\nRun the tests.\nVerify every change.",
+         "revision": "sha256:1187dd039a57338ce34f41eef89dc58bcc36d41d0e994ce1fd70738ae7fdddac"
+        }
+       ],
+       "revision": "sha256:7189739dcfa2748a3846df502600d995407b548e39fe1466e39e1189ec236ca0"
+      },
+      "changed_paths": [
+       "file:project-agents"
+      ],
+      "response_digest": null,
+      "response_excerpt": null,
+      "error_type": null,
+      "error": null
+     }
+    ],
+    "evaluations": [
+     {
+      "evaluation_id": "evaluation-1",
+      "target_id": "baseline",
+      "requested_model": "evaluator-model",
+      "requested_family": "fake",
+      "requested_backend": "claude",
+      "resolved_model": "evaluator-resolved",
+      "resolved_family": "unknown",
+      "resolved_backend": "claude",
+      "score": 0.5,
+      "rationale": "fine",
+      "usage": {}
+     },
+     {
+      "evaluation_id": "evaluation-2",
+      "target_id": "candidate-c98db628c8c41bdae8b11b62fcf2d1209127f98a42011c3e8b9bead9613b1bea",
+      "requested_model": "evaluator-model",
+      "requested_family": "fake",
+      "requested_backend": "claude",
+      "resolved_model": "evaluator-resolved",
+      "resolved_family": "unknown",
+      "resolved_backend": "claude",
+      "score": 0.7,
+      "rationale": "better",
+      "usage": {}
+     }
+    ],
+    "recommended_candidate_id": "candidate-c98db628c8c41bdae8b11b62fcf2d1209127f98a42011c3e8b9bead9613b1bea",
+    "baseline_won": false,
+    "reason": null,
+    "score_basis": "predicted_evaluator",
+    "provisional_candidate_id": "candidate-c98db628c8c41bdae8b11b62fcf2d1209127f98a42011c3e8b9bead9613b1bea",
+    "challenge": null
    }
   },
   {

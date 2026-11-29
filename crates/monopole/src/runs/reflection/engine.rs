@@ -583,9 +583,9 @@ impl<'a> Reflection<'a> {
         );
     }
 
-    /// `accept_writer_response`: the canonical transport text of a valid, new proposal; a
-    /// rejection (`Ok(None)`) when it isn't one; a `KeyError` it can't handle.
-    fn accept(&mut self, index: usize, response: &str) -> Result<Option<String>, ProposalError> {
+    /// `accept_writer_response`: the canonical transport text of a valid, new proposal, or a
+    /// rejection (`None`) when it isn't one.
+    fn accept(&mut self, index: usize, response: &str) -> Option<String> {
         let mut paths = best_effort_changed_paths(response);
         let outcome = proposals::parse(response).and_then(|changes| {
             paths = changes.iter().map(|c| c.locator.clone()).collect();
@@ -602,10 +602,9 @@ impl<'a> Reflection<'a> {
         });
         let (changes, bundle): (Vec<Change>, Value) = match outcome {
             Ok(found) => found,
-            Err(ProposalError::Key(locator)) => return Err(ProposalError::Key(locator)),
             Err(error) => {
                 self.reject(index, response, &error, paths);
-                return Ok(None);
+                return None;
             }
         };
         let canonical = proposals::serialize(&changes);
@@ -640,7 +639,7 @@ impl<'a> Reflection<'a> {
                 ..Detail::default()
             },
         );
-        Ok(Some(canonical))
+        Some(canonical)
     }
 
     /// `_WriterLM.__call__`; `None` stands for any exception GEPA swallows.
@@ -700,15 +699,11 @@ impl<'a> Reflection<'a> {
             Ok((_, response)) => match self.writer_provenance(index, &response) {
                 Err(raised) => Some(raised),
                 Ok(()) if (self.inputs.cancelled)() => None,
-                Ok(()) => match self.accept(index, &response.content) {
-                    Ok(found) => return found.map(|canonical| safe_candidate(&canonical)),
-                    Err(error) => Some(Raised {
-                        type_name: error.type_name().into(),
-                        text: error.text(),
-                        status: None,
-                        provider_message: None,
-                    }),
-                },
+                Ok(()) => {
+                    return self
+                        .accept(index, &response.content)
+                        .map(|canonical| safe_candidate(&canonical));
+                }
             },
         };
         match failure {

@@ -12,7 +12,9 @@ pub mod stage;
 mod golden {
     //! The Python-generated corpus (scripts/golden_reflection.py): reflection over the real
     //! `gepa` loop against scripted writer and evaluator answers. The port must make the same
-    //! calls, emit the same events, and persist the same record or fail the same way.
+    //! calls, emit the same events, and persist the same record or fail the same way. One
+    //! scenario departs from Python on purpose: `unadmitted_locator`, where Python ended
+    //! reflection and Monopole rejects the attempt.
 
     use std::sync::Mutex;
     use std::sync::atomic::{AtomicBool, Ordering};
@@ -128,9 +130,9 @@ mod golden {
         }
     }
 
-    #[test]
-    fn reflection_matches_python_over_real_gepa() {
-        let golden = golden();
+    /// Runs one scenario against its scripted writer and evaluator: the calls they received,
+    /// the events reflection emitted, and `{"record": ...}` or `{"error": ...}`.
+    fn run_scenario(golden: &Value, scenario: &Value) -> (Value, Value, Value) {
         let admitted: Vec<String> = golden["admitted"]
             .as_array()
             .unwrap()
@@ -148,49 +150,106 @@ mod golden {
             }
             Ok(())
         };
+        let calls = Mutex::new(Vec::new());
+        let events = Mutex::new(Vec::new());
+        let cancel = AtomicBool::new(false);
+        let fake = |role, key: &str, backend: &Value| Fake {
+            role,
+            answers: Mutex::new(scenario[key].as_array().unwrap().clone()),
+            calls: &calls,
+            cancel: &cancel,
+            backend: backend.as_str().map(str::to_string),
+        };
+        let writer = fake("writer", "writer_answers", &scenario["writer_backend"]);
+        let evaluator = fake("evaluator", "evaluator_answers", &Value::Null);
+        let feedback = scenario["feedback"].as_array().unwrap().clone();
+        let inputs = Inputs {
+            baseline: &scenario["baseline"],
+            feedback: &feedback,
+            coaching_text: scenario["coaching_text"].as_str().unwrap(),
+            scope_policy: &golden["scope"],
+            writer: &golden["writer"],
+            evaluator: &golden["evaluator"],
+            writer_client: &writer,
+            evaluator_client: &evaluator,
+            resolve: &resolve,
+            candidate_budget: scenario["budget"].as_i64().unwrap(),
+            progress: &|event| events.lock().unwrap().push(event),
+            cancelled: &|| cancel.load(Ordering::SeqCst),
+        };
+        let outcome = match engine::run(&inputs) {
+            Ok(record) => json!({"record": record}),
+            Err(error) => {
+                let (kind, message) = match error {
+                    ReflectionError::Cancelled => {
+                        ("ReflectionCancelled", "Reflection cancelled".to_string())
+                    }
+                    ReflectionError::Evaluation(m) => ("ReflectionEvaluationError", m),
+                    ReflectionError::Invalid(m) => ("ValueError", m),
+                };
+                json!({"error": {"type": kind, "message": message}})
+            }
+        };
+        (
+            Value::Array(calls.into_inner().unwrap()),
+            Value::Array(events.into_inner().unwrap()),
+            outcome,
+        )
+    }
+
+    fn scenario(golden: &Value, name: &str) -> Value {
+        golden["scenarios"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|s| s["name"] == name)
+            .unwrap()
+            .clone()
+    }
+
+    /// A writer that names a locator no registry entry admits made an invalid proposal: the
+    /// attempt is rejected with the locator named, the writer is asked to correct it, and the
+    /// next attempt still runs, as specs/04 says of invalid proposals. In run-e1644700 a
+    /// writer told "update locator is absent" answered with an unadmitted create, and
+    /// reflection failed with only "Proposal writer failed: 'markdown:this-repo/CLAUDE_2.md'".
+    #[test]
+    fn an_unadmitted_locator_rejects_the_attempt_and_reflection_continues() {
+        let golden = golden();
+        let (calls, events, outcome) =
+            run_scenario(&golden, &scenario(&golden, "unadmitted_locator"));
+        let rejected = events
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|e| e["phase"] == "candidate_rejected")
+            .expect("a candidate_rejected event");
+        assert_eq!(
+            rejected["message"],
+            "Rejected candidate 1: locator is not admitted by the target registry: file:nowhere"
+        );
+        let second_writer_call = calls
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|c| c["role"] == "writer")
+            .nth(1)
+            .expect("a second writer call");
+        let correction = second_writer_call["messages"][1]["content"]
+            .as_str()
+            .unwrap();
+        assert!(
+            correction.contains("locator is not admitted by the target registry: file:nowhere"),
+            "{correction}"
+        );
+        assert!(outcome.get("record").is_some(), "{outcome}");
+    }
+
+    #[test]
+    fn reflection_matches_python_over_real_gepa() {
+        let golden = golden();
         for scenario in golden["scenarios"].as_array().unwrap() {
             let name = scenario["name"].as_str().unwrap();
-            let calls = Mutex::new(Vec::new());
-            let events = Mutex::new(Vec::new());
-            let cancel = AtomicBool::new(false);
-            let fake = |role, key: &str, backend: &Value| Fake {
-                role,
-                answers: Mutex::new(scenario[key].as_array().unwrap().clone()),
-                calls: &calls,
-                cancel: &cancel,
-                backend: backend.as_str().map(str::to_string),
-            };
-            let writer = fake("writer", "writer_answers", &scenario["writer_backend"]);
-            let evaluator = fake("evaluator", "evaluator_answers", &Value::Null);
-            let feedback = scenario["feedback"].as_array().unwrap().clone();
-            let inputs = Inputs {
-                baseline: &scenario["baseline"],
-                feedback: &feedback,
-                coaching_text: scenario["coaching_text"].as_str().unwrap(),
-                scope_policy: &golden["scope"],
-                writer: &golden["writer"],
-                evaluator: &golden["evaluator"],
-                writer_client: &writer,
-                evaluator_client: &evaluator,
-                resolve: &resolve,
-                candidate_budget: scenario["budget"].as_i64().unwrap(),
-                progress: &|event| events.lock().unwrap().push(event),
-                cancelled: &|| cancel.load(Ordering::SeqCst),
-            };
-            let outcome = match engine::run(&inputs) {
-                Ok(record) => json!({"record": record}),
-                Err(error) => {
-                    let (kind, message) = match error {
-                        ReflectionError::Cancelled => {
-                            ("ReflectionCancelled", "Reflection cancelled".to_string())
-                        }
-                        ReflectionError::Evaluation(m) => ("ReflectionEvaluationError", m),
-                        ReflectionError::Invalid(m) => ("ValueError", m),
-                    };
-                    json!({"error": {"type": kind, "message": message}})
-                }
-            };
-            let found_calls = Value::Array(calls.into_inner().unwrap());
+            let (found_calls, found_events, outcome) = run_scenario(&golden, scenario);
             let expected_calls = &scenario["calls"];
             for (index, (found, expected)) in found_calls
                 .as_array()
@@ -202,7 +261,6 @@ mod golden {
                 assert_eq!(found, expected, "{name}: call {index}");
             }
             assert_eq!(&found_calls, expected_calls, "{name}: calls");
-            let found_events = Value::Array(events.into_inner().unwrap());
             for (index, (found, expected)) in found_events
                 .as_array()
                 .unwrap()

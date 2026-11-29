@@ -15,17 +15,14 @@ pub struct Change {
     pub content: String,
 }
 
-/// Why a proposal was refused, as the Python exception the writer boundary catches: a
-/// `ValueError` or `TypeError` rejects the attempt, a `KeyError` (a locator no registry entry
-/// admits) ends reflection.
+/// Why a proposal was refused, as the Python exception the writer boundary catches. Each one
+/// rejects the attempt, including a locator no registry entry admits.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ProposalError {
     /// `json.JSONDecodeError`, with its text.
     Decode(String),
     /// `ValueError`.
     Value(String),
-    /// `KeyError(locator)`.
-    Key(String),
     /// `_DuplicateRevisionError`: the bundle repeats an earlier candidate's revision.
     Duplicate(String),
 }
@@ -35,18 +32,16 @@ impl ProposalError {
         match self {
             ProposalError::Decode(_) => "JSONDecodeError",
             ProposalError::Value(_) => "ValueError",
-            ProposalError::Key(_) => "KeyError",
             ProposalError::Duplicate(_) => "_DuplicateRevisionError",
         }
     }
 
-    /// `str(error)`; a `KeyError` prints its key's repr.
+    /// `str(error)`.
     pub fn text(&self) -> String {
         match self {
             ProposalError::Decode(text)
             | ProposalError::Value(text)
             | ProposalError::Duplicate(text) => text.clone(),
-            ProposalError::Key(locator) => py_repr(locator),
         }
     }
 }
@@ -228,7 +223,9 @@ pub fn materialize(
             )));
         }
         resolve(&change.locator, change.action == "create").map_err(|error| match error {
-            LocatorError::Key(locator) => ProposalError::Key(locator),
+            LocatorError::Key(locator) => value_error(format!(
+                "locator is not admitted by the target registry: {locator}"
+            )),
             LocatorError::Value(text) => ProposalError::Value(text),
         })?;
     }
