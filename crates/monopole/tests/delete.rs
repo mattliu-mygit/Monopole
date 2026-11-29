@@ -201,8 +201,9 @@ fn a_run_given_twice_is_refused() {
 
 #[test]
 fn a_request_too_large_for_prompting_time_to_show_is_refused() {
+    // Enough runs to pass 1 MiB even with a short run database path, as on Linux.
     let plugin = Plugin::new();
-    let ids: Vec<String> = (0..3000).map(|index| format!("run-{index:04}")).collect();
+    let ids: Vec<String> = (0..4000).map(|index| format!("run-{index:04}")).collect();
     {
         let mut connection = rusqlite::Connection::open(plugin.db()).unwrap();
         let transaction = connection.transaction().unwrap();
@@ -226,5 +227,5 @@ fn a_request_too_large_for_prompting_time_to_show_is_refused() {
     );
     assert!(refused.err.contains("check fewer runs"));
     assert!(!plugin.state().join("delete-request.json").exists());
-    assert_eq!(plugin.run_ids().len(), 3000);
+    assert_eq!(plugin.run_ids().len(), 4000);
 }
