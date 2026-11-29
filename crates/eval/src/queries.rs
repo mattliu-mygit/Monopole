@@ -11,7 +11,7 @@ use monopole_ces::catalog::{
 };
 use monopole_ces::client::CesError;
 use monopole_ces::keys::query_key;
-use monopole_ces::reads::Reads;
+use monopole_ces::reads::{Reads, in_slots};
 use serde_json::{Value, json};
 
 use crate::stats::{Stat, conservative_stat, histogram_stat, pool_stats};
@@ -454,7 +454,8 @@ impl Queries<'_> {
     }
 
     /// Replaces each continuous Scorer's Stat in `by_key` with the exact one from its value
-    /// histogram, or a conservative one when that is too large (`_fill_exact_stddevs`).
+    /// histogram, or a conservative one when that is too large (`_fill_exact_stddevs`). The
+    /// histogram queries run QUERY_SLOTS at a time.
     #[allow(clippy::too_many_arguments)]
     fn fill_exact_stddevs(
         &self,
@@ -465,17 +466,20 @@ impl Queries<'_> {
         scorers: &[QueryScorer],
         by_key: &mut [(String, Stats)],
     ) -> Result<(), CesError> {
-        for scorer in scorers {
-            if scorer.binary || !by_key.iter().any(|(_, s)| s.contains(&scorer.name)) {
-                continue;
-            }
-            let exact = self.value_stats(
+        let wanted: Vec<&QueryScorer> = scorers
+            .iter()
+            .filter(|s| !s.binary && by_key.iter().any(|(_, stats)| stats.contains(&s.name)))
+            .collect();
+        let found = in_slots(&wanted, |scorer| {
+            self.value_stats(
                 evaluation_id,
                 &format!("monopole {} values by {label}", scorer.name),
                 target_kind,
                 group_by,
                 scorer,
-            )?;
+            )
+        })?;
+        for (scorer, exact) in wanted.into_iter().zip(found) {
             for (key, stats) in by_key.iter_mut() {
                 if let Some(current) = stats.get(&scorer.name).copied() {
                     let found = exact.as_ref().and_then(|e| e.get(key)).copied();

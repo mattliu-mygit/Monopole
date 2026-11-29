@@ -188,7 +188,8 @@ reads (one row or a page), and query results share those two slots, and a
 request that finds none free gets 503. So Monopole sends at most two of those
 requests at once from the whole process, however many sessions it reads in
 parallel. Entity reads (a Trajectory's Cases, a Case, a Scorer version) and
-creates take no slot.
+creates take no slot. Trends runs its stats queries, their value-histogram
+queries, and the coaching feed's row pages side by side within those two slots.
 
 Every request retries a 429, 5xx, or network error with waits of 1, 2, 4, 8, and
 16 seconds. In November 2026 prod CES answered about one request in six of every

@@ -672,24 +672,36 @@ impl SubagentCounts {
     }
 }
 
-fn in_slots<T: Sync, R: Send>(
+/// `work` on each item from QUERY_SLOTS threads at once, results in item order. The first
+/// failure, in item order, is returned, and no item starts after any failure.
+pub fn in_slots<T: Sync, R: Send>(
     items: &[T],
     work: impl Fn(&T) -> Result<R, CesError> + Sync,
 ) -> Result<Vec<R>, CesError> {
+    use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+    let (next, failed) = (AtomicUsize::new(0), AtomicBool::new(false));
+    let found: Vec<std::sync::Mutex<Option<Result<R, CesError>>>> =
+        items.iter().map(|_| std::sync::Mutex::new(None)).collect();
+    std::thread::scope(|scope| {
+        for _ in 0..QUERY_SLOTS.min(items.len()) {
+            scope.spawn(|| {
+                while !failed.load(Ordering::SeqCst) {
+                    let at = next.fetch_add(1, Ordering::SeqCst);
+                    let Some(item) = items.get(at) else { break };
+                    let result = work(item);
+                    if result.is_err() {
+                        failed.store(true, Ordering::SeqCst);
+                    }
+                    *found[at].lock().unwrap() = Some(result);
+                }
+            });
+        }
+    });
     let mut results = Vec::with_capacity(items.len());
-    for chunk in items.chunks(QUERY_SLOTS) {
-        let found: Vec<Result<R, CesError>> = std::thread::scope(|scope| {
-            let handles: Vec<_> = chunk
-                .iter()
-                .map(|item| scope.spawn(|| work(item)))
-                .collect();
-            handles
-                .into_iter()
-                .map(|h| h.join().expect("a read thread"))
-                .collect()
-        });
-        for result in found {
-            results.push(result?);
+    for slot in found {
+        match slot.into_inner().unwrap() {
+            Some(result) => results.push(result?),
+            None => break,
         }
     }
     Ok(results)
@@ -858,4 +870,42 @@ pub fn score_record(
         }));
     }
     records
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::time::Duration;
+
+    #[test]
+    fn in_slots_keeps_order_runs_two_at_once_and_stops_at_a_failure() {
+        let (running, most) = (AtomicUsize::new(0), AtomicUsize::new(0));
+        let items: Vec<usize> = (0..12).collect();
+        let found = in_slots(&items, |n| {
+            let now = running.fetch_add(1, Ordering::SeqCst) + 1;
+            most.fetch_max(now, Ordering::SeqCst);
+            std::thread::sleep(Duration::from_millis(5 * (12 - *n as u64)));
+            running.fetch_sub(1, Ordering::SeqCst);
+            Ok(n * 10)
+        })
+        .unwrap();
+        assert_eq!(found, (0..12).map(|n| n * 10).collect::<Vec<_>>());
+        assert_eq!(most.load(Ordering::SeqCst), QUERY_SLOTS);
+
+        let started = AtomicUsize::new(0);
+        let failed = in_slots(&items, |n| {
+            started.fetch_add(1, Ordering::SeqCst);
+            match n {
+                3 => Err(CesError::Transport("three".into())),
+                5 => Err(CesError::Transport("five".into())),
+                _ => {
+                    std::thread::sleep(Duration::from_millis(20));
+                    Ok(*n)
+                }
+            }
+        });
+        assert!(matches!(failed, Err(CesError::Transport(t)) if t == "three"));
+        assert!(started.load(Ordering::SeqCst) < items.len());
+    }
 }

@@ -33,10 +33,32 @@ fn r4(value: f64) -> Value {
 pub fn trends_view() -> Result<Value> {
     with_ces(|connection| {
         let q = queries(connection);
-        let scorers = q.session_scorers()?;
-        let mut stats = q.config_stats(&scorers)?;
-        stats.days = Some(q.session_day_stats(&scorers)?);
-        let Some(turn_days) = q.turn_day_stats()? else {
+        // The coaching feed's pages and the stats' queries share CES's QUERY_SLOTS, so they
+        // run side by side rather than one after another.
+        let (stats, turn_days, feedback) = std::thread::scope(|scope| {
+            let feed = scope.spawn(|| q.reads.read_all_scores(Some(FEED_LIMIT), false));
+            let turn_days = scope.spawn(|| q.turn_day_stats());
+            let stats = (|| {
+                let scorers = q.session_scorers()?;
+                let (stats, days) = std::thread::scope(|inner| {
+                    let days = inner.spawn(|| q.session_day_stats(&scorers));
+                    (
+                        q.config_stats(&scorers),
+                        days.join().expect("a query thread"),
+                    )
+                });
+                let mut stats = stats?;
+                stats.days = Some(days?);
+                Ok::<_, monopole_ces::client::CesError>(stats)
+            })();
+            (
+                stats,
+                turn_days.join().expect("a query thread"),
+                feed.join().expect("a read thread"),
+            )
+        });
+        let (mut stats, feedback) = (stats?, feedback?);
+        let Some(turn_days) = turn_days? else {
             return Err(refused(
                 "This Dataset predates weave-agent-adapter's `day` field, so turn trends can't \
                  group turns by day. Rerun `weave-agent-adapter evaluations setup`, which \
@@ -44,7 +66,6 @@ pub fn trends_view() -> Result<Value> {
             ));
         };
         stats.turn_days = Some(turn_days);
-        let feedback = q.reads.read_all_scores(Some(FEED_LIMIT), false)?;
         if stats.by_config.is_empty() && feedback.is_empty() {
             return Ok(json!({
                 "summary": [], "ab_leaderboard": [], "trends": [], "coaching_markdown": "",
