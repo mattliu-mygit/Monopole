@@ -2,7 +2,8 @@
 //! devin CLIs receive from the confined CLI judge, and what it makes of their answers: the Rust
 //! judge must give the same stand-in CLI (fixtures/fake-judge-cli) the same argv, environment,
 //! working folder, stdin, prompt/schema/config files, and HOME, from a parent environment holding
-//! secrets and proxies, and leave the same files behind.
+//! secrets and proxies, and leave the same files behind. Devin's prompts since gained a no-tools
+//! first line (`DEVIN_NO_TOOLS`), edited into the record by hand.
 
 use std::collections::BTreeMap;
 use std::path::Path;

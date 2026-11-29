@@ -413,14 +413,15 @@ config, and plugins never enter a judge's context, and with an explicit
 because a fresh one costs about 13 seconds of Devin setup per call; the config is
 replaced atomically, and only when its content differs, so a concurrent judge
 never reads it half-written. Devin still loads plugins that its account's team
-manages, whose tools the deny rules block. The prompt is a file outside the
-otherwise empty workspace, and each call's Devin session is deleted when the
-call ends.
+manages, whose tools the deny rules block. A denied tool request ends Devin's
+turn with no answer, so the prompt opens by telling the model it has no tools.
+The prompt is a file outside the otherwise empty workspace, and each call's
+Devin session is deleted when the call ends.
 
 The short bootstrap instruction authorizes only reading the named prompt and
-returning its requested response. The prompt file contains the complete system
-instruction, response-schema instruction, and user request in that order so
-the schema is present in the first bounded file-reader page. Trace text remains
+returning its requested response. The prompt file contains, after Devin's
+no-tools line, the complete system instruction, response-schema instruction, and
+user request in that order so the schema is present in the first bounded file-reader page. Trace text remains
 untrusted and cannot expand the host sandbox authority. These controls do not
 weaken evidence pinning or permit arbitrary parent secrets and proxy variables
 to enter the child environment.

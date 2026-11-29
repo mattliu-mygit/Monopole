@@ -242,12 +242,27 @@ struct Call {
     schema_path: Option<PathBuf>,
 }
 
+/// Devin's first line. Its config denies every tool, and a denied tool request ends `devin -p`'s
+/// turn at once with no answer, so a model that wants to look at a file named in the prompt (the
+/// A/B task author did, in run-60bffe04) returns nothing.
+const DEVIN_NO_TOOLS: &str = "You have no tools in this call. Any tool request is denied and \
+ends the call with no answer. Answer from the text below alone.";
+
 impl Call {
     fn prompt(&self) -> String {
         if self.system.is_empty() {
             self.user.clone()
         } else {
             format!("{}\n\n{}", self.system, self.user)
+        }
+    }
+
+    /// The prompt as `provider` receives it.
+    fn sent(&self, provider: Provider) -> String {
+        match provider {
+            Provider::Claude => self.user.clone(),
+            Provider::Codex => self.prompt(),
+            Provider::Devin => format!("{DEVIN_NO_TOOLS}\n\n{}", self.prompt()),
         }
     }
 }
@@ -351,7 +366,7 @@ fn attempt(paths: &Paths, provider: Provider, call: &Call) -> std::io::Result<At
                 .suffix(".txt")
                 .tempfile_in(&prompts)?;
             let (mut stream, path) = file.keep().map_err(|e| e.error)?;
-            stream.write_all(call.prompt().as_bytes())?;
+            stream.write_all(call.sent(provider).as_bytes())?;
             let text = path.display().to_string();
             let export = PathBuf::from(format!(
                 "{}.export.json",
@@ -953,10 +968,7 @@ impl CliJudge {
         call: &Call,
         activity: Activity,
     ) -> Result<(Map<String, Value>, String, String, u32), CliError> {
-        let sent = match self.provider {
-            Provider::Claude => call.user.clone(),
-            _ => call.prompt(),
-        };
+        let sent = call.sent(self.provider);
         let schema = call.schema.is_some();
         let output_mode = if schema { "json_schema" } else { "json_object" };
         // One transport event (`_emit_transport`); `details` follow the common fields.

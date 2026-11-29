@@ -627,7 +627,31 @@ pub fn author_task(client: &dyn ChatClient, inputs: &Authoring) -> Result<Author
             TASK_OUTPUT_TOKENS,
             &schema,
         )?;
-        let value = strict_object(&parsed, &fields, "task author response")?;
+        // A reply with no JSON object (a Devin author that asked for a tool, run-60bffe04) or
+        // the wrong fields gets one corrective re-ask, like a task that fails validation.
+        let shape = if parsed.is_empty() {
+            Err(Failure::Error(
+                "task author response has no JSON object".into(),
+            ))
+        } else {
+            strict_object(&parsed, &fields, "task author response").map(|_| ())
+        };
+        if let Err(problem) = shape {
+            if attempt == 0 {
+                messages.push(Message::new(
+                    "user",
+                    &format!(
+                        "The previous reply was not a usable task: {problem}. You have no \
+                         tools; answer from the supplied payload alone. Return exactly one \
+                         JSON object with the fields {}.",
+                        fields.join(", ")
+                    ),
+                ));
+                continue;
+            }
+            return Err(problem);
+        }
+        let value = &parsed;
         let text = |name: &str| -> Result<String> {
             value[name]
                 .as_str()
@@ -1258,6 +1282,29 @@ pub(crate) mod tests {
         let task = author_with(&client, &initial, &["python".into()]).unwrap();
         assert_eq!(task.required_executables, ["node"]);
         assert_eq!(client.calls.lock().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn author_asks_again_after_a_reply_with_no_json_object() {
+        // run-60bffe04: the Devin author asked to run `ls task/src/tomli && grep ...`, the
+        // deny-all config refused, `devin -p` ended the turn with no answer, and the empty
+        // parse failed the A/B check as "task author response has an invalid shape".
+        let initial = workspace(2);
+        let client = Scripted::new(vec![json!({}), task_answer("task/src/f0001.py", "python")]);
+        let task = author_with(&client, &initial, &[]).unwrap();
+        assert_eq!(task.required_files, ["task/src/f0001.py"]);
+        let calls = client.calls.lock().unwrap();
+        assert_eq!(calls[1].len(), 3);
+        assert!(calls[1][2].content.starts_with(
+            "The previous reply was not a usable task: task author response has no JSON object. \
+             You have no tools;"
+        ));
+        drop(calls);
+        let client = Scripted::new(vec![json!({}), json!({"prompt": "x"})]);
+        assert_eq!(
+            author_with(&client, &initial, &[]).unwrap_err(),
+            Failure::Error("task author response has an invalid shape".into())
+        );
     }
 
     #[test]

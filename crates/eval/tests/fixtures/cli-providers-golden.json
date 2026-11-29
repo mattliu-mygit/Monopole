@@ -823,7 +823,7 @@
      ],
      "cwd": "<TMP>/home/.devin-judge/workspace\n",
      "stdin": "",
-     "prompt": "You rate agent sessions.\nBe strict. 😀\n\nREQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"note\":{\"description\":\"ünïcode — 日本\",\"type\":\"string\"},\"score\":{\"type\":\"number\"},\"tags\":{\"items\":{\"type\":\"string\"},\"type\":\"array\",\"uniqueItems\":true}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"note\":\"é\",\"score\":0.5,\"tags\":[\"a\"]}\n\nRate this turn:\n$ pytest -q\n12 passed",
+     "prompt": "You have no tools in this call. Any tool request is denied and ends the call with no answer. Answer from the text below alone.\n\nYou rate agent sessions.\nBe strict. 😀\n\nREQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"note\":{\"description\":\"ünïcode — 日本\",\"type\":\"string\"},\"score\":{\"type\":\"number\"},\"tags\":{\"items\":{\"type\":\"string\"},\"type\":\"array\",\"uniqueItems\":true}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"note\":\"é\",\"score\":0.5,\"tags\":[\"a\"]}\n\nRate this turn:\n$ pytest -q\n12 passed",
      "config": "{\"version\": 1, \"shell\": {\"setup_complete\": true}, \"permissions\": {\"deny\": [\"read\", \"edit\", \"grep\", \"glob\", \"exec\", \"Fetch(*)\", \"mcp__*\"]}}",
      "home": ".\n./.config\n./.config/devin\n./.config/devin/config.json\n./.local\n./.local/share\n./.local/share/devin\n./.local/share/devin/credentials.toml\n",
      "links": "./.local/share/devin/credentials.toml -> <TMP>/home/.local/share/devin/credentials.toml\n"
@@ -924,7 +924,7 @@
      "max_attempts": 3,
      "stdout_chars": 0,
      "stderr_chars": 31,
-     "prompt_characters": 37,
+     "prompt_characters": 165,
      "output_mode": "json_object",
      "output_sha256": "2601cf35b71aa0756c939e3f2497335f79dcecf246e4ec0c8da10534053472fb",
      "error_category": "retryable_process_error",
@@ -939,7 +939,7 @@
      "max_attempts": 3,
      "stdout_chars": 26,
      "stderr_chars": 0,
-     "prompt_characters": 37,
+     "prompt_characters": 165,
      "output_mode": "json_object",
      "output_sha256": "91c806ac5847abbd804bf0ea27c255cd4cabbaa58fbde0971cdc585cf568ecee"
     }
@@ -974,7 +974,7 @@
      ],
      "cwd": "<TMP>/home/.devin-judge/workspace\n",
      "stdin": "",
-     "prompt": "Rate this turn:\n$ pytest -q\n12 passed",
+     "prompt": "You have no tools in this call. Any tool request is denied and ends the call with no answer. Answer from the text below alone.\n\nRate this turn:\n$ pytest -q\n12 passed",
      "config": "{\"version\": 1, \"shell\": {\"setup_complete\": true}, \"permissions\": {\"deny\": [\"read\", \"edit\", \"grep\", \"glob\", \"exec\", \"Fetch(*)\", \"mcp__*\"]}}",
      "home": ".\n./.config\n./.config/devin\n./.config/devin/config.json\n./.local\n./.local/share\n./.local/share/devin\n./.local/share/devin/credentials.toml\n",
      "links": "./.local/share/devin/credentials.toml -> <TMP>/home/.local/share/devin/credentials.toml\n"
@@ -1030,7 +1030,7 @@
      ],
      "cwd": "<TMP>/home/.devin-judge/workspace\n",
      "stdin": "",
-     "prompt": "Rate this turn:\n$ pytest -q\n12 passed",
+     "prompt": "You have no tools in this call. Any tool request is denied and ends the call with no answer. Answer from the text below alone.\n\nRate this turn:\n$ pytest -q\n12 passed",
      "config": "{\"version\": 1, \"shell\": {\"setup_complete\": true}, \"permissions\": {\"deny\": [\"read\", \"edit\", \"grep\", \"glob\", \"exec\", \"Fetch(*)\", \"mcp__*\"]}}",
      "home": ".\n./.config\n./.config/devin\n./.config/devin/config.json\n./.local\n./.local/share\n./.local/share/devin\n./.local/share/devin/credentials.toml\n",
      "links": "./.local/share/devin/credentials.toml -> <TMP>/home/.local/share/devin/credentials.toml\n"
