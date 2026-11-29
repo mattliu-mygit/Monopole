@@ -38,27 +38,29 @@ const SPANS: { value: Span; label: string; words: string }[] = [
 ];
 const spanOf = (span: Span) => SPANS.find((s) => s.value === span)!;
 
-/** How many runs a section shows at first, and how many more each Show more adds. A card is about
- * 90 px tall, so five keep the next section's header in view at 1440x900. */
-export const FIRST_PAGE = 5;
+/** How many runs a section shows at first, and how many more each Show more adds, until it shows
+ * them all. */
+export const FIRST_PAGE = 10;
 export const PAGE = 50;
 
-/** A section's dot, beside its title, and the actions its header runs on all its runs: those the
- * user takes on a whole status. A proposal waits for its own review, so Review needed has none. */
-const SECTION_LOOK: Record<SectionId, { dot: Dot; actions: BatchAction[] }> = {
-  failed: { dot: "error", actions: ["rerun", "delete"] },
-  review: { dot: "attention", actions: [] },
-  waiting: { dot: "attention", actions: ["continue"] },
-  running: { dot: "running", actions: ["cancel"] },
-  done: { dot: "success", actions: ["delete"] },
-  draft: { dot: "idle", actions: ["delete"] },
+/** A section's dot, beside its title, and the one action its header shows as a link, for all its
+ * runs: the most useful one for that whole status. A proposal waits for its own review, so Review
+ * needed has no link. The header's ⋯ menu holds every other action that fits any of the section's
+ * runs. */
+const SECTION_LOOK: Record<SectionId, { dot: Dot; primary: BatchAction | null }> = {
+  failed: { dot: "error", primary: "rerun" },
+  review: { dot: "attention", primary: null },
+  waiting: { dot: "attention", primary: "continue" },
+  running: { dot: "running", primary: "cancel" },
+  done: { dot: "success", primary: "delete" },
+  draft: { dot: "idle", primary: "delete" },
 };
 
 interface Section {
   id: SectionId;
   title: string;
   dot: Dot;
-  actions: BatchAction[];
+  primary: BatchAction | null;
 }
 
 /**
@@ -125,19 +127,25 @@ export function batchNotice(action: BatchAction, outcome: BatchOutcome, left: Ca
   return parts.join(" ");
 }
 
-/** A batch action's button for the selected runs: how many it acts on of how many, as "Rerun 5 of
- * 7", "Rerun 7" when it fits them all, or "Rerun" for one. */
-const barLabel = (action: BatchAction, fit: number, selected: number) =>
-  selected === 1 ? ACTIONS[action].label : fit === selected ? `${ACTIONS[action].label} ${selected}` : `${ACTIONS[action].label} ${fit} of ${selected}`;
+/** A batch action's words for the `fit` of `total` runs it acts on: "Rerun 5 of 7" when it fits only
+ * some, else "Rerun 7" in the bar for the selected runs and "Rerun all 7" in a section's header, and
+ * "Rerun" for one run. */
+function countedLabel(action: BatchAction, fit: number, total: number, where: "bar" | "header"): string {
+  const { label } = ACTIONS[action];
+  if (total === 1) return label;
+  if (fit < total) return `${label} ${fit} of ${total}`;
+  return where === "header" ? `${label} all ${total}` : `${label} ${total}`;
+}
 
 /**
  * The runs of the span the user picks, Today until they pick Last 7 days, Last 30 days, or All
  * time, and each older run that isn't done, in one section per status (see SECTIONS), with a
  * search over title, run ID, and judge. Each section's header names its status with how many runs
- * it holds, has a checkbox that selects all of them, on every page, and buttons for the actions
- * the user takes on that whole status, such as Rerun all and Delete all for Run failed; a click on
- * its title folds it to that header or opens it again. A section shows 5 runs, then 50 more, or
- * all of them, on request.
+ * it holds, has a checkbox that selects all of them, on every page, shows the most useful action
+ * for that whole status as a link with its count, such as "Rerun all 12" for Run failed, and holds
+ * every other action that fits any of its runs in a ⋯ menu; a click on its title folds it to that
+ * header or opens it again. A section shows 10 runs, then one button adds 50 more at a
+ * time, or the rest when fewer are left, and another shows all of them.
  *
  * Each run is a tight card: the session's first prompt, the run ID, time, and turns, the judges
  * and mean rating, and for a run that reached reflection, a Proposal row. A failed run's status is
@@ -150,15 +158,15 @@ const barLabel = (action: BatchAction, fit: number, selected: number) =>
  * controls selects it too. Not while typing, with a modifier, or while a popover, menu, or dialog
  * is open, where Esc closes it.
  *
- * Runs can be selected in any sections for one action on all of them. The selected card shows its
- * checkbox, and every card does once any run is selected; Shift+click selects or clears the range
- * from the last box clicked in the same section, x selects or clears the selected run, ⌘A selects
- * every run shown, and Esc clears them. A bar then says how many are selected in how many sections
- * and offers each action that fits at least one of them, with how many it acts on ("Rerun 5 of 7"),
- * and Compare for exactly two. An action runs with one call on the runs it fits; Rerun, Continue,
- * and Delete confirm in Prompting Time first, and Cancel of more than one asks here, with how many.
- * A notice then says what it did, which runs it left alone and why, and which runs Monopole
- * refused; the runs it left alone or Monopole refused stay selected.
+ * Runs can be selected in any sections for one action on all of them, with the checkbox every card
+ * shows, which never opens the run; Shift+click selects or clears the range from the last box
+ * clicked in the same section, x selects or clears the selected run, ⌘A selects every run shown,
+ * and Esc clears them. A bar then says how many are selected in how many sections and offers each
+ * action that fits at least one of them, with how many it acts on ("Rerun 5 of 7"), and Compare for
+ * exactly two. An action, from the bar or a section's header, runs with one call on the runs it
+ * fits; Rerun, Continue, and Delete confirm in Prompting Time first, and Cancel of more than one
+ * asks here, with how many. A notice then says what it did, which runs it left alone and why, and
+ * which runs Monopole refused; the runs it left alone or Monopole refused stay selected.
  */
 export function RunList(props: { store: PageStore }) {
   const store = props.store;
@@ -251,7 +259,7 @@ export function RunList(props: { store: PageStore }) {
     const picked = checked();
     return ORDER.flatMap((action) => {
       const fit = picked.filter(ACTIONS[action].fits).length;
-      return fit > 0 ? [{ action, label: barLabel(action, fit, picked.length) }] : [];
+      return fit > 0 ? [{ action, label: countedLabel(action, fit, picked.length, "bar") }] : [];
     });
   };
   const selectedWords = () => {
@@ -446,6 +454,12 @@ export function RunList(props: { store: PageStore }) {
                       const every = () => all().every((card) => isChecked(card.run_id));
                       const some = () => all().some((card) => isChecked(card.run_id));
                       const rest = () => count() - shownIn(section.id).length;
+                      const fitting = (action: BatchAction) => all().filter(ACTIONS[action].fits).length;
+                      const sectionLabel = (action: BatchAction) => countedLabel(action, fitting(action), count(), "header");
+                      // The header's link, while its action fits any of the section's runs, and
+                      // the other actions that fit any of them, for its ⋯ menu.
+                      const link = () => (section.primary !== null && fitting(section.primary) > 0 ? section.primary : null);
+                      const more = () => ORDER.filter((action) => action !== section.primary && fitting(action) > 0);
                       return (
                         <section class="m-section" aria-label={section.title}>
                           <div class="m-section-head">
@@ -476,13 +490,21 @@ export function RunList(props: { store: PageStore }) {
                               </button>
                             </h2>
                             <div class="m-section-actions">
-                              <For each={section.actions}>
+                              <Show when={link()}>
                                 {(action) => (
-                                  <button type="button" class="m-link" disabled={store.held()} onClick={() => act(action, all())}>
-                                    {ACTIONS[action].label} all
+                                  <button type="button" class="m-link" disabled={store.held()} onClick={() => act(action(), all())}>
+                                    {sectionLabel(action())}
                                   </button>
                                 )}
-                              </For>
+                              </Show>
+                              <Show when={more().length > 0}>
+                                <Menu
+                                  label={`More actions for ${section.title}`}
+                                  icon={<EllipsisIcon />}
+                                  items={more().map((action) => ({ value: action, label: sectionLabel(action), disabled: store.held() }))}
+                                  onSelect={(value) => act(value as BatchAction, all())}
+                                />
+                              </Show>
                             </div>
                           </div>
                           <Show when={!folded(section.id)}>
@@ -494,7 +516,6 @@ export function RunList(props: { store: PageStore }) {
                                     sectionTitle={section.title}
                                     open={openRun() === card.run_id}
                                     selected={store.state.runSelected === card.run_id}
-                                    checkable={store.state.runSelected === card.run_id || checked().length > 0}
                                     checked={isChecked(card.run_id)}
                                     onCheck={(range) => toggle(card, range)}
                                     onSelect={() => store.selectRun(card.run_id)}
@@ -556,8 +577,7 @@ function RunCard(props: {
   sectionTitle: string;
   open: boolean;
   selected: boolean;
-  /** Whether the card shows its checkbox, and whether it is checked. */
-  checkable: boolean;
+  /** Whether the card's checkbox is checked. */
   checked: boolean;
   /** Checks or clears the run; `range` for Shift+click. */
   onCheck: (range: boolean) => void;
@@ -594,19 +614,17 @@ function RunCard(props: {
         if (!(event.target as Element).closest("button, input, a, [role='menu'], .m-popover")) props.onSelect();
       }}
     >
-      <Show when={props.checkable}>
-        <input
-          type="checkbox"
-          class="m-check"
-          aria-label={`Select ${card().run_id}`}
-          checked={props.checked}
-          onClick={(event) => {
-            // The list's state decides; the box only draws it.
-            event.preventDefault();
-            props.onCheck(event.shiftKey);
-          }}
-        />
-      </Show>
+      <input
+        type="checkbox"
+        class="m-check"
+        aria-label={`Select ${card().run_id}`}
+        checked={props.checked}
+        onClick={(event) => {
+          // The list's state decides; the box only draws it.
+          event.preventDefault();
+          props.onCheck(event.shiftKey);
+        }}
+      />
       <div class="m-card-body">
         <button type="button" class="m-title" onClick={props.onOpenRun}>
           {card().title}

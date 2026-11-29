@@ -148,14 +148,16 @@ page is open:
   the search over titles, run IDs, and judges, and each older run that isn't done, as cards in one
   section per status: Run failed, Review needed, Waiting for you, Running, Done, then drafts. A
   section's header counts its runs, folds it with a click, has a checkbox that selects all of them,
-  on every page, and offers what you do to that whole status: Rerun all and Delete all for failed
-  runs, Continue all for waiting ones, Cancel all for running ones, and Delete all for Done and
-  drafts. Each section shows 5 runs, then Show 50 more and Show all. Runs selected in any
-  sections, with their checkboxes, x, Shift and a click, or ⌘A, get one bar, such as `7 selected
-  in 3 sections`, offering each action that fits any of them with how many it acts on, such as
-  `Rerun 5 of 7`; it runs with one call, says which runs it left alone and why, and keeps those and
-  the ones Monopole refused selected. Each card's ⋯ menu opens, continues, reruns, edits and
-  reruns, or deletes it. A run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
+  on every page, shows the most useful action for that whole status as a link with its count
+  (`Rerun all 12` for failed runs, `Continue all 3` for waiting ones, `Cancel all 2` for running
+  ones, and `Delete all 14` for Done and drafts; none for Review needed), and keeps every other
+  action that fits any of its runs in a ⋯ menu. Each section shows 10 runs, then `Show 50 more`, or
+  the rest when fewer are left, as often as you press it, and `Show all`. Every card has a checkbox,
+  which never opens the run. Runs selected in any sections, with those checkboxes, x, Shift and a
+  click, or ⌘A, get one bar, such as `7 selected in 3 sections`, offering each action that fits any
+  of them with how many it acts on, such as `Rerun 5 of 7`; it runs with one call, says which runs
+  it left alone and why, and keeps those and the ones Monopole refused selected. Each card's ⋯
+  menu opens, continues, reruns, edits and reruns, or deletes it. A run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
   their cause, pinned windows, and each judge's attempt, and reflection's proposals and A/B
   check. A running or waiting run offers Cancel run, which stops its stage. Rerun
   starts a new run with the old run's sessions and settings, so turns added to those sessions

@@ -465,19 +465,24 @@ stop runs. Each tab's header carries its actions as buttons and one ⋯ menu.
   IDs, and judges. The cards sit in one section per status, in the order
   Prompting Time lists them (Run failed, Review needed, Waiting for you,
   Running, Done), then drafts. Each section's header counts its runs, folds the
-  section, selects all its runs on every page, and runs the actions taken on a
-  whole status (rerun or delete failed runs, continue waiting ones, cancel
-  running ones, delete finished runs and drafts); each section pages on its own.
+  section, selects all its runs on every page, shows the most useful action on
+  that whole status as a link with its count (rerun failed runs, continue
+  waiting ones, cancel running ones, delete finished runs and drafts; a
+  proposal waits for its own review, so Review needed has none), and keeps
+  every other action that fits any of its runs in a ⋯ menu. Each section pages
+  on its own: 10 runs, then 50 more per press until all show, or all at once.
   As in Whooper's review list, j and k select the next and previous run across
-  sections and Enter opens it; Esc closes a popover or menu. Runs selected in
-  any sections (x, Shift+click for a range within a section, ⌘A for every run
-  shown, Esc to clear; a new search or span clears them) share one bar that
-  offers each action fitting at least one of them, with how many it acts on, and
-  runs it with one call on those: Rerun, Continue, and Delete confirmed once in
-  Prompting Time for every run, Cancel of several asked on the page, with a
-  notice of what happened to each and which runs it left alone and why; and,
-  for exactly two, a comparison of their rubric ratings, mean rating, and
-  proposals' predicted current and proposed scores. Run detail shows, from the run serializer: why the run stopped, its pinned
+  sections and Enter opens it; Esc closes a popover or menu. Every card has a
+  checkbox, which selects its run without opening it. Runs selected in any
+  sections (their checkboxes, x, Shift+click for a range within a section, ⌘A
+  for every run shown, Esc to clear; a new search or span clears them) share
+  one bar that offers each action fitting at least one of them, with how many
+  it acts on, and runs it with one call on those. An action on several runs,
+  from a section or the bar, asks first: Rerun, Continue, and Delete confirmed
+  once in Prompting Time for every run, Cancel asked on the page, with how
+  many. A notice says what happened to each run and which runs it left alone
+  and why. For exactly two selected runs, the bar offers a comparison of their
+  rubric ratings, mean rating, and proposals' predicted current and proposed scores. Run detail shows, from the run serializer: why the run stopped, its pinned
   sessions and settings, scoring's turns and Scores, judging's activity, failed
   reviews with their cause, pinned sliding windows, and each judge's attempt,
   and reflection's activity, proposals, evaluator reasons, A/B check, and

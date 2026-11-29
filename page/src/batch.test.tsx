@@ -43,24 +43,34 @@ const enabled = (find: () => HTMLElement | null) =>
   );
 
 describe("selecting runs", () => {
-  it("shows the selected card's box, every box once one is selected, and clears them with Esc", async () => {
-    renderWithFakeHost();
-    await ready();
-    expect(boxes()).toHaveLength(0);
-
-    key("j", {}, document.body);
-    expect(boxes()).toHaveLength(1);
-    key("x");
-    expect(box("run-failed01").checked).toBe(true);
-    expect(boxes()).toHaveLength(4);
-    expect(within(bar()!).getByText("1 selected in Run failed")).toBeInTheDocument();
-    key("x");
+  it("shows every card's box before any run is selected, and a click on one selects its run without opening it", async () => {
+    const host = renderWithFakeHost({ runs: fixtures.manyCards() });
+    await many();
+    const cards = document.querySelectorAll(".m-card");
+    expect(cards.length).toBe(29);
+    expect(boxes()).toHaveLength(cards.length);
     expect(bar()).toBeNull();
 
+    click(box("run-review-002"));
+    expect(box("run-review-002").checked).toBe(true);
+    expect(within(bar()!).getByText("1 selected in Review needed")).toBeInTheDocument();
+    // The run stays in the list: nothing read it to open it, and j and k's mark didn't move to it.
+    expect(host.calls().some((call) => call[0] === "run")).toBe(false);
+    expect(screen.getByRole("heading", { name: "Runs" })).toBeInTheDocument();
+    expect(document.querySelector(".m-card[data-selected]")).toBeNull();
+
+    // Boxes in other sections add to the selection; x adds the run j selected.
+    click(box("run-done-003"));
+    key("j", {}, document.body);
     key("x");
+    expect(box("run-failed-001").checked).toBe(true);
+    expect(within(bar()!).getByText("3 selected in 3 sections")).toBeInTheDocument();
+    click(box("run-done-003"));
+    expect(within(bar()!).getByText("2 selected in 2 sections")).toBeInTheDocument();
+
     key("Escape");
     expect(bar()).toBeNull();
-    expect(boxes()).toHaveLength(1);
+    expect(boxes()).toHaveLength(cards.length);
   });
 
   it("closes an open menu with Esc before it clears the selection", async () => {
@@ -78,7 +88,7 @@ describe("selecting runs", () => {
   it("selects a range with Shift+click within a section, and only the clicked run across sections", async () => {
     renderWithFakeHost({ runs: fixtures.manyCards() });
     await many();
-    check("run-failed-001");
+    click(box("run-failed-001"));
     click(box("run-failed-003"), { shiftKey: true });
     expect(["run-failed-001", "run-failed-002", "run-failed-003", "run-failed-004"].map((id) => box(id).checked)).toEqual([true, true, true, false]);
     expect(within(bar()!).getByText("3 selected in Run failed")).toBeInTheDocument();
@@ -99,9 +109,9 @@ describe("selecting runs", () => {
     await many();
     click(screen.getByRole("button", { name: "Done · 14" }));
     key("a", { metaKey: true }, document.body);
-    // Five of Run failed's 12, and Review needed's, Waiting for you's, and Running's three each.
-    expect(within(bar()!).getByText("14 selected in 4 sections")).toBeInTheDocument();
-    expect(screen.queryByRole("checkbox", { name: "Select run-failed-006" })).toBeNull();
+    // Ten of Run failed's 12, and Review needed's, Waiting for you's, and Running's three each.
+    expect(within(bar()!).getByText("19 selected in 4 sections")).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "Select run-failed-011" })).toBeNull();
     // In the search, ⌘A selects its text instead.
     key("a", { metaKey: true }, screen.getByRole("searchbox", { name: "Search runs" }));
     dom.input(screen.getByRole("searchbox", { name: "Search runs" }), { target: { value: "flaky" } });

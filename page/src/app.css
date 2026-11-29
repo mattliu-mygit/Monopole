@@ -232,14 +232,15 @@ ol {
   gap: var(--s-space-8);
 }
 
-/* A section's header: its checkbox, its title as the button that folds it, and its actions. The
-   checkbox lines up with the cards' checkboxes below it. */
+/* A section's header: its checkbox, its title as the button that folds it, its action as a link,
+   and its ⋯ menu. The checkbox lines up with the cards' checkboxes below it, and the ⋯ with
+   theirs. */
 .m-section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-space-8);
-  padding-inline-start: 17px;
+  padding-inline: 17px;
 }
 
 .m-section-head h2 {
@@ -277,6 +278,7 @@ ol {
 
 .m-section-actions {
   display: flex;
+  align-items: center;
   gap: var(--s-space-12);
   margin-inline-start: auto;
 }
@@ -303,7 +305,7 @@ ol {
 .m-card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: var(--s-space-12);
   padding: var(--s-space-12) var(--s-space-16);
   border: 1px solid var(--s-border-muted);
@@ -839,10 +841,6 @@ ol {
 }
 
 /* Checked runs: the card's checkbox, the bar of actions for all of them, and the notice after. */
-.m-card:has(> .m-check) {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-}
-
 .m-check {
   margin-block-start: 3px;
   cursor: pointer;

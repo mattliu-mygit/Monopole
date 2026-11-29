@@ -4,9 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as fixtures from "./fixtures";
 import { renderWithFakeHost } from "./test/connect";
 
-// The run list's span, its sections by status, each section's pages, its header's checkbox and
-// actions, and the keys across sections. The clock reads 3 PM on Nov 29, so fixtures.manyCards()
-// and the page agree on what today is; only Date is faked, so the page's timers run.
+// The run list's span, its sections by status, each section's pages, its header's checkbox, link,
+// and ⋯ menu, and the keys across sections. The clock reads 3 PM on Nov 29, so
+// fixtures.manyCards() and the page agree on what today is; only Date is faked, so the page's
+// timers run.
 
 const NOW = new Date(2026, 10, 29, 15, 0);
 beforeEach(() => {
@@ -21,7 +22,12 @@ const section = (title: string) => screen.getByRole("region", { name: title });
 const headNames = () => [...document.querySelectorAll(".m-section-toggle")].map((b) => b.textContent);
 const titlesIn = (title: string) => [...section(title).querySelectorAll(".m-title")].map((b) => b.textContent);
 const idsIn = (title: string) => [...section(title).querySelectorAll("[data-run]")].map((li) => li.getAttribute("data-run"));
-const sectionButtons = (title: string) => within(section(title).querySelector(".m-section-head") as HTMLElement).queryAllByRole("button").map((b) => b.textContent);
+/** The names of a section header's buttons: its title, its link, and its ⋯ menu. */
+const sectionButtons = (title: string) =>
+  within(section(title).querySelector(".m-section-head") as HTMLElement)
+    .queryAllByRole("button")
+    .map((b) => b.getAttribute("aria-label") ?? b.textContent);
+const moreButtons = (title: string) => [...section(title).querySelectorAll(".m-more button")].map((b) => b.textContent);
 const bar = () => screen.queryByRole("toolbar", { name: "Selected runs" });
 const many = () => screen.findByRole("region", { name: "Run failed" });
 /** Midnight here at the start of the span's first day, as the page passes it to `runs --since`. */
@@ -74,31 +80,37 @@ describe("the run list's span", () => {
 });
 
 describe("the run list's sections", () => {
-  it("shows five runs of each section, then 50 more, then all, each section on its own", async () => {
+  it("shows ten runs of each section, then 50 more per press, or the rest when fewer are left, until all show, each section on its own", async () => {
     renderWithFakeHost({ runs: fixtures.manyCards() });
     await many();
-    await pickSpan("Last 30 days");
-    const done = doneSince(30);
-    await waitFor(() => expect(headNames().at(-1)).toBe(`Done · ${done}`));
-    expect(idsIn("Done")).toHaveLength(5);
-    expect(sectionButtons("Done")).toContain("Delete all");
-    expect(within(section("Done")).getByRole("button", { name: `Show all ${done}` })).toBeInTheDocument();
+    await pickSpan("All time");
+    await waitFor(() => expect(headNames().at(-1)).toBe("Done · 129"));
+    expect(idsIn("Done")).toHaveLength(10);
+    expect(moreButtons("Done")).toEqual(["Show 50 more", "Show all 129"]);
 
     click(within(section("Done")).getByRole("button", { name: "Show 50 more" }));
-    expect(idsIn("Done")).toHaveLength(55);
-    expect(within(section("Done")).queryByRole("button", { name: `Show all ${done}` })).toBeNull();
-    click(within(section("Done")).getByRole("button", { name: `Show ${done - 55} more` }));
-    expect(idsIn("Done")).toHaveLength(done);
-    expect(within(section("Done")).queryByRole("button", { name: /^Show/ })).toBeNull();
-    // Run failed kept its own page.
-    expect(idsIn("Run failed")).toHaveLength(5);
-    click(within(section("Run failed")).getByRole("button", { name: "Show 7 more" }));
+    expect(idsIn("Done")).toHaveLength(60);
+    expect(moreButtons("Done")).toEqual(["Show 50 more", "Show all 129"]);
+    click(within(section("Done")).getByRole("button", { name: "Show 50 more" }));
+    expect(idsIn("Done")).toHaveLength(110);
+    // 19 are left, so the one button shows them all, and Show all would repeat it.
+    expect(moreButtons("Done")).toEqual(["Show 19 more"]);
+    click(within(section("Done")).getByRole("button", { name: "Show 19 more" }));
+    expect(idsIn("Done")).toHaveLength(129);
+    expect(moreButtons("Done")).toEqual([]);
+
+    // Run failed kept its own first page: 10 of its 12.
+    expect(idsIn("Run failed")).toHaveLength(10);
+    expect(moreButtons("Run failed")).toEqual(["Show 2 more"]);
+    click(within(section("Run failed")).getByRole("button", { name: "Show 2 more" }));
     expect(idsIn("Run failed")).toHaveLength(12);
 
-    // A new search shows first pages again.
+    // A new search shows first pages again, and Show all shows every run at once.
     dom.input(screen.getByRole("searchbox", { name: "Search runs" }), { target: { value: "(" } });
     flush();
-    expect(idsIn("Done")).toHaveLength(5);
+    expect(idsIn("Done")).toHaveLength(10);
+    click(within(section("Done")).getByRole("button", { name: "Show all 129" }));
+    expect(idsIn("Done")).toHaveLength(129);
   });
 
   it("folds a section to its header with a click on its title, and opens it again", async () => {
@@ -108,10 +120,11 @@ describe("the run list's sections", () => {
     click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(idsIn("Run failed")).toHaveLength(0);
-    // The header keeps its checkbox and actions.
-    expect(sectionButtons("Run failed")).toEqual(["Run failed · 12", "Rerun all", "Delete all"]);
+    // The header keeps its checkbox, its link, and its ⋯ menu.
+    expect(within(section("Run failed")).getByRole("checkbox", { name: "Select all 12 in Run failed" })).toBeInTheDocument();
+    expect(sectionButtons("Run failed")).toEqual(["Run failed · 12", "Rerun all 12", "More actions for Run failed"]);
     click(toggle);
-    expect(idsIn("Run failed")).toHaveLength(5);
+    expect(idsIn("Run failed")).toHaveLength(10);
     expect(headNames()).toHaveLength(5);
   });
 
@@ -127,48 +140,103 @@ describe("the run list's sections", () => {
     expect(bar()).toBeNull();
 
     // One run selected leaves the box half-checked.
-    click(document.querySelector('[data-run="run-failed-002"] .m-meta')!);
-    key("x", document.body);
+    click(screen.getByRole("checkbox", { name: "Select run-failed-002" }));
     expect(all.indeterminate).toBe(true);
     expect(all.checked).toBe(false);
   });
 
-  it("runs a header's action on every run of its section, on every page, with one call", async () => {
+  it("shows each section's most useful action as a link with its count, and the others that fit in a ⋯ menu that opens on a click", async () => {
+    const at = new Date(NOW.getTime() - 3_600_000).toISOString();
+    const drafts = [fixtures.runCard(null, 1, at), { ...fixtures.runCard(null, 2, at), next_stage: "scoring" as const }];
+    renderWithFakeHost({ runs: [...fixtures.manyCards(), ...drafts] });
+    await many();
+    expect(sectionButtons("Run failed")).toEqual(["Run failed · 12", "Rerun all 12", "More actions for Run failed"]);
+    expect(sectionButtons("Review needed")).toEqual(["Review needed · 3", "More actions for Review needed"]);
+    expect(sectionButtons("Waiting for you")).toEqual(["Waiting for you · 3", "Continue all 3", "More actions for Waiting for you"]);
+    expect(sectionButtons("Running")).toEqual(["Running · 3", "Cancel all 3", "More actions for Running"]);
+    expect(sectionButtons("Done")).toEqual(["Done · 14", "Delete all 14", "More actions for Done"]);
+    expect(sectionButtons("Drafts")).toEqual(["Drafts · 2", "Delete all 2", "More actions for Drafts"]);
+
+    // Pointing at a ⋯ opens nothing; a click does, and Esc closes it.
+    const menuOf = (title: string) => within(section(title)).getByRole("button", { name: `More actions for ${title}` });
+    dom.pointerEnter(menuOf("Run failed"));
+    dom.mouseEnter(menuOf("Run failed"));
+    dom.pointerMove(menuOf("Run failed"));
+    flush();
+    expect(screen.queryByRole("menu")).toBeNull();
+    const items = async (title: string) => {
+      click(menuOf(title));
+      const shown = (await screen.findAllByRole("menuitem")).map((item) => item.textContent);
+      key("Escape", screen.getByRole("menu"));
+      await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
+      return shown;
+    };
+    expect(await items("Run failed")).toEqual(["Delete all 12"]);
+    expect(await items("Review needed")).toEqual(["Rerun all 3", "Delete all 3"]);
+    expect(await items("Waiting for you")).toEqual(["Cancel all 3", "Rerun all 3"]);
+    expect(await items("Running")).toEqual(["Rerun all 3"]);
+    expect(await items("Done")).toEqual(["Rerun all 14"]);
+    // Only the draft that is set up can continue or rerun.
+    expect(await items("Drafts")).toEqual(["Continue 1 of 2", "Rerun 1 of 2"]);
+  });
+
+  it("runs a header's link or ⋯ item on every run of its section, on every page, with one call after Prompting Time's confirmation", async () => {
     const confirm = vi.fn(() => true);
     const host = renderWithFakeHost({ runs: fixtures.manyCards(), confirm });
     await many();
-    expect(sectionButtons("Review needed")).toEqual(["Review needed · 3"]);
-    expect(sectionButtons("Waiting for you")).toEqual(["Waiting for you · 3", "Continue all"]);
-    expect(sectionButtons("Running")).toEqual(["Running · 3", "Cancel all"]);
-
-    click(within(section("Run failed")).getByRole("button", { name: "Rerun all" }));
-    expect(await screen.findByText("Reran 12 runs.")).toBeInTheDocument();
     const failed = Array.from({ length: 12 }, (_, i) => `run-failed-${String(i + 1).padStart(3, "0")}`);
+
+    click(within(section("Run failed")).getByRole("button", { name: "Rerun all 12" }));
+    expect(await screen.findByText("Reran 12 runs.")).toBeInTheDocument();
     expect(confirm).toHaveBeenCalledWith("rerun", failed.flatMap((id) => ["--item", id]));
     // Nothing was selected, and nothing failed, so nothing is selected now.
     expect(bar()).toBeNull();
 
-    const deleteAll = await waitFor(() => {
-      const button = within(section("Done")).getByRole("button", { name: "Delete all" });
-      expect(button).toBeEnabled();
-      return button;
-    });
+    // After an action, the page holds the action buttons, and the menu's items, disabled for HOLD_MS.
+    click(within(section("Run failed")).getByRole("button", { name: "More actions for Run failed" }));
+    const deleteAll = await waitFor(
+      () => {
+        const item = screen.getByRole("menuitem", { name: "Delete all 12" });
+        expect(item).not.toHaveAttribute("aria-disabled", "true");
+        return item;
+      },
+      { timeout: 2_000 },
+    );
     click(deleteAll);
-    expect(await screen.findByText("Deleted 14 runs.")).toBeInTheDocument();
+    expect(await screen.findByText("Deleted 12 runs.")).toBeInTheDocument();
+    expect(confirm).toHaveBeenLastCalledWith("delete", failed.flatMap((id) => ["--item", id]));
     expect(host.calls().filter((call) => call[0] === "delete")).toHaveLength(1);
-    await waitFor(() => expect(screen.queryByRole("region", { name: "Done" })).toBeNull());
-
-    const cancelAll = await waitFor(() => {
-      const button = within(section("Running")).getByRole("button", { name: "Cancel all" });
-      expect(button).toBeEnabled();
-      return button;
-    });
-    click(cancelAll);
-    // The 12 reruns run too, beside the 3 that ran before.
-    click(within(await screen.findByRole("alertdialog", { name: "Cancel 15 runs?" })).getByRole("button", { name: "Cancel 15 runs" }));
-    expect(await screen.findByText("Cancelled 15 runs.")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("region", { name: "Run failed" })).toBeNull());
     expect(confirm).toHaveBeenCalledTimes(2);
-    await waitFor(() => expect(screen.queryByRole("region", { name: "Running" })).toBeNull());
+  });
+
+  it("asks on the page before a header's Cancel acts on more than one run, with how many, and not for one run", async () => {
+    const confirm = vi.fn(() => true);
+    const host = renderWithFakeHost({ runs: fixtures.manyCards(), confirm });
+    await many();
+    const cancels = () => host.calls().filter((call) => call[0] === "cancel");
+
+    click(within(section("Running")).getByRole("button", { name: "Cancel all 3" }));
+    const dialog = await screen.findByRole("alertdialog", { name: "Cancel 3 runs?" });
+    click(within(dialog).getByRole("button", { name: "Keep them running" }));
+    expect(cancels()).toHaveLength(0);
+
+    // The ⋯ menu's Cancel of Waiting for you's three asks too.
+    click(within(section("Waiting for you")).getByRole("button", { name: "More actions for Waiting for you" }));
+    click(await screen.findByRole("menuitem", { name: "Cancel all 3" }));
+    click(within(await screen.findByRole("alertdialog", { name: "Cancel 3 runs?" })).getByRole("button", { name: "Cancel 3 runs" }));
+    expect(await screen.findByText("Cancelled 3 runs.")).toBeInTheDocument();
+    expect(cancels()).toEqual([["cancel", "--item", "run-waiting-001", "--item", "run-waiting-002", "--item", "run-waiting-003"]]);
+    // Cancel isn't marked confirm, so Prompting Time didn't ask; the page did.
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
+  it("cancels the run of a one-run section from its header without asking", async () => {
+    const host = renderWithFakeHost({ runs: [fixtures.runCard("running", 1, new Date(NOW.getTime() - 60_000).toISOString())] });
+    click(await screen.findByRole("button", { name: "Cancel" }));
+    await waitFor(() => expect(host.calls()).toContainEqual(["cancel", "--item", "run-running-001"]));
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(await screen.findByText("Cancelled 1 run.")).toBeInTheDocument();
   });
 });
 
@@ -180,11 +248,11 @@ describe("the run list's keys across sections", () => {
     await many();
     key("j", document.body);
     expect(selected()).toBe(idsIn("Run failed")[0]);
-    for (let i = 0; i < 5; i++) key("j");
+    for (let i = 0; i < 10; i++) key("j");
     expect(selected()).toBe(idsIn("Review needed")[0]);
     expect(document.activeElement?.textContent).toBe(titlesIn("Review needed")[0]);
     key("k");
-    expect(selected()).toBe(idsIn("Run failed")[4]);
+    expect(selected()).toBe(idsIn("Run failed")[9]);
     key("x");
     expect(within(bar()!).getByText("1 selected in Run failed")).toBeInTheDocument();
 
