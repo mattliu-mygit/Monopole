@@ -66,7 +66,7 @@ fn local_time(value: &str) -> std::result::Result<String, String> {
 }
 
 pub fn status(path: &Path, now: Timestamp) -> Result<Value> {
-    let (cards, truncated) = cards::list(path, STATUS_ITEM_LIMIT, false)?;
+    let (cards, truncated) = cards::list(path, STATUS_ITEM_LIMIT)?;
     let found = blockers(now).map_err(Failure::Other)?;
     let running = cards
         .iter()

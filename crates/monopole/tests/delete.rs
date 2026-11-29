@@ -137,7 +137,10 @@ fn delete_confirms_several_runs_once_and_deletes_them_all() {
         &std::fs::read_to_string(plugin.state().join("delete-request.json")).unwrap(),
     )
     .unwrap();
-    assert_eq!(request["action"], "delete");
+    assert_eq!(
+        (&request["action"], &request["count"]),
+        (&json!("delete"), &json!(2))
+    );
     let ids: Vec<&Value> = request["runs"]
         .as_array()
         .unwrap()

@@ -226,8 +226,17 @@ fn a_long_first_prompt_becomes_one_short_line() {
     assert!(title.ends_with('…'));
 }
 
+fn ids(printed: &Value) -> Vec<&str> {
+    printed["runs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|card| card["run_id"].as_str().unwrap())
+        .collect()
+}
+
 #[test]
-fn runs_lists_newest_first_and_says_when_it_left_runs_out() {
+fn runs_lists_every_run_newest_first_without_a_window() {
     let plugin = Plugin::new();
     for day in 1..=3 {
         plugin.add_run(
@@ -237,28 +246,166 @@ fn runs_lists_newest_first_and_says_when_it_left_runs_out() {
             json!({}),
         );
     }
-    let printed = plugin.run(&["runs", "--limit", "2"]).json();
-    let ids: Vec<&Value> = printed["runs"]
+    let printed = plugin.run(&["runs"]).json();
+    assert_eq!(ids(&printed), ["run-3", "run-2", "run-1"]);
+    assert_eq!(
+        (&printed["format"], &printed["since"]),
+        (&json!(1), &Value::Null)
+    );
+}
+
+#[test]
+fn since_lists_the_window_and_every_older_run_that_isnt_done() {
+    let plugin = Plugin::new();
+    let mut waiting = started_default();
+    waiting["auto_run"] = json!(0);
+    let old = |run_id: &str, status: &str, day: u32, columns: Value| {
+        plugin.add_run(
+            run_id,
+            status,
+            &format!("2026-11-{day:02}T12:00:00+00:00"),
+            columns,
+        )
+    };
+    old(
+        "old-promoted",
+        "complete",
+        1,
+        reflected(Value::Null, Some("promoted")),
+    );
+    old("old-cancelled", "cancelled", 2, started_default());
+    old(
+        "old-failed",
+        "failed",
+        3,
+        columns(&[started_default(), failed_judging()]),
+    );
+    old(
+        "old-review",
+        "complete",
+        4,
+        reflected(Value::Null, Some("pending")),
+    );
+    old("old-running", "judging", 5, started_default());
+    old("old-waiting", "scoring", 6, waiting);
+    old("old-draft", "created", 7, json!({}));
+    old("old-complete", "complete", 8, json!({}));
+    // A run at the window's first instant is in it; one a microsecond before is not.
+    plugin.add_run(
+        "edge-in",
+        "complete",
+        "2026-11-29T05:00:00+00:00",
+        json!({}),
+    );
+    plugin.add_run(
+        "edge-out",
+        "complete",
+        "2026-11-29T04:59:59.999999+00:00",
+        json!({}),
+    );
+    plugin.add_run(
+        "today",
+        "complete",
+        "2026-11-29T15:00:00.250000+00:00",
+        json!({}),
+    );
+
+    let printed = plugin
+        .run(&["runs", "--since", "2026-11-29T00:00:00-05:00"])
+        .json();
+    assert_eq!(
+        ids(&printed),
+        [
+            "today",
+            "edge-in",
+            "old-draft",
+            "old-waiting",
+            "old-running",
+            "old-review",
+            "old-failed",
+        ]
+    );
+    let groups: Vec<&Value> = printed["runs"]
         .as_array()
         .unwrap()
         .iter()
-        .map(|c| &c["run_id"])
+        .map(|card| &card["group"])
         .collect();
-    assert_eq!(ids, [&json!("run-3"), &json!("run-2")]);
     assert_eq!(
-        (&printed["format"], &printed["truncated"]),
-        (&json!(1), &json!(true))
+        groups,
+        [
+            &json!("done"),
+            &json!("done"),
+            &Value::Null,
+            &json!("waiting"),
+            &json!("running"),
+            &json!("review"),
+            &json!("failed"),
+        ]
+    );
+    // The window's start prints as the run database writes times.
+    assert_eq!(printed["since"], "2026-11-29T05:00:00+00:00");
+    // Widening the window lists the finished runs inside it too.
+    let wider = plugin
+        .run(&["runs", "--since", "2026-11-04T00:00:00Z"])
+        .json();
+    assert_eq!(
+        ids(&wider),
+        [
+            "today",
+            "edge-in",
+            "edge-out",
+            "old-complete",
+            "old-draft",
+            "old-waiting",
+            "old-running",
+            "old-review",
+            "old-failed",
+        ]
+    );
+    assert_eq!(ids(&plugin.run(&["runs"]).json()).len(), 11);
+}
+
+#[test]
+fn a_date_starts_at_midnight_here_and_a_time_needs_its_offset() {
+    let plugin = Plugin::new();
+    let since = |text: &str, zone: &str| {
+        plugin
+            .run_with(&["runs", "--since", text], &[("TZ", zone)])
+            .json()["since"]
+            .clone()
+    };
+    assert_eq!(since("2026-11-29", "UTC"), "2026-11-29T00:00:00+00:00");
+    assert_eq!(
+        since("2026-11-29", "America/New_York"),
+        "2026-11-29T05:00:00+00:00"
     );
     assert_eq!(
-        plugin.run(&["runs", "--limit", "3"]).json()["truncated"],
-        false
+        since("2026-11-29T05:00:00.5Z", "UTC"),
+        "2026-11-29T05:00:00.500000+00:00"
     );
-    let refused = plugin.run(&["runs", "--limit", "0"]);
-    assert_eq!(refused.code, 2);
-    assert_eq!(
-        refused.err.trim(),
-        "Configuration error: --limit must be at least 1"
-    );
+    for wrong in ["2026-11-29T05:00:00", "yesterday", "2026-13-01"] {
+        let refused = plugin.run(&["runs", "--since", wrong]);
+        assert_eq!(refused.code, 2, "{wrong}");
+        assert_eq!(
+            refused.err.trim(),
+            format!(
+                "Configuration error: --since takes a time with its offset, such as \
+                 2026-11-29T00:00:00-05:00, or a date, such as 2026-11-29, not {wrong}"
+            )
+        );
+    }
+}
+
+#[test]
+fn last_run_at_dates_the_newest_run_that_isnt_a_draft_listed_or_not() {
+    let plugin = Plugin::new();
+    plugin.add_run("done", "complete", "2026-11-20T08:00:00+00:00", json!({}));
+    plugin.add_run("older", "complete", "2026-11-10T08:00:00+00:00", json!({}));
+    plugin.add_run("draft", "created", "2026-11-25T08:00:00+00:00", json!({}));
+    let printed = plugin.run(&["runs", "--since", "2026-11-28"]).json();
+    assert_eq!(ids(&printed), ["draft"]);
+    assert_eq!(printed["last_run_at"], "2026-11-20T08:00:00+00:00");
 }
 
 #[test]
@@ -293,8 +440,8 @@ fn reads_leave_the_database_unchanged() {
 fn no_database_yet_means_no_runs_and_creates_nothing() {
     let plugin = Plugin::bare();
     assert_eq!(
-        plugin.run(&["runs"]).json(),
-        json!({"format": 1, "runs": [], "truncated": false})
+        plugin.run(&["runs", "--since", "2026-11-29"]).json(),
+        json!({"format": 1, "since": "2026-11-29T00:00:00+00:00", "runs": [], "last_run_at": null})
     );
     assert!(!plugin.db().exists());
 }
@@ -326,7 +473,7 @@ fn output_matches_pythons_json_dumps_spacing_and_unicode() {
     );
     let out = plugin.run(&["runs"]).out;
     assert!(
-        out.starts_with("{\"format\": 1, \"runs\": [{\"run_id\": \"run-1\", "),
+        out.starts_with("{\"format\": 1, \"since\": null, \"runs\": [{\"run_id\": \"run-1\", "),
         "{out}"
     );
     assert!(out.contains("\"title\": \"Café ünïcode\""));

@@ -64,10 +64,12 @@ struct ReviewArgs {
 enum Action {
     /// Prompting Time status format 2
     Status,
-    /// The newest runs, as the plugin's page lists them
+    /// Every run since --since, and each older run that isn't done, as the plugin's page lists them
     Runs {
-        #[arg(long, default_value_t = 100, allow_negative_numbers = true)]
-        limit: i64,
+        /// A time with its offset, such as 2026-11-29T00:00:00-05:00, or a date, which starts at
+        /// midnight here; every run without it
+        #[arg(long, value_name = "TIME_OR_DATE")]
+        since: Option<String>,
     },
     /// One run's detail
     Run {
@@ -518,12 +520,9 @@ fn run(action: Action) -> Result<()> {
             keys::discard_stale_staged_keys();
             print_json(&status::status(&run_db, jiff::Timestamp::now())?);
         }
-        Action::Runs { limit } => {
-            if limit < 1 {
-                return Err(configuration("--limit must be at least 1"));
-            }
-            let (cards, truncated) = cards::list(&run_db, limit as usize, true)?;
-            print_json(&json!({"format": 1, "runs": cards, "truncated": truncated}));
+        Action::Runs { since } => {
+            let since = since.as_deref().map(cards::since_time).transpose()?;
+            print_json(&cards::listing(&run_db, since)?);
         }
         Action::Run { item } => {
             let Some(detail) = run_view::run_page(&run_db, &item, registry.as_deref())? else {

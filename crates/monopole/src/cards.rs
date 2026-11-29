@@ -1,13 +1,18 @@
 //! Runs as the plugin's page and Prompting Time's status list show them (`plugin/runs.py`).
 //!
 //! Each read projects only the fields a card needs with SQLite's JSON functions, because a run's
-//! full row holds megabytes of judging evidence and `status` runs again after every change.
+//! full row holds megabytes of judging evidence, and `status` and `runs` run again after every
+//! change.
 
 use std::path::Path;
 
+use jiff::Timestamp;
+use jiff::civil::Date;
+use jiff::tz::TimeZone;
+use monopole_ces::time::DateTime;
 use serde_json::{Map, Value, json};
 
-use crate::failure::Result;
+use crate::failure::{Result, configuration};
 use crate::store::{self, Row, STAGES};
 use crate::text::{capitalize, first_sentence, float, one_line, round4, rounded_difference};
 
@@ -350,26 +355,99 @@ pub fn card(row: &Row) -> Map<String, Value> {
     }
 }
 
-/// The newest `limit` runs as cards, and whether older runs were left out.
-pub fn list(path: &Path, limit: usize, drafts: bool) -> Result<(Vec<Map<String, Value>>, bool)> {
+/// The newest `limit` runs that are not drafts as cards, and whether older runs were left out.
+pub fn list(path: &Path, limit: usize) -> Result<(Vec<Map<String, Value>>, bool)> {
     let Some(connection) = store::open_read(path)? else {
         return Ok((Vec::new(), false));
-    };
-    let filter = if drafts {
-        ""
-    } else {
-        "WHERE status != 'created'"
     };
     let rows = store::query(
         &connection,
         &format!(
-            "SELECT {} FROM runs {filter} ORDER BY created_at DESC LIMIT ?",
+            "SELECT {} FROM runs WHERE status != 'created' ORDER BY created_at DESC LIMIT ?",
             card_columns()
         ),
         [limit as i64 + 1],
     )?;
     let truncated = rows.len() > limit;
     Ok((rows.iter().take(limit).map(card).collect(), truncated))
+}
+
+/// The time `runs --since` names: an ISO 8601 time with its offset or Z, or a date alone, which
+/// starts at midnight in the system's time zone.
+pub fn since_time(text: &str) -> Result<Timestamp> {
+    if let Ok(when) = text.parse::<Timestamp>() {
+        return Ok(when);
+    }
+    // jiff reads the date out of any text that starts with one, such as a time without its
+    // offset, so only a date alone names a day.
+    let midnight = (text.len() == "2026-11-29".len())
+        .then(|| text.parse::<Date>().ok())
+        .flatten()
+        .and_then(|day| day.to_zoned_datetime(TimeZone::system()).ok());
+    midnight.map(|zoned| zoned.timestamp()).ok_or_else(|| {
+        configuration(format!(
+            "--since takes a time with its offset, such as 2026-11-29T00:00:00-05:00, or a \
+             date, such as 2026-11-29, not {text}"
+        ))
+    })
+}
+
+/// What `runs` prints for the page's run list: every run created at or after `since`, or every
+/// run without it, and each older run that isn't done (failed, waiting for review or Continue,
+/// running, or a draft), so a short window never hides a run that needs the user; newest first,
+/// none left out. `since` prints as the run database writes times, and `last_run_at` dates the
+/// newest run that isn't a draft, listed or not, for the page's status line. It prints the whole
+/// list at once, about 1 KB a run, so the 8 MiB Prompting Time passes a page holds about 8,000
+/// runs; page the output if a window nears that.
+pub fn listing(path: &Path, since: Option<Timestamp>) -> Result<Value> {
+    let since = since.map(|when| {
+        DateTime {
+            micros: when.as_microsecond(),
+            offset_seconds: 0,
+        }
+        .isoformat()
+    });
+    let mut runs = Vec::new();
+    let mut last_run_at = None;
+    if let Some(connection) = store::open_read(path)? {
+        let rows = match &since {
+            // card() decides which runs are done; the WHERE only skips the rows that surely are,
+            // so a short window doesn't read every finished run's JSON.
+            Some(since) => store::query(
+                &connection,
+                &format!(
+                    "SELECT {}, julianday(created_at) >= julianday(?1) AS in_window FROM runs \
+                     WHERE julianday(created_at) >= julianday(?1) \
+                     OR status NOT IN ('complete', 'cancelled') \
+                     OR json_extract(reflection_review, '$.status') = 'pending' \
+                     ORDER BY created_at DESC",
+                    card_columns()
+                ),
+                [since],
+            )?,
+            None => store::query(
+                &connection,
+                &format!(
+                    "SELECT {}, 1 AS in_window FROM runs ORDER BY created_at DESC",
+                    card_columns()
+                ),
+                rusqlite::params![],
+            )?,
+        };
+        runs = rows
+            .iter()
+            .filter_map(|row| {
+                let card = card(row);
+                (truthy(get(row, "in_window")) || card["group"] != json!("done")).then_some(card)
+            })
+            .collect();
+        last_run_at = connection.query_row(
+            "SELECT max(created_at) FROM runs WHERE status != 'created'",
+            [],
+            |row| row.get::<_, Option<String>>(0),
+        )?;
+    }
+    Ok(json!({"format": 1, "since": since, "runs": runs, "last_run_at": last_run_at}))
 }
 
 pub fn get_card(path: &Path, run_id: &str) -> Result<Option<Map<String, Value>>> {

@@ -51,13 +51,15 @@ pub fn fingerprint(text: &str) -> String {
     hex::encode(Sha256::digest(text.as_bytes()))
 }
 
-/// The text the user confirms: one item's request, or one request listing each.
+/// The text the user confirms: one item's request, or one request that says how many items it
+/// covers and lists each.
 pub fn request_text(action: &str, mut requests: Vec<Value>) -> String {
     let request = if requests.len() == 1 {
         requests.remove(0)
     } else {
         let mut map = Map::new();
         map.insert("action".into(), Value::from(action));
+        map.insert("count".into(), Value::from(requests.len()));
         map.insert("runs".into(), Value::Array(requests));
         Value::Object(map)
     };
