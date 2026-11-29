@@ -43,7 +43,10 @@ const BASE_DELAY: f64 = 1.0;
 fn wandb_reasoning_effort(model: &str) -> Option<&'static str> {
     match model {
         "reflection/Beam-1.0-501B-A23B" => Some("minimal"),
-        "zai-org/GLM-5.3" | "zai-org/GLM-5.3-Flash" => Some("low"),
+        "zai-org/GLM-5.3"
+        | "zai-org/GLM-5.3-Flash"
+        | "openai/gpt-oss-20b"
+        | "openai/gpt-oss-120b" => Some("low"),
         _ => None,
     }
 }
@@ -1006,4 +1009,22 @@ thread_local! {
     /// The HTTP error answer the last failed request on this thread got, for the schema
     /// fallback decision in `chat_json`.
     static LAST_ANSWER: std::cell::RefCell<Option<Answer>> = const { std::cell::RefCell::new(None) };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gpt_oss_turns_reasoning_down_with_reasoning_effort() {
+        // GPT-OSS ignores `enable_thinking`; only `reasoning_effort` shortens its reasoning,
+        // which otherwise fills a small `max_tokens`, such as the A/B task planner's 512.
+        for model in ["openai/gpt-oss-20b", "openai/gpt-oss-120b"] {
+            assert_eq!(
+                Value::Object(wandb_reasoning_off(model)),
+                json!({"reasoning_effort": "low"}),
+                "{model}"
+            );
+        }
+    }
 }
