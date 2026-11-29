@@ -1,6 +1,6 @@
 [package]
 name = "monopole"
-version = "0.1.0"
+version = "0.2.0"
 description = "Monopole's single binary; bin/monopole runs the plugin actions it serves through it."
 edition.workspace = true
 license.workspace = true

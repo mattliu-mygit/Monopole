@@ -2,7 +2,7 @@
   "manifest_version": 1,
   "name": "monopole",
   "title": "Monopole",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Scores and judges your coding-agent sessions in CES, and proposes reviewed changes to your agent instructions.",
   "start": ["bin/monopole-run"],
   "prerequisites": [],

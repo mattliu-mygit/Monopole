@@ -1,6 +1,6 @@
 [package]
 name = "monopole-eval"
-version = "0.1.0"
+version = "0.2.0"
 description = "Monopole's evaluation: token counting and the judge's raw-turn rendering, Python-identical."
 edition.workspace = true
 license.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "monopole-ces"
-version = "0.1.0"
+version = "0.2.0"
 description = "Monopole's CES client: Python-identical canonical JSON, content-keyed creates, retries."
 edition.workspace = true
 license.workspace = true
