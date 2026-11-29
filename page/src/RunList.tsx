@@ -166,7 +166,8 @@ function countedLabel(action: BatchAction, fit: number, total: number, where: "b
  * exactly two. An action, from the bar or a section's header, runs with one call on the runs it
  * fits; Rerun, Continue, and Delete confirm in Prompting Time first, and Cancel of more than one
  * asks here, with how many. A notice then says what it did, which runs it left alone and why, and
- * which runs Monopole refused; the runs it left alone or Monopole refused stay selected.
+ * which runs Monopole refused, under the header with the bar, which stay in view however far the
+ * list is scrolled; the runs it left alone or Monopole refused stay selected.
  */
 export function RunList(props: { store: PageStore }) {
   const store = props.store;
@@ -357,24 +358,48 @@ export function RunList(props: { store: PageStore }) {
             {store.state.checking ? "Checking…" : "Check providers"}
           </Button>
         </PageHeader>
-        <Show when={checked().length > 0}>
+        {/* The bar for the selected runs, and what the last action did, stay under the header, in
+            view however far the list is scrolled. */}
+        <Show when={checked().length > 0 || actionError() !== null || notice() !== null}>
           <div class="m-batch-row">
-            <div class="m-batch" role="toolbar" aria-label="Selected runs">
-              <strong>{selectedWords()}</strong>
-              <Show when={checked().length === 2}>
-                <Button onClick={compare}>Compare</Button>
-              </Show>
-              <For each={barActions()}>
-                {(item) => (
-                  <Button onClick={() => act(item.action, checked())} disabled={store.held()}>
-                    {item.label}
-                  </Button>
-                )}
-              </For>
-              <button type="button" class="m-link" onClick={() => store.checkRuns([])}>
-                Clear · Esc
-              </button>
-            </div>
+            <Show when={checked().length > 0}>
+              <div class="m-batch" role="toolbar" aria-label="Selected runs">
+                <strong>{selectedWords()}</strong>
+                <Show when={checked().length === 2}>
+                  <Button onClick={compare}>Compare</Button>
+                </Show>
+                <For each={barActions()}>
+                  {(item) => (
+                    <Button onClick={() => act(item.action, checked())} disabled={store.held()}>
+                      {item.label}
+                    </Button>
+                  )}
+                </For>
+                <button type="button" class="m-link" onClick={() => store.checkRuns([])}>
+                  Clear · Esc
+                </button>
+              </div>
+            </Show>
+            <Show when={actionError()}>
+              {(error) => (
+                <p class="m-result m-error" role="alert">
+                  <span>{error()}</span>
+                  <button type="button" class="m-link" onClick={() => setActionError(null)}>
+                    Dismiss
+                  </button>
+                </p>
+              )}
+            </Show>
+            <Show when={notice()}>
+              {(text) => (
+                <p class="m-result m-notice" role="status">
+                  <span>{text()}</span>
+                  <button type="button" class="m-link" onClick={() => setNotice(null)}>
+                    Dismiss
+                  </button>
+                </p>
+              )}
+            </Show>
           </div>
         </Show>
       </div>
@@ -399,23 +424,6 @@ export function RunList(props: { store: PageStore }) {
           {(error) => (
             <p class="m-error" role="alert">
               {error()}
-            </p>
-          )}
-        </Show>
-        <Show when={actionError()}>
-          {(error) => (
-            <p class="m-error" role="alert">
-              {error()}
-            </p>
-          )}
-        </Show>
-        <Show when={notice()}>
-          {(text) => (
-            <p class="m-notice" role="status">
-              <span>{text()}</span>
-              <button type="button" class="m-link" onClick={() => setNotice(null)}>
-                Dismiss
-              </button>
             </p>
           )}
         </Show>

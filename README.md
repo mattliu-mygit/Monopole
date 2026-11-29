@@ -155,9 +155,10 @@ page is open:
   the rest when fewer are left, as often as you press it, and `Show all`. Every card has a checkbox,
   which never opens the run. Runs selected in any sections, with those checkboxes, x, Shift and a
   click, or ⌘A, get one bar, such as `7 selected in 3 sections`, offering each action that fits any
-  of them with how many it acts on, such as `Rerun 5 of 7`; it runs with one call, says which runs
-  it left alone and why, and keeps those and the ones Monopole refused selected. Each card's ⋯
-  menu opens, continues, reruns, edits and reruns, or deletes it. A run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
+  of them with how many it acts on, such as `Rerun 5 of 7`; it runs with one call, and a notice
+  under the page's header, in view however far down you are, says which runs it left alone and
+  why. Those and the ones Monopole refused stay selected. Each card's ⋯ menu opens, continues,
+  reruns, edits and reruns, or deletes it. A run's page shows each stage in detail: scoring's turns, judging's activity, failed reviews and
   their cause, pinned windows, and each judge's attempt, and reflection's proposals and A/B
   check. A running or waiting run offers Cancel run, which stops its stage. Rerun
   starts a new run with the old run's sessions and settings, so turns added to those sessions

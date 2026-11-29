@@ -480,8 +480,9 @@ stop runs. Each tab's header carries its actions as buttons and one ⋯ menu.
   it acts on, and runs it with one call on those. An action on several runs,
   from a section or the bar, asks first: Rerun, Continue, and Delete confirmed
   once in Prompting Time for every run, Cancel asked on the page, with how
-  many. A notice says what happened to each run and which runs it left alone
-  and why. For exactly two selected runs, the bar offers a comparison of their
+  many. A notice under the tab's header, in view however far the list is
+  scrolled, says what happened to each run and which runs it left alone and
+  why. For exactly two selected runs, the bar offers a comparison of their
   rubric ratings, mean rating, and proposals' predicted current and proposed scores. Run detail shows, from the run serializer: why the run stopped, its pinned
   sessions and settings, scoring's turns and Scores, judging's activity, failed
   reviews with their cause, pinned sliding windows, and each judge's attempt,

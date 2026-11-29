@@ -851,27 +851,33 @@ ol {
 }
 
 .m-batch,
-.m-notice {
+.m-result {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-space-8);
 }
 
-/* The tab's header and, while runs are selected, the bar for them stay at the top as the sections
-   scroll under them. */
+/* The tab's header, the bar for the selected runs, and the notice or error after an action stay at
+   the top as the sections scroll under them, with one line under all of them in place of the
+   header's own. */
 .m-sticky {
   position: sticky;
   inset-block-start: 0;
   z-index: 5;
+  border-block-end: 1px solid var(--s-border-muted);
   background: var(--s-background);
 }
 
 .m-sticky > .m-header {
   position: static;
+  border-block-end: 0;
 }
 
 .m-batch-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-space-4);
   inline-size: 100%;
   max-inline-size: 1000px;
   margin-inline: auto;
@@ -894,6 +900,11 @@ ol {
 .m-batch .m-link {
   margin-inline-start: auto;
   color: var(--s-text-secondary);
+}
+
+/* A notice or error starts where the bar's words do. */
+.m-result {
+  padding-inline: calc(var(--s-space-12) + 1px);
 }
 
 .m-notice {

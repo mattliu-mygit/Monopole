@@ -5,9 +5,9 @@ import * as fixtures from "./fixtures";
 import { renderWithFakeHost } from "./test/connect";
 
 // The run list's span, its sections by status, each section's pages, its header's checkbox, link,
-// and ⋯ menu, and the keys across sections. The clock reads 3 PM on Nov 29, so
-// fixtures.manyCards() and the page agree on what today is; only Date is faked, so the page's
-// timers run.
+// and ⋯ menu, where an action's notice shows, and the keys across sections. The clock reads 3 PM
+// on Nov 29, so fixtures.manyCards() and the page agree on what today is; only Date is faked, so
+// the page's timers run.
 
 const NOW = new Date(2026, 10, 29, 15, 0);
 beforeEach(() => {
@@ -237,6 +237,47 @@ describe("the run list's sections", () => {
     await waitFor(() => expect(host.calls()).toContainEqual(["cancel", "--item", "run-running-001"]));
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(await screen.findByText("Cancelled 1 run.")).toBeInTheDocument();
+  });
+});
+
+describe("what an action did", () => {
+  // The tab's header and what sits under it stay at the top while the sections scroll (.m-sticky),
+  // so a notice there is in view wherever the action was pressed; jsdom draws no layout, so this
+  // checks where the notice is.
+  const sticky = () => document.querySelector(".m-sticky") as HTMLElement;
+  const column = () => document.querySelector(".m-column") as HTMLElement;
+
+  it("says what a header's action did under the tab's header, not above the sections, until dismissed", async () => {
+    renderWithFakeHost({ runs: fixtures.manyCards(), confirm: () => true });
+    await many();
+    click(within(section("Done")).getByRole("button", { name: "Delete all 14" }));
+    const notice = await within(sticky()).findByRole("status");
+    expect(notice).toHaveTextContent("Deleted 14 runs.");
+    expect(within(column()).queryByText("Deleted 14 runs.")).toBeNull();
+    click(within(notice).getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByText("Deleted 14 runs.")).toBeNull();
+  });
+
+  it("says what the bar's action did beside the bar, with the runs it left alone still selected", async () => {
+    renderWithFakeHost({ runs: fixtures.manyCards(), confirm: () => true });
+    await many();
+    click(screen.getByRole("checkbox", { name: "Select run-done-001" }));
+    click(screen.getByRole("checkbox", { name: "Select run-running-001" }));
+    click(within(bar()!).getByRole("button", { name: "Delete 1 of 2" }));
+    const notice = await within(sticky()).findByRole("status");
+    expect(notice).toHaveTextContent("Deleted 1 run. Left 1 alone: still running.");
+    expect(within(sticky()).getByText("1 selected in Running")).toBeInTheDocument();
+  });
+
+  it("shows why a header's action didn't run under the tab's header, until dismissed", async () => {
+    renderWithFakeHost({ runs: fixtures.manyCards(), confirm: () => false });
+    await many();
+    click(within(section("Waiting for you")).getByRole("button", { name: "Continue all 3" }));
+    const alert = await within(sticky()).findByRole("alert");
+    expect(alert).toHaveTextContent("Nothing ran: the confirmation was cancelled.");
+    expect(within(column()).queryByRole("alert")).toBeNull();
+    click(within(alert).getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });
 
