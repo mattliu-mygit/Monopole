@@ -95,4 +95,19 @@ describe("the page store", () => {
     send({ type: "error", reply_to: lastCall("rerun"), message: "Nothing ran: the confirmation was cancelled.", stage: "cancelled" });
     expect(((await rerun.catch((e: unknown) => e)) as CallError).message).toBe("Nothing ran: the confirmation was cancelled.");
   });
+
+  it("shows light or dark as Prompting Time's theme message says", () => {
+    const { send } = storeWithHost();
+    const root = document.documentElement;
+    try {
+      send({ type: "theme", mode: "dark" });
+      expect(root).toHaveAttribute("data-theme", "dark");
+      send({ type: "theme", mode: "light" });
+      expect(root).toHaveAttribute("data-theme", "light");
+      send({ type: "theme", mode: "system" });
+      expect(root).toHaveAttribute("data-theme", "light");
+    } finally {
+      root.removeAttribute("data-theme");
+    }
+  });
 });

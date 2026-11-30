@@ -1,4 +1,5 @@
 import { createSignal, createStore, reconcile } from "solid-js";
+import { applyTheme } from "@prompting-time/ui";
 import {
   CallError,
   PROTOCOL_VERSION,
@@ -399,6 +400,9 @@ export function createPageStore(link: HostLink) {
         // writes progress; they read when they open and on Read again.
         void readSidebar();
         if (placeOf(route).kind !== "new" && placeOf(route).kind !== "trends") void readPlace();
+        break;
+      case "theme":
+        applyTheme(host.mode);
         break;
       case "result":
       case "error": {

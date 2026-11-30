@@ -20,6 +20,10 @@
 //                              signal) and stderr, where it wrote its reason, say how.
 //   open {route}               The user opened an item or blocker of `status`: /runs/<run id> or /providers.
 //   changed {files}            Files changed in Monopole's state folder, such as runs-changed, or null.
+//   theme {mode}               Whether Prompting Time shows light or dark ("light" or "dark"), once the
+//                              page is ready and whenever it switches. The page shows the same with
+//                              @prompting-time/ui's applyTheme; before the first one, it follows the
+//                              system's setting.
 //
 // The actions the page calls (bin/monopole <action>); those marked * confirm first:
 //   runs [--since <time>]      every run since then, all without it, and each older run that
@@ -254,7 +258,8 @@ export type HostUpdate =
   | { type: "result"; reply_to: number; json: unknown }
   | ({ type: "error"; reply_to?: number; message: string } & ActionFailure)
   | { type: "open"; route: string }
-  | { type: "changed"; files: string[] | null };
+  | { type: "changed"; files: string[] | null }
+  | { type: "theme"; mode: "light" | "dark" };
 
 export type HostMessage = HostUpdate & { version: typeof PROTOCOL_VERSION };
 
@@ -293,6 +298,8 @@ export function readHostMessage(data: unknown): HostMessage | null {
         (data.files === null || (Array.isArray(data.files) && data.files.every((file) => typeof file === "string")))
         ? (data as HostMessage)
         : null;
+    case "theme":
+      return hasKeys(data, ["version", "type", "mode"]) && (data.mode === "light" || data.mode === "dark") ? (data as HostMessage) : null;
     default:
       return null;
   }

@@ -15,6 +15,8 @@ describe("the page's messages, page protocol 2", () => {
       { version: 2, type: "open", route: "/runs/run-1" },
       { version: 2, type: "changed", files: ["runs-changed"] },
       { version: 2, type: "changed", files: null },
+      { version: 2, type: "theme", mode: "light" },
+      { version: 2, type: "theme", mode: "dark" },
     ];
     for (const message of good) expect(readHostMessage(message)).toEqual(message);
     for (const bad of [
@@ -30,6 +32,9 @@ describe("the page's messages, page protocol 2", () => {
       { version: 2, type: "open", route: "runs/r" },
       { version: 2, type: "open", route: "/runs/r", extra: true },
       { version: 2, type: "changed", files: [1] },
+      { version: 2, type: "theme", mode: "system" },
+      { version: 2, type: "theme" },
+      { version: 2, type: "theme", mode: "dark", extra: true },
       "not an object",
       null,
     ]) {
