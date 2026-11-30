@@ -36,6 +36,9 @@ export interface FakeHostOptions {
   reviewMovedOn?: boolean;
   /** Promotion writes the first file and fails the others, as a write failure partway does. */
   partialPromotion?: boolean;
+  /** What a call of action with args waits for before it runs, as a slow command keeps the page
+   * waiting, or why it fails when the promise rejects; undefined runs it at once. */
+  wait?: (action: string, args: string[]) => Promise<void> | undefined;
 }
 
 /** Prompting Time passes a page at most 8 MiB of what an action prints, and none of it when the
@@ -183,6 +186,9 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
       reviews.set(item(args), { review: shown.reflection_review as Record<string, unknown>, revision: shown.reflection_review_revision + 1 });
     }
     if (!DECLARED.has(action)) throw new Error(`Monopole declares no ${action} action.`);
+    // Only a held call waits, so the others keep their timing.
+    const waiting = options.wait?.(action, args);
+    if (waiting) await waiting;
     if (CONFIRM.has(action)) {
       if (args.some((arg) => arg === "--print" || arg === "--expect")) {
         throw new Error(`${action} asks to confirm first, so Prompting Time adds --print and --expect itself.`);

@@ -186,7 +186,7 @@ describe("continuing a waiting run", () => {
   it("offers Continue on the run page and holds the action buttons after it", async () => {
     renderWithFakeHost({ confirm: () => false, openOnReady: "/runs/run-waiting1" });
     fireEvent.click(await screen.findByRole("button", { name: "Continue" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Nothing ran: the confirmation was cancelled.");
+    expect(await screen.findByText("Nothing ran: the confirmation was cancelled.")).toBeInTheDocument();
     // The reply came back, and the buttons still wait, so a second click can't land on another item.
     expect(screen.getByRole("button", { name: "Continue" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Rerun" })).toBeDisabled();

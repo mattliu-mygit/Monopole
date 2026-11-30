@@ -118,7 +118,7 @@ describe("Monopole's page with the fake host", () => {
     renderWithFakeHost({ confirm: () => false, openOnReady: "/runs/run-failed01" });
     fireEvent.click(await screen.findByRole("button", { name: "More actions for run-failed01" }));
     fireEvent.click(await screen.findByRole("menuitem", { name: "Delete run" }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("the confirmation was cancelled");
+    expect(await screen.findByText("Nothing ran: the confirmation was cancelled.")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Session 01a1ad64-7d0" })).toBeInTheDocument();
   });
 

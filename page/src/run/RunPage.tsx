@@ -1,6 +1,7 @@
-import { createSignal, Show } from "solid-js";
+import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button, StatusDot } from "@prompting-time/ui";
+import { createFeedback, FeedbackLine } from "../feedback";
 import { meta, ratings } from "../format";
 import { PageHeader } from "../PageHeader";
 import type { RunDetail } from "../protocol";
@@ -62,27 +63,21 @@ export function RunPage(props: { store: PageStore; runId: string }) {
 
 function RunBody(props: { store: PageStore; run: RunDetail }) {
   const run = () => props.run;
-  const [busy, setBusy] = createSignal(false);
-  const [actionError, setActionError] = createSignal<string | null>(null);
-  const actions = runActions(props.store, setActionError);
-  const busyWhile = (work: (runId: string) => Promise<void>) => async () => {
-    setBusy(true);
-    try {
-      await work(run().run_id);
-    } finally {
-      setBusy(false);
-    }
-  };
+  // The line under the header: what the button pressed does to the run, then what it did or why it failed.
+  const feedback = createFeedback();
+  const actions = runActions(props.store, feedback, () => "this run");
+  const busy = actions.held;
+  const onRun = (work: (runId: string) => Promise<void>) => () => void work(run().run_id);
   const stage = (name: string) => run().stages.find((item) => item.stage === name);
   const rubricLabels = () => new Map((run().effective_config?.rubrics ?? []).map((rubric) => [rubric.id, rubric.label]));
   const label = (rubric: string) => rubricLabels().get(rubric) ?? rubric;
   const menu = () => [
-    { value: "delete", label: "Delete run", disabled: !run().deletable || busy() || actions.held() },
+    { value: "delete", label: "Delete run", disabled: !run().deletable || busy() },
     { value: "back", label: "Back to runs" },
     { value: "refresh", label: "Read again" },
   ];
   const onMenu = (value: string) => {
-    if (value === "delete") void busyWhile(actions.remove)();
+    if (value === "delete") void onRun(actions.remove)();
     else if (value === "back") props.store.open("/");
     else props.store.refresh();
   };
@@ -105,22 +100,22 @@ function RunBody(props: { store: PageStore; run: RunDetail }) {
         onMenu={onMenu}
       >
         <Show when={run().next_stage}>
-          <Button variant="primary" onClick={busyWhile(actions.continueRun)} disabled={busy() || actions.held()}>
+          <Button variant="primary" onClick={onRun(actions.continueRun)} disabled={busy()}>
             Continue
           </Button>
         </Show>
         <Show when={run().group === "running" || run().group === "waiting"}>
-          <Button onClick={busyWhile(actions.cancel)} disabled={busy() || actions.held()}>
+          <Button onClick={onRun(actions.cancel)} disabled={busy()}>
             Cancel run
           </Button>
         </Show>
-        <Button onClick={busyWhile(actions.rerun)} disabled={busy() || actions.held()}>
+        <Button onClick={onRun(actions.rerun)} disabled={busy()}>
           Rerun
         </Button>
         <Button onClick={() => actions.editAndRerun(run().run_id)}>Edit and rerun</Button>
       </PageHeader>
       <div class="m-column">
-        <Show when={actionError()}>{(error) => <p class="m-error" role="alert">{error()}</p>}</Show>
+        <FeedbackLine feedback={feedback} />
         <Show when={run().failure}>
           {(failure) => (
             <section class="m-verdict" aria-label="Why the run stopped">

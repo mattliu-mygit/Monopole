@@ -918,3 +918,12 @@ ol {
   padding: 0;
   border: none;
 }
+
+/* An action's failure: "Failed:" in red, then Monopole's words in the text's color. */
+.m-failed-line .m-failed {
+  font-weight: inherit;
+}
+
+.m-failed-line {
+  white-space: pre-line;
+}

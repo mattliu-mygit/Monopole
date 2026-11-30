@@ -168,7 +168,8 @@ describe("the bar for runs selected across sections", () => {
     check("run-failed01");
     click(barButton("Rerun 2")!);
 
-    expect(await screen.findByText("Reran 1 run. 1 failed: run-failed01: judge GPT-5.6 Sol is no longer in the catalog")).toBeInTheDocument();
+    expect(await screen.findByText("Reran 1 run.")).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Failed: run-failed01: judge GPT-5.6 Sol is no longer in the catalog");
     expect(host.calls()).toContainEqual(["rerun", "--item", "run-failed01", "--item", "run-review01"]);
     expect(within(bar()!).getByText("1 selected in Run failed")).toBeInTheDocument();
     expect(box("run-failed01").checked).toBe(true);
@@ -205,7 +206,7 @@ describe("the bar for runs selected across sections", () => {
     check("run-waiting1");
     click(barButton("Continue")!);
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("Nothing ran: the confirmation was cancelled.");
+    expect(await screen.findByText("Nothing ran: the confirmation was cancelled.")).toBeInTheDocument();
     expect(box("run-waiting1").checked).toBe(true);
   });
 

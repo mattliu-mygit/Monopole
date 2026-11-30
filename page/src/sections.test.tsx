@@ -246,13 +246,19 @@ describe("what an action did", () => {
   // checks where the notice is.
   const sticky = () => document.querySelector(".m-sticky") as HTMLElement;
   const column = () => document.querySelector(".m-column") as HTMLElement;
+  /** The line's result, once its pending words gave way to it. */
+  const said = (text: string, within_: () => HTMLElement = () => document.body) =>
+    waitFor(() => {
+      const found = within(within_()).getByRole("status");
+      expect(found).toHaveTextContent(text);
+      return found;
+    });
 
   it("says what a header's action did under the tab's header, not above the sections, until dismissed", async () => {
     renderWithFakeHost({ runs: fixtures.manyCards(), confirm: () => true });
     await many();
     click(within(section("Done")).getByRole("button", { name: "Delete all 14" }));
-    const notice = await within(sticky()).findByRole("status");
-    expect(notice).toHaveTextContent("Deleted 14 runs.");
+    const notice = await said("Deleted 14 runs.", sticky);
     expect(within(column()).queryByText("Deleted 14 runs.")).toBeNull();
     click(within(notice).getByRole("button", { name: "Dismiss" }));
     expect(screen.queryByText("Deleted 14 runs.")).toBeNull();
@@ -264,20 +270,18 @@ describe("what an action did", () => {
     click(screen.getByRole("checkbox", { name: "Select run-done-001" }));
     click(screen.getByRole("checkbox", { name: "Select run-running-001" }));
     click(within(bar()!).getByRole("button", { name: "Delete 1 of 2" }));
-    const notice = await within(sticky()).findByRole("status");
-    expect(notice).toHaveTextContent("Deleted 1 run. Left 1 alone: still running.");
+    await said("Deleted 1 run. Left 1 alone: still running.", sticky);
     expect(within(sticky()).getByText("1 selected in Running")).toBeInTheDocument();
   });
 
-  it("shows why a header's action didn't run under the tab's header, until dismissed", async () => {
+  it("says under the tab's header that a header's action didn't run, as no failure, until dismissed", async () => {
     renderWithFakeHost({ runs: fixtures.manyCards(), confirm: () => false });
     await many();
     click(within(section("Waiting for you")).getByRole("button", { name: "Continue all 3" }));
-    const alert = await within(sticky()).findByRole("alert");
-    expect(alert).toHaveTextContent("Nothing ran: the confirmation was cancelled.");
-    expect(within(column()).queryByRole("alert")).toBeNull();
-    click(within(alert).getByRole("button", { name: "Dismiss" }));
+    const notice = await said("Nothing ran: the confirmation was cancelled.", sticky);
     expect(screen.queryByRole("alert")).toBeNull();
+    click(within(notice).getByRole("button", { name: "Dismiss" }));
+    expect(screen.queryByText("Nothing ran: the confirmation was cancelled.")).toBeNull();
   });
 });
 

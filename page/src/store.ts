@@ -471,6 +471,9 @@ export function createPageStore(link: HostLink) {
     },
     /** Whether the action buttons are disabled: while an action runs, and for HOLD_MS after. */
     held,
+    /** held, read at once rather than at the signal's next flush, for a click handler that must not
+     * send a second call while the first runs. */
+    heldNow: () => running > 0 || release !== undefined,
     /** Asks Prompting Time to delete the run, which it does only after the user confirms. Resolves
      * when the run is gone; rejects with the host's message, such as a cancelled confirmation. */
     deleteRun: async (runId: string) => {

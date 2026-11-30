@@ -1,6 +1,7 @@
 import { createMemo, createSignal, For, onSettled, Show, untrack } from "solid-js";
 import { Button, ChevronDownIcon, ChevronRightIcon, ConfirmDialog, EllipsisIcon, Menu, StatusDot } from "@prompting-time/ui";
 import manifest from "../../prompting-time-plugin.json";
+import { createFeedback, FeedbackLine, type Feedback, type Said } from "./feedback";
 import { meta, ratings } from "./format";
 import { PageHeader } from "./PageHeader";
 import type { Card, Dot } from "./protocol";
@@ -9,23 +10,36 @@ import type { BatchAction, BatchOutcome, PageStore, RunGroup, SectionId, Span } 
 
 /** What a run card and the run page can do with a run: Continue a run that waits between stages,
  * Rerun with the same settings, open New run filled in with them, and delete; Continue, Rerun, and
- * Delete confirm in Prompting Time first, and `held` says when their buttons wait. */
-export function runActions(store: PageStore, setError: (error: string | null) => void) {
-  const attempt = (work: () => Promise<unknown>) => async () => {
-    setError(null);
-    try {
-      await work();
-    } catch (error) {
-      setError(error instanceof Error ? error.message : String(error));
-    }
+ * Delete confirm in Prompting Time first. Each says at once on `feedback`'s line what it does to the
+ * run `name` words, "Rerunning “Fix the flaky test”…", passes `mark` the run while its call runs, and
+ * then says what it did or why it failed. `held` says when their buttons wait. */
+export function runActions(
+  store: PageStore,
+  feedback: Feedback,
+  name: (runId: string) => string,
+  mark: (runId: string | null, words: string) => void = () => {},
+) {
+  const act = (action: BatchAction, work: (runId: string) => Promise<unknown>) => async (runId: string) => {
+    if (store.heldNow() || feedback.busy()) return;
+    const { doing, did, card } = ACTIONS[action];
+    const what = name(runId);
+    mark(runId, card);
+    await feedback.run(`${doing} ${what}…`, async () => {
+      try {
+        await work(runId);
+      } finally {
+        mark(null, "");
+      }
+      return { text: `${did} ${what}.` };
+    });
   };
   return {
-    held: store.held,
-    continueRun: (runId: string) => attempt(() => store.continueRun(runId))(),
-    rerun: (runId: string) => attempt(() => store.rerun(runId))(),
+    held: () => store.held() || feedback.pending(),
+    continueRun: act("continue", store.continueRun),
+    rerun: act("rerun", store.rerun),
     editAndRerun: (runId: string) => store.open(`/new?from=${encodeURIComponent(runId)}`),
-    remove: (runId: string) => attempt(() => store.deleteRun(runId))(),
-    cancel: (runId: string) => attempt(() => store.cancelRun(runId))(),
+    remove: act("delete", store.deleteRun),
+    cancel: act("cancel", store.cancelRun),
   };
 }
 
@@ -78,15 +92,21 @@ export const SECTIONS: Section[] = [
 
 const sectionOf = (card: Card): SectionId => card.group ?? "draft";
 
-/** What each batch action is called, which runs it fits, as status's item actions decide, and why
- * it leaves the others alone; in the order of the manifest's item_actions. */
-const ACTIONS: Record<BatchAction, { label: string; did: string; fits: (card: Card) => boolean; alone: (left: Card[]) => string }> = {
-  continue: { label: "Continue", did: "Continued", fits: (card) => card.next_stage !== null, alone: () => "not waiting for Continue" },
-  cancel: { label: "Cancel", did: "Cancelled", fits: (card) => card.group === "running" || card.group === "waiting", alone: () => "not running" },
-  rerun: { label: "Rerun", did: "Reran", fits: (card) => card.group !== null || card.next_stage !== null, alone: () => "drafts that aren't set up" },
+/** What each batch action is called, what its line says while it runs and once it did, what a card
+ * it runs on adds, which runs it fits, as status's item actions decide, and why it leaves the others
+ * alone; in the order of the manifest's item_actions. */
+const ACTIONS: Record<
+  BatchAction,
+  { label: string; doing: string; did: string; card: string; fits: (card: Card) => boolean; alone: (left: Card[]) => string }
+> = {
+  continue: { label: "Continue", doing: "Continuing", did: "Continued", card: "continuing…", fits: (card) => card.next_stage !== null, alone: () => "not waiting for Continue" },
+  cancel: { label: "Cancel", doing: "Cancelling", did: "Cancelled", card: "cancelling…", fits: (card) => card.group === "running" || card.group === "waiting", alone: () => "not running" },
+  rerun: { label: "Rerun", doing: "Rerunning", did: "Reran", card: "rerunning…", fits: (card) => card.group !== null || card.next_stage !== null, alone: () => "drafts that aren't set up" },
   delete: {
     label: "Delete",
+    doing: "Deleting",
     did: "Deleted",
+    card: "deleting…",
     fits: (card) => card.deletable,
     alone: (left) => {
       const running = left.some((card) => card.group === "running");
@@ -116,15 +136,18 @@ const layerOpen = () =>
 
 const runs = (n: number) => `${n} run${n === 1 ? "" : "s"}`;
 
-/** The notice after a batch action: what it did, which runs it left alone and why, and each run
- * Monopole refused and why, such as "Deleted 5 runs. Left 2 alone: still running." */
-export function batchNotice(action: BatchAction, outcome: BatchOutcome, left: Card[] = []): string {
+/** What a batch action did, as its line says it: which runs it acted on and which it left alone and
+ * why, such as "Deleted 5 runs. Left 2 alone: still running.", and each run Monopole refused and why,
+ * one per line, which the line shows after "Failed:". */
+export function batchNotice(action: BatchAction, outcome: BatchOutcome, left: Card[] = []): Said {
   const { did, alone } = ACTIONS[action];
   const parts: string[] = [];
   if (outcome.done.length > 0) parts.push(`${did} ${runs(outcome.done.length)}.`);
   if (left.length > 0) parts.push(`Left ${left.length} alone: ${alone(left)}.`);
-  if (outcome.failed.length > 0) parts.push(`${outcome.failed.length} failed: ${outcome.failed.map((failure) => `${failure.item}: ${failure.error}`).join("; ")}`);
-  return parts.join(" ");
+  return {
+    text: parts.join(" ") || undefined,
+    failed: outcome.failed.length > 0 ? outcome.failed.map((failure) => `${failure.item}: ${failure.error}`).join("\n") : undefined,
+  };
 }
 
 /** A batch action's words for the `fit` of `total` runs it acts on: "Rerun 5 of 7" when it fits only
@@ -165,18 +188,27 @@ function countedLabel(action: BatchAction, fit: number, total: number, where: "b
  * action that fits at least one of them, with how many it acts on ("Rerun 5 of 7"), and Compare for
  * exactly two. An action, from the bar or a section's header, runs with one call on the runs it
  * fits; Rerun, Continue, and Delete confirm in Prompting Time first, and Cancel of more than one
- * asks here, with how many. A notice then says what it did, which runs it left alone and why, and
- * which runs Monopole refused, under the header with the bar, which stay in view however far the
- * list is scrolled; the runs it left alone or Monopole refused stay selected.
+ * asks here, with how many. The moment it is pressed, a line under the header says what it does,
+ * "Rerunning 4 runs…", with "still working" after 10 seconds, the cards it runs on say so, and the
+ * action controls wait; then the line says what it did, which runs it left alone and why, and after
+ * "Failed:" which runs Monopole refused. The line and the bar stay in view however far the list is
+ * scrolled; the runs it left alone or Monopole refused stay selected.
  */
 export function RunList(props: { store: PageStore }) {
   const store = props.store;
   const [openRun, setOpenRun] = createSignal<string | null>(null);
-  const [actionError, setActionError] = createSignal<string | null>(null);
-  const [notice, setNotice] = createSignal<string | null>(null);
+  // The line under the header: what the action pressed does, then what it did or why it failed; and
+  // the runs it runs on, whose cards say so.
+  const feedback = createFeedback();
+  const [acting, setActing] = createSignal<{ ids: ReadonlySet<string>; words: string } | null>(null);
   // The cancel of several runs waiting for the user to confirm it, and the selected runs it leaves alone.
   const [confirming, setConfirming] = createSignal<{ fit: Card[]; left: Card[] } | null>(null);
-  const actions = runActions(store, setActionError);
+  const titleOf = (runId: string) => {
+    const card = store.state.runs?.runs.find((c) => c.run_id === runId);
+    return card ? `“${card.title}”` : runId;
+  };
+  const actions = runActions(store, feedback, titleOf, (runId, words) => setActing(runId === null ? null : { ids: new Set([runId]), words }));
+  const held = actions.held;
   const found = createMemo(() => (store.state.runs?.runs ?? []).filter((card) => matches(card, store.state.runQuery)));
   const bySection = createMemo(() => {
     const grouped = new Map<SectionId, Card[]>();
@@ -231,6 +263,7 @@ export function RunList(props: { store: PageStore }) {
   /** Runs the action with one call on the picked runs it fits, after a confirmation that counts
    * them for a cancel of more than one. */
   const act = (action: BatchAction, picked: Card[]) => {
+    if (store.heldNow() || feedback.busy()) return;
     const fit = picked.filter(ACTIONS[action].fits);
     const left = picked.filter((card) => !ACTIONS[action].fits(card));
     if (fit.length === 0) return;
@@ -238,19 +271,23 @@ export function RunList(props: { store: PageStore }) {
     else void run(action, fit, left);
   };
   const run = async (action: BatchAction, fit: Card[], left: Card[]) => {
-    setActionError(null);
-    setNotice(null);
-    try {
-      const outcome = await store.runBatch(action, fit.map((card) => card.run_id));
-      // The runs it acted on leave the selection, and those Monopole refused join it, to try again;
-      // those it left alone stay as they were.
-      const done = new Set(outcome.done);
-      const kept = store.state.runChecked.filter((id) => !done.has(id));
-      store.checkRuns([...kept, ...outcome.failed.map((failure) => failure.item).filter((id) => !kept.includes(id))]);
-      setNotice(batchNotice(action, outcome, left));
-    } catch (error) {
-      setActionError(error instanceof Error ? error.message : String(error));
-    }
+    if (store.heldNow() || feedback.busy()) return;
+    const ids = fit.map((card) => card.run_id);
+    setActing({ ids: new Set(ids), words: ACTIONS[action].card });
+    const what = ids.length === 1 ? titleOf(ids[0]) : runs(ids.length);
+    await feedback.run(`${ACTIONS[action].doing} ${what}…`, async () => {
+      try {
+        const outcome = await store.runBatch(action, ids);
+        // The runs it acted on leave the selection, and those Monopole refused join it, to try again;
+        // those it left alone stay as they were.
+        const done = new Set(outcome.done);
+        const kept = store.state.runChecked.filter((id) => !done.has(id));
+        store.checkRuns([...kept, ...outcome.failed.map((failure) => failure.item).filter((id) => !kept.includes(id))]);
+        return batchNotice(action, outcome, left);
+      } finally {
+        setActing(null);
+      }
+    });
   };
   const compare = () => {
     const [a, b] = checked();
@@ -360,7 +397,7 @@ export function RunList(props: { store: PageStore }) {
         </PageHeader>
         {/* The bar for the selected runs, and what the last action did, stay under the header, in
             view however far the list is scrolled. */}
-        <Show when={checked().length > 0 || actionError() !== null || notice() !== null}>
+        <Show when={checked().length > 0 || feedback.line() !== null}>
           <div class="m-batch-row">
             <Show when={checked().length > 0}>
               <div class="m-batch" role="toolbar" aria-label="Selected runs">
@@ -370,7 +407,7 @@ export function RunList(props: { store: PageStore }) {
                 </Show>
                 <For each={barActions()}>
                   {(item) => (
-                    <Button onClick={() => act(item.action, checked())} disabled={store.held()}>
+                    <Button onClick={() => act(item.action, checked())} disabled={held()}>
                       {item.label}
                     </Button>
                   )}
@@ -380,26 +417,7 @@ export function RunList(props: { store: PageStore }) {
                 </button>
               </div>
             </Show>
-            <Show when={actionError()}>
-              {(error) => (
-                <p class="m-result m-error" role="alert">
-                  <span>{error()}</span>
-                  <button type="button" class="m-link" onClick={() => setActionError(null)}>
-                    Dismiss
-                  </button>
-                </p>
-              )}
-            </Show>
-            <Show when={notice()}>
-              {(text) => (
-                <p class="m-result m-notice" role="status">
-                  <span>{text()}</span>
-                  <button type="button" class="m-link" onClick={() => setNotice(null)}>
-                    Dismiss
-                  </button>
-                </p>
-              )}
-            </Show>
+            <FeedbackLine feedback={feedback} />
           </div>
         </Show>
       </div>
@@ -500,7 +518,7 @@ export function RunList(props: { store: PageStore }) {
                             <div class="m-section-actions">
                               <Show when={link()}>
                                 {(action) => (
-                                  <button type="button" class="m-link" disabled={store.held()} onClick={() => act(action(), all())}>
+                                  <button type="button" class="m-link" disabled={held()} onClick={() => act(action(), all())}>
                                     {sectionLabel(action())}
                                   </button>
                                 )}
@@ -509,7 +527,7 @@ export function RunList(props: { store: PageStore }) {
                                 <Menu
                                   label={`More actions for ${section.title}`}
                                   icon={<EllipsisIcon />}
-                                  items={more().map((action) => ({ value: action, label: sectionLabel(action), disabled: store.held() }))}
+                                  items={more().map((action) => ({ value: action, label: sectionLabel(action), disabled: held() }))}
                                   onSelect={(value) => act(value as BatchAction, all())}
                                 />
                               </Show>
@@ -525,6 +543,7 @@ export function RunList(props: { store: PageStore }) {
                                     open={openRun() === card.run_id}
                                     selected={store.state.runSelected === card.run_id}
                                     checked={isChecked(card.run_id)}
+                                    acting={acting()?.ids.has(card.run_id) ? acting()!.words : null}
                                     onCheck={(range) => toggle(card, range)}
                                     onSelect={() => store.selectRun(card.run_id)}
                                     onToggle={() => setOpenRun(openRun() === card.run_id ? null : card.run_id)}
@@ -587,6 +606,8 @@ function RunCard(props: {
   selected: boolean;
   /** Whether the card's checkbox is checked. */
   checked: boolean;
+  /** What an action running on the run does to it, such as "rerunning…", or null. */
+  acting: string | null;
   /** Checks or clears the run; `range` for Shift+click. */
   onCheck: (range: boolean) => void;
   onSelect: () => void;
@@ -645,6 +666,7 @@ function RunCard(props: {
           <Show when={ratings(card())}>{(text) => <strong>· {text()}</strong>}</Show>
           <Show when={card().failure}>{(failure) => <span>· stopped at {failure().stopped_at}</span>}</Show>
           <Show when={card().progress}>{(progress) => <span>· {progress()}</span>}</Show>
+          <Show when={props.acting}>{(words) => <span>· {words()}</span>}</Show>
         </div>
         <Show when={card().proposal}>{(proposal) => <ProposalRow proposal={proposal()} />}</Show>
       </div>
