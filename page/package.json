@@ -13,7 +13,7 @@
     "check:types": "cd .. && cargo test -p monopole --bin monopole page_types"
   },
   "dependencies": {
-    "@prompting-time/ui": "0.2.1",
+    "@prompting-time/ui": "0.2.2",
     "@solidjs/web": "2.0.1",
     "solid-js": "2.0.1"
   },
