@@ -3,7 +3,8 @@
 //! judge must give the same stand-in CLI (fixtures/fake-judge-cli) the same argv, environment,
 //! working folder, stdin, prompt/schema/config files, and HOME, from a parent environment holding
 //! secrets and proxies, and leave the same files behind. Devin's prompts since gained a no-tools
-//! first line (`DEVIN_NO_TOOLS`), edited into the record by hand.
+//! first line (`DEVIN_NO_TOOLS`), and Devin's calls a workspace folder of their own
+//! (`workspace/call-X`), both edited into the record by hand.
 
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -86,6 +87,9 @@ fn mask(text: &str, tmp: &Path) -> String {
     let text = Regex::new(r"prompt-[A-Za-z0-9_]+\.")
         .unwrap()
         .replace_all(&text, "prompt-X.");
+    let text = Regex::new(r"/call-[A-Za-z0-9_]+")
+        .unwrap()
+        .replace_all(&text, "/call-X");
     Regex::new(r"\.judge-output-schema-[A-Za-z0-9_]+")
         .unwrap()
         .replace_all(&text, ".judge-output-schema-X")
@@ -306,4 +310,63 @@ fn cancelling_stops_the_cli_and_its_children_at_once() {
         .unwrap()
         .success();
     assert!(!alive, "the CLI's background child was stopped with it");
+}
+
+#[test]
+fn a_devin_call_killed_before_its_export_still_deletes_its_session_and_workspace() {
+    use std::os::unix::fs::PermissionsExt;
+
+    let folder = tempfile::tempdir().unwrap();
+    let tmp = folder.path();
+    setup(tmp, &[]);
+    let (home, bin) = (tmp.join("home"), tmp.join("bin"));
+    // `devin -p` runs past the timeout and writes no export; `devin list` names this call's
+    // session and one another call started in another folder; `devin rm` notes what it deletes.
+    let script = bin.join("devin");
+    std::fs::write(
+        &script,
+        format!(
+            "#!/bin/sh\ncase \"$1\" in\n  list) printf '[{{\"id\": \"mine\", \"working_directory\": \"%s\"}}, {{\"id\": \"other\", \"working_directory\": \"%s/workspace/call-other\"}}]' \"$(pwd -P)\" \"$HOME/..\" ;;\n  rm) echo \"$2\" >> {rm} ;;\n  *) exec sleep 30 ;;\nesac\n",
+            rm = tmp.join("removed").display()
+        ),
+    )
+    .unwrap();
+    std::fs::set_permissions(&script, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let mut judge = CliJudge::new(Provider::Devin);
+    judge.paths = Paths::under(&home);
+    judge.timeout = 0.5;
+    judge.retry_base_delay = Duration::ZERO;
+    judge.source_env = source_env(
+        &tmp.display().to_string(),
+        &home.display().to_string(),
+        &bin.display().to_string(),
+    );
+
+    let found = judge.chat_json(
+        "claude-opus-5",
+        &[Message::new("user", "hi")],
+        None,
+        &|_| {},
+    );
+
+    assert!(found.is_err(), "{found:?}");
+    // One session for each attempt: the first and its retries.
+    let removed = std::fs::read_to_string(tmp.join("removed")).unwrap();
+    assert!(
+        !removed.is_empty() && removed.lines().all(|l| l == "mine"),
+        "{removed}"
+    );
+    let devin_root = home.join(".devin-judge");
+    assert_eq!(
+        std::fs::read_dir(devin_root.join("workspace"))
+            .unwrap()
+            .count(),
+        0
+    );
+    assert_eq!(
+        std::fs::read_dir(devin_root.join("prompts"))
+            .unwrap()
+            .count(),
+        0
+    );
 }

@@ -419,8 +419,10 @@ replaced atomically, and only when its content differs, so a concurrent judge
 never reads it half-written. Devin still loads plugins that its account's team
 manages, whose tools the deny rules block. A denied tool request ends Devin's
 turn with no answer, so the prompt opens by telling the model it has no tools.
-The prompt is a file outside the otherwise empty workspace, and each call's
-Devin session is deleted when the call ends.
+The prompt is a file outside the otherwise empty workspace, a folder of each
+call's own, and each call's Devin session is deleted when the call ends, also
+when a timeout or cancel kills it before it names its session (then `devin list`
+in its folder names it).
 
 The short bootstrap instruction authorizes only reading the named prompt and
 returning its requested response. The prompt file contains, after Devin's

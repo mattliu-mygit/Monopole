@@ -350,10 +350,16 @@ fn attempt(paths: &Paths, provider: Provider, call: &Call) -> std::io::Result<At
         }
         Provider::Devin => {
             // `devin -p` ignores stdin and a prompt can pass the argv limit, so the prompt is
-            // a file, outside the workspace so the workspace stays empty.
-            let workspace = paths.devin_root.join("workspace");
+            // a file, outside the workspace so the workspace stays empty. Each call starts in an
+            // empty folder of its own, so a call killed before it writes its export (a timeout or
+            // a cancel) still finds its session with `devin list` there (finish_attempt).
+            let workspaces = paths.devin_root.join("workspace");
             let prompts = paths.devin_root.join("prompts");
-            std::fs::create_dir_all(&workspace)?;
+            std::fs::create_dir_all(&workspaces)?;
+            let workspace = tempfile::Builder::new()
+                .prefix("call-")
+                .tempdir_in(&workspaces)?
+                .keep();
             if !prompts.exists() {
                 std::fs::create_dir_all(&prompts)?;
                 std::fs::set_permissions(
@@ -398,23 +404,25 @@ fn attempt(paths: &Paths, provider: Provider, call: &Call) -> std::io::Result<At
     })
 }
 
-/// Removes Devin's prompt file and deletes the call's session, named by its export, so the
-/// judge home's session store doesn't grow. A failed cleanup never fails the call.
+/// Removes Devin's prompt file and its workspace, and deletes the call's session, named by its
+/// export or, for a call killed before writing one, by `devin list` in its workspace, so the judge
+/// home's session store doesn't grow. A failed cleanup never fails the call.
 fn finish_attempt(attempt: &Attempt, env: &BTreeMap<String, String>) {
     let Some((prompt, export)) = &attempt.devin else {
         return;
     };
     let _ = std::fs::remove_file(prompt);
-    if !export.exists() {
-        return;
-    }
-    let session = std::fs::read_to_string(export)
+    let exported = std::fs::read_to_string(export)
         .ok()
         .and_then(|t| serde_json::from_str::<Value>(&t).ok())
         .and_then(|v| v["session_id"].as_str().map(str::to_string));
-    if let Some(session) = session {
+    let sessions = match exported {
+        Some(session) => vec![session],
+        None => listed_sessions(&attempt.cwd, env),
+    };
+    let cancel = AtomicBool::new(false);
+    for session in sessions {
         let argv = strings(&["devin", "rm", &session, "--force"]);
-        let cancel = AtomicBool::new(false);
         let _ = run_process(
             &argv,
             "",
@@ -425,6 +433,27 @@ fn finish_attempt(attempt: &Attempt, env: &BTreeMap<String, String>) {
         );
     }
     let _ = std::fs::remove_file(export);
+    let _ = std::fs::remove_dir_all(&attempt.cwd);
+}
+
+/// The sessions `devin list` names whose working folder is workspace, a call's own.
+fn listed_sessions(workspace: &PathBuf, env: &BTreeMap<String, String>) -> Vec<String> {
+    let argv = strings(&["devin", "list", "--format", "json"]);
+    let cancel = AtomicBool::new(false);
+    let Ok((stdout, _, 0)) = run_process(&argv, "", env, workspace, 30.0, &cancel) else {
+        return Vec::new();
+    };
+    let folders = [Some(workspace.clone()), workspace.canonicalize().ok()];
+    serde_json::from_str::<Vec<Value>>(&stdout)
+        .unwrap_or_default()
+        .into_iter()
+        .filter(|s| {
+            s["working_directory"]
+                .as_str()
+                .is_some_and(|w| folders.iter().flatten().any(|f| Path::new(w) == f))
+        })
+        .filter_map(|s| s["id"].as_str().map(str::to_string))
+        .collect()
 }
 
 pub const MAX_CLI_RETRIES: u32 = 2;

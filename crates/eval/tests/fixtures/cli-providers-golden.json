@@ -821,7 +821,7 @@
       "WANDB_MODE=disabled",
       "WEAVE_AGENT_ADAPTER_DISABLE=1"
      ],
-     "cwd": "<TMP>/home/.devin-judge/workspace\n",
+     "cwd": "<TMP>/home/.devin-judge/workspace/call-X\n",
      "stdin": "",
      "prompt": "You have no tools in this call. Any tool request is denied and ends the call with no answer. Answer from the text below alone.\n\nYou rate agent sessions.\nBe strict. 😀\n\nREQUIRED_JSON_SCHEMA:\n{\"additionalProperties\":false,\"properties\":{\"note\":{\"description\":\"ünïcode — 日本\",\"type\":\"string\"},\"score\":{\"type\":\"number\"},\"tags\":{\"items\":{\"type\":\"string\"},\"type\":\"array\",\"uniqueItems\":true}},\"required\":[\"score\"],\"type\":\"object\"}\nCANONICAL_JSON_EXAMPLE_1:\n{\"note\":\"é\",\"score\":0.5,\"tags\":[\"a\"]}\n\nRate this turn:\n$ pytest -q\n12 passed",
      "config": "{\"version\": 1, \"shell\": {\"setup_complete\": true}, \"permissions\": {\"deny\": [\"read\", \"edit\", \"grep\", \"glob\", \"exec\", \"Fetch(*)\", \"mcp__*\"]}}",
@@ -972,7 +972,7 @@
       "WANDB_MODE=disabled",
       "WEAVE_AGENT_ADAPTER_DISABLE=1"
      ],
-     "cwd": "<TMP>/home/.devin-judge/workspace\n",
+     "cwd": "<TMP>/home/.devin-judge/workspace/call-X\n",
      "stdin": "",
      "prompt": "You have no tools in this call. Any tool request is denied and ends the call with no answer. Answer from the text below alone.\n\nRate this turn:\n$ pytest -q\n12 passed",
      "config": "{\"version\": 1, \"shell\": {\"setup_complete\": true}, \"permissions\": {\"deny\": [\"read\", \"edit\", \"grep\", \"glob\", \"exec\", \"Fetch(*)\", \"mcp__*\"]}}",
@@ -1028,7 +1028,7 @@
       "WANDB_MODE=disabled",
       "WEAVE_AGENT_ADAPTER_DISABLE=1"
      ],
-     "cwd": "<TMP>/home/.devin-judge/workspace\n",
+     "cwd": "<TMP>/home/.devin-judge/workspace/call-X\n",
      "stdin": "",
      "prompt": "You have no tools in this call. Any tool request is denied and ends the call with no answer. Answer from the text below alone.\n\nRate this turn:\n$ pytest -q\n12 passed",
      "config": "{\"version\": 1, \"shell\": {\"setup_complete\": true}, \"permissions\": {\"deny\": [\"read\", \"edit\", \"grep\", \"glob\", \"exec\", \"Fetch(*)\", \"mcp__*\"]}}",

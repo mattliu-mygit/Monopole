@@ -227,8 +227,8 @@ a CES or API error, and 1 on any other error.
   the user's rules, config, and plugins don't load, and with an explicit
   `--config` in that home that denies every tool (read, edit, grep, glob, exec,
   fetch, MCP), and its prompt opens by saying it has no tools, because a denied
-  tool request ends the turn with no answer. It starts from an empty workspace with the prompt in a file
-  outside it, and each call's session is deleted when the call ends. Devin still
+  tool request ends the turn with no answer. It starts from an empty workspace folder of its own with the prompt in a file
+  outside it, and each call's session is deleted when the call ends, a call a timeout or cancel kills included. Devin still
   loads plugins its account's team manages; the deny rules block their tools.
 
 ## CES correctness checklist
