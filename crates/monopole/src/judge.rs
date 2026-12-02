@@ -19,7 +19,7 @@ use monopole_eval::judges::review::{ChatClient, JudgeError, SessionReview};
 use monopole_eval::judges::windowing::Policy;
 use serde_json::{Value, json};
 
-use crate::catalog::{model_catalog, rubric_catalog, which};
+use crate::catalog::{installed_model_catalog, rubric_catalog};
 use crate::ces::with_fresh_ces;
 use crate::failure::{Failure, Result, configuration};
 use crate::scoring::pass_id;
@@ -47,8 +47,7 @@ pub fn parse_since(text: &str) -> std::result::Result<DateTime, String> {
 /// The ordered judge panel, resolved through the current model catalog
 /// (`_resolve_judge_panel`), each as a positioned judge's dump.
 fn judge_panel(requested: &[String]) -> Result<Vec<Value>> {
-    let path = std::env::var("PATH").unwrap_or_default();
-    let catalog = model_catalog(|executable| which(executable, &path));
+    let catalog = installed_model_catalog()?;
     let ids: Vec<String> = if requested.is_empty() {
         catalog["recommended_judges"]
             .as_array()

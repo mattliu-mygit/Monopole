@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 use super::cohort;
 use super::config::{resolve, validate_config, validate_selection};
 use super::store::{Run, Store, StoreError};
-use crate::catalog::{model_catalog, rubric_catalog, which};
+use crate::catalog::{installed_model_catalog, rubric_catalog};
 use crate::confirm;
 use crate::failure::{Failure, Result, refused};
 
@@ -25,12 +25,8 @@ fn store_refusal(error: StoreError) -> Failure {
     }
 }
 
-fn catalogs() -> (Value, Value) {
-    let path = std::env::var("PATH").unwrap_or_default();
-    (
-        model_catalog(|executable| which(executable, &path)),
-        rubric_catalog(),
-    )
+fn catalogs() -> Result<(Value, Value)> {
+    Ok((installed_model_catalog()?, rubric_catalog()))
 }
 
 /// Pins a created run's cohort and effective configuration and moves it to scoring (`_start`).
@@ -59,7 +55,7 @@ fn start(store: &Store, run: &Run) -> Result<Run> {
         cohort::discover(&connection.reads(), &ids, since, until).map_err(Failure::from)
     })?
     .map_err(refused)?;
-    let (models, rubrics) = catalogs();
+    let (models, rubrics) = catalogs()?;
     let effective = resolve(
         config,
         &models,
@@ -88,7 +84,7 @@ fn start_new(store: &Store, setup: &Value) -> Result<Value> {
             .save_selection(&run.run_id, &selection)
             .map_err(store_refusal)?;
         let config = validate_config(&setup["config"]).map_err(refused)?;
-        let (models, rubrics) = catalogs();
+        let (models, rubrics) = catalogs()?;
         resolve(&config, &models, &rubrics, &[]).map_err(refused)?;
         store
             .save_config(&run.run_id, &config)
@@ -344,7 +340,7 @@ fn rerun_setup(path: &Path, run_id: &str, models: &Value, rubrics: &Value) -> Re
 }
 
 pub fn rerun(path: &Path, run_ids: &[String], flags: &confirm::Flags) -> Result<Option<Value>> {
-    let (models, rubrics) = catalogs();
+    let (models, rubrics) = catalogs()?;
     let setups = run_ids
         .iter()
         .map(|run_id| rerun_setup(path, run_id, &models, &rubrics))

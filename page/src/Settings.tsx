@@ -1,17 +1,18 @@
-import { createMemo, createSignal, For, Show } from "solid-js";
-import { Button, changedSettings, fieldKey, formValue, leafFields, NumberField, settingFields, TextField, valueAt, type FormValue, type LeafField } from "@prompting-time/ui";
+import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+import { Button, changedSettings, fieldKey, formValue, leafFields, NumberField, settingFields, Textarea, TextField, valueAt, type FormValue, type LeafField } from "@prompting-time/ui";
 import schema from "../../schemas/plugin-settings.json";
 import { PageHeader } from "./PageHeader";
 import type { PageStore } from "./store";
 
 // The fields of schemas/plugin-settings.json, drawn with the settings-form logic Prompting Time's
-// own Settings form uses, so both read and send the same values: text, a whole number, or a group.
+// own Settings form uses, so both read and send the same values: text, a whole number, a list
+// (one item per line), or a group.
 const fields = settingFields(JSON.stringify(schema));
 const leaves = leafFields(fields);
 
 /** The settings Monopole reads each time an action runs. Monopole's server reads every other
  * setting when it starts, so changing one needs a restart. */
-const APPLY_NOW = new Set(["alert_webhook"]);
+const APPLY_NOW = new Set(["alert_webhook", "models"]);
 
 /** The field a refusal names: Monopole's settings errors start with the setting's key, such as
  * "port must be a whole number from 1 to 65535" or "ces.url is not a text setting". */
@@ -65,8 +66,34 @@ export function Settings(props: { store: PageStore }) {
 
   // Each prop is read in JSX, so the field follows the draft, the refusal, and saving.
   const error = (leaf: LeafField) => (refusal()?.key === fieldKey(leaf) ? refusal()!.text : undefined);
+  // A list, such as models.judges, is one item per line, drawn like TextField's label, hint, and error.
+  const list = (leaf: LeafField) => {
+    const id = createUniqueId();
+    return (
+      <div class="pt-field">
+        <label class="pt-field-label" for={id}>
+          {leaf.title}
+        </label>
+        <div class="pt-field-control">
+          <Textarea id={id} label={leaf.title} rows={2} grow value={value(leaf) as string} disabled={saving()} aria-invalid={error(leaf) ? "true" : undefined} aria-describedby={`${id}-hint ${id}-error`} onInput={(event) => edit(leaf, event.currentTarget.value)} />
+        </div>
+        <Show when={leaf.description}>
+          <p id={`${id}-hint`} class="pt-field-hint">
+            {leaf.description}
+          </p>
+        </Show>
+        <Show when={error(leaf)}>
+          <p id={`${id}-error`} class="pt-field-error">
+            {error(leaf)}
+          </p>
+        </Show>
+      </div>
+    );
+  };
   const field = (leaf: LeafField) =>
-    leaf.kind === "integer" ? (
+    leaf.kind === "list" ? (
+      list(leaf)
+    ) : leaf.kind === "integer" ? (
       <NumberField label={leaf.title} hint={leaf.description ?? undefined} error={error(leaf)} value={value(leaf) as string} disabled={saving()} step={1} onInput={(event) => edit(leaf, event.currentTarget.value)} />
     ) : (
       <TextField label={leaf.title} hint={leaf.description ?? undefined} error={error(leaf)} value={value(leaf) as string} disabled={saving()} onInput={(event) => edit(leaf, event.currentTarget.value)} />

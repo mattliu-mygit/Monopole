@@ -333,7 +333,8 @@ export function createFakeHost(send: (message: HostMessage) => void, options: Fa
         if (typeof changes.alert_webhook === "string" && changes.alert_webhook && !changes.alert_webhook.startsWith("https://"))
           throw refuse("alert_webhook must be blank or an https:// URL");
         const ces = { ...(settings.ces as object), ...(changes.ces as object | undefined) };
-        settings = { ...settings, ...changes, ces };
+        const models = { ...(settings.models as object), ...(changes.models as object | undefined) };
+        settings = { ...settings, ...changes, ces, models };
         changed("settings.json");
         return settings;
       }

@@ -1,6 +1,6 @@
 {
   "title": "Monopole settings",
-  "description": "The settings Monopole's server and actions read when it runs as a Prompting Time plugin, saved in $XDG_STATE_HOME/monopole/settings.json. A blank field keeps the usual source: the environment, the repository's .env, or the adapter's ~/.weave-agent-adapter/evaluations.json. Changes apply when Monopole next starts.",
+  "description": "The settings Monopole's server and actions read when it runs as a Prompting Time plugin, saved in $XDG_STATE_HOME/monopole/settings.json. A blank field keeps the usual source: the environment, the repository's .env, or the adapter's ~/.weave-agent-adapter/evaluations.json. Changes apply when Monopole next starts, except the alert webhook and the models, which apply at once.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -39,6 +39,18 @@
         "url": { "title": "CES URL", "type": "string" },
         "scope_ref": { "title": "Scope", "type": "string" },
         "dataset_id": { "title": "Dataset ID", "type": "string" }
+      }
+    },
+    "models": {
+      "title": "Models for new runs",
+      "description": "The models New run, judge, and reflect start with, by the model's catalog ID: the CLI or service, a colon, then the model, such as devin:claude-sonnet-5-medium, codex:gpt-5.6-sol, claude:claude-sonnet-5, or wandb:GLM-5.3. The catalog action lists them. A blank field, or a model whose CLI isn't on PATH, keeps the catalog's recommendation. Existing runs keep the models they pinned. Applies the next time New run opens.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "judges": { "title": "Judges", "description": "One to three judge models, one per line, in panel order.", "type": "array", "items": { "type": "string" } },
+        "ab_judges": { "title": "A/B judges", "description": "One to three judge models, one per line, for the A/B check that runs a proposal and the current instructions side by side. Blank uses the first judge.", "type": "array", "items": { "type": "string" } },
+        "proposal_writer": { "title": "Proposal writer", "description": "The model that writes proposed instruction changes.", "type": "string" },
+        "proposal_evaluator": { "title": "Proposal evaluator", "description": "The model that predicts how well each proposal will do.", "type": "string" }
       }
     }
   }

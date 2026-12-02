@@ -13,7 +13,7 @@ fn get_settings_prints_blank_fields_and_the_default_port() {
     let plugin = Plugin::new();
     assert_eq!(
         plugin.run(&["get-settings"]).out,
-        "{\"run_db\": \"\", \"target_registry\": \"\", \"sandbox_runtime\": \"\", \"alert_webhook\": \"\", \"port\": 8787, \"ces\": {\"url\": \"\", \"scope_ref\": \"\", \"dataset_id\": \"\"}}\n"
+        "{\"run_db\": \"\", \"target_registry\": \"\", \"sandbox_runtime\": \"\", \"alert_webhook\": \"\", \"port\": 8787, \"ces\": {\"url\": \"\", \"scope_ref\": \"\", \"dataset_id\": \"\"}, \"models\": {\"judges\": [], \"ab_judges\": [], \"proposal_writer\": \"\", \"proposal_evaluator\": \"\"}}\n"
     );
 }
 
@@ -64,6 +64,34 @@ fn save_settings_refuses_what_does_not_fit_and_keeps_the_saved_file() {
             "alert_webhook must be blank or an https:// URL",
         ),
         (json!([1]), "the settings must be a JSON object"),
+        (
+            json!({"models": {"judges": "wandb:GLM-5.3"}}),
+            "models.judges must be a list",
+        ),
+        (
+            json!({"models": {"proposal_writer": ["x"]}}),
+            "models.proposal_writer must be a model ID",
+        ),
+        (
+            json!({"models": {"writer": ""}}),
+            "models.writer is not one of",
+        ),
+        (
+            json!({"models": {"judges": ["wandb:GLM-5.3", "wandb:GLM-5.3"]}}),
+            "models.judges names wandb:GLM-5.3 twice",
+        ),
+        (
+            json!({"models": {"ab_judges": ["a", "b", "c", "d"]}}),
+            "names at most three models",
+        ),
+        (
+            json!({"models": {"proposal_evaluator": "devin:claude-sonnet-6"}}),
+            "which is not in the model catalog",
+        ),
+        (
+            json!({"models": {"proposal_writer": "devin:claude-sonnet-5-medium"}}),
+            "which can't be a proposal writer",
+        ),
     ] {
         let refused = plugin.run(&["save-settings", &changes.to_string()]);
         assert_eq!(refused.code, 2, "{changes}");
@@ -75,6 +103,17 @@ fn save_settings_refuses_what_does_not_fit_and_keeps_the_saved_file() {
         assert!(refused.err.contains(message), "{changes}: {}", refused.err);
         assert!(!plugin.state().join("settings.json").exists());
     }
+}
+
+#[test]
+fn save_settings_keeps_model_ids_trimmed_and_drops_blank_lines() {
+    let plugin = Plugin::new();
+    let changes = json!({"models": {"judges": [" devin:claude-sonnet-5-medium ", "", "codex:gpt-5.6-sol"], "proposal_writer": " "}});
+    let saved = plugin.run(&["save-settings", &changes.to_string()]).json();
+    assert_eq!(
+        saved["models"],
+        json!({"judges": ["devin:claude-sonnet-5-medium", "codex:gpt-5.6-sol"], "ab_judges": [], "proposal_writer": "", "proposal_evaluator": ""})
+    );
 }
 
 #[test]

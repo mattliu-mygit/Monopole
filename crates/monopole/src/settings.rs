@@ -12,6 +12,13 @@ use crate::state::{expand_user, home, state_dir, write_atomic};
 
 const PATH_SETTINGS: [&str; 3] = ["run_db", "target_registry", "sandbox_runtime"];
 const CES_SETTINGS: [&str; 3] = ["url", "scope_ref", "dataset_id"];
+/// Each `models` setting and the role its models must have.
+const MODEL_SETTINGS: [(&str, &str); 4] = [
+    ("judges", "judge"),
+    ("ab_judges", "judge"),
+    ("proposal_writer", "proposal_writer"),
+    ("proposal_evaluator", "proposal_evaluator"),
+];
 pub const DEFAULT_PORT: i64 = 8787;
 
 fn defaults() -> Value {
@@ -22,6 +29,7 @@ fn defaults() -> Value {
         "alert_webhook": "",
         "port": DEFAULT_PORT,
         "ces": {"url": "", "scope_ref": "", "dataset_id": ""},
+        "models": {"judges": [], "ab_judges": [], "proposal_writer": "", "proposal_evaluator": ""},
     })
 }
 
@@ -94,6 +102,13 @@ fn merge(mut settings: Value, changes: &Value, source: &str) -> Result<Value> {
                     }
                 }
             }
+        } else if key == "models" {
+            let Some(models) = value.as_object() else {
+                return Err(configuration("models must be an object"));
+            };
+            for (model_key, model_value) in models {
+                merged["models"][model_key] = model_setting(model_key, model_value)?;
+            }
         } else {
             return Err(configuration(format!(
                 "{key} is not one of Monopole's settings"
@@ -101,6 +116,73 @@ fn merge(mut settings: Value, changes: &Value, source: &str) -> Result<Value> {
         }
     }
     Ok(settings)
+}
+
+/// One `models` setting, checked against every model the catalog lists: a model ID, or for the
+/// judge panels one to three distinct IDs, each with the setting's role. Blank or empty keeps the
+/// catalog's recommendation.
+fn model_setting(key: &str, value: &Value) -> Result<Value> {
+    let Some(&(_, role)) = MODEL_SETTINGS.iter().find(|(name, _)| *name == key) else {
+        return Err(configuration(format!(
+            "models.{key} is not one of Monopole's model settings"
+        )));
+    };
+    let panel = key.ends_with("judges");
+    let ids: Vec<String> = match value {
+        Value::String(text) if !panel => vec![strip(text)]
+            .into_iter()
+            .filter(|id| !id.is_empty())
+            .collect(),
+        Value::Array(items) if panel => items
+            .iter()
+            .map(|item| item.as_str().map(strip))
+            .collect::<Option<Vec<_>>>()
+            .ok_or_else(|| configuration(format!("models.{key} must be a list of model IDs")))?
+            .into_iter()
+            .filter(|id| !id.is_empty())
+            .collect(),
+        _ if panel => {
+            return Err(configuration(format!(
+                "models.{key} must be a list of model IDs"
+            )));
+        }
+        _ => return Err(configuration(format!("models.{key} must be a model ID"))),
+    };
+    if ids.len() > 3 {
+        return Err(configuration(format!(
+            "models.{key} names at most three models"
+        )));
+    }
+    let catalog = crate::catalog::model_catalog(|_| true, &Value::Null);
+    for (index, id) in ids.iter().enumerate() {
+        if ids[..index].contains(id) {
+            return Err(configuration(format!("models.{key} names {id} twice")));
+        }
+        let model = catalog["available_models"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .find(|model| model["id"] == json!(id));
+        let Some(model) = model else {
+            return Err(configuration(format!(
+                "models.{key} names {id}, which is not in the model catalog"
+            )));
+        };
+        if !model["supported_roles"]
+            .as_array()
+            .is_some_and(|roles| roles.contains(&json!(role)))
+        {
+            return Err(configuration(format!(
+                "models.{key} names {id}, which can't be a {}",
+                role.replace('_', " ")
+            )));
+        }
+    }
+    Ok(if panel {
+        json!(ids)
+    } else {
+        json!(ids.first().cloned().unwrap_or_default())
+    })
 }
 
 /// Checks the changed fields, refuses a path that does not exist, and saves the result.

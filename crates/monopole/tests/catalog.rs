@@ -61,3 +61,47 @@ fn local_cli_models_are_listed_only_while_their_executable_is_on_path() {
     assert_eq!(with["rubrics"], without["rubrics"]);
     assert_eq!(with["format"], 1);
 }
+
+#[test]
+fn the_models_setting_picks_new_runs_models_while_their_cli_is_on_path() {
+    let plugin = Plugin::new();
+    let bin = plugin.folder.path().join("home").join("bin");
+    std::fs::create_dir_all(&bin).unwrap();
+    let before = catalog(&plugin, &bin);
+    let chosen = serde_json::json!({"models": {
+        "judges": ["devin:claude-opus-5-5-medium", "wandb:GLM-5.3"],
+        "ab_judges": ["devin:claude-sonnet-5-medium"],
+        "proposal_writer": "wandb:Kimi-K2.6",
+        "proposal_evaluator": "devin:claude-sonnet-5-medium",
+    }});
+    let saved = plugin.run(&["save-settings", &chosen.to_string()]);
+    assert_eq!(saved.code, 0, "{}", saved.err);
+    // devin isn't on PATH: its choices keep the catalog's picks, the W&B ones apply.
+    let without = catalog(&plugin, &bin)["models"].clone();
+    assert_eq!(
+        without["recommended_judges"],
+        serde_json::json!(["wandb:GLM-5.3"])
+    );
+    assert_eq!(
+        without["recommended_challenge_judges"],
+        serde_json::json!(["wandb:GLM-5.3"])
+    );
+    assert_eq!(without["recommended_proposal_model"], "wandb:Kimi-K2.6");
+    assert_eq!(
+        without["proposal_evaluator_preferences"],
+        before["models"]["proposal_evaluator_preferences"]
+    );
+    let devin = bin.join("devin");
+    std::fs::write(&devin, "#!/bin/sh\n").unwrap();
+    std::fs::set_permissions(&devin, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let with = catalog(&plugin, &bin)["models"].clone();
+    assert_eq!(with["recommended_judges"], chosen["models"]["judges"]);
+    assert_eq!(
+        with["recommended_challenge_judges"],
+        chosen["models"]["ab_judges"]
+    );
+    assert_eq!(
+        with["proposal_evaluator_preferences"],
+        serde_json::json!(["devin:claude-sonnet-5-medium"])
+    );
+}

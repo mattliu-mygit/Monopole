@@ -415,7 +415,7 @@ mod tests {
     fn validation_and_resolution_match_python() {
         let cases: Value =
             serde_json::from_str(include_str!("../../tests/fixtures/config-golden.json")).unwrap();
-        let models = crate::catalog::model_catalog(|_| true);
+        let models = crate::catalog::model_catalog(|_| true, &Value::Null);
         let rubrics = crate::catalog::rubric_catalog();
         for (index, case) in cases.as_array().unwrap().iter().enumerate() {
             let validated = super::validate_config(&case["request"]);

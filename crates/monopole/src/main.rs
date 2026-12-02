@@ -626,9 +626,7 @@ fn run(action: Action) -> Result<()> {
             }
         }
         Action::Catalog => {
-            print_json(&catalog::catalog(
-                &std::env::var("PATH").unwrap_or_default(),
-            ));
+            print_json(&catalog::catalog()?);
         }
         Action::Sessions {
             since,

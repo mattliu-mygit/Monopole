@@ -649,5 +649,6 @@ export function settings(): Record<string, unknown> {
     alert_webhook: "",
     port: 8787,
     ces: { url: "", scope_ref: "", dataset_id: "" },
+    models: { judges: [], ab_judges: [], proposal_writer: "", proposal_evaluator: "" },
   };
 }

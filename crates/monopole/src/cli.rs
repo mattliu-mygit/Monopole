@@ -20,7 +20,7 @@ use monopole_eval::scorers::py;
 use serde_json::{Value, json};
 
 use crate::analysis::{Insights, insight_report, render};
-use crate::catalog::{model_catalog, which};
+use crate::catalog::installed_model_catalog;
 use crate::ces::with_ces;
 use crate::failure::{Failure, Result, configuration};
 use crate::targets::Registry;
@@ -470,8 +470,7 @@ fn supports(model: &Value, role: &str) -> bool {
 /// The writer and evaluator, each resolved through the model catalog
 /// (`_resolve_reflection_models`).
 fn reflection_models(args: &Reflect) -> Result<(Value, Value)> {
-    let path = std::env::var("PATH").unwrap_or_default();
-    let catalog = model_catalog(|executable| which(executable, &path));
+    let catalog = installed_model_catalog()?;
     let writer_id = args.model.clone().or_else(|| {
         catalog["recommended_proposal_model"]
             .as_str()

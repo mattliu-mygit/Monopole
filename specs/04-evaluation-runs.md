@@ -84,6 +84,11 @@ three fitting reviewers from distinct model families, recommended models first;
 A/B verification independently recommends one and permits one through three.
 When no model fits a role, its recommendation stays selected and the capacity
 error blocks starting.
+The user's `models` setting, when it names a listed model with the role,
+replaces that role's catalog recommendation for new runs, so switching the CLI
+a role runs on is a settings change; a chosen evaluator becomes the only
+evaluator preference. It changes the model catalog version like any other
+recommendation change, and runs already created keep what they pinned.
 The evaluator recommendation prefers a different model family from the writer
 when available, but explicit compatible choices remain authoritative and
 produce visible bias warnings rather than silent replacement.
@@ -552,8 +557,8 @@ stop runs. Each tab's header carries its actions as buttons and one ⋯ menu.
   `@prompting-time/ui` exports for that tab, read with `get-settings` and saved
   with `save-settings`, which checks them; a refusal shows under the field it
   names.
-  The server reads every setting but the alert webhook when it starts, so after
-  changing one the page says to restart Monopole. Monopole's prerequisites
+  The server reads every setting but the alert webhook and the models when it
+  starts, so after changing one the page says to restart Monopole. Monopole's prerequisites
   don't depend on settings, so a save here can't change what Prompting Time
   checks.
 

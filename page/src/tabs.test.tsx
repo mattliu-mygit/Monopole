@@ -219,6 +219,21 @@ describe("the Settings tab", () => {
     expect(screen.getByRole("textbox", { name: "Dataset ID" })).toHaveValue("dataset-2");
   });
 
+  it("edits a list of models one per line and says it applies without a restart", async () => {
+    const host = renderWithFakeHost({ openOnReady: "/settings" });
+    const judges = await screen.findByRole("textbox", { name: "Judges" });
+    expect(judges).toHaveValue("");
+    fireEvent.input(judges, "devin:claude-sonnet-5-medium\ncodex:gpt-5.6-sol\n");
+    fireEvent.input(screen.getByRole("textbox", { name: "Proposal writer" }), "codex:gpt-5.6-sol");
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(await screen.findByText("Saved.")).toBeInTheDocument();
+    expect(host.calls()).toContainEqual([
+      "save-settings",
+      '{"models":{"judges":["devin:claude-sonnet-5-medium","codex:gpt-5.6-sol"],"proposal_writer":"codex:gpt-5.6-sol"}}',
+    ]);
+    expect(screen.getByRole("textbox", { name: "Judges" })).toHaveValue("devin:claude-sonnet-5-medium\ncodex:gpt-5.6-sol");
+  });
+
   it("shows Monopole's refusal under the field it names", async () => {
     renderWithFakeHost({ openOnReady: "/settings" });
     const port = await screen.findByRole("spinbutton", { name: "Server port" });

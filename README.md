@@ -257,6 +257,34 @@ One provider-qualified model catalog supplies proposal writers, judges, A/B
 verification judges, and proposal evaluators. New run only offers local
 models whose provider executable it detects.
 
+### Choosing the AI
+
+A catalog model ID names the CLI or service, then the model:
+`devin:claude-sonnet-5-medium` runs Claude Sonnet 5 through Devin's CLI,
+`claude:claude-sonnet-5` through Claude Code, `codex:gpt-5.6-sol` through
+Codex, and `wandb:GLM-5.3` on W&B Inference. `bin/monopole catalog` lists them
+all with the roles each can fill. To change which models new runs start with,
+set `models` in Monopole's settings (Prompting Time's Settings tab, the page's
+Settings tab, or `~/.local/state/monopole/settings.json`):
+
+```json
+"models": {
+  "judges": ["devin:claude-sonnet-5-medium", "codex:gpt-5.6-sol"],
+  "ab_judges": ["devin:claude-sonnet-5-medium"],
+  "proposal_writer": "codex:gpt-5.6-sol",
+  "proposal_evaluator": "devin:claude-sonnet-5-medium"
+}
+```
+
+`judges` and `ab_judges` take one to three models each; `ab_judges` defaults to
+the first judge. A blank field, or a model whose CLI isn't on `PATH`, keeps the
+catalog's recommendation, and `save-settings` refuses a model the catalog
+doesn't list or that can't fill the role, such as a Devin model as proposal
+writer. The settings apply the next time New run opens and to `judge` and
+`reflect` without model flags; New run still keeps one judge per model family
+and skips a model too small for the selected sessions. Runs already created
+keep the models they pinned, and Rerun reuses them.
+
 Each catalog model pins its context capacity and four reading budgets, for one
 question, one raw window, one whole-thread request, and one merge; a model may
 have no window or whole-thread budget. Judging uses only the window budget
