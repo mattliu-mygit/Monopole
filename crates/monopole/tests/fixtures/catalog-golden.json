@@ -2,7 +2,7 @@
   "all": {
     "format": 1,
     "models": {
-      "catalog_version": "sha256:cfc620a4bf9fc04d76f75751c372c662fffaa88566dc2ac3e440fa9dd6d2f559",
+      "catalog_version": "sha256:9919df88060d24c464848b840eebce58a7939fd77f355f53628552bec3655e0d",
       "available_models": [
         {
           "id": "wandb:gpt-oss-120b",
@@ -206,6 +206,23 @@
           "label": "Claude Opus 5.5 (via Devin)",
           "provider": "devin",
           "provider_model": "claude-opus-5-5-medium",
+          "family": "anthropic",
+          "supported_roles": [
+            "judge",
+            "proposal_evaluator"
+          ],
+          "max_input_tokens": 1000000,
+          "token_counter": "utf8_bytes_div_3",
+          "question_budget_tokens": 8000,
+          "window_budget_tokens": 128000,
+          "whole_budget_tokens": 128000,
+          "merge_budget_tokens": 128000
+        },
+        {
+          "id": "devin:claude-sonnet-5-medium",
+          "label": "Claude Sonnet 5 (via Devin)",
+          "provider": "devin",
+          "provider_model": "claude-sonnet-5-medium",
           "family": "anthropic",
           "supported_roles": [
             "judge",
@@ -623,22 +640,23 @@
       },
       "recommended_proposal_model": "wandb:gpt-oss-120b",
       "recommended_judges": [
-        "claude:claude-sonnet-5",
+        "devin:claude-sonnet-5-medium",
         "codex:gpt-5.6-sol",
         "wandb:DeepSeek-V4.1-Flash"
       ],
       "recommended_challenge_judges": [
-        "claude:claude-sonnet-5"
+        "devin:claude-sonnet-5-medium"
       ],
       "proposal_evaluator_preferences": [
         "wandb:Llama-3.1-8B",
         "wandb:granite-4.2-8b",
         "wandb:gpt-oss-20b",
         "codex:gpt-5.6-sol",
-        "claude:claude-sonnet-5",
+        "devin:claude-sonnet-5-medium",
         "openai:gpt-4o",
         "openai:gpt-4o-mini",
         "claude:claude-haiku-4-5",
+        "claude:claude-sonnet-5",
         "codex:gpt-5.4-mini",
         "codex:gpt-5.6-luna",
         "codex:gpt-5.6-terra",
@@ -1292,7 +1310,7 @@
   "claude": {
     "format": 1,
     "models": {
-      "catalog_version": "sha256:a106247325a5c8f45b9adcb0ea50dd54314721cdd585ece67dc7d382ebc280c5",
+      "catalog_version": "sha256:fbe37e480d9dca67738b97860be8daddf8d7fe249c2f0320305cdffe4bec9813",
       "available_models": [
         {
           "id": "wandb:gpt-oss-120b",
@@ -1807,21 +1825,21 @@
       },
       "recommended_proposal_model": "wandb:gpt-oss-120b",
       "recommended_judges": [
-        "claude:claude-sonnet-5",
         "wandb:DeepSeek-V4.1-Flash",
-        "wandb:GLM-5.3"
+        "wandb:GLM-5.3",
+        "wandb:gpt-oss-120b"
       ],
       "recommended_challenge_judges": [
-        "claude:claude-sonnet-5"
+        "wandb:DeepSeek-V4.1-Flash"
       ],
       "proposal_evaluator_preferences": [
         "wandb:Llama-3.1-8B",
         "wandb:granite-4.2-8b",
         "wandb:gpt-oss-20b",
-        "claude:claude-sonnet-5",
         "openai:gpt-4o",
         "openai:gpt-4o-mini",
         "claude:claude-haiku-4-5",
+        "claude:claude-sonnet-5",
         "wandb:Beam-1.0-501B-A23B",
         "wandb:DeepSeek-V3.1",
         "wandb:DeepSeek-V4-Flash-0731",

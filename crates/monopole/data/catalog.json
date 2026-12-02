@@ -63,6 +63,23 @@
       "merge_budget_tokens": 128000
     },
     {
+      "id": "devin:claude-sonnet-5-medium",
+      "label": "Claude Sonnet 5 (via Devin)",
+      "provider": "devin",
+      "provider_model": "claude-sonnet-5-medium",
+      "family": "anthropic",
+      "supported_roles": [
+        "judge",
+        "proposal_evaluator"
+      ],
+      "max_input_tokens": 1000000,
+      "token_counter": "utf8_bytes_div_3",
+      "question_budget_tokens": 8000,
+      "window_budget_tokens": 128000,
+      "whole_budget_tokens": 128000,
+      "merge_budget_tokens": 128000
+    },
+    {
       "id": "codex:gpt-5.6-sol",
       "label": "GPT-5.6 Sol",
       "provider": "codex",
@@ -623,6 +640,7 @@
     "claude:claude-sonnet-5": "claude",
     "devin:claude-opus-5-5-medium": "devin",
     "devin:claude-fable-5-1-medium": "devin",
+    "devin:claude-sonnet-5-medium": "devin",
     "codex:gpt-5.6-sol": "codex",
     "codex:gpt-5.6-terra": "codex",
     "codex:gpt-5.6-luna": "codex",
@@ -630,7 +648,7 @@
     "claude:claude-haiku-4-5": "claude"
   },
   "judge_preferences": [
-    "claude:claude-sonnet-5",
+    "devin:claude-sonnet-5-medium",
     "codex:gpt-5.6-sol",
     "wandb:DeepSeek-V4.1-Flash",
     "wandb:GLM-5.3",
@@ -647,7 +665,7 @@
     "wandb:granite-4.2-8b",
     "wandb:gpt-oss-20b",
     "codex:gpt-5.6-sol",
-    "claude:claude-sonnet-5",
+    "devin:claude-sonnet-5-medium",
     "openai:gpt-4o",
     "openai:gpt-4o-mini"
   ],

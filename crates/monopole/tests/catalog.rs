@@ -46,9 +46,13 @@ fn local_cli_models_are_listed_only_while_their_executable_is_on_path() {
     std::fs::set_permissions(&claude, std::fs::Permissions::from_mode(0o755)).unwrap();
     let with = catalog(&plugin, &bin);
     assert!(providers(&with).contains(&"claude".to_string()));
-    assert_eq!(
-        with["models"]["recommended_judges"][0],
-        "claude:claude-sonnet-5"
+    // Claude Code models stay selectable, but no recommendation runs on Claude Code.
+    assert!(
+        !with["models"]["recommended_judges"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|judge| judge.as_str().unwrap().starts_with("claude:"))
     );
     assert_ne!(
         with["models"]["catalog_version"],
